@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosmere Star-Chart &amp; Mood Navigator</title>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="title-block">
+      <h1>✦ Cosmere Star-Chart &amp; Mood Navigator</h1>
+      <p>Prerequisite-gated reading order, mood matcher, and spoiler-safe Cosmere crossover tracker</p>
+    </div>
+    <div class="progress-box">
+      <div class="progress-header">
+        <span>Cosmere Progress</span>
+        <span id="progress-text">0 / 35 Read (0%)</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-actions">
+        <button type="button" class="reset-btn" id="reset-btn">Clear All Progress</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="quick-shelf" id="quick-shelf">
+    <div class="quick-shelf-header">
+      <h2>★ Currently Unlocked &amp; Ready Quick-Pick Shelf</h2>
+      <span id="shelf-subtitle">Zero unmet prerequisites — jump into any of these next</span>
+    </div>
+    <div class="shelf-pills" id="shelf-pills"></div>
+  </section>
+
+  <section class="controls-panel">
+    <div class="tabs-row" id="tabs-row">
+      <button type="button" class="tab-btn active" data-tab="unlocked">
+        Ready to Read (Unlocked) <span class="tab-count" id="count-unlocked">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="unread">
+        All Unread <span class="tab-count" id="count-unread">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="locked">
+        Locked (Needs Prereqs) <span class="tab-count" id="count-locked">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="completed">
+        Completed <span class="tab-count" id="count-completed">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="all">
+        Everything <span class="tab-count" id="count-all">0</span>
+      </button>
+    </div>
+
+    <div class="filters-row">
+      <div class="filter-group">
+        <label for="sort-select">Sort Order</label>
+        <select id="sort-select">
+          <option value="readiness">Readiness First (Unlocked → Locked)</option>
+          <option value="recommended">Your Recommended Order</option>
+          <option value="chronological">Cosmere Chronological Order</option>
+          <option value="shortest">Shortest First</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="mood-select">Mood / Vibe</label>
+        <select id="mood-select">
+          <option value="ALL">All Vibes &amp; Moods</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="world-select">Planet / System</label>
+        <select id="world-select">
+          <option value="ALL">All Worlds</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="search-input">Search Title or Character</label>
+        <input type="text" id="search-input" placeholder="e.g. Kelsier, Elantris, Hoid..." />
+      </div>
+
+      <div class="view-toggle">
+        <button type="button" class="view-btn active" data-view="cards">Mood Cards</button>
+        <button type="button" class="view-btn" data-view="list">List / Chronology</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="content-area"></main>
+</div>
+
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

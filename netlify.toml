@@ -1,0 +1,10 @@
+# Netlify build settings.
+# Tests run before the build, so a failing test fails the deploy. Failed deploys are not
+# metered by Netlify, and nothing broken ever goes live.
+[build]
+  command = "npm test && npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 7 needs a recent Node version
+  NODE_VERSION = "22"

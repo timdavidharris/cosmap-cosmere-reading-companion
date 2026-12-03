@@ -1,0 +1,982 @@
+[
+  {
+    "id": "warbreaker",
+    "title": "Warbreaker",
+    "series": "Standalone (Nalthis)",
+    "world": "Nalthis",
+    "era": "Classical Cosmere",
+    "recOrder": 1,
+    "chronoOrder": 7,
+    "hours": 25,
+    "format": "Audiobook",
+    "length": "Novel (~25 hrs)",
+    "moods": [
+      "Political Intrigue",
+      "Colorful Magic",
+      "Standalone"
+    ],
+    "prereqs": [],
+    "keyCharacters": [
+      "Vasher (Zahel)",
+      "Vivenna (Azure)",
+      "Nightblood",
+      "Hoid",
+      "Endowment"
+    ],
+    "vibe": "Vibrant palace-intrigue fantasy with a color-based magic system, witty banter, and a sentient sword.",
+    "crossovers": "Directly sets up Zahel, Nightblood, and Azure in Words of Radiance and Oathbringer."
+  },
+  {
+    "id": "way-of-kings",
+    "title": "The Way of Kings",
+    "series": "The Stormlight Archive #1",
+    "world": "Roshar",
+    "era": "Pre-True Desolation",
+    "recOrder": 2,
+    "chronoOrder": 11,
+    "hours": 45,
+    "format": "Audiobook",
+    "length": "Epic Novel (~45 hrs)",
+    "moods": [
+      "Epic Worldbuilding",
+      "Stormlight Mainline"
+    ],
+    "prereqs": [],
+    "keyCharacters": [
+      "Wit (Hoid)",
+      "Demoux",
+      "Galladon",
+      "Baon",
+      "Felt",
+      "Axies"
+    ],
+    "vibe": "Monumental high fantasy following bridge crews, shardbearers, and ancient oaths on a storm-ravaged world.",
+    "crossovers": "Introduces the Seventeenth Shard worldhoppers (Demoux, Galladon, Baon) at the Purelake and Felt in Dalinar's army."
+  },
+  {
+    "id": "words-of-radiance",
+    "title": "Words of Radiance",
+    "series": "The Stormlight Archive #2",
+    "world": "Roshar",
+    "era": "Pre-True Desolation",
+    "recOrder": 3,
+    "chronoOrder": 12,
+    "hours": 48,
+    "format": "Audiobook",
+    "length": "Epic Novel (~48 hrs)",
+    "moods": [
+      "Epic Worldbuilding",
+      "Stormlight Mainline"
+    ],
+    "prereqs": [
+      "way-of-kings",
+      "warbreaker"
+    ],
+    "keyCharacters": [
+      "Zahel (Vasher)",
+      "Nightblood",
+      "Iyatil",
+      "Mraize",
+      "Nazh",
+      "Wit (Hoid)",
+      "Felt"
+    ],
+    "vibe": "High-stakes duels, creeping assassin dread, and the first major Cosmere crossovers bursting onto Roshar.",
+    "crossovers": "Features Zahel, Nightblood's arrival, Ghostbloods (Southern Scadrian descent), Nazh sketching maps, and Wit using Allomancy."
+  },
+  {
+    "id": "final-empire",
+    "title": "Mistborn: The Final Empire",
+    "series": "Mistborn Era 1 #1",
+    "world": "Scadrial",
+    "era": "Classical Cosmere",
+    "recOrder": 4,
+    "chronoOrder": 8,
+    "hours": 24,
+    "format": "Audiobook",
+    "length": "Novel (~24 hrs)",
+    "moods": [
+      "Heist / Rebellion",
+      "Hard Magic"
+    ],
+    "prereqs": [],
+    "keyCharacters": [
+      "Kelsier",
+      "Vin",
+      "Sazed",
+      "Marsh",
+      "Hoid",
+      "Felt"
+    ],
+    "vibe": "Ocean's Eleven meets gritty gothic rebellion in a world of ash falls and metal-burning magic.",
+    "crossovers": "Establishes Allomancy, Feruchemy, Kelsier, and Felt—foundational for the Ghostbloods and Mistborn Era 2."
+  },
+  {
+    "id": "well-of-ascension",
+    "title": "The Well of Ascension",
+    "series": "Mistborn Era 1 #2",
+    "world": "Scadrial",
+    "era": "Classical Cosmere",
+    "recOrder": 5,
+    "chronoOrder": 9,
+    "hours": 29,
+    "format": "Audiobook",
+    "length": "Novel (~29 hrs)",
+    "moods": [
+      "Political Intrigue",
+      "Siege / Survival"
+    ],
+    "prereqs": [
+      "final-empire"
+    ],
+    "keyCharacters": [
+      "Vin",
+      "Elend Venture",
+      "Sazed",
+      "TenSoon",
+      "Zane",
+      "Felt"
+    ],
+    "vibe": "Tense siege warfare, impostor paranoia, and ancient prophecies twisted by hidden forces.",
+    "crossovers": "Introduces Kandra, Hemalurgy, and Shard-level manipulation."
+  },
+  {
+    "id": "hero-of-ages",
+    "title": "The Hero of Ages",
+    "series": "Mistborn Era 1 #3",
+    "world": "Scadrial",
+    "era": "Classical Cosmere",
+    "recOrder": 6,
+    "chronoOrder": 10,
+    "hours": 27,
+    "format": "Audiobook",
+    "length": "Novel (~27 hrs)",
+    "moods": [
+      "Apocalyptic Stakes",
+      "Cosmere Lore Deep-Dive"
+    ],
+    "prereqs": [
+      "well-of-ascension"
+    ],
+    "keyCharacters": [
+      "Vin",
+      "Sazed (Harmony)",
+      "Marsh",
+      "Spook",
+      "Ruin",
+      "Preservation"
+    ],
+    "vibe": "Cataclysmic finale tying together every breadcrumb from Era 1 into a massive Cosmere revelation.",
+    "crossovers": "Birth of Harmony—directly referenced in Stormlight epigraph letters."
+  },
+  {
+    "id": "secret-history",
+    "title": "Mistborn: Secret History",
+    "series": "Arcanum Unbounded (Scadrial)",
+    "world": "Scadrial",
+    "era": "Classical Cosmere",
+    "recOrder": 7,
+    "chronoOrder": 10.5,
+    "hours": 5.5,
+    "format": "Audiobook",
+    "length": "Novella (~5.5 hrs)",
+    "moods": [
+      "Cosmere Lore Deep-Dive",
+      "Short Palate Cleanser"
+    ],
+    "prereqs": [
+      "hero-of-ages"
+    ],
+    "keyCharacters": [
+      "Kelsier",
+      "Khriss",
+      "Nazh",
+      "Hoid",
+      "Alonoe (Ire)"
+    ],
+    "vibe": "Behind-the-scenes Cognitive Realm romp revealing what Kelsier was doing behind the curtain of Era 1.",
+    "crossovers": "Explains Kelsier's survival, Cognitive Shadows, the Ire (Elantrians), Khriss, and Nazh."
+  },
+  {
+    "id": "eleventh-metal",
+    "title": "The Eleventh Metal",
+    "series": "Arcanum Unbounded (Scadrial)",
+    "world": "Scadrial",
+    "era": "Classical Cosmere",
+    "recOrder": 8,
+    "chronoOrder": 7.5,
+    "hours": 1,
+    "format": "Audiobook",
+    "length": "Short Story (~1 hr)",
+    "moods": [
+      "Short Palate Cleanser",
+      "Origin Story"
+    ],
+    "prereqs": [
+      "final-empire"
+    ],
+    "keyCharacters": [
+      "Kelsier",
+      "Gemmel"
+    ],
+    "vibe": "Quick, gritty prequel vignette showing Kelsier's early Allomantic training right after the Pits of Hathsin.",
+    "crossovers": "Fleshes out Kelsier's mindset and Ruin's subtle influence via Gemmel."
+  },
+  {
+    "id": "scadrial-essay",
+    "title": "The Scadrian System Essay",
+    "series": "Arcanum Unbounded",
+    "world": "Scadrial",
+    "era": "In-Universe Reference",
+    "recOrder": 9,
+    "chronoOrder": 24,
+    "hours": 0.25,
+    "format": "Audiobook",
+    "length": "Essay (~15 mins)",
+    "moods": [
+      "Cosmere Lore Deep-Dive",
+      "Short Palate Cleanser"
+    ],
+    "prereqs": [
+      "hero-of-ages"
+    ],
+    "keyCharacters": [
+      "Khriss"
+    ],
+    "vibe": "Scholarly planetary dossier written by worldhopper Khriss analyzing Scadrial's Investiture and Shards.",
+    "crossovers": "Frames Scadrial's magic through Realmatic Theory."
+  },
+  {
+    "id": "taldain-essay",
+    "title": "The Taldain System Essay",
+    "series": "Arcanum Unbounded",
+    "world": "Taldain",
+    "era": "In-Universe Reference",
+    "recOrder": 10,
+    "chronoOrder": 24,
+    "hours": 0.25,
+    "format": "Audiobook",
+    "length": "Essay (~15 mins)",
+    "moods": [
+      "Cosmere Lore Deep-Dive",
+      "Short Palate Cleanser"
+    ],
+    "prereqs": [],
+    "keyCharacters": [
+      "Khriss",
+      "Autonomy"
+    ],
+    "vibe": "Quick primer on the tidally locked desert world of Taldain and the Shard Autonomy.",
+    "crossovers": "Introduces Khriss's homeworld and Autonomy, who becomes a major antagonist later."
+  },
+  {
+    "id": "white-sand",
+    "title": "White Sand (Vols. 1–3 / Omnibus)",
+    "series": "White Sand",
+    "world": "Taldain",
+    "era": "Earliest Chronological Cosmere",
+    "recOrder": 11,
+    "chronoOrder": 1,
+    "hours": 14,
+    "format": "Library Graphic Novel / Hoopla Audio",
+    "length": "Graphic Novel / ~14 hrs Audio",
+    "moods": [
+      "Desert / Sea Adventure",
+      "Origin Story"
+    ],
+    "prereqs": [],
+    "keyCharacters": [
+      "Khriss",
+      "Kenton",
+      "Baon",
+      "Ais"
+    ],
+    "vibe": "Dune-esque sand-mastery trials and political survival on a scorching, sun-baked world.",
+    "crossovers": "Origin story of Khriss (author of every Ars Arcanum) and Baon (one of the Purelake worldhoppers in Way of Kings)."
+  },
+  {
+    "id": "elantris",
+    "title": "Elantris",
+    "series": "Elantris #1",
+    "world": "Sel",
+    "era": "Early Cosmere",
+    "recOrder": 12,
+    "chronoOrder": 2,
+    "hours": 28,
+    "format": "Hoopla Audiobook",
+    "length": "Novel (~28 hrs)",
+    "moods": [
+      "Political Intrigue",
+      "Mystery / Noir",
+      "Standalone"
+    ],
+    "prereqs": [],
+    "keyCharacters": [
+      "Raoden",
+      "Sarene",
+      "Hrathen",
+      "Galladon",
+      "Hoid"
+    ],
+    "vibe": "Cursed fallen gods, religious political chess, and decoding a broken rune-based magic system.",
+    "crossovers": "Introduces Galladon (Purelake worldhopper), the Seon box Mraize uses in Rhythm of War, and Elantrian magic seen in Oathbringer and Tress."
+  },
+  {
+    "id": "hope-of-elantris",
+    "title": "The Hope of Elantris",
+    "series": "Arcanum Unbounded (Sel)",
+    "world": "Sel",
+    "era": "Early Cosmere",
+    "recOrder": 13,
+    "chronoOrder": 3,
+    "hours": 1,
+    "format": "Audiobook",
+    "length": "Short Story (~1 hr)",
+    "moods": [
+      "Short Palate Cleanser"
+    ],
+    "prereqs": [
+      "elantris"
+    ],
+    "keyCharacters": [
+      "Matisse",
+      "Raoden",
+      "Sarene"
+    ],
+    "vibe": "Heartfelt side-story showing how the children of Elantris survived during the novel's climax.",
+    "crossovers": "Direct companion piece to Elantris."
+  },
+  {
+    "id": "selish-essay",
+    "title": "The Selish System Essay",
+    "series": "Arcanum Unbounded",
+    "world": "Sel",
+    "era": "In-Universe Reference",
+    "recOrder": 14,
+    "chronoOrder": 24,
+    "hours": 0.25,
+    "format": "Audiobook",
+    "length": "Essay (~15 mins)",
+    "moods": [
+      "Cosmere Lore Deep-Dive",
+      "Short Palate Cleanser"
+    ],
+    "prereqs": [
+      "elantris"
+    ],
+    "keyCharacters": [
+      "Khriss",
+      "Devotion",
+      "Dominion"
+    ],
+    "vibe": "Explains why Sel's Cognitive Realm (the Dor) is a deadly storm of splintered Shard power.",
+    "crossovers": "Crucial context for why off-worlders (like the Ire and Ghostbloods) covet purified Dor."
+  },
+  {
+    "id": "emperors-soul",
+    "title": "The Emperor's Soul",
+    "series": "Arcanum Unbounded (Sel)",
+    "world": "Sel",
+    "era": "Early Cosmere",
+    "recOrder": 15,
+    "chronoOrder": 4,
+    "hours": 4,
+    "format": "Audiobook",
+    "length": "Novella (~4 hrs)",
+    "moods": [
+      "Short Palate Cleanser",
+      "Character Study",
+      "Hard Magic"
+    ],
+    "prereqs": [],
+    "keyCharacters": [
+      "Shai (Moonlight)",
+      "Gaotona"
+    ],
+    "vibe": "Hugo-winning locked-room masterpiece about a master magical forger racing to rewrite an Emperor's soul.",
+    "crossovers": "Introduces Shai and Soulstamping—essential for recognizing Moonlight in The Lost Metal."
+  },
+  {
+    "id": "threnodite-essay",
+    "title": "The Threnodite System Essay",
+    "series": "Arcanum Unbounded",
+    "world": "Threnody",
+    "era": "In-Universe Reference",
+    "recOrder": 16,
+    "chronoOrder": 24,
+    "hours": 0.25,
+    "format": "Audiobook",
+    "length": "Essay (~15 mins)",
+    "moods": [
+      "Cosmere Lore Deep-Dive",
+      "Short Palate Cleanser"
+    ],
+    "prereqs": [],
+    "keyCharacters": [
+      "Khriss",
+      "Ambition"
+    ],
+    "vibe": "Chilling overview of a world scarred by Odium's ancient clash with the Shard Ambition.",
+    "crossovers": "Sets up Threnody's Shades and Nazh's homeland."
+  },
+  {
+    "id": "shadows-for-silence",
+    "title": "Shadows for Silence in the Forests of Hell",
+    "series": "Arcanum Unbounded (Threnody)",
+    "world": "Threnody",
+    "era": "Mid Cosmere",
+    "recOrder": 17,
+    "chronoOrder": 5,
+    "hours": 2.5,
+    "format": "Audiobook",
+    "length": "Novella (~2.5 hrs)",
+    "moods": [
+      "Dark / Thriller",
+      "Short Palate Cleanser",
+      "Standalone"
+    ],
+    "prereqs": [],
+    "keyCharacters": [
+      "Silence Montane",
+      "William Ann",
+      "Theopolis"
+    ],
+    "vibe": "Tense frontier thriller where lighting a fire, drawing blood, or running at night summons lethal Shades.",
+    "crossovers": "Explains Threnodite Shades (referenced in Rhythm of War, Yumi, and The Sunlit Man) and Nazh's origins."
+  },
+  {
+    "id": "rosharan-essay",
+    "title": "The Rosharan System Essay",
+    "series": "Arcanum Unbounded",
+    "world": "Roshar",
+    "era": "In-Universe Reference",
+    "recOrder": 18,
+    "chronoOrder": 24,
+    "hours": 0.25,
+    "format": "Audiobook",
+    "length": "Essay (~15 mins)",
+    "moods": [
+      "Cosmere Lore Deep-Dive",
+      "Short Palate Cleanser"
+    ],
+    "prereqs": [
+      "words-of-radiance"
+    ],
+    "keyCharacters": [
+      "Khriss",
+      "Honor",
+      "Cultivation",
+      "Odium"
+    ],
+    "vibe": "Khriss's breakdown of Roshar, Braize, Ashyn, and the three Shards locked in the system.",
+    "crossovers": "Great refresher before diving into Stormlight Books 3–5."
+  },
+  {
+    "id": "elsecaller-lopen",
+    "title": "Elsecaller & King Lopen the First of Alethkar",
+    "series": "Stormlight Short Fiction",
+    "world": "Roshar",
+    "era": "True Desolation",
+    "recOrder": 19,
+    "chronoOrder": 12.2,
+    "hours": 1.5,
+    "format": "Audiobook / Text",
+    "length": "Short Stories (~1.5 hrs)",
+    "moods": [
+      "Short Palate Cleanser",
+      "Stormlight Mainline"
+    ],
+    "prereqs": [
+      "words-of-radiance"
+    ],
+    "keyCharacters": [
+      "Jasnah Kholin",
+      "Ivory",
+      "The Lopen"
+    ],
+    "vibe": "Jasnah navigating Shadesmar after her assassination attempt, paired with Lopen's classic humor.",
+    "crossovers": "Bridges Jasnah's journey between Words of Radiance and Oathbringer."
+  },
+  {
+    "id": "edgedancer",
+    "title": "Edgedancer",
+    "series": "The Stormlight Archive #2.5",
+    "world": "Roshar",
+    "era": "True Desolation",
+    "recOrder": 20,
+    "chronoOrder": 12.5,
+    "hours": 6.5,
+    "format": "Audiobook",
+    "length": "Novella (~6.5 hrs)",
+    "moods": [
+      "Stormlight Mainline",
+      "Character Study",
+      "Short Palate Cleanser"
+    ],
+    "prereqs": [
+      "words-of-radiance"
+    ],
+    "keyCharacters": [
+      "Lift",
+      "Wyndle",
+      "Nale",
+      "Arclo (Sleepless)"
+    ],
+    "vibe": "Fast-paced, funny, and surprisingly poignant novella following Lift in Yeddaw.",
+    "crossovers": "Crucial character evolution for Nale and introduces the Sleepless before Oathbringer."
+  },
+  {
+    "id": "oathbringer",
+    "title": "Oathbringer",
+    "series": "The Stormlight Archive #3",
+    "world": "Roshar",
+    "era": "True Desolation",
+    "recOrder": 21,
+    "chronoOrder": 13,
+    "hours": 55,
+    "format": "Audiobook",
+    "length": "Epic Novel (~55 hrs)",
+    "moods": [
+      "Epic Worldbuilding",
+      "Stormlight Mainline",
+      "Cosmere Lore Deep-Dive"
+    ],
+    "prereqs": [
+      "words-of-radiance",
+      "edgedancer",
+      "warbreaker"
+    ],
+    "keyCharacters": [
+      "Dalinar",
+      "Azure (Vivenna)",
+      "Zahel",
+      "Nightblood",
+      "Mraize",
+      "Iyatil",
+      "Wit",
+      "Riino"
+    ],
+    "vibe": "Dalinar's dark past collides with a global war and an extended journey through Shadesmar.",
+    "crossovers": "Features Azure (Vivenna from Warbreaker), an Elantrian lighthouse keeper in Shadesmar, and deeper Ghostblood lore."
+  },
+  {
+    "id": "dawnshard",
+    "title": "Dawnshard",
+    "series": "The Stormlight Archive #3.5",
+    "world": "Roshar",
+    "era": "True Desolation",
+    "recOrder": 22,
+    "chronoOrder": 13.5,
+    "hours": 7,
+    "format": "Audiobook",
+    "length": "Novella (~7 hrs)",
+    "moods": [
+      "Stormlight Mainline",
+      "Cosmere Lore Deep-Dive",
+      "Desert / Sea Adventure"
+    ],
+    "prereqs": [
+      "oathbringer"
+    ],
+    "keyCharacters": [
+      "Rysn",
+      "The Lopen",
+      "Cord",
+      "Nikli (Sleepless)"
+    ],
+    "vibe": "Nautical expedition to the cursed island of Aimia that uncovers one of the four primal weapons of the Cosmere.",
+    "crossovers": "Introduces Dawnshards—mandatory lore for The Sunlit Man and Wind and Truth."
+  },
+  {
+    "id": "rhythm-of-war",
+    "title": "Rhythm of War",
+    "series": "The Stormlight Archive #4",
+    "world": "Roshar",
+    "era": "True Desolation",
+    "recOrder": 23,
+    "chronoOrder": 14,
+    "hours": 57,
+    "format": "Audiobook",
+    "length": "Epic Novel (~57 hrs)",
+    "moods": [
+      "Stormlight Mainline",
+      "Hard Magic",
+      "Cosmere Lore Deep-Dive"
+    ],
+    "prereqs": [
+      "oathbringer",
+      "dawnshard",
+      "secret-history",
+      "elantris",
+      "shadows-for-silence"
+    ],
+    "keyCharacters": [
+      "Navani",
+      "Raboniel",
+      "Kaladin",
+      "Thaidakar (Kelsier)",
+      "Mraize",
+      "Felt",
+      "Zahel",
+      "Wit"
+    ],
+    "vibe": "Die Hard in Urithiru mixed with deep Investiture science, anti-light discoveries, and Cosmere politics.",
+    "crossovers": "Reveals Thaidakar's true identity, uses a Selish Seon for off-world comms, and features Harmony's epigraph letters."
+  },
+  {
+    "id": "wind-and-truth",
+    "title": "Wind and Truth",
+    "series": "The Stormlight Archive #5",
+    "world": "Roshar",
+    "era": "End of Stormlight Arc 1",
+    "recOrder": 24,
+    "chronoOrder": 15,
+    "hours": 62,
+    "format": "Audiobook",
+    "length": "Epic Novel (~62 hrs)",
+    "moods": [
+      "Stormlight Mainline",
+      "Apocalyptic Stakes",
+      "Cosmere Lore Deep-Dive"
+    ],
+    "prereqs": [
+      "rhythm-of-war"
+    ],
+    "keyCharacters": [
+      "Dalinar",
+      "Kaladin",
+      "Szeth",
+      "Shallan",
+      "Nightblood",
+      "Wit (Hoid)",
+      "Thaidakar"
+    ],
+    "vibe": "Ten-day countdown to the Contest of Champions that reshapes Roshar and the wider Cosmere forever.",
+    "crossovers": "Massive Spiritual Realm visions, Hoid's direct Scadrian transition, and setup for Mistborn Era 2 and the Space Age."
+  },
+  {
+    "id": "alloy-of-law",
+    "title": "The Alloy of Law",
+    "series": "Mistborn Era 2 #1",
+    "world": "Scadrial",
+    "era": "Industrial Era",
+    "recOrder": 25,
+    "chronoOrder": 16,
+    "hours": 11,
+    "format": "Audiobook",
+    "length": "Novel (~11 hrs)",
+    "moods": [
+      "Mystery / Noir",
+      "Short Palate Cleanser",
+      "Hard Magic"
+    ],
+    "prereqs": [
+      "hero-of-ages",
+      "wind-and-truth"
+    ],
+    "keyCharacters": [
+      "Waxillium Ladrian",
+      "Wayne",
+      "Marasi Colms",
+      "Hoid"
+    ],
+    "vibe": "Snappy western-steampunk detective buddy comedy set 300 years after Mistborn Era 1.",
+    "crossovers": "Takes place ~10–15 years after Wind and Truth; introduces Twinborn magic."
+  },
+  {
+    "id": "allomancer-jak",
+    "title": "Allomancer Jak and the Pits of Eltania",
+    "series": "Arcanum Unbounded (Mistborn Era 2)",
+    "world": "Scadrial",
+    "era": "Industrial Era",
+    "recOrder": 26,
+    "chronoOrder": 16.5,
+    "hours": 1.5,
+    "format": "Audiobook",
+    "length": "Short Story (~1.5 hrs)",
+    "moods": [
+      "Short Palate Cleanser",
+      "Comedy"
+    ],
+    "prereqs": [
+      "alloy-of-law"
+    ],
+    "keyCharacters": [
+      "Allomancer Jak",
+      "Handerwym"
+    ],
+    "vibe": "Hilarious pulp broadsheet adventure with snarky footnotes from Jak's long-suffering Terris steward.",
+    "crossovers": "Worldbuilding flavor for Elendel's broadsheets."
+  },
+  {
+    "id": "shadows-of-self",
+    "title": "Shadows of Self",
+    "series": "Mistborn Era 2 #2",
+    "world": "Scadrial",
+    "era": "Industrial Era",
+    "recOrder": 27,
+    "chronoOrder": 17,
+    "hours": 12.5,
+    "format": "Audiobook",
+    "length": "Novel (~12.5 hrs)",
+    "moods": [
+      "Mystery / Noir",
+      "Dark / Thriller"
+    ],
+    "prereqs": [
+      "alloy-of-law"
+    ],
+    "keyCharacters": [
+      "Wax",
+      "Wayne",
+      "Marasi",
+      "MeLaan",
+      "Harmony",
+      "Bleeder"
+    ],
+    "vibe": "Gritty serial-killer thriller probing the emotional cost of Harmony's stewardship.",
+    "crossovers": "Reintroduces Kandra active in modern Scadrian society."
+  },
+  {
+    "id": "bands-of-mourning",
+    "title": "The Bands of Mourning",
+    "series": "Mistborn Era 2 #3",
+    "world": "Scadrial",
+    "era": "Industrial Era",
+    "recOrder": 28,
+    "chronoOrder": 18,
+    "hours": 15,
+    "format": "Audiobook",
+    "length": "Novel (~15 hrs)",
+    "moods": [
+      "Desert / Sea Adventure",
+      "Cosmere Lore Deep-Dive"
+    ],
+    "prereqs": [
+      "shadows-of-self",
+      "secret-history"
+    ],
+    "keyCharacters": [
+      "Wax",
+      "Wayne",
+      "Marasi",
+      "Steris",
+      "MeLaan",
+      "Allik",
+      "Kelsier"
+    ],
+    "vibe": "Train heists, airships, and a race to find the Lord Ruler's mythical metalminds.",
+    "crossovers": "Reveals the Southern Scadrians (Iyatil's people) and the Sovereign's identity."
+  },
+  {
+    "id": "lost-metal",
+    "title": "The Lost Metal",
+    "series": "Mistborn Era 2 #4",
+    "world": "Scadrial",
+    "era": "Industrial Era",
+    "recOrder": 29,
+    "chronoOrder": 19,
+    "hours": 19,
+    "format": "Audiobook",
+    "length": "Novel (~19 hrs)",
+    "moods": [
+      "Apocalyptic Stakes",
+      "Cosmere Lore Deep-Dive"
+    ],
+    "prereqs": [
+      "bands-of-mourning",
+      "emperors-soul",
+      "elantris",
+      "wind-and-truth"
+    ],
+    "keyCharacters": [
+      "Wax",
+      "Wayne",
+      "Marasi",
+      "Kelsier",
+      "Moonlight (Shai)",
+      "TwinSoul",
+      "MeLaan",
+      "Autonomy"
+    ],
+    "vibe": "Full-throttle Cosmere Avengers crossover as Scadrial's Ghostbloods defend their planet from Autonomy.",
+    "crossovers": "Features Shai (Moonlight) from The Emperor's Soul, Aetherbound TwinSoul, Elantrian magic, and Kelsier's Scadrian Ghostbloods."
+  },
+  {
+    "id": "tress",
+    "title": "Tress of the Emerald Sea",
+    "series": "Hoid's Travails #1",
+    "world": "Lumar",
+    "era": "Space Age Cosmere",
+    "recOrder": 30,
+    "chronoOrder": 20,
+    "hours": 12.5,
+    "format": "Audiobook",
+    "length": "Novel (~12.5 hrs)",
+    "moods": [
+      "Whimsical / Cozy",
+      "Standalone",
+      "Cosmere Lore Deep-Dive"
+    ],
+    "prereqs": [
+      "elantris",
+      "secret-history",
+      "bands-of-mourning",
+      "lost-metal",
+      "rhythm-of-war",
+      "wind-and-truth"
+    ],
+    "keyCharacters": [
+      "Tress",
+      "Hoid (Narrator)",
+      "Ulaam (Kandra)",
+      "Riina (Elantrian)",
+      "Xisis"
+    ],
+    "vibe": "Princess Bride-style fairytale narrated by Hoid on a planet with oceans made of deadly magic spores.",
+    "crossovers": "Features a Kandra crewmate (Ulaam), an Elantrian antagonist, Aether spores, and Space Age tech."
+  },
+  {
+    "id": "yumi",
+    "title": "Yumi and the Nightmare Painter",
+    "series": "Hoid's Travails #2",
+    "world": "Komashi",
+    "era": "Space Age Cosmere",
+    "recOrder": 31,
+    "chronoOrder": 21,
+    "hours": 14.5,
+    "format": "Audiobook",
+    "length": "Novel (~14.5 hrs)",
+    "moods": [
+      "Romantic / Heartwarming",
+      "Standalone",
+      "Cosmere Lore Deep-Dive"
+    ],
+    "prereqs": [
+      "oathbringer",
+      "rhythm-of-war",
+      "wind-and-truth",
+      "shadows-for-silence"
+    ],
+    "keyCharacters": [
+      "Yumi",
+      "Nikaro (Painter)",
+      "Design (Cryptic)",
+      "Hoid"
+    ],
+    "vibe": "Your Name-inspired body-swap romance blending Japanese/Korean aesthetics with a dark mystery.",
+    "crossovers": "Co-stars Design (Hoid's Cryptic spren from Stormlight) and references Cognitive Shadows, Virtuosity, and Threnody."
+  },
+  {
+    "id": "fires-of-december",
+    "title": "Fires of December",
+    "series": "Hoid's Travails #4",
+    "world": "Cosmere",
+    "era": "Space Age Cosmere",
+    "recOrder": 32,
+    "chronoOrder": 21.5,
+    "hours": 13,
+    "format": "Audiobook",
+    "length": "Novel",
+    "moods": [
+      "Cosmere Lore Deep-Dive",
+      "Standalone"
+    ],
+    "prereqs": [
+      "wind-and-truth",
+      "tress",
+      "yumi"
+    ],
+    "keyCharacters": [
+      "Hoid (Narrator)"
+    ],
+    "vibe": "Fourth entry in Hoid's personal Cosmere travelogue series.",
+    "crossovers": "Builds on Hoid's Space Age narration framing established in Tress and Yumi."
+  },
+  {
+    "id": "sunlit-man",
+    "title": "The Sunlit Man",
+    "series": "Hoid's Travails #3",
+    "world": "Canticle",
+    "era": "Space Age Cosmere",
+    "recOrder": 33,
+    "chronoOrder": 22,
+    "hours": 11,
+    "format": "Audiobook",
+    "length": "Novel (~11 hrs)",
+    "moods": [
+      "Dark / Thriller",
+      "Apocalyptic Stakes",
+      "Cosmere Lore Deep-Dive"
+    ],
+    "prereqs": [
+      "wind-and-truth",
+      "dawnshard",
+      "rhythm-of-war",
+      "shadows-for-silence"
+    ],
+    "keyCharacters": [
+      "Nomad (Sigzil)",
+      "Aux",
+      "Hoid",
+      "Scadrian Scientists",
+      "Threnodite Refugees"
+    ],
+    "vibe": "Relentless Mad Max-style sci-fi survival chase on a planet where sunrise vaporizes everything.",
+    "crossovers": "Follows a post-Stormlight worldhopper carrying a Dawnshard alongside Threnodites and Space Age Scadrians."
+  },
+  {
+    "id": "drominad-essay",
+    "title": "The Drominad System Essay",
+    "series": "Arcanum Unbounded",
+    "world": "First of the Sun",
+    "era": "In-Universe Reference",
+    "recOrder": 34,
+    "chronoOrder": 24,
+    "hours": 0.25,
+    "format": "Audiobook",
+    "length": "Essay (~15 mins)",
+    "moods": [
+      "Cosmere Lore Deep-Dive",
+      "Short Palate Cleanser"
+    ],
+    "prereqs": [],
+    "keyCharacters": [
+      "Khriss",
+      "Autonomy (Patji)"
+    ],
+    "vibe": "Khriss's dossier on First of the Sun, its deadly islands, and telepathic Aviar birds.",
+    "crossovers": "Sets up Aviar (seen with Mraize in Stormlight) and Autonomy's avatar Patji before Isles of the Emberdark."
+  },
+  {
+    "id": "isles-of-emberdark",
+    "title": "Isles of the Emberdark",
+    "series": "Secret Project #5 (incorporates Sixth of the Dusk)",
+    "world": "First of the Sun",
+    "era": "Far Future Space Age",
+    "recOrder": 35,
+    "chronoOrder": 23,
+    "hours": 16,
+    "format": "Audiobook",
+    "length": "Novel (~16 hrs)",
+    "moods": [
+      "Cosmere Lore Deep-Dive",
+      "Sci-Fi / Space Age",
+      "Desert / Sea Adventure"
+    ],
+    "prereqs": [
+      "wind-and-truth",
+      "lost-metal",
+      "sunlit-man",
+      "drominad-essay"
+    ],
+    "keyCharacters": [
+      "Sixth of the Dusk",
+      "Vathi",
+      "Starling (Dragon)",
+      "Nightblood"
+    ],
+    "vibe": "Dual-POV Space Age epic pitting indigenous Aviar trappers and a Cosmere dragon against galactic superpowers.",
+    "crossovers": "The furthest point in the Cosmere timeline—brings together Dragons, Space Age Scadrians, Rosharan Radiants, and Nightblood."
+  }
+]

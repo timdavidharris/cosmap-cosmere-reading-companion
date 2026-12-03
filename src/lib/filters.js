@@ -1,0 +1,42 @@
+import { BOOKS, getStatus } from "./progress.js";
+
+export function getFilteredAndSortedBooks(state) {
+  const q = state.searchQuery.trim().toLowerCase();
+
+  const filtered = BOOKS.filter((b) => {
+    const st = getStatus(b, state.completed);
+    if (state.activeTab === "unlocked" && st !== "unlocked") return false;
+    if (state.activeTab === "unread" && st === "completed") return false;
+    if (state.activeTab === "locked" && st !== "locked") return false;
+    if (state.activeTab === "completed" && st !== "completed") return false;
+
+    if (state.moodFilter !== "ALL" && !b.moods.includes(state.moodFilter)) return false;
+    if (state.worldFilter !== "ALL" && b.world !== state.worldFilter) return false;
+
+    if (q) {
+      const hay = `${b.title} ${b.series} ${b.world} ${b.vibe} ${b.keyCharacters.join(" ")}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const statusWeight = (b) => {
+    const st = getStatus(b, state.completed);
+    if (st === "completed") return 4;
+    if (b.id === state.readingId) return 0;
+    if (b.id === state.upNextId) return 1;
+    if (st === "unlocked") return 2;
+    return 3;
+  };
+
+  return filtered.sort((a, b) => {
+    if (state.sortBy === "readiness") {
+      const wDiff = statusWeight(a) - statusWeight(b);
+      if (wDiff !== 0) return wDiff;
+      return a.recOrder - b.recOrder;
+    }
+    if (state.sortBy === "chronological") return a.chronoOrder - b.chronoOrder;
+    if (state.sortBy === "shortest") return a.hours - b.hours;
+    return a.recOrder - b.recOrder;
+  });
+}
