@@ -2,6 +2,7 @@ import { isSupabaseConfigured, supabase } from "./supabase.js";
 
 const STORAGE_KEY = "tim_cosmere_navigator_v3";
 const ACCOUNT_OWNER_KEY = "tim_cosmere_navigator_account_owner";
+const PENDING_SYNC_PREFIX = "tim_cosmere_navigator_pending_sync_";
 const idOrNull = (value) => (typeof value === "string" ? value : null);
 
 // Keep the authenticated identity in step with Supabase's auth events. A save
@@ -11,6 +12,7 @@ let activeUserId = null;
 let sessionGeneration = 0;
 let localRevision = 0;
 const saveQueues = new Map();
+const userSaveRevisions = new Map();
 
 export function setActiveUserId(userId) {
   const nextUserId = idOrNull(userId);
@@ -36,6 +38,26 @@ export function loadProgress() {
   return null;
 }
 
+function getAccountOwner() {
+  try { return localStorage.getItem(ACCOUNT_OWNER_KEY); } catch { return null; }
+}
+
+function setAccountOwner(userId) {
+  try { localStorage.setItem(ACCOUNT_OWNER_KEY, userId); } catch { /* local storage unavailable */ }
+}
+
+function hasPendingCloudSave(userId) {
+  try { return localStorage.getItem(PENDING_SYNC_PREFIX + userId) === "1"; } catch { return false; }
+}
+
+function markPendingCloudSave(userId) {
+  try { localStorage.setItem(PENDING_SYNC_PREFIX + userId, "1"); } catch { /* cloud save will still be attempted */ }
+}
+
+function clearPendingCloudSave(userId) {
+  try { localStorage.removeItem(PENDING_SYNC_PREFIX + userId); } catch { /* retry on a later session */ }
+}
+
 function saveLocalProgress(progress) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
@@ -55,6 +77,10 @@ function snapshotProgress({ completed, readingId, upNextId }) {
 function enqueueCloudSave(userId, progress) {
   if (!isSupabaseConfigured || !userId) return;
 
+  const saveRevision = (userSaveRevisions.get(userId) ?? 0) + 1;
+  userSaveRevisions.set(userId, saveRevision);
+  markPendingCloudSave(userId);
+
   const previousSave = saveQueues.get(userId) ?? Promise.resolve();
   const nextSave = previousSave.catch(() => {}).then(async () => {
     // A queued save must never be retargeted to a different signed-in user.
@@ -72,6 +98,7 @@ function enqueueCloudSave(userId, progress) {
     }, { onConflict: "user_id" });
 
     if (saveError) throw saveError;
+    if (userSaveRevisions.get(userId) === saveRevision) clearPendingCloudSave(userId);
   }).catch((error) => {
     console.error("Could not sync reading progress:", error?.message || error);
   });
@@ -87,6 +114,7 @@ export function saveProgress(progressState) {
   const userId = activeUserId;
   localRevision += 1;
   saveLocalProgress(progress);
+  if (userId) setAccountOwner(userId);
   enqueueCloudSave(userId, progress);
 }
 
@@ -113,16 +141,32 @@ export async function syncProgressForUser(user, state, normalize, refreshAll) {
   // than the snapshot the read started with, so upload them instead of
   // replacing the user's in-memory and local progress.
   if (localRevision !== revisionAtStart) {
+    const previousOwner = getAccountOwner();
+    if (previousOwner && previousOwner !== user.id) {
+      state.completed = [];
+      state.readingId = null;
+      state.upNextId = null;
+      normalize(state);
+      setAccountOwner(user.id);
+      saveProgress(state);
+      refreshAll();
+      return;
+    }
+    setAccountOwner(user.id);
     enqueueCloudSave(user.id, snapshotProgress(state));
     return;
   }
 
   if (data) {
+    if (getAccountOwner() === user.id && hasPendingCloudSave(user.id)) {
+      enqueueCloudSave(user.id, snapshotProgress(state));
+      return;
+    }
     state.completed = Array.isArray(data.completed) ? data.completed : [];
     state.readingId = idOrNull(data.reading_id);
     state.upNextId = idOrNull(data.up_next_id);
     normalize(state);
-    try { localStorage.setItem(ACCOUNT_OWNER_KEY, user.id); } catch { /* cloud remains source of truth */ }
+    setAccountOwner(user.id);
     saveLocalProgress(snapshotProgress(state));
     refreshAll();
     return;
@@ -130,14 +174,13 @@ export async function syncProgressForUser(user, state, normalize, refreshAll) {
 
   // Import anonymous browser progress only once. Never copy one signed-in
   // account's local data into a different account on a shared browser.
-  let previousOwner = null;
-  try { previousOwner = localStorage.getItem(ACCOUNT_OWNER_KEY); } catch { /* storage unavailable */ }
+  const previousOwner = getAccountOwner();
   if (previousOwner && previousOwner !== user.id) {
     state.completed = [];
     state.readingId = null;
     state.upNextId = null;
     normalize(state);
   }
-  try { localStorage.setItem(ACCOUNT_OWNER_KEY, user.id); } catch { /* cloud remains source of truth */ }
+  setAccountOwner(user.id);
   saveProgress(state);
 }
