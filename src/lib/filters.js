@@ -50,7 +50,8 @@ export function getFilteredAndSortedBooks(state) {
     if (state.sortBy === "chronological") return a.chronoOrder - b.chronoOrder;
     if (state.sortBy === "publication-oldest") return a.publicationDate.localeCompare(b.publicationDate) || a.browseOrder - b.browseOrder;
     if (state.sortBy === "publication-newest") return b.publicationDate.localeCompare(a.publicationDate) || a.browseOrder - b.browseOrder;
-    if (state.sortBy === "shortest") return a.hours - b.hours;
+    if (state.sortBy === "shortest") return a.hours - b.hours || a.browseOrder - b.browseOrder;
+    if (state.sortBy === "longest") return b.hours - a.hours || a.browseOrder - b.browseOrder;
     return a.browseOrder - b.browseOrder;
   });
 }
