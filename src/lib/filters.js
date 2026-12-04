@@ -36,6 +36,8 @@ export function getFilteredAndSortedBooks(state) {
       return a.browseOrder - b.browseOrder;
     }
     if (state.sortBy === "chronological") return a.chronoOrder - b.chronoOrder;
+    if (state.sortBy === "publication-oldest") return a.publicationDate.localeCompare(b.publicationDate) || a.browseOrder - b.browseOrder;
+    if (state.sortBy === "publication-newest") return b.publicationDate.localeCompare(a.publicationDate) || a.browseOrder - b.browseOrder;
     if (state.sortBy === "shortest") return a.hours - b.hours;
     return a.browseOrder - b.browseOrder;
   });
