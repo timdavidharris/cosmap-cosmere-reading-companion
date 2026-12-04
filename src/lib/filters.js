@@ -24,8 +24,8 @@ export function getFilteredAndSortedBooks(state) {
   const statusWeight = (b) => {
     const st = getStatus(b, state.completed);
     if (st === "completed") return 4;
-    if (b.id === state.readingId) return 0;
-    if (b.id === state.upNextId) return 1;
+    if (state.readingIds.includes(b.id)) return 0;
+    if (state.upNextIds.includes(b.id)) return 1;
     if (st === "unlocked") return 2;
     return 3;
   };
