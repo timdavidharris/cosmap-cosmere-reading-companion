@@ -37,7 +37,7 @@ export function renderCardLoreSection(book, status, missing) {
   if (status === "locked") {
     return `
       <div class="lore-box">
-        <strong>Unlocks after</strong>
+        <strong>Requires Groundwork From:</strong>
         <div class="prereq-pills">
           ${missing.map((m) => `<button type="button" class="prereq-pill" data-jump="${m.id}">${escapeHtml(m.title)}</button>`).join("")}
         </div>
