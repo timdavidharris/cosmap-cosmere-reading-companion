@@ -82,7 +82,7 @@ describe("authenticated progress synchronization", () => {
     const sync = syncProgressForUser({ id: "user-a" }, state, (value) => value, refreshAll);
     state.completed = ["new-local-edit"];
     state.readingIds = ["warbreaker", "way-of-kings"];
-    state.upNextIds = ["elantris", "warbreaker"];
+    state.upNextIds = ["elantris", "mistborn"];
     saveProgress(state);
     pendingRead.resolve({ data: { completed: ["older-cloud-state"], reading_ids: [], up_next_ids: [] }, error: null });
     await sync;
@@ -91,7 +91,7 @@ describe("authenticated progress synchronization", () => {
       user_id: "user-a",
       completed: ["new-local-edit"],
       reading_ids: ["warbreaker", "way-of-kings"],
-      up_next_ids: ["elantris", "warbreaker"],
+      up_next_ids: ["elantris", "mistborn"],
     }), { onConflict: "user_id" });
     expect(refreshAll).not.toHaveBeenCalled();
   });
