@@ -12,6 +12,14 @@
       <h1>✦ Cosmere Star-Chart &amp; Mood Navigator</h1>
       <p>Prerequisite-gated reading order, mood matcher, and spoiler-safe Cosmere crossover tracker</p>
     </div>
+    <div class="account-panel" aria-label="Account">
+      <span id="account-label" class="account-label">Not signed in</span>
+      <div class="account-actions">
+        <button type="button" id="google-sign-in" class="auth-btn"><span aria-hidden="true">G</span> Sign in with Google</button>
+        <button type="button" id="sign-out" class="auth-btn auth-btn-secondary" hidden>Sign out</button>
+      </div>
+      <p id="auth-message" class="auth-message" role="status" aria-live="polite" hidden></p>
+    </div>
     <div class="progress-box">
       <div class="progress-header">
         <span>Cosmere Progress</span>
