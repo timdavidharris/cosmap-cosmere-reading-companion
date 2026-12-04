@@ -62,8 +62,8 @@ export function renderCardLoreSection(book, status, missing) {
 // "Mark reading" / "Mark up next" buttons, shown only for books that are unlocked.
 function shelfActions(b, st, state) {
   if (st !== "unlocked") return "";
-  const reading = b.id === state.readingId;
-  const upNext = b.id === state.upNextId;
+  const reading = state.readingIds.includes(b.id);
+  const upNext = state.upNextIds.includes(b.id);
   return `<div class="shelf-actions">
     <button type="button" class="mini-btn ${reading ? "on" : ""}" data-reading="${b.id}" aria-pressed="${reading}">${reading ? "📖 Reading ✓" : "📖 Mark reading"}</button>
     <button type="button" class="mini-btn ${upNext ? "on" : ""}" data-upnext="${b.id}" aria-pressed="${upNext}">${upNext ? "⏭ Up next ✓" : "⏭ Mark up next"}</button>
@@ -85,8 +85,8 @@ export function renderContent(state) {
       const missing = getMissingPrereqs(b, state.completed);
       let statusBadge = `<span class="badge badge-unlocked">Unlocked</span>`;
       if (st === "completed") statusBadge = `<span class="badge badge-completed">Completed</span>`;
-      else if (b.id === state.readingId) statusBadge = `<span class="badge badge-reading">Reading</span>`;
-      else if (b.id === state.upNextId) statusBadge = `<span class="badge badge-upnext">Up Next</span>`;
+      else if (state.readingIds.includes(b.id)) statusBadge = `<span class="badge badge-reading">Reading</span>`;
+      else if (state.upNextIds.includes(b.id)) statusBadge = `<span class="badge badge-upnext">Up Next</span>`;
       else if (st === "locked") statusBadge = `<span class="badge badge-locked">Locked</span>`;
 
       const prereqHtml = missing.length > 0
@@ -141,8 +141,8 @@ export function renderContent(state) {
   const cardsHtml = list.map(b => {
     const st = getStatus(b, state.completed);
     const missing = getMissingPrereqs(b, state.completed);
-    const isReading = st !== "completed" && b.id === state.readingId;
-    const isUpNext = st !== "completed" && b.id === state.upNextId;
+    const isReading = st !== "completed" && state.readingIds.includes(b.id);
+    const isUpNext = st !== "completed" && state.upNextIds.includes(b.id);
 
     let cardClass = `status-${st}`;
     if (isReading) cardClass = "status-reading";
