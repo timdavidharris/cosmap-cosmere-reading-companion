@@ -1,3 +1,5 @@
+// Standalone, Stormlight Mainline, Origin Story, and Sci-Fi / Space Age remain
+// descriptive book-card tags rather than additional dropdown filters.
 export const MOOD_GROUPS = {
   "Adventure & Action": ["Desert / Sea Adventure", "Heist / Rebellion", "Siege / Survival"],
   "Mystery & Intrigue": ["Mystery / Noir", "Political Intrigue"],
