@@ -1,12 +1,11 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { loadProgress, saveProgress } from "../src/lib/storage.js";
 
-// Minimal in-memory localStorage stand-in
 beforeEach(() => {
   const data = new Map();
   globalThis.localStorage = {
-    getItem: (k) => (data.has(k) ? data.get(k) : null),
-    setItem: (k, v) => data.set(k, String(v)),
+    getItem: (key) => data.has(key) ? data.get(key) : null,
+    setItem: (key, value) => data.set(key, String(value)),
   };
 });
 const KEY = "tim_cosmere_navigator_v3";
@@ -16,14 +15,31 @@ describe("storage", () => {
     expect(loadProgress()).toBeNull();
   });
 
-  it("round-trips progress", () => {
-    saveProgress({ completed: ["warbreaker"], readingId: "way-of-kings", upNextId: null });
-    expect(loadProgress()).toEqual({ completed: ["warbreaker"], readingId: "way-of-kings", upNextId: null });
+  it("round-trips multiple reading and up-next selections", () => {
+    saveProgress({
+      completed: ["warbreaker"],
+      readingIds: ["way-of-kings", "elantris"],
+      upNextIds: ["mistborn", "emperor-soul"],
+    });
+    expect(loadProgress()).toEqual({
+      completed: ["warbreaker"],
+      readingIds: ["way-of-kings", "elantris"],
+      upNextIds: ["mistborn", "emperor-soul"],
+    });
   });
 
-  it("loads progress saved by the old single-file app (completed only)", () => {
+  it("upgrades previously saved scalar progress to arrays", () => {
+    localStorage.setItem(KEY, JSON.stringify({
+      completed: ["warbreaker"], readingId: "way-of-kings", upNextId: null,
+    }));
+    expect(loadProgress()).toEqual({
+      completed: ["warbreaker"], readingIds: ["way-of-kings"], upNextIds: [],
+    });
+  });
+
+  it("loads progress saved by the older completed-only app", () => {
     localStorage.setItem(KEY, JSON.stringify({ completed: ["warbreaker"] }));
-    expect(loadProgress()).toEqual({ completed: ["warbreaker"], readingId: null, upNextId: null });
+    expect(loadProgress()).toEqual({ completed: ["warbreaker"], readingIds: [], upNextIds: [] });
   });
 
   it("survives corrupt or malformed data", () => {
@@ -32,6 +48,6 @@ describe("storage", () => {
     localStorage.setItem(KEY, JSON.stringify({ completed: "oops" }));
     expect(loadProgress()).toBeNull();
     localStorage.setItem(KEY, JSON.stringify({ completed: ["a", 5, null], readingId: 7 }));
-    expect(loadProgress()).toEqual({ completed: ["a"], readingId: null, upNextId: null });
+    expect(loadProgress()).toEqual({ completed: ["a"], readingIds: [], upNextIds: [] });
   });
 });
