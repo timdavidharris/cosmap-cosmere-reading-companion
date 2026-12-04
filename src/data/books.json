@@ -445,7 +445,8 @@
     "publicationDate": "2006-01-01",
     "startingPathOrder": null,
     "recommendationGroup": "explore",
-    "browseOrder": 13
+    "browseOrder": 13,
+    "publicationDatePrecision": "month"
   },
   {
     "id": "selish-essay",
@@ -1063,7 +1064,8 @@
     "publicationDate": "2023-01-01",
     "startingPathOrder": null,
     "recommendationGroup": "explore",
-    "browseOrder": 30
+    "browseOrder": 30,
+    "publicationDatePrecision": "month"
   },
   {
     "id": "yumi",
@@ -1102,7 +1104,8 @@
     "publicationDate": "2023-07-01",
     "startingPathOrder": null,
     "recommendationGroup": "explore",
-    "browseOrder": 31
+    "browseOrder": 31,
+    "publicationDatePrecision": "month"
   },
   {
     "id": "fires-of-december",
@@ -1175,7 +1178,8 @@
     "publicationDate": "2023-10-01",
     "startingPathOrder": null,
     "recommendationGroup": "explore",
-    "browseOrder": 33
+    "browseOrder": 33,
+    "publicationDatePrecision": "month"
   },
   {
     "id": "drominad-essay",
@@ -1244,6 +1248,7 @@
     "publicationDate": "2025-07-01",
     "startingPathOrder": null,
     "recommendationGroup": "explore",
-    "browseOrder": 35
+    "browseOrder": 35,
+    "publicationDatePrecision": "month"
   }
 ]
