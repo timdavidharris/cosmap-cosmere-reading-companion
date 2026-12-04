@@ -17,80 +17,86 @@ export function populateFilterOptions() {
     moodSelect.appendChild(opt);
   });
 
-  const worlds = Array.from(new Set(BOOKS.map((b) => b.world))).sort();
-  worlds.forEach((w) => {
+  const worlds = Array.from(new Set(BOOKS.map((book) => book.world))).sort();
+  worlds.forEach((world) => {
     const opt = document.createElement("option");
-    opt.value = w;
-    opt.textContent = w;
+    opt.value = world;
+    opt.textContent = world;
     worldSelect.appendChild(opt);
   });
 }
 
+function setActiveControl(buttons, activeButton) {
+  buttons.forEach((button) => {
+    const active = button === activeButton;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+}
+
 export function bindControls() {
-  document.getElementById("tabs-row").addEventListener("click", (e) => {
-    const btn = e.target.closest(".tab-btn");
-    if (!btn) return;
-    state.activeTab = btn.dataset.tab;
-    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
+  document.getElementById("tabs-row").addEventListener("click", (event) => {
+    const button = event.target.closest(".tab-btn");
+    if (!button) return;
+    state.activeTab = button.dataset.tab;
+    setActiveControl(document.querySelectorAll(".tab-btn"), button);
     renderContent();
   });
 
-  document.getElementById("sort-select").addEventListener("change", (e) => {
-    state.sortBy = e.target.value;
+  document.getElementById("sort-select").addEventListener("change", (event) => {
+    state.sortBy = event.target.value;
     renderContent();
   });
 
-  document.getElementById("mood-select").addEventListener("change", (e) => {
-    state.moodFilter = e.target.value;
+  document.getElementById("mood-select").addEventListener("change", (event) => {
+    state.moodFilter = event.target.value;
     renderContent();
   });
 
-  document.getElementById("world-select").addEventListener("change", (e) => {
-    state.worldFilter = e.target.value;
+  document.getElementById("world-select").addEventListener("change", (event) => {
+    state.worldFilter = event.target.value;
     renderContent();
   });
 
-  document.getElementById("search-input").addEventListener("input", (e) => {
-    state.searchQuery = e.target.value;
+  document.getElementById("search-input").addEventListener("input", (event) => {
+    state.searchQuery = event.target.value;
     renderContent();
   });
 
-  document.querySelector(".view-toggle").addEventListener("click", (e) => {
-    const btn = e.target.closest(".view-btn");
-    if (!btn) return;
-    state.viewMode = btn.dataset.view;
-    document.querySelectorAll(".view-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
+  document.querySelector(".view-toggle").addEventListener("click", (event) => {
+    const button = event.target.closest(".view-btn");
+    if (!button) return;
+    state.viewMode = button.dataset.view;
+    setActiveControl(document.querySelectorAll(".view-btn"), button);
     renderContent();
   });
 
-  // Read/unread checkboxes (cards and list views)
-  document.body.addEventListener("change", (e) => {
-    const toggleId = e.target.dataset.toggle;
+  // Read/unread checkboxes (cards and table views).
+  document.body.addEventListener("change", (event) => {
+    const toggleId = event.target.dataset.toggle;
     if (!toggleId) return;
-    setCompleted(state, toggleId, e.target.checked);
+    setCompleted(state, toggleId, event.target.checked);
     saveProgress(state);
     refreshAll();
   });
 
-  // Prereq/shelf pills jump to a book; mini buttons set "reading" / "up next"
-  document.body.addEventListener("click", (e) => {
-    const readingBtn = e.target.closest("[data-reading]");
-    if (readingBtn) {
-      toggleReading(state, readingBtn.dataset.reading);
+  // Prerequisite and journey picks jump to a book; quick actions set reading / up next.
+  document.body.addEventListener("click", (event) => {
+    const readingButton = event.target.closest("[data-reading]");
+    if (readingButton) {
+      toggleReading(state, readingButton.dataset.reading);
       saveProgress(state);
       refreshAll();
       return;
     }
-    const upNextBtn = e.target.closest("[data-upnext]");
-    if (upNextBtn) {
-      toggleUpNext(state, upNextBtn.dataset.upnext);
+    const upNextButton = event.target.closest("[data-upnext]");
+    if (upNextButton) {
+      toggleUpNext(state, upNextButton.dataset.upnext);
       saveProgress(state);
       refreshAll();
       return;
     }
-    const jumpId = e.target.dataset.jump;
+    const jumpId = event.target.closest("[data-jump]")?.dataset.jump;
     if (jumpId) jumpToBook(jumpId);
   });
 

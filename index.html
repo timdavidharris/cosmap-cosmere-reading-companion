@@ -13,65 +13,70 @@
   <title>The CosMap: A Guide Through Brandon Sanderson's Cosmere</title>
 </head>
 <body>
+<a class="skip-link" href="#content-area">Skip to book list</a>
 <div class="container">
-  <header>
-    <div class="title-block">
-      <h1>🧭 The CosMap</h1>
-      <p>A Guide Through Brandon Sanderson's Cosmere</p>
-    </div>
-    <div class="account-panel" aria-label="Account">
-      <span id="account-label" class="account-label">Not signed in</span>
-      <div class="account-actions">
-        <button type="button" id="google-sign-in" class="auth-btn"><span aria-hidden="true">G</span> Sign in with Google</button>
-        <button type="button" id="sign-out" class="auth-btn auth-btn-secondary" hidden>Sign out</button>
+  <header class="app-header">
+    <div class="header-main">
+      <div class="title-block">
+        <h1><span aria-hidden="true">✧</span> The CosMap</h1>
+        <p>A Guide Through Brandon Sanderson’s Cosmere</p>
       </div>
-      <p id="auth-message" class="auth-message" role="status" aria-live="polite" hidden></p>
+      <div class="account-panel" aria-label="Account">
+        <span id="account-label" class="account-label">Not signed in</span>
+        <div class="account-actions">
+          <button type="button" id="google-sign-in" class="auth-btn"><span aria-hidden="true">G</span> Sign in with Google</button>
+          <button type="button" id="sign-out" class="auth-btn auth-btn-secondary" hidden>Sign out</button>
+        </div>
+        <p id="auth-message" class="auth-message" role="status" aria-live="polite" hidden></p>
+      </div>
     </div>
     <div class="progress-box">
       <div class="progress-header">
-        <span>Cosmere Progress</span>
+        <span>Your Cosmere progress</span>
         <span id="progress-text">0 / 35 Read (0%)</span>
       </div>
       <div class="progress-bar-bg">
         <div class="progress-bar-fill" id="progress-fill"></div>
       </div>
       <div class="progress-actions">
-        <button type="button" class="reset-btn" id="reset-btn">Clear All Progress</button>
+        <button type="button" class="reset-btn" id="reset-btn">Clear all progress</button>
       </div>
     </div>
   </header>
 
-  <section class="quick-shelf" id="quick-shelf">
-    <p class="path-note">The suggested starting path is one curated way into the Cosmere. Once you have the foundation, explore the wider collection in whatever order interests you.</p>
+  <section class="quick-shelf journey-panel" id="quick-shelf" aria-labelledby="journey-title">
+    <div class="section-heading journey-heading">
+      <div>
+        <p class="section-kicker">Your reading journey</p>
+        <h2 id="journey-title">A path through the Cosmere</h2>
+        <p class="section-description">Keep track of where you are and see what’s ready when you are.</p>
+      </div>
+      <div class="journey-stats" id="journey-stats" aria-label="Reading status summary"></div>
+    </div>
     <div class="quick-shelf-header">
-      <h2>★ Currently Unlocked &amp; Ready Quick-Pick Shelf</h2>
-      <span id="shelf-subtitle">Zero unmet prerequisites — jump into any of these next</span>
+      <h3>Pick up where you left off</h3>
+      <span id="shelf-subtitle">Your current reads and next possibilities</span>
     </div>
     <div class="shelf-pills" id="shelf-pills"></div>
+    <p class="path-note">The suggested starting path is one curated way into the Cosmere. Once you have the foundation, explore the wider collection in whatever order interests you.</p>
   </section>
 
-  <section class="controls-panel">
-    <div class="tabs-row" id="tabs-row">
-      <button type="button" class="tab-btn active" data-tab="unlocked">
-        Ready to Read (Unlocked) <span class="tab-count" id="count-unlocked">0</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="unread">
-        All Unread <span class="tab-count" id="count-unread">0</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="locked">
-        Locked (Needs Prereqs) <span class="tab-count" id="count-locked">0</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="completed">
-        Completed <span class="tab-count" id="count-completed">0</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="all">
-        Everything <span class="tab-count" id="count-all">0</span>
-      </button>
+  <section class="controls-panel library-panel" aria-labelledby="library-title">
+    <div class="section-heading library-heading">
+      <div>
+        <p class="section-kicker">The collection</p>
+        <h2 id="library-title">Explore the library</h2>
+        <p class="section-description">Find a book, browse by world, or follow your reading status.</p>
+      </div>
     </div>
 
-    <div class="filters-row">
-      <div class="filter-group">
-        <label for="sort-select">Sort Books By</label>
+    <div class="library-search-row">
+      <label class="search-field" for="search-input">
+        <span aria-hidden="true">⌕</span>
+        <input type="text" id="search-input" placeholder="Search books, series, worlds, or characters…" autocomplete="off" />
+      </label>
+      <div class="filter-group sort-group">
+        <label for="sort-select">Sort by</label>
         <select id="sort-select">
           <option value="readiness">Reading Status</option>
           <option value="recommended">Suggested Starting Path</option>
@@ -79,39 +84,61 @@
           <option value="publication-oldest">Publication Date (Oldest First)</option>
           <option value="publication-newest">Publication Date (Newest First)</option>
           <option value="shortest">Length (Shortest First)</option>
+          <option value="longest">Length (Longest First)</option>
         </select>
-      </div>
-
-      <div class="filter-group">
-        <label for="mood-select">Mood / Vibe</label>
-        <select id="mood-select">
-          <option value="ALL">All Vibes &amp; Moods</option>
-        </select>
-      </div>
-
-      <div class="filter-group">
-        <label for="world-select">Planet / System</label>
-        <select id="world-select">
-          <option value="ALL">All Worlds</option>
-        </select>
-      </div>
-
-      <div class="filter-group">
-        <label for="search-input">Search Title or Character</label>
-        <input type="text" id="search-input" placeholder="e.g. Kelsier, Elantris, Hoid..." />
-      </div>
-
-      <div class="view-toggle">
-        <button type="button" class="view-btn active" data-view="cards">Mood Cards</button>
-        <button type="button" class="view-btn" data-view="list">List / Chronology</button>
       </div>
     </div>
+
+    <div class="tabs-row" id="tabs-row" aria-label="Filter books by reading status">
+      <button type="button" class="tab-btn active" data-tab="unlocked" aria-pressed="true">
+        Ready to Read <span class="tab-count" id="count-unlocked">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="unread" aria-pressed="false">
+        All Unread <span class="tab-count" id="count-unread">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="locked" aria-pressed="false">
+        Locked <span class="tab-count" id="count-locked">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="completed" aria-pressed="false">
+        Completed <span class="tab-count" id="count-completed">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="all" aria-pressed="false">
+        Everything <span class="tab-count" id="count-all">0</span>
+      </button>
+    </div>
+
+    <details class="more-filters">
+      <summary>More ways to browse <span aria-hidden="true">＋</span></summary>
+      <div class="more-filters-content">
+        <div class="filter-group">
+          <label for="mood-select">Mood / vibe</label>
+          <select id="mood-select">
+            <option value="ALL">All vibes &amp; moods</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="world-select">Planet / system</label>
+          <select id="world-select">
+            <option value="ALL">All worlds</option>
+          </select>
+        </div>
+        <div class="view-control">
+          <span class="filter-label">Layout</span>
+          <div class="view-toggle">
+            <button type="button" class="view-btn active" data-view="cards" aria-pressed="true">Cards</button>
+            <button type="button" class="view-btn" data-view="list" aria-pressed="false">Table</button>
+          </div>
+        </div>
+      </div>
+    </details>
   </section>
 
+  <div class="results-heading">
+    <h2>Books</h2>
+    <p id="results-summary" aria-live="polite"></p>
+  </div>
   <main id="content-area"></main>
 </div>
-
-
-  <script type="module" src="/src/main.js"></script>
+<script type="module" src="/src/main.js"></script>
 </body>
 </html>
