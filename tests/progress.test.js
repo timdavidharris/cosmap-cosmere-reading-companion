@@ -68,7 +68,7 @@ describe("publication date sorting", () => {
 
   it("has a full ISO publication date for every work", () => {
     for (const book of BOOKS) {
-      expect(book.publicationDate, book.id).toMatch(/^\\d{4}-\\d{2}-\\d{2}$/);
+      expect(book.publicationDate, book.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
   });
 });
