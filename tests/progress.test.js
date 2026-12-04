@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { BOOKS, BOOK_MAP, getStatus, getMissingPrereqs } from "../src/lib/progress.js";
+import { getFilteredAndSortedBooks } from "../src/lib/filters.js";
 import { renderWhyWait, renderListTieInsCell, renderCardLoreSection } from "../src/ui/bookViews.js";
 
 describe("book data integrity", () => {
@@ -36,6 +37,39 @@ describe("book data integrity", () => {
 
   it("no book requires itself", () => {
     for (const b of BOOKS) expect(b.prereqs).not.toContain(b.id);
+  });
+});
+
+
+describe("publication date sorting", () => {
+  const state = {
+    completed: [],
+    readingId: null,
+    upNextId: null,
+    activeTab: "all",
+    moodFilter: "ALL",
+    worldFilter: "ALL",
+    searchQuery: "",
+  };
+
+  it("sorts all works from oldest to newest publication date", () => {
+    const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "publication-oldest" });
+    expect(sorted.map((book) => book.publicationDate)).toEqual(
+      [...BOOKS].map((book) => book.publicationDate).sort()
+    );
+  });
+
+  it("sorts all works from newest to oldest publication date", () => {
+    const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "publication-newest" });
+    expect(sorted.map((book) => book.publicationDate)).toEqual(
+      [...BOOKS].map((book) => book.publicationDate).sort().reverse()
+    );
+  });
+
+  it("has a full ISO publication date for every work", () => {
+    for (const book of BOOKS) {
+      expect(book.publicationDate, book.id).toMatch(/^\\d{4}-\\d{2}-\\d{2}$/);
+    }
   });
 });
 
