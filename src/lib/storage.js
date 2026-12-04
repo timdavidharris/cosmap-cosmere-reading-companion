@@ -66,7 +66,7 @@ export async function syncProgressForUser(user, state, normalize, refreshAll) {
     state.readingId = idOrNull(data.reading_id);
     state.upNextId = idOrNull(data.up_next_id);
     normalize(state);
-    localStorage.setItem(ACCOUNT_OWNER_KEY, user.id);
+    try { localStorage.setItem(ACCOUNT_OWNER_KEY, user.id); } catch { /* cloud remains source of truth */ }
     saveLocalProgress({ completed: state.completed, readingId: state.readingId, upNextId: state.upNextId });
     refreshAll();
     return;
