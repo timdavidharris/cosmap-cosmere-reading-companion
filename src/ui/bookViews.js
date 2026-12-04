@@ -175,7 +175,6 @@ export function renderContent(state) {
           </div>
 
           <div class="meta-line" style="margin: 10px 0;">
-            <span>${b.format}</span>
             <span>⏱ ${b.length}</span>
             <span>Published ${formatPublicationDate(b)}</span>
           </div>
