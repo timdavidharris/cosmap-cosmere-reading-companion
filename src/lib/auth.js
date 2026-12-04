@@ -17,28 +17,37 @@ function renderAuth(session) {
   const user = session?.user;
   signInButton().hidden = Boolean(user);
   signOutButton().hidden = !user;
-  accountLabel().textContent = user
-    ? `Signed in as ${user.email || "Google account"}`
-    : "Not signed in";
+  accountLabel().textContent = user ? `Signed in as ${user.email || "Google account"}` : "Not signed in";
   if (user) showMessage("");
 }
 
-export async function initializeAuth() {
+export async function initializeAuth(onSession) {
   if (!isSupabaseConfigured) {
     renderAuth(null);
-    showMessage("Sign-in setup is incomplete. Add the Supabase environment variables to enable Google sign-in.");
     signInButton().disabled = true;
+    showMessage("Google sign-in isn't configured yet. Add Supabase environment variables and finish provider setup.");
     return;
   }
 
   signInButton().disabled = false;
-  supabase.auth.onAuthStateChange((_event, session) => renderAuth(session));
+  let lastSyncedUserId = null;
+  supabase.auth.onAuthStateChange((_event, session) => {
+    renderAuth(session);
+    const user = session?.user;
+    if (user && user.id !== lastSyncedUserId) {
+      lastSyncedUserId = user.id;
+      Promise.resolve().then(() => onSession(user));
+    }
+    if (!user) lastSyncedUserId = null;
+  });
 
   const { data, error } = await supabase.auth.getSession();
-  if (error) {
-    showMessage("Couldn't restore your sign-in session. Please refresh and try again.", true);
-  }
+  if (error) showMessage("Couldn't restore your sign-in session. Please refresh and try again.", true);
   renderAuth(data?.session ?? null);
+  if (data?.session?.user) {
+    lastSyncedUserId = data.session.user.id;
+    await onSession(data.session.user);
+  }
 
   signInButton().addEventListener("click", async () => {
     signInButton().disabled = true;
