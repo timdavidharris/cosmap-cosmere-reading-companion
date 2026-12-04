@@ -1,9 +1,7 @@
-// Storage adapter. Today: localStorage only.
-// Step 3 will add a Supabase backend behind this same interface so the rest of
-// the app doesn't care where progress lives.
-const STORAGE_KEY = "tim_cosmere_navigator_v3"; // unchanged, so existing saved progress still loads
+import { isSupabaseConfigured, supabase } from "./supabase.js";
 
-const idOrNull = (v) => (typeof v === "string" ? v : null);
+const STORAGE_KEY = "tim_cosmere_navigator_v3";
+const idOrNull = (value) => (typeof value === "string" ? value : null);
 
 export function loadProgress() {
   try {
@@ -15,16 +13,62 @@ export function loadProgress() {
         upNextId: idOrNull(parsed.upNextId),
       };
     }
-  } catch (e) {
-    // Fall back silently (private mode, blocked storage, bad JSON)
+  } catch {
+    // Private browsing, blocked storage, or malformed JSON.
   }
   return null;
 }
 
-export function saveProgress({ completed, readingId, upNextId }) {
+function saveLocalProgress(progress) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ completed, readingId, upNextId }));
-  } catch (e) {
-    // Fall back silently
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch {
+    // Cloud persistence can still work when local storage is unavailable.
   }
+}
+
+export function saveProgress({ completed, readingId, upNextId }) {
+  const progress = { completed: [...completed], readingId: idOrNull(readingId), upNextId: idOrNull(upNextId) };
+  saveLocalProgress(progress);
+  if (!isSupabaseConfigured) return;
+
+  void supabase.auth.getUser()
+    .then(({ data, error }) => {
+      if (error || !data.user) return null;
+      return supabase.from("user_progress").upsert({
+        user_id: data.user.id,
+        completed: progress.completed,
+        reading_id: progress.readingId,
+        up_next_id: progress.upNextId,
+        updated_at: new Date().toISOString(),
+      }, { onConflict: "user_id" });
+    })
+    .then((result) => {
+      if (result?.error) console.error("Could not sync reading progress:", result.error.message);
+    })
+    .catch((error) => console.error("Could not sync reading progress:", error));
+}
+
+export async function syncProgressForUser(user, state, normalize, refreshAll) {
+  if (!isSupabaseConfigured || !user) return;
+  const { data, error } = await supabase.from("user_progress")
+    .select("completed, reading_id, up_next_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Could not load cloud progress:", error.message);
+    return;
+  }
+  if (data) {
+    state.completed = Array.isArray(data.completed) ? data.completed : [];
+    state.readingId = idOrNull(data.reading_id);
+    state.upNextId = idOrNull(data.up_next_id);
+    normalize(state);
+    saveLocalProgress({ completed: state.completed, readingId: state.readingId, upNextId: state.upNextId });
+    refreshAll();
+    return;
+  }
+  // First sign-in: copy existing browser progress into the new account.
+  saveProgress(state);
 }
