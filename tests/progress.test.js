@@ -7,6 +7,29 @@ describe("book data integrity", () => {
     expect(new Set(BOOKS.map((b) => b.id)).size).toBe(BOOKS.length);
   });
 
+
+  it("defines the seven-work starting path in the curated order", () => {
+    const path = BOOKS
+      .filter((b) => b.recommendationGroup === "starting-path")
+      .sort((a, b) => a.startingPathOrder - b.startingPathOrder);
+    expect(path.map((b) => b.id)).toEqual([
+      "warbreaker",
+      "final-empire",
+      "well-of-ascension",
+      "hero-of-ages",
+      "eleventh-metal",
+      "secret-history",
+      "way-of-kings",
+    ]);
+    expect(path.map((b) => b.startingPathOrder)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+  });
+
+  it("keeps works outside the starting path in the explore group", () => {
+    for (const book of BOOKS.filter((b) => b.startingPathOrder === null)) {
+      expect(book.recommendationGroup).toBe("explore");
+    }
+  });
+
   it("every prerequisite refers to a real book", () => {
     for (const b of BOOKS) for (const pid of b.prereqs) expect(BOOK_MAP[pid], `${b.id} -> ${pid}`).toBeDefined();
   });
