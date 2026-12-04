@@ -90,7 +90,7 @@ export function renderContent(state) {
           <td>
             <input type="checkbox" data-toggle="${b.id}" ${st === "completed" ? "checked" : ""} aria-label="Mark ${b.title} read" />
           </td>
-          <td>#${b.recOrder}</td>
+          <td>${b.startingPathOrder ?? "Explore"}</td>
           <td>${b.chronoOrder}</td>
           <td>
             <strong>${b.title}</strong>
@@ -156,7 +156,7 @@ export function renderContent(state) {
                 <span class="badge badge-world">${b.world}</span>
               </div>
               <h3 class="book-title">${b.title}</h3>
-              <div class="book-series">${b.series} • Rec #${b.recOrder} • Chrono #${b.chronoOrder}</div>
+              <div class="book-series">${b.series} • ${b.startingPathOrder ? `Starting path #${b.startingPathOrder}` : "Explore"} • Chrono #${b.chronoOrder}</div>
             </div>
             <label class="check-label">
               <input type="checkbox" data-toggle="${b.id}" ${st === "completed" ? "checked" : ""} />
