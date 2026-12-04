@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { BOOKS, BOOK_MAP, getStatus, getMissingPrereqs } from "../src/lib/progress.js";
+import { renderWhyWait, renderListTieInsCell, renderCardLoreSection } from "../src/ui/bookViews.js";
 
 describe("book data integrity", () => {
   it("has unique ids", () => {
@@ -36,5 +37,48 @@ describe("unlockHints (spoiler-safe 'Why wait?' notes)", () => {
       expect(Array.isArray(b.unlockHints) && b.unlockHints.length > 0, `${b.id} needs unlockHints`).toBe(true);
       for (const h of b.unlockHints) expect(typeof h === "string" && h.trim().length > 0, b.id).toBe(true);
     }
+  });
+});
+
+
+describe("locked-book spoiler-safe rendering", () => {
+  const book = {
+    id: "example-book",
+    unlockHints: ["A spoiler-safe hint <script>alert('x')</script>"],
+    crossovers: "SENSITIVE CROSSOVER DETAILS",
+    keyCharacters: ["Sensitive Character"],
+  };
+  const missing = [{ id: "prerequisite-book", title: "Prerequisite Book" }];
+
+  it("uses spoiler-safe hints in list view instead of crossover details", () => {
+    const html = renderListTieInsCell(book, "locked");
+    expect(html).toContain("Why wait?");
+    expect(html).toContain("A spoiler-safe hint");
+    expect(html).not.toContain("SENSITIVE CROSSOVER DETAILS");
+    expect(html).not.toContain("<script>");
+    expect(html).toContain("&lt;script&gt;");
+  });
+
+  it("uses spoiler-safe hints in card view instead of crossover details", () => {
+    const html = renderCardLoreSection(book, "locked", missing);
+    expect(html).toContain("Requires Groundwork From:");
+    expect(html).toContain("Prerequisite Book");
+    expect(html).toContain("Why wait?");
+    expect(html).not.toContain("SENSITIVE CROSSOVER DETAILS");
+    expect(html).not.toContain("Sensitive Character");
+  });
+
+  it("preserves detailed crossover content for unlocked books", () => {
+    expect(renderListTieInsCell(book, "unlocked")).toBe("SENSITIVE CROSSOVER DETAILS");
+    const html = renderCardLoreSection(book, "unlocked", []);
+    expect(html).toContain("SENSITIVE CROSSOVER DETAILS");
+    expect(html).toContain("Sensitive Character");
+  });
+
+  it("does not fall back to crossover details when locked hints are missing", () => {
+    const bookWithoutHints = { ...book, unlockHints: [] };
+    expect(renderWhyWait(bookWithoutHints)).toContain("Details unlock when this book is ready.");
+    expect(renderListTieInsCell(bookWithoutHints, "locked")).not.toContain("SENSITIVE CROSSOVER DETAILS");
+    expect(renderCardLoreSection(bookWithoutHints, "locked", missing)).not.toContain("SENSITIVE CROSSOVER DETAILS");
   });
 });
