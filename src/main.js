@@ -9,8 +9,8 @@ import { refreshAll } from "./ui/render.js";
 const saved = loadProgress();
 if (saved) {
   state.completed = saved.completed;
-  state.readingId = saved.readingId;
-  state.upNextId = saved.upNextId;
+  state.readingIds = saved.readingIds;
+  state.upNextIds = saved.upNextIds;
   normalize(state);
 }
 
