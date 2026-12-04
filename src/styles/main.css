@@ -574,3 +574,35 @@ tr.row-completed {
 .why-list li {
   margin: 2px 0;
 }
+
+
+/* Account and Google sign-in */
+.account-panel {
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.account-label { color: var(--text-muted); font-size: 0.82rem; }
+.account-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.auth-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: #202124;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.auth-btn span { font-size: 1rem; font-weight: 800; color: #4285f4; }
+.auth-btn:hover { filter: brightness(0.94); }
+.auth-btn:disabled { opacity: 0.6; cursor: wait; }
+.auth-btn-secondary { background: var(--surface-2); color: var(--text); }
+.auth-message { max-width: 300px; color: var(--text-muted); font-size: 0.76rem; }
+.auth-message.is-error { color: #fca5a5; }
