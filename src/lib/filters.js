@@ -33,10 +33,10 @@ export function getFilteredAndSortedBooks(state) {
     if (state.sortBy === "readiness") {
       const wDiff = statusWeight(a) - statusWeight(b);
       if (wDiff !== 0) return wDiff;
-      return a.recOrder - b.recOrder;
+      return a.browseOrder - b.browseOrder;
     }
     if (state.sortBy === "chronological") return a.chronoOrder - b.chronoOrder;
     if (state.sortBy === "shortest") return a.hours - b.hours;
-    return a.recOrder - b.recOrder;
+    return a.browseOrder - b.browseOrder;
   });
 }
