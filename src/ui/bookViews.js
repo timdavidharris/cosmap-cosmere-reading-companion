@@ -1,6 +1,14 @@
 import { getStatus, getMissingPrereqs } from "../lib/progress.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 
+function formatPublicationDate(book) {
+  const date = new Date(`${book.publicationDate}T00:00:00Z`);
+  const options = book.publicationDatePrecision === "month"
+    ? { month: "long", year: "numeric", timeZone: "UTC" }
+    : { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" };
+  return new Intl.DateTimeFormat("en", options).format(date);
+}
+
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (char) => ({
     "&": "&amp;",
@@ -99,6 +107,7 @@ export function renderContent(state) {
           <td>${statusBadge}${shelfActions(b, st, state)}</td>
           <td>${b.world}</td>
           <td>${b.length}</td>
+          <td>${formatPublicationDate(b)}</td>
           <td>${prereqHtml}</td>
           <td style="max-width: 300px; font-size: 0.82rem; color: #cbd5e1;">${renderListTieInsCell(b, st)}</td>
         </tr>
@@ -117,6 +126,7 @@ export function renderContent(state) {
               <th>Status</th>
               <th>World</th>
               <th>Length</th>
+              <th>Publication Date</th>
               <th>Missing Prereqs</th>
               <th>Tie-Ins / Why Wait?</th>
             </tr>
@@ -156,7 +166,7 @@ export function renderContent(state) {
                 <span class="badge badge-world">${b.world}</span>
               </div>
               <h3 class="book-title">${b.title}</h3>
-              <div class="book-series">${b.series} • ${b.startingPathOrder ? `Starting path #${b.startingPathOrder}` : "Explore"} • Chrono #${b.chronoOrder}</div>
+              <div class="book-series">${b.series} • ${b.startingPathOrder ? `Suggested start #${b.startingPathOrder}` : "Explore freely"} • Chrono #${b.chronoOrder}</div>
             </div>
             <label class="check-label">
               <input type="checkbox" data-toggle="${b.id}" ${st === "completed" ? "checked" : ""} />
@@ -167,6 +177,7 @@ export function renderContent(state) {
           <div class="meta-line" style="margin: 10px 0;">
             <span>${b.format}</span>
             <span>⏱ ${b.length}</span>
+            <span>Published ${formatPublicationDate(b)}</span>
           </div>
 
           <p class="vibe-text">${b.vibe}</p>
