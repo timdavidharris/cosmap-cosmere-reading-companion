@@ -1,10 +1,8 @@
-// Single shared state object. Everything that changes what's on screen lives here.
-// Progress fields (completed / readingId / upNextId) are saved per user;
-// the rest is just current UI settings.
+// Single shared state object. Progress is saved per user; the rest is UI state.
 export const state = {
   completed: [],
-  readingId: null,
-  upNextId: null,
+  readingIds: [],
+  upNextIds: [],
   activeTab: "unlocked",
   sortBy: "readiness",
   moodFilter: "ALL",

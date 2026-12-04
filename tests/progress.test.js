@@ -44,8 +44,8 @@ describe("book data integrity", () => {
 describe("publication date sorting", () => {
   const state = {
     completed: [],
-    readingId: null,
-    upNextId: null,
+    readingIds: [],
+    upNextIds: [],
     activeTab: "all",
     moodFilter: "ALL",
     worldFilter: "ALL",

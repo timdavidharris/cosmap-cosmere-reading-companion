@@ -26,7 +26,7 @@ Without Supabase environment variables, the app remains usable with browser-loca
 
 ## Data and privacy
 
-Progress is saved locally first and synced to the signed-in user's row in `user_progress`. Row Level Security restricts each user to their own row. On first sign-in, existing browser progress is copied to the account; if the account already has cloud progress, that account data is loaded into the browser. Signing out does not delete local or cloud progress.
+Progress is saved locally first and synced to the signed-in user's row in `user_progress`. Readers can track multiple books as currently reading and keep an ordered Up Next queue; each book can only be in one state at a time. Row Level Security restricts each user to their own row. On first sign-in, existing browser progress is copied to the account; if the account already has cloud progress, that account data is loaded into the browser. Signing out does not delete local or cloud progress. Existing local scalar progress is upgraded automatically when loaded. After applying this code update, run the updated `supabase/schema.sql` in the Supabase SQL Editor to add the array columns and migrate existing cloud progress.
 
 ## Deploy (Netlify)
 

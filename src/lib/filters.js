@@ -24,8 +24,8 @@ export function getFilteredAndSortedBooks(state) {
   const statusWeight = (b) => {
     const st = getStatus(b, state.completed);
     if (st === "completed") return 4;
-    if (b.id === state.readingId) return 0;
-    if (b.id === state.upNextId) return 1;
+    if (state.readingIds.includes(b.id)) return 0;
+    if (state.upNextIds.includes(b.id)) return 1;
     if (st === "unlocked") return 2;
     return 3;
   };
@@ -34,6 +34,12 @@ export function getFilteredAndSortedBooks(state) {
     if (state.sortBy === "readiness") {
       const wDiff = statusWeight(a) - statusWeight(b);
       if (wDiff !== 0) return wDiff;
+      if (state.readingIds.includes(a.id) && state.readingIds.includes(b.id)) {
+        return state.readingIds.indexOf(a.id) - state.readingIds.indexOf(b.id);
+      }
+      if (state.upNextIds.includes(a.id) && state.upNextIds.includes(b.id)) {
+        return state.upNextIds.indexOf(a.id) - state.upNextIds.indexOf(b.id);
+      }
       return a.browseOrder - b.browseOrder;
     }
     if (state.sortBy === "recommended") {
