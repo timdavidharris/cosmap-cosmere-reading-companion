@@ -1,4 +1,5 @@
 import { BOOKS, getStatus } from "./progress.js";
+import { getMoodGroups } from "./moods.js";
 
 export function getFilteredAndSortedBooks(state) {
   const q = state.searchQuery.trim().toLowerCase();
@@ -10,7 +11,7 @@ export function getFilteredAndSortedBooks(state) {
     if (state.activeTab === "locked" && st !== "locked") return false;
     if (state.activeTab === "completed" && st !== "completed") return false;
 
-    if (state.moodFilter !== "ALL" && !b.moods.includes(state.moodFilter)) return false;
+    if (state.moodFilter !== "ALL" && !getMoodGroups(b).includes(state.moodFilter)) return false;
     if (state.worldFilter !== "ALL" && b.world !== state.worldFilter) return false;
 
     if (q) {
