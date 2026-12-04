@@ -1,7 +1,7 @@
 import { getStatus, getMissingPrereqs } from "../lib/progress.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 
-function formatPublicationDate(book) {
+export function formatPublicationDate(book) {
   const date = new Date(`${book.publicationDate}T00:00:00Z`);
   const options = book.publicationDatePrecision === "month"
     ? { month: "long", year: "numeric", timeZone: "UTC" }
