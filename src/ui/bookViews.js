@@ -1,4 +1,4 @@
-import { getStatus, getMissingPrereqs } from "../lib/progress.js";
+import { getStatus, getMissingPrereqs, BOOKS } from "../lib/progress.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 
 export function formatPublicationDate(book) {
@@ -11,11 +11,7 @@ export function formatPublicationDate(book) {
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;",
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   })[char]);
 }
 
@@ -41,9 +37,9 @@ export function renderCardLoreSection(book, status, missing) {
   if (status === "locked") {
     return `
       <div class="lore-box">
-        <strong>Requires Groundwork From:</strong>
+        <strong>Unlocks after</strong>
         <div class="prereq-pills">
-          ${missing.map((m) => `<button type="button" class="prereq-pill" data-jump="${m.id}">→ ${m.title}</button>`).join("")}
+          ${missing.map((m) => `<button type="button" class="prereq-pill" data-jump="${m.id}">${escapeHtml(m.title)}</button>`).join("")}
         </div>
         ${renderWhyWait(book)}
       </div>
@@ -52,64 +48,60 @@ export function renderCardLoreSection(book, status, missing) {
 
   return `
     <div class="lore-box">
-      <strong>Cosmere Tie-Ins &amp; Groundwork</strong>
-      <div>${book.crossovers}</div>
-      <div class="chars-line"><strong>Key Entities:</strong> ${book.keyCharacters.join(", ")}</div>
+      <strong>Cosmere connections</strong>
+      <div>${escapeHtml(book.crossovers)}</div>
+      <div class="chars-line"><strong>Key entities:</strong> ${book.keyCharacters.map(escapeHtml).join(", ")}</div>
     </div>
   `;
 }
 
-// "Mark reading" / "Mark up next" buttons, shown only for books that are unlocked.
-function shelfActions(b, st, state) {
-  if (st !== "unlocked") return "";
-  const reading = state.readingIds.includes(b.id);
-  const upNext = state.upNextIds.includes(b.id);
+function shelfActions(book, status, state) {
+  if (status !== "unlocked") return "";
+  const reading = state.readingIds.includes(book.id);
+  const upNext = state.upNextIds.includes(book.id);
   return `<div class="shelf-actions">
-    <button type="button" class="mini-btn ${reading ? "on" : ""}" data-reading="${b.id}" aria-pressed="${reading}">${reading ? "📖 Reading ✓" : "📖 Mark reading"}</button>
-    <button type="button" class="mini-btn ${upNext ? "on" : ""}" data-upnext="${b.id}" aria-pressed="${upNext}">${upNext ? "⏭ Up next ✓" : "⏭ Mark up next"}</button>
+    <button type="button" class="mini-btn ${reading ? "on" : ""}" data-reading="${book.id}" aria-pressed="${reading}">${reading ? "Reading ✓" : "Mark reading"}</button>
+    <button type="button" class="mini-btn ${upNext ? "on" : ""}" data-upnext="${book.id}" aria-pressed="${upNext}">${upNext ? "Up next ✓" : "Mark up next"}</button>
   </div>`;
+}
+
+function statusLabel(book, status, state) {
+  if (status === "completed") return '<span class="badge badge-completed">Read</span>';
+  if (state.readingIds.includes(book.id)) return '<span class="badge badge-reading">Currently reading</span>';
+  if (state.upNextIds.includes(book.id)) return '<span class="badge badge-upnext">Up next</span>';
+  if (status === "locked") return '<span class="badge badge-locked">Locked</span>';
+  return '<span class="badge badge-unlocked">Ready to read</span>';
 }
 
 export function renderContent(state) {
   const container = document.getElementById("content-area");
   const list = getFilteredAndSortedBooks(state);
+  const summary = document.getElementById("results-summary");
+  if (summary) summary.textContent = `${list.length} of ${BOOKS.length} books`;
 
   if (list.length === 0) {
-    container.innerHTML = `<div class="empty-state">No books match your current tab and filter combination. Try switching tabs or clearing filters.</div>`;
+    container.innerHTML = `<div class="empty-state"><strong>No books found</strong><p>Try another search, switch reading-status tabs, or adjust your filters.</p></div>`;
     return;
   }
 
   if (state.viewMode === "list") {
-    const rows = list.map(b => {
-      const st = getStatus(b, state.completed);
-      const missing = getMissingPrereqs(b, state.completed);
-      let statusBadge = `<span class="badge badge-unlocked">Unlocked</span>`;
-      if (st === "completed") statusBadge = `<span class="badge badge-completed">Completed</span>`;
-      else if (state.readingIds.includes(b.id)) statusBadge = `<span class="badge badge-reading">Reading</span>`;
-      else if (state.upNextIds.includes(b.id)) statusBadge = `<span class="badge badge-upnext">Up Next</span>`;
-      else if (st === "locked") statusBadge = `<span class="badge badge-locked">Locked</span>`;
-
+    const rows = list.map((book) => {
+      const status = getStatus(book, state.completed);
+      const missing = getMissingPrereqs(book, state.completed);
       const prereqHtml = missing.length > 0
-        ? `<div class="prereq-pills">${missing.map(m => `<button type="button" class="prereq-pill" data-jump="${m.id}">→ ${m.title}</button>`).join("")}</div>`
-        : `<span style="color: var(--text-muted); font-size: 0.8rem;">Ready now</span>`;
+        ? `<div class="prereq-pills">${missing.map((item) => `<button type="button" class="prereq-pill" data-jump="${item.id}">${escapeHtml(item.title)}</button>`).join("")}</div>`
+        : '<span class="ready-note">Ready now</span>';
 
       return `
-        <tr id="book-${b.id}" class="${st === "completed" ? "row-completed" : ""}">
-          <td>
-            <input type="checkbox" data-toggle="${b.id}" ${st === "completed" ? "checked" : ""} aria-label="Mark ${b.title} read" />
-          </td>
-          <td>${b.startingPathOrder ?? "Explore freely"}</td>
-          <td>${b.chronoOrder}</td>
-          <td>
-            <strong>${b.title}</strong>
-            <div style="font-size: 0.78rem; color: var(--text-muted);">${b.series}</div>
-          </td>
-          <td>${statusBadge}${shelfActions(b, st, state)}</td>
-          <td>${b.world}</td>
-          <td>${b.length}</td>
-          <td>${formatPublicationDate(b)}</td>
+        <tr id="book-${book.id}" class="${status === "completed" ? "row-completed" : ""}">
+          <td><input type="checkbox" data-toggle="${book.id}" ${status === "completed" ? "checked" : ""} aria-label="Mark ${escapeHtml(book.title)} read" /></td>
+          <td><strong>${escapeHtml(book.title)}</strong><div class="table-series">${escapeHtml(book.series)}</div></td>
+          <td>${statusLabel(book, status, state)}${shelfActions(book, status, state)}</td>
+          <td>${escapeHtml(book.world)}</td>
+          <td>${escapeHtml(book.length)}</td>
+          <td>${formatPublicationDate(book)}</td>
           <td>${prereqHtml}</td>
-          <td style="max-width: 300px; font-size: 0.82rem; color: #cbd5e1;">${renderListTieInsCell(b, st)}</td>
+          <td class="tie-in-cell">${renderListTieInsCell(book, status)}</td>
         </tr>
       `;
     }).join("");
@@ -117,20 +109,7 @@ export function renderContent(state) {
     container.innerHTML = `
       <div class="list-table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Read</th>
-              <th>Suggested Start</th>
-              <th>Chrono</th>
-              <th>Title</th>
-              <th>Status</th>
-              <th>World</th>
-              <th>Length</th>
-              <th>Publication Date</th>
-              <th>Missing Prereqs</th>
-              <th>Tie-Ins / Why Wait?</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Read</th><th>Book</th><th>Status</th><th>World</th><th>Length</th><th>Published</th><th>Prerequisites</th><th>Connections / Why wait?</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
@@ -138,57 +117,39 @@ export function renderContent(state) {
     return;
   }
 
-  const cardsHtml = list.map(b => {
-    const st = getStatus(b, state.completed);
-    const missing = getMissingPrereqs(b, state.completed);
-    const isReading = st !== "completed" && state.readingIds.includes(b.id);
-    const isUpNext = st !== "completed" && state.upNextIds.includes(b.id);
-
-    let cardClass = `status-${st}`;
-    if (isReading) cardClass = "status-reading";
-    else if (isUpNext) cardClass = "status-upnext";
-
-    let statusBadge = `<span class="badge badge-unlocked">✓ Unlocked &amp; Ready</span>`;
-    if (st === "completed") statusBadge = `<span class="badge badge-completed">✓ Read</span>`;
-    else if (isReading) statusBadge = `<span class="badge badge-reading">📖 Currently Reading</span>`;
-    else if (isUpNext) statusBadge = `<span class="badge badge-upnext">⏭ Up Next</span>`;
-    else if (st === "locked") statusBadge = `<span class="badge badge-locked">🔒 Locked</span>`;
-
-    const loreSection = renderCardLoreSection(b, st, missing);
+  const cardsHtml = list.map((book) => {
+    const status = getStatus(book, state.completed);
+    const missing = getMissingPrereqs(book, state.completed);
+    const isReading = status !== "completed" && state.readingIds.includes(book.id);
+    const isUpNext = status !== "completed" && state.upNextIds.includes(book.id);
+    const cardClass = isReading ? "status-reading" : isUpNext ? "status-upnext" : `status-${status}`;
+    const loreSection = renderCardLoreSection(book, status, missing);
 
     return `
-      <article class="book-card ${cardClass}" id="book-${b.id}">
-        <div>
+      <article class="book-card ${cardClass}" id="book-${book.id}">
+        <div class="book-card-main">
           <div class="card-top">
-            <div>
-              <div class="badges">
-                ${statusBadge}
-                <span class="badge badge-world">${b.world}</span>
-              </div>
-              <h3 class="book-title">${b.title}</h3>
-              <div class="book-series">${b.series} • ${b.startingPathOrder ? `Suggested start #${b.startingPathOrder}` : "Explore freely"} • Chrono #${b.chronoOrder}</div>
+            <div class="book-heading">
+              <div class="badges">${statusLabel(book, status, state)}<span class="badge badge-world">${escapeHtml(book.world)}</span></div>
+              <h3 class="book-title">${escapeHtml(book.title)}</h3>
+              <div class="book-series">${escapeHtml(book.series)}</div>
             </div>
             <label class="check-label">
-              <input type="checkbox" data-toggle="${b.id}" ${st === "completed" ? "checked" : ""} />
+              <input type="checkbox" data-toggle="${book.id}" ${status === "completed" ? "checked" : ""} aria-label="Mark ${escapeHtml(book.title)} read" />
               <span>Read</span>
             </label>
           </div>
-
-          <div class="meta-line" style="margin: 10px 0;">
-            <span>⏱ ${b.length}</span>
-            <span>Published ${formatPublicationDate(b)}</span>
-          </div>
-
-          <p class="vibe-text">${b.vibe}</p>
-          ${shelfActions(b, st, state)}
+          <div class="meta-line"><span>${escapeHtml(book.length)}</span><span>Published ${formatPublicationDate(book)}</span></div>
+          <p class="vibe-text">${escapeHtml(book.vibe)}</p>
+          ${shelfActions(book, status, state)}
         </div>
-
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-          <div class="mood-tags">
-            ${b.moods.map(m => `<span class="mood-tag">${m}</span>`).join("")}
+        <details class="book-details">
+          <summary>Book details <span aria-hidden="true">＋</span></summary>
+          <div class="book-details-content">
+            <div class="mood-tags">${book.moods.map((mood) => `<span class="mood-tag">${escapeHtml(mood)}</span>`).join("")}</div>
+            ${loreSection}
           </div>
-          ${loreSection}
-        </div>
+        </details>
       </article>
     `;
   }).join("");
