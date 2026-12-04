@@ -1,4 +1,5 @@
 import { isSupabaseConfigured, supabase } from "./supabase.js";
+import { setActiveUserId } from "./storage.js";
 
 const signInButton = () => document.getElementById("google-sign-in");
 const signOutButton = () => document.getElementById("sign-out");
@@ -32,6 +33,7 @@ export async function initializeAuth(onSession) {
   signInButton().disabled = false;
   let lastSyncedUserId = null;
   supabase.auth.onAuthStateChange((_event, session) => {
+    setActiveUserId(session?.user?.id ?? null);
     renderAuth(session);
     const user = session?.user;
     if (user && user.id !== lastSyncedUserId) {
@@ -43,6 +45,7 @@ export async function initializeAuth(onSession) {
 
   const { data, error } = await supabase.auth.getSession();
   if (error) showMessage("Couldn't restore your sign-in session. Please refresh and try again.", true);
+  setActiveUserId(data?.session?.user?.id ?? null);
   renderAuth(data?.session ?? null);
   if (data?.session?.user) {
     lastSyncedUserId = data.session.user.id;
