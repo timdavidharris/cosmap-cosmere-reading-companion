@@ -4,6 +4,22 @@ const STORAGE_KEY = "tim_cosmere_navigator_v3";
 const ACCOUNT_OWNER_KEY = "tim_cosmere_navigator_account_owner";
 const idOrNull = (value) => (typeof value === "string" ? value : null);
 
+// Keep the authenticated identity in step with Supabase's auth events. A save
+// captures this ID immediately instead of asking for the current user later,
+// when the session may already belong to someone else.
+let activeUserId = null;
+let sessionGeneration = 0;
+let localRevision = 0;
+const saveQueues = new Map();
+
+export function setActiveUserId(userId) {
+  const nextUserId = idOrNull(userId);
+  if (activeUserId !== nextUserId) {
+    activeUserId = nextUserId;
+    sessionGeneration += 1;
+  }
+}
+
 export function loadProgress() {
   try {
     const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -28,46 +44,86 @@ function saveLocalProgress(progress) {
   }
 }
 
-export function saveProgress({ completed, readingId, upNextId }) {
-  const progress = { completed: [...completed], readingId: idOrNull(readingId), upNextId: idOrNull(upNextId) };
-  saveLocalProgress(progress);
-  if (!isSupabaseConfigured) return;
+function snapshotProgress({ completed, readingId, upNextId }) {
+  return {
+    completed: [...completed],
+    readingId: idOrNull(readingId),
+    upNextId: idOrNull(upNextId),
+  };
+}
 
-  void supabase.auth.getUser()
-    .then(({ data, error }) => {
-      if (error || !data.user) return null;
-      return supabase.from("user_progress").upsert({
-        user_id: data.user.id,
-        completed: progress.completed,
-        reading_id: progress.readingId,
-        up_next_id: progress.upNextId,
-        updated_at: new Date().toISOString(),
-      }, { onConflict: "user_id" });
-    })
-    .then((result) => {
-      if (result?.error) console.error("Could not sync reading progress:", result.error.message);
-    })
-    .catch((error) => console.error("Could not sync reading progress:", error));
+function enqueueCloudSave(userId, progress) {
+  if (!isSupabaseConfigured || !userId) return;
+
+  const previousSave = saveQueues.get(userId) ?? Promise.resolve();
+  const nextSave = previousSave.catch(() => {}).then(async () => {
+    // A queued save must never be retargeted to a different signed-in user.
+    if (activeUserId !== userId) return;
+
+    const { data, error } = await supabase.auth.getUser();
+    if (error || data?.user?.id !== userId || activeUserId !== userId) return;
+
+    const { error: saveError } = await supabase.from("user_progress").upsert({
+      user_id: userId,
+      completed: progress.completed,
+      reading_id: progress.readingId,
+      up_next_id: progress.upNextId,
+      updated_at: new Date().toISOString(),
+    }, { onConflict: "user_id" });
+
+    if (saveError) throw saveError;
+  }).catch((error) => {
+    console.error("Could not sync reading progress:", error?.message || error);
+  });
+
+  saveQueues.set(userId, nextSave);
+  void nextSave.finally(() => {
+    if (saveQueues.get(userId) === nextSave) saveQueues.delete(userId);
+  });
+}
+
+export function saveProgress(progressState) {
+  const progress = snapshotProgress(progressState);
+  const userId = activeUserId;
+  localRevision += 1;
+  saveLocalProgress(progress);
+  enqueueCloudSave(userId, progress);
 }
 
 export async function syncProgressForUser(user, state, normalize, refreshAll) {
-  if (!isSupabaseConfigured || !user) return;
+  if (!isSupabaseConfigured || !user || activeUserId !== user.id) return;
+
+  const requestGeneration = sessionGeneration;
+  const revisionAtStart = localRevision;
   const { data, error } = await supabase.from("user_progress")
     .select("completed, reading_id, up_next_id")
     .eq("user_id", user.id)
     .maybeSingle();
 
+  // Ignore responses from a session that has since changed, including an
+  // A -> B -> A transition where the user ID alone would look unchanged.
+  if (activeUserId !== user.id || sessionGeneration !== requestGeneration) return;
+
   if (error) {
     console.error("Could not load cloud progress:", error.message);
     return;
   }
+
+  // Preserve edits made while the cloud read was in flight. They are newer
+  // than the snapshot the read started with, so upload them instead of
+  // replacing the user's in-memory and local progress.
+  if (localRevision !== revisionAtStart) {
+    enqueueCloudSave(user.id, snapshotProgress(state));
+    return;
+  }
+
   if (data) {
     state.completed = Array.isArray(data.completed) ? data.completed : [];
     state.readingId = idOrNull(data.reading_id);
     state.upNextId = idOrNull(data.up_next_id);
     normalize(state);
     try { localStorage.setItem(ACCOUNT_OWNER_KEY, user.id); } catch { /* cloud remains source of truth */ }
-    saveLocalProgress({ completed: state.completed, readingId: state.readingId, upNextId: state.upNextId });
+    saveLocalProgress(snapshotProgress(state));
     refreshAll();
     return;
   }
