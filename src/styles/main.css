@@ -606,3 +606,8 @@ tr.row-completed {
 .auth-btn-secondary { background: var(--surface-2); color: var(--text); }
 .auth-message { max-width: 300px; color: var(--text-muted); font-size: 0.76rem; }
 .auth-message.is-error { color: #fca5a5; }
+
+/* The auth button's display rule must not override the HTML hidden attribute. */
+.auth-btn[hidden] {
+  display: none;
+}
