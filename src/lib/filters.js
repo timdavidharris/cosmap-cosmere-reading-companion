@@ -34,6 +34,12 @@ export function getFilteredAndSortedBooks(state) {
     if (state.sortBy === "readiness") {
       const wDiff = statusWeight(a) - statusWeight(b);
       if (wDiff !== 0) return wDiff;
+      if (state.readingIds.includes(a.id) && state.readingIds.includes(b.id)) {
+        return state.readingIds.indexOf(a.id) - state.readingIds.indexOf(b.id);
+      }
+      if (state.upNextIds.includes(a.id) && state.upNextIds.includes(b.id)) {
+        return state.upNextIds.indexOf(a.id) - state.upNextIds.indexOf(b.id);
+      }
       return a.browseOrder - b.browseOrder;
     }
     if (state.sortBy === "recommended") {
