@@ -8,7 +8,7 @@ Requires Node.js 20+.
 
     npm install
     cp .env.example .env.local
-    # Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env.local
+    # Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in .env.local
     npm run dev
     npm run build
     npm test
@@ -18,11 +18,11 @@ Without Supabase environment variables, the app remains usable with browser-loca
 ## Supabase + Google setup
 
 1. Create a Supabase project.
-2. In **Project Settings → API**, copy the Project URL and publishable/anon key into `.env.local` and your Netlify environment variables. Never put a service-role key in browser code.
+2. In **Project Settings → API**, copy the Project URL and publishable key into `.env.local` and your Netlify environment variables. Use the `sb_publishable_...` key for this browser-based app. Never put a secret/service-role key in browser code.
 3. In **Authentication → Providers → Google**, enable Google and enter the OAuth client ID and secret from a Google Cloud OAuth client.
 4. In **Authentication → URL Configuration**, add your local URL (for example `http://localhost:5173`) and production URL to the allowed redirect URLs. Add the Supabase OAuth callback URL shown in the provider setup to the Google Cloud OAuth client's authorized redirect URIs.
 5. Run `supabase/schema.sql` in the Supabase SQL Editor.
-6. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to Netlify's environment variables, then redeploy.
+6. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` to Netlify's environment variables, then redeploy.
 
 ## Data and privacy
 
