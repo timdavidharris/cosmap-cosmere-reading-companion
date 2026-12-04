@@ -153,7 +153,8 @@ export async function syncProgressForUser(user, state, normalize, refreshAll) {
       return;
     }
     setAccountOwner(user.id);
-    enqueueCloudSave(user.id, snapshotProgress(state));
+    // saveProgress already queued this newer snapshot while the read was in
+    // flight; avoid scheduling a duplicate write here.
     return;
   }
 
