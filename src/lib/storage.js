@@ -1,6 +1,7 @@
 import { isSupabaseConfigured, supabase } from "./supabase.js";
 
 const STORAGE_KEY = "tim_cosmere_navigator_v3";
+const ACCOUNT_OWNER_KEY = "tim_cosmere_navigator_account_owner";
 const idOrNull = (value) => (typeof value === "string" ? value : null);
 
 export function loadProgress() {
@@ -65,10 +66,22 @@ export async function syncProgressForUser(user, state, normalize, refreshAll) {
     state.readingId = idOrNull(data.reading_id);
     state.upNextId = idOrNull(data.up_next_id);
     normalize(state);
+    localStorage.setItem(ACCOUNT_OWNER_KEY, user.id);
     saveLocalProgress({ completed: state.completed, readingId: state.readingId, upNextId: state.upNextId });
     refreshAll();
     return;
   }
-  // First sign-in: copy existing browser progress into the new account.
+
+  // Import anonymous browser progress only once. Never copy one signed-in
+  // account's local data into a different account on a shared browser.
+  let previousOwner = null;
+  try { previousOwner = localStorage.getItem(ACCOUNT_OWNER_KEY); } catch { /* storage unavailable */ }
+  if (previousOwner && previousOwner !== user.id) {
+    state.completed = [];
+    state.readingId = null;
+    state.upNextId = null;
+    normalize(state);
+  }
+  try { localStorage.setItem(ACCOUNT_OWNER_KEY, user.id); } catch { /* cloud remains source of truth */ }
   saveProgress(state);
 }
