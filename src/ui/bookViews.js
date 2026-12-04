@@ -1,6 +1,56 @@
 import { getStatus, getMissingPrereqs } from "../lib/progress.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[char]);
+}
+
+// Shared locked-book rendering keeps card and list views spoiler-safe.
+export function renderWhyWait(book) {
+  const hints = Array.isArray(book.unlockHints) ? book.unlockHints : [];
+  if (hints.length === 0) {
+    return '<p class="why-empty">Details unlock when this book is ready.</p>';
+  }
+
+  return `<div class="chars-line"><strong>Why wait?</strong><ul class="why-list">${hints
+    .map((hint) => `<li>${escapeHtml(hint)}</li>`)
+    .join("")}</ul></div>`;
+}
+
+export function renderListTieInsCell(book, status) {
+  return status === "locked"
+    ? renderWhyWait(book)
+    : book.crossovers;
+}
+
+export function renderCardLoreSection(book, status, missing) {
+  if (status === "locked") {
+    return `
+      <div class="lore-box">
+        <strong>Requires Groundwork From:</strong>
+        <div class="prereq-pills">
+          ${missing.map((m) => `<button type="button" class="prereq-pill" data-jump="${m.id}">→ ${m.title}</button>`).join("")}
+        </div>
+        ${renderWhyWait(book)}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="lore-box">
+      <strong>Cosmere Tie-Ins &amp; Groundwork</strong>
+      <div>${book.crossovers}</div>
+      <div class="chars-line"><strong>Key Entities:</strong> ${book.keyCharacters.join(", ")}</div>
+    </div>
+  `;
+}
+
 // "Mark reading" / "Mark up next" buttons, shown only for books that are unlocked.
 function shelfActions(b, st, state) {
   if (st !== "unlocked") return "";
@@ -50,7 +100,7 @@ export function renderContent(state) {
           <td>${b.world}</td>
           <td>${b.length}</td>
           <td>${prereqHtml}</td>
-          <td style="max-width: 300px; font-size: 0.82rem; color: #cbd5e1;">${b.crossovers}</td>
+          <td style="max-width: 300px; font-size: 0.82rem; color: #cbd5e1;">${renderListTieInsCell(b, st)}</td>
         </tr>
       `;
     }).join("");
@@ -68,7 +118,7 @@ export function renderContent(state) {
               <th>World</th>
               <th>Length</th>
               <th>Missing Prereqs</th>
-              <th>Cosmere Tie-Ins</th>
+              <th>Tie-Ins / Why Wait?</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
@@ -94,29 +144,7 @@ export function renderContent(state) {
     else if (isUpNext) statusBadge = `<span class="badge badge-upnext">⏭ Up Next</span>`;
     else if (st === "locked") statusBadge = `<span class="badge badge-locked">🔒 Locked</span>`;
 
-    // General, spoiler-safe notes on why this book is worth waiting for.
-    // Deliberately does NOT fall back to `crossovers` (which can contain spoilers).
-    const whyWait = Array.isArray(b.unlockHints) && b.unlockHints.length > 0
-      ? `<div class="chars-line"><strong>Why wait?</strong><ul class="why-list">${b.unlockHints.map((h) => `<li>${h}</li>`).join("")}</ul></div>`
-      : "";
-
-    const loreSection = st === "locked"
-      ? `
-        <div class="lore-box">
-          <strong>Requires Groundwork From:</strong>
-          <div class="prereq-pills">
-            ${missing.map(m => `<button type="button" class="prereq-pill" data-jump="${m.id}">→ ${m.title}</button>`).join("")}
-          </div>
-          ${whyWait}
-        </div>
-      `
-      : `
-        <div class="lore-box">
-          <strong>Cosmere Tie-Ins &amp; Groundwork</strong>
-          <div>${b.crossovers}</div>
-          <div class="chars-line"><strong>Key Entities:</strong> ${b.keyCharacters.join(", ")}</div>
-        </div>
-      `;
+    const loreSection = renderCardLoreSection(b, st, missing);
 
     return `
       <article class="book-card ${cardClass}" id="book-${b.id}">
