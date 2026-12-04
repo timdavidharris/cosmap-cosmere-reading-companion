@@ -1,12 +1,10 @@
 import { describe, it, expect } from "vitest";
 import { normalize, setCompleted, toggleReading, toggleUpNext, clearProgress } from "../src/lib/actions.js";
 
-// Real ids from books.json: warbreaker and way-of-kings have no prereqs;
-// words-of-radiance requires both.
-const fresh = () => ({ completed: [], readingId: null, upNextId: null });
+const fresh = () => ({ completed: [], readingIds: [], upNextIds: [] });
 
 describe("setCompleted", () => {
-  it("marks and unmarks a book, without duplicates", () => {
+  it("marks and unmarks a book without duplicates", () => {
     const s = fresh();
     setCompleted(s, "warbreaker", true);
     setCompleted(s, "warbreaker", true);
@@ -21,72 +19,85 @@ describe("setCompleted", () => {
     expect(s.completed).toEqual([]);
   });
 
-  it("clears reading/up-next when that book is completed", () => {
-    const s = { ...fresh(), readingId: "warbreaker", upNextId: "way-of-kings" };
+  it("removes a completed book from both active shelves", () => {
+    const s = { ...fresh(), readingIds: ["warbreaker"], upNextIds: ["way-of-kings"] };
     setCompleted(s, "warbreaker", true);
-    expect(s.readingId).toBeNull();
-    expect(s.upNextId).toBe("way-of-kings");
+    expect(s.readingIds).toEqual([]);
+    expect(s.upNextIds).toEqual(["way-of-kings"]);
   });
 
   it("clears reading when un-reading a prerequisite re-locks the book", () => {
-    const s = { ...fresh(), completed: ["warbreaker", "way-of-kings"], readingId: "words-of-radiance" };
+    const s = { ...fresh(), completed: ["warbreaker", "way-of-kings"], readingIds: ["words-of-radiance"] };
     normalize(s);
-    expect(s.readingId).toBe("words-of-radiance");
     setCompleted(s, "warbreaker", false);
-    expect(s.readingId).toBeNull();
+    expect(s.readingIds).toEqual([]);
   });
 });
 
-describe("toggleReading / toggleUpNext", () => {
-  it("toggles reading on and off", () => {
-    const s = fresh();
-    toggleReading(s, "warbreaker");
-    expect(s.readingId).toBe("warbreaker");
-    toggleReading(s, "warbreaker");
-    expect(s.readingId).toBeNull();
-  });
-
-  it("only one book can be reading at a time", () => {
+describe("multiple reading and up-next selections", () => {
+  it("allows several books to be currently reading and toggles each independently", () => {
     const s = fresh();
     toggleReading(s, "warbreaker");
     toggleReading(s, "way-of-kings");
-    expect(s.readingId).toBe("way-of-kings");
+    expect(s.readingIds).toEqual(["warbreaker", "way-of-kings"]);
+    toggleReading(s, "warbreaker");
+    expect(s.readingIds).toEqual(["way-of-kings"]);
   });
 
-  it("a book can't be both reading and up next", () => {
+  it("allows several up-next books and preserves queue insertion order", () => {
+    const s = fresh();
+    toggleUpNext(s, "way-of-kings");
+    toggleUpNext(s, "warbreaker");
+    expect(s.upNextIds).toEqual(["way-of-kings", "warbreaker"]);
+  });
+
+  it("moves a book between shelves instead of duplicating its state", () => {
     const s = fresh();
     toggleReading(s, "warbreaker");
     toggleUpNext(s, "warbreaker");
-    expect(s.readingId).toBeNull();
-    expect(s.upNextId).toBe("warbreaker");
+    expect(s.readingIds).toEqual([]);
+    expect(s.upNextIds).toEqual(["warbreaker"]);
     toggleReading(s, "warbreaker");
-    expect(s.upNextId).toBeNull();
-    expect(s.readingId).toBe("warbreaker");
+    expect(s.upNextIds).toEqual([]);
+    expect(s.readingIds).toEqual(["warbreaker"]);
   });
 
   it("refuses locked, completed, and unknown books", () => {
     const s = fresh();
-    toggleReading(s, "words-of-radiance"); // locked: prereqs unread
-    expect(s.readingId).toBeNull();
+    toggleReading(s, "words-of-radiance");
+    expect(s.readingIds).toEqual([]);
     setCompleted(s, "warbreaker", true);
-    toggleUpNext(s, "warbreaker"); // already read
-    expect(s.upNextId).toBeNull();
+    toggleUpNext(s, "warbreaker");
     toggleUpNext(s, "nope");
-    expect(s.upNextId).toBeNull();
+    expect(s.upNextIds).toEqual([]);
   });
 });
 
 describe("normalize", () => {
-  it("drops unknown and duplicate completed ids", () => {
-    const s = { ...fresh(), completed: ["warbreaker", "warbreaker", "removed-book"] };
+  it("drops unknown and duplicate ids and removes conflicting memberships", () => {
+    const s = {
+      completed: ["warbreaker", "warbreaker", "removed-book"],
+      readingIds: ["way-of-kings", "way-of-kings", "warbreaker", "removed-book"],
+      upNextIds: ["way-of-kings", "words-of-radiance"],
+    };
     normalize(s);
     expect(s.completed).toEqual(["warbreaker"]);
+    expect(s.readingIds).toEqual(["way-of-kings"]);
+    expect(s.upNextIds).toEqual([]);
+  });
+
+  it("converts the previous scalar shape to arrays", () => {
+    const s = { completed: [], readingId: "warbreaker", upNextId: "way-of-kings" };
+    normalize(s);
+    expect(s.readingIds).toEqual(["warbreaker"]);
+    expect(s.upNextIds).toEqual(["way-of-kings"]);
+    expect(s).not.toHaveProperty("readingId");
   });
 });
 
 describe("clearProgress", () => {
-  it("empties everything", () => {
-    const s = { completed: ["warbreaker"], readingId: "way-of-kings", upNextId: null };
+  it("empties every progress collection", () => {
+    const s = { completed: ["warbreaker"], readingIds: ["way-of-kings"], upNextIds: ["elantris"] };
     clearProgress(s);
     expect(s).toEqual(fresh());
   });

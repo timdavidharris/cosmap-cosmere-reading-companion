@@ -5,10 +5,12 @@ export function renderQuickShelf(state) {
   const unlockedBooks = BOOKS
     .filter((b) => getStatus(b, state.completed) === "unlocked")
     .sort((a, b) => {
-      if (a.id === state.readingId) return -1;
-      if (b.id === state.readingId) return 1;
-      if (a.id === state.upNextId) return -1;
-      if (b.id === state.upNextId) return 1;
+      const aReading = state.readingIds.indexOf(a.id);
+      const bReading = state.readingIds.indexOf(b.id);
+      if (aReading !== -1 || bReading !== -1) return (aReading === -1 ? Infinity : aReading) - (bReading === -1 ? Infinity : bReading);
+      const aUpNext = state.upNextIds.indexOf(a.id);
+      const bUpNext = state.upNextIds.indexOf(b.id);
+      if (aUpNext !== -1 || bUpNext !== -1) return (aUpNext === -1 ? Infinity : aUpNext) - (bUpNext === -1 ? Infinity : bUpNext);
       return a.browseOrder - b.browseOrder;
     });
 
@@ -20,10 +22,10 @@ export function renderQuickShelf(state) {
   shelfPills.innerHTML = unlockedBooks.map((b) => {
     let extraClass = "";
     let tag = "";
-    if (b.id === state.readingId) {
+    if (state.readingIds.includes(b.id)) {
       extraClass = "is-reading";
       tag = "📖 Reading: ";
-    } else if (b.id === state.upNextId) {
+    } else if (state.upNextIds.includes(b.id)) {
       extraClass = "is-upnext";
       tag = "⏭ Up Next: ";
     }
