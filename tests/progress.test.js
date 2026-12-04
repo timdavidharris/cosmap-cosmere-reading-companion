@@ -29,3 +29,12 @@ describe("getStatus / getMissingPrereqs", () => {
     expect(getStatus(wor, ["words-of-radiance"])).toBe("completed");
   });
 });
+
+describe("unlockHints (spoiler-safe 'Why wait?' notes)", () => {
+  it("every book has a non-empty list of non-empty strings", () => {
+    for (const b of BOOKS) {
+      expect(Array.isArray(b.unlockHints) && b.unlockHints.length > 0, `${b.id} needs unlockHints`).toBe(true);
+      for (const h of b.unlockHints) expect(typeof h === "string" && h.trim().length > 0, b.id).toBe(true);
+    }
+  });
+});

@@ -7,15 +7,20 @@
     "era": "Classical Cosmere",
     "recOrder": 1,
     "chronoOrder": 7,
-    "hours": 25,
-    "format": "Audiobook",
-    "length": "Novel (~25 hrs)",
+    "hours": 24.93,
+    "format": "Book / Audiobook",
+    "length": "Novel (24h 56min)",
     "moods": [
       "Political Intrigue",
       "Colorful Magic",
       "Standalone"
     ],
     "prereqs": [],
+    "unlockHints": [
+      "Standalone world and magic system",
+      "Character histories that carry into later books",
+      "Wider Cosmere connections"
+    ],
     "keyCharacters": [
       "Vasher (Zahel)",
       "Vivenna (Azure)",
@@ -34,14 +39,19 @@
     "era": "Pre-True Desolation",
     "recOrder": 2,
     "chronoOrder": 11,
-    "hours": 45,
-    "format": "Audiobook",
-    "length": "Epic Novel (~45 hrs)",
+    "hours": 45.48,
+    "format": "Book / Audiobook",
+    "length": "Epic Novel (45h 29min)",
     "moods": [
       "Epic Worldbuilding",
       "Stormlight Mainline"
     ],
     "prereqs": [],
+    "unlockHints": [
+      "Foundation of the main Stormlight storyline",
+      "Subtle off-world traveler appearances",
+      "Core Cosmere lore building blocks"
+    ],
     "keyCharacters": [
       "Wit (Hoid)",
       "Demoux",
@@ -61,9 +71,9 @@
     "era": "Pre-True Desolation",
     "recOrder": 3,
     "chronoOrder": 12,
-    "hours": 48,
-    "format": "Audiobook",
-    "length": "Epic Novel (~48 hrs)",
+    "hours": 48.25,
+    "format": "Book / Audiobook",
+    "length": "Epic Novel (48h 15min)",
     "moods": [
       "Epic Worldbuilding",
       "Stormlight Mainline"
@@ -71,6 +81,12 @@
     "prereqs": [
       "way-of-kings",
       "warbreaker"
+    ],
+    "unlockHints": [
+      "Key crossover characters",
+      "Familiarity with other magic systems",
+      "Deeper Cosmere connections",
+      "Hidden character histories"
     ],
     "keyCharacters": [
       "Zahel (Vasher)",
@@ -92,14 +108,19 @@
     "era": "Classical Cosmere",
     "recOrder": 4,
     "chronoOrder": 8,
-    "hours": 24,
-    "format": "Audiobook",
-    "length": "Novel (~24 hrs)",
+    "hours": 24.65,
+    "format": "Book / Audiobook",
+    "length": "Novel (24h 39min)",
     "moods": [
       "Heist / Rebellion",
       "Hard Magic"
     ],
     "prereqs": [],
+    "unlockHints": [
+      "Core Scadrian magic systems",
+      "Foundational characters for later eras",
+      "Major Cosmere faction roots"
+    ],
     "keyCharacters": [
       "Kelsier",
       "Vin",
@@ -119,15 +140,20 @@
     "era": "Classical Cosmere",
     "recOrder": 5,
     "chronoOrder": 9,
-    "hours": 29,
-    "format": "Audiobook",
-    "length": "Novel (~29 hrs)",
+    "hours": 29.03,
+    "format": "Book / Audiobook",
+    "length": "Novel (29h 2min)",
     "moods": [
       "Political Intrigue",
       "Siege / Survival"
     ],
     "prereqs": [
       "final-empire"
+    ],
+    "unlockHints": [
+      "Continuation of Era 1 character arcs",
+      "Expanded magic mechanics",
+      "Broader Cosmere power dynamics"
     ],
     "keyCharacters": [
       "Vin",
@@ -148,15 +174,20 @@
     "era": "Classical Cosmere",
     "recOrder": 6,
     "chronoOrder": 10,
-    "hours": 27,
-    "format": "Audiobook",
-    "length": "Novel (~27 hrs)",
+    "hours": 27.42,
+    "format": "Book / Audiobook",
+    "length": "Novel (27h 25min)",
     "moods": [
       "Apocalyptic Stakes",
       "Cosmere Lore Deep-Dive"
     ],
     "prereqs": [
       "well-of-ascension"
+    ],
+    "unlockHints": [
+      "Payoff to Era 1 mysteries",
+      "Major shifts in the Cosmere landscape",
+      "Lore referenced across other series"
     ],
     "keyCharacters": [
       "Vin",
@@ -178,14 +209,19 @@
     "recOrder": 7,
     "chronoOrder": 10.5,
     "hours": 5.5,
-    "format": "Audiobook",
-    "length": "Novella (~5.5 hrs)",
+    "format": "Book / Audiobook",
+    "length": "Novella (5h 30min)",
     "moods": [
       "Cosmere Lore Deep-Dive",
       "Short Palate Cleanser"
     ],
     "prereqs": [
       "hero-of-ages"
+    ],
+    "unlockHints": [
+      "Parallel perspective on familiar events",
+      "Deep Realmatic and afterlife mechanics",
+      "Worldhopper and faction context"
     ],
     "keyCharacters": [
       "Kelsier",
@@ -205,15 +241,19 @@
     "era": "Classical Cosmere",
     "recOrder": 8,
     "chronoOrder": 7.5,
-    "hours": 1,
-    "format": "Audiobook",
-    "length": "Short Story (~1 hr)",
+    "hours": 0.83,
+    "format": "Book / Audiobook",
+    "length": "Short Story (0h 50min)",
     "moods": [
       "Short Palate Cleanser",
       "Origin Story"
     ],
     "prereqs": [
       "final-empire"
+    ],
+    "unlockHints": [
+      "Early backstory for an Era 1 figure",
+      "Subtle hints of larger forces at play"
     ],
     "keyCharacters": [
       "Kelsier",
@@ -231,14 +271,18 @@
     "recOrder": 9,
     "chronoOrder": 24,
     "hours": 0.25,
-    "format": "Audiobook",
-    "length": "Essay (~15 mins)",
+    "format": "Book / Audiobook",
+    "length": "Essay (0h 15min)",
     "moods": [
       "Cosmere Lore Deep-Dive",
       "Short Palate Cleanser"
     ],
     "prereqs": [
       "hero-of-ages"
+    ],
+    "unlockHints": [
+      "In-universe worldhopper reference notes",
+      "Cosmere-wide framing of Scadrial's magic"
     ],
     "keyCharacters": [
       "Khriss"
@@ -255,13 +299,17 @@
     "recOrder": 10,
     "chronoOrder": 24,
     "hours": 0.25,
-    "format": "Audiobook",
-    "length": "Essay (~15 mins)",
+    "format": "Book / Audiobook",
+    "length": "Essay (0h 15min)",
     "moods": [
       "Cosmere Lore Deep-Dive",
       "Short Palate Cleanser"
     ],
     "prereqs": [],
+    "unlockHints": [
+      "Quick planetary and Shard overview",
+      "Background context for wider Cosmere politics"
+    ],
     "keyCharacters": [
       "Khriss",
       "Autonomy"
@@ -278,13 +326,18 @@
     "recOrder": 11,
     "chronoOrder": 1,
     "hours": 14,
-    "format": "Library Graphic Novel / Hoopla Audio",
-    "length": "Graphic Novel / ~14 hrs Audio",
+    "format": "Graphic Novel",
+    "length": "Graphic Novel (14h 0min Audio)",
     "moods": [
       "Desert / Sea Adventure",
       "Origin Story"
     ],
     "prereqs": [],
+    "unlockHints": [
+      "Early origins of recurring Cosmere travelers",
+      "Distinct magic system and desert setting",
+      "Earliest timeline perspective"
+    ],
     "keyCharacters": [
       "Khriss",
       "Kenton",
@@ -302,15 +355,20 @@
     "era": "Early Cosmere",
     "recOrder": 12,
     "chronoOrder": 2,
-    "hours": 28,
-    "format": "Hoopla Audiobook",
-    "length": "Novel (~28 hrs)",
+    "hours": 28.1,
+    "format": "Book / Audiobook",
+    "length": "Novel (28h 6min)",
     "moods": [
       "Political Intrigue",
       "Mystery / Noir",
       "Standalone"
     ],
     "prereqs": [],
+    "unlockHints": [
+      "Standalone world and magic mechanics",
+      "Cross-world artifacts and travelers",
+      "Lore that echoes in later novels"
+    ],
     "keyCharacters": [
       "Raoden",
       "Sarene",
@@ -329,14 +387,18 @@
     "era": "Early Cosmere",
     "recOrder": 13,
     "chronoOrder": 3,
-    "hours": 1,
-    "format": "Audiobook",
-    "length": "Short Story (~1 hr)",
+    "hours": 0.87,
+    "format": "Book / Audiobook",
+    "length": "Short Story (0h 52min)",
     "moods": [
       "Short Palate Cleanser"
     ],
     "prereqs": [
       "elantris"
+    ],
+    "unlockHints": [
+      "Companion perspective on Elantris events",
+      "Quick side story with familiar setting"
     ],
     "keyCharacters": [
       "Matisse",
@@ -355,14 +417,18 @@
     "recOrder": 14,
     "chronoOrder": 24,
     "hours": 0.25,
-    "format": "Audiobook",
-    "length": "Essay (~15 mins)",
+    "format": "Book / Audiobook",
+    "length": "Essay (0h 15min)",
     "moods": [
       "Cosmere Lore Deep-Dive",
       "Short Palate Cleanser"
     ],
     "prereqs": [
       "elantris"
+    ],
+    "unlockHints": [
+      "Realmatic explanation of Sel's magic",
+      "Context for why off-worlders care about Sel"
     ],
     "keyCharacters": [
       "Khriss",
@@ -380,15 +446,20 @@
     "era": "Early Cosmere",
     "recOrder": 15,
     "chronoOrder": 4,
-    "hours": 4,
-    "format": "Audiobook",
-    "length": "Novella (~4 hrs)",
+    "hours": 3.9,
+    "format": "Book / Audiobook",
+    "length": "Novella (3h 54min)",
     "moods": [
       "Short Palate Cleanser",
       "Character Study",
       "Hard Magic"
     ],
     "prereqs": [],
+    "unlockHints": [
+      "Self-contained character-driven story",
+      "Distinct magic system with future crossovers",
+      "A protagonist who reappears elsewhere"
+    ],
     "keyCharacters": [
       "Shai (Moonlight)",
       "Gaotona"
@@ -405,13 +476,17 @@
     "recOrder": 16,
     "chronoOrder": 24,
     "hours": 0.25,
-    "format": "Audiobook",
-    "length": "Essay (~15 mins)",
+    "format": "Book / Audiobook",
+    "length": "Essay (0h 15min)",
     "moods": [
       "Cosmere Lore Deep-Dive",
       "Short Palate Cleanser"
     ],
     "prereqs": [],
+    "unlockHints": [
+      "Overview of a perilous Cosmere system",
+      "Background for threats seen in other stories"
+    ],
     "keyCharacters": [
       "Khriss",
       "Ambition"
@@ -427,15 +502,20 @@
     "era": "Mid Cosmere",
     "recOrder": 17,
     "chronoOrder": 5,
-    "hours": 2.5,
-    "format": "Audiobook",
-    "length": "Novella (~2.5 hrs)",
+    "hours": 2.33,
+    "format": "Book / Audiobook",
+    "length": "Novella (2h 20min)",
     "moods": [
       "Dark / Thriller",
       "Short Palate Cleanser",
       "Standalone"
     ],
     "prereqs": [],
+    "unlockHints": [
+      "Standalone survival thriller",
+      "Lore on supernatural hazards that recur later",
+      "Roots of recurring off-world elements"
+    ],
     "keyCharacters": [
       "Silence Montane",
       "William Ann",
@@ -453,14 +533,18 @@
     "recOrder": 18,
     "chronoOrder": 24,
     "hours": 0.25,
-    "format": "Audiobook",
-    "length": "Essay (~15 mins)",
+    "format": "Book / Audiobook",
+    "length": "Essay (0h 15min)",
     "moods": [
       "Cosmere Lore Deep-Dive",
       "Short Palate Cleanser"
     ],
     "prereqs": [
       "words-of-radiance"
+    ],
+    "unlockHints": [
+      "System-level lore refresher",
+      "Wider context for Roshar's Shards and worlds"
     ],
     "keyCharacters": [
       "Khriss",
@@ -480,14 +564,18 @@
     "recOrder": 19,
     "chronoOrder": 12.2,
     "hours": 1.5,
-    "format": "Audiobook / Text",
-    "length": "Short Stories (~1.5 hrs)",
+    "format": "Book",
+    "length": "Short Stories (1h 30min)",
     "moods": [
       "Short Palate Cleanser",
       "Stormlight Mainline"
     ],
     "prereqs": [
       "words-of-radiance"
+    ],
+    "unlockHints": [
+      "Between-book Stormlight character moments",
+      "More perspective on the Cognitive Realm"
     ],
     "keyCharacters": [
       "Jasnah Kholin",
@@ -505,9 +593,9 @@
     "era": "True Desolation",
     "recOrder": 20,
     "chronoOrder": 12.5,
-    "hours": 6.5,
-    "format": "Audiobook",
-    "length": "Novella (~6.5 hrs)",
+    "hours": 6.43,
+    "format": "Book / Audiobook",
+    "length": "Novella (6h 26min)",
     "moods": [
       "Stormlight Mainline",
       "Character Study",
@@ -515,6 +603,10 @@
     ],
     "prereqs": [
       "words-of-radiance"
+    ],
+    "unlockHints": [
+      "Important character growth before Book 3",
+      "Broader look at Rosharan factions"
     ],
     "keyCharacters": [
       "Lift",
@@ -533,9 +625,9 @@
     "era": "True Desolation",
     "recOrder": 21,
     "chronoOrder": 13,
-    "hours": 55,
-    "format": "Audiobook",
-    "length": "Epic Novel (~55 hrs)",
+    "hours": 55.08,
+    "format": "Book / Audiobook",
+    "length": "Epic Novel (55h 5min)",
     "moods": [
       "Epic Worldbuilding",
       "Stormlight Mainline",
@@ -545,6 +637,11 @@
       "words-of-radiance",
       "edgedancer",
       "warbreaker"
+    ],
+    "unlockHints": [
+      "Cross-world character payoffs",
+      "Deeper look at the Cognitive Realm",
+      "Expanded Cosmere faction involvement"
     ],
     "keyCharacters": [
       "Dalinar",
@@ -567,9 +664,9 @@
     "era": "True Desolation",
     "recOrder": 22,
     "chronoOrder": 13.5,
-    "hours": 7,
-    "format": "Audiobook",
-    "length": "Novella (~7 hrs)",
+    "hours": 7.17,
+    "format": "Book / Audiobook",
+    "length": "Novella (7h 10min)",
     "moods": [
       "Stormlight Mainline",
       "Cosmere Lore Deep-Dive",
@@ -577,6 +674,10 @@
     ],
     "prereqs": [
       "oathbringer"
+    ],
+    "unlockHints": [
+      "Deep Cosmere lore with major future impact",
+      "Side-character spotlight with lasting consequences"
     ],
     "keyCharacters": [
       "Rysn",
@@ -595,9 +696,9 @@
     "era": "True Desolation",
     "recOrder": 23,
     "chronoOrder": 14,
-    "hours": 57,
-    "format": "Audiobook",
-    "length": "Epic Novel (~57 hrs)",
+    "hours": 57.43,
+    "format": "Book / Audiobook",
+    "length": "Epic Novel (57h 26min)",
     "moods": [
       "Stormlight Mainline",
       "Hard Magic",
@@ -609,6 +710,11 @@
       "secret-history",
       "elantris",
       "shadows-for-silence"
+    ],
+    "unlockHints": [
+      "Major off-world faction and character payoffs",
+      "Deep Investiture science and mechanics",
+      "Connections across multiple Cosmere worlds"
     ],
     "keyCharacters": [
       "Navani",
@@ -631,9 +737,9 @@
     "era": "End of Stormlight Arc 1",
     "recOrder": 24,
     "chronoOrder": 15,
-    "hours": 62,
-    "format": "Audiobook",
-    "length": "Epic Novel (~62 hrs)",
+    "hours": 62.8,
+    "format": "Book / Audiobook",
+    "length": "Epic Novel (62h 48min)",
     "moods": [
       "Stormlight Mainline",
       "Apocalyptic Stakes",
@@ -641,6 +747,11 @@
     ],
     "prereqs": [
       "rhythm-of-war"
+    ],
+    "unlockHints": [
+      "Culmination of Stormlight's first arc",
+      "Cosmere-shifting developments",
+      "Setup for later eras and Space Age stories"
     ],
     "keyCharacters": [
       "Dalinar",
@@ -662,9 +773,9 @@
     "era": "Industrial Era",
     "recOrder": 25,
     "chronoOrder": 16,
-    "hours": 11,
-    "format": "Audiobook",
-    "length": "Novel (~11 hrs)",
+    "hours": 10.8,
+    "format": "Book / Audiobook",
+    "length": "Novel (10h 48min)",
     "moods": [
       "Mystery / Noir",
       "Short Palate Cleanser",
@@ -673,6 +784,11 @@
     "prereqs": [
       "hero-of-ages",
       "wind-and-truth"
+    ],
+    "unlockHints": [
+      "A later Scadrian era and magic evolution",
+      "Timeline alignment with wider Cosmere events",
+      "Fresh cast with familiar underlying rules"
     ],
     "keyCharacters": [
       "Waxillium Ladrian",
@@ -691,15 +807,19 @@
     "era": "Industrial Era",
     "recOrder": 26,
     "chronoOrder": 16.5,
-    "hours": 1.5,
-    "format": "Audiobook",
-    "length": "Short Story (~1.5 hrs)",
+    "hours": 1.3,
+    "format": "Book / Audiobook",
+    "length": "Short Story (1h 18min)",
     "moods": [
       "Short Palate Cleanser",
       "Comedy"
     ],
     "prereqs": [
       "alloy-of-law"
+    ],
+    "unlockHints": [
+      "Lighthearted Era 2 worldbuilding flavor",
+      "Quick comedic detour"
     ],
     "keyCharacters": [
       "Allomancer Jak",
@@ -716,15 +836,19 @@
     "era": "Industrial Era",
     "recOrder": 27,
     "chronoOrder": 17,
-    "hours": 12.5,
-    "format": "Audiobook",
-    "length": "Novel (~12.5 hrs)",
+    "hours": 12.62,
+    "format": "Book / Audiobook",
+    "length": "Novel (12h 37min)",
     "moods": [
       "Mystery / Noir",
       "Dark / Thriller"
     ],
     "prereqs": [
       "alloy-of-law"
+    ],
+    "unlockHints": [
+      "Continuing Era 2 character and mystery arcs",
+      "Deeper look at Scadrian supernatural elements"
     ],
     "keyCharacters": [
       "Wax",
@@ -745,9 +869,9 @@
     "era": "Industrial Era",
     "recOrder": 28,
     "chronoOrder": 18,
-    "hours": 15,
-    "format": "Audiobook",
-    "length": "Novel (~15 hrs)",
+    "hours": 14.68,
+    "format": "Book / Audiobook",
+    "length": "Novel (14h 41min)",
     "moods": [
       "Desert / Sea Adventure",
       "Cosmere Lore Deep-Dive"
@@ -755,6 +879,11 @@
     "prereqs": [
       "shadows-of-self",
       "secret-history"
+    ],
+    "unlockHints": [
+      "Major Era 1 and Realmatic payoffs",
+      "Expanded Scadrian groups and history",
+      "Key setup for the Era 2 finale"
     ],
     "keyCharacters": [
       "Wax",
@@ -776,9 +905,9 @@
     "era": "Industrial Era",
     "recOrder": 29,
     "chronoOrder": 19,
-    "hours": 19,
-    "format": "Audiobook",
-    "length": "Novel (~19 hrs)",
+    "hours": 18.77,
+    "format": "Book / Audiobook",
+    "length": "Novel (18h 46min)",
     "moods": [
       "Apocalyptic Stakes",
       "Cosmere Lore Deep-Dive"
@@ -788,6 +917,11 @@
       "emperors-soul",
       "elantris",
       "wind-and-truth"
+    ],
+    "unlockHints": [
+      "Cross-series characters and magic collisions",
+      "Major faction clashes with Cosmere-wide stakes",
+      "Payoffs from multiple earlier worlds"
     ],
     "keyCharacters": [
       "Wax",
@@ -810,9 +944,9 @@
     "era": "Space Age Cosmere",
     "recOrder": 30,
     "chronoOrder": 20,
-    "hours": 12.5,
-    "format": "Audiobook",
-    "length": "Novel (~12.5 hrs)",
+    "hours": 12.45,
+    "format": "Book / Audiobook",
+    "length": "Novel (12h 27min)",
     "moods": [
       "Whimsical / Cozy",
       "Standalone",
@@ -825,6 +959,11 @@
       "lost-metal",
       "rhythm-of-war",
       "wind-and-truth"
+    ],
+    "unlockHints": [
+      "Space Age Cosmere references and tech",
+      "Familiar magic and beings in a new setting",
+      "Cosmere Easter eggs layered into a fairytale"
     ],
     "keyCharacters": [
       "Tress",
@@ -844,9 +983,9 @@
     "era": "Space Age Cosmere",
     "recOrder": 31,
     "chronoOrder": 21,
-    "hours": 14.5,
-    "format": "Audiobook",
-    "length": "Novel (~14.5 hrs)",
+    "hours": 14.88,
+    "format": "Book / Audiobook",
+    "length": "Novel (14h 53min)",
     "moods": [
       "Romantic / Heartwarming",
       "Standalone",
@@ -857,6 +996,11 @@
       "rhythm-of-war",
       "wind-and-truth",
       "shadows-for-silence"
+    ],
+    "unlockHints": [
+      "Familiar Cosmere concepts in a fresh world",
+      "Subtle links to other worlds and magic",
+      "Space Age framing around a standalone story"
     ],
     "keyCharacters": [
       "Yumi",
@@ -875,9 +1019,9 @@
     "era": "Space Age Cosmere",
     "recOrder": 32,
     "chronoOrder": 21.5,
-    "hours": 13,
-    "format": "Audiobook",
-    "length": "Novel",
+    "hours": 12.7,
+    "format": "Book / Audiobook",
+    "length": "Novel (12h 42min)",
     "moods": [
       "Cosmere Lore Deep-Dive",
       "Standalone"
@@ -886,6 +1030,10 @@
       "wind-and-truth",
       "tress",
       "yumi"
+    ],
+    "unlockHints": [
+      "Space Age framing from earlier entries",
+      "Deeper Cosmere travelogue context"
     ],
     "keyCharacters": [
       "Hoid (Narrator)"
@@ -901,9 +1049,9 @@
     "era": "Space Age Cosmere",
     "recOrder": 33,
     "chronoOrder": 22,
-    "hours": 11,
-    "format": "Audiobook",
-    "length": "Novel (~11 hrs)",
+    "hours": 10.92,
+    "format": "Book / Audiobook",
+    "length": "Novel (10h 55min)",
     "moods": [
       "Dark / Thriller",
       "Apocalyptic Stakes",
@@ -914,6 +1062,11 @@
       "dawnshard",
       "rhythm-of-war",
       "shadows-for-silence"
+    ],
+    "unlockHints": [
+      "Heavy Space Age and cross-world lore",
+      "Major payoffs for earlier Cosmere mysteries",
+      "High-stakes survival with deep roots"
     ],
     "keyCharacters": [
       "Nomad (Sigzil)",
@@ -934,13 +1087,17 @@
     "recOrder": 34,
     "chronoOrder": 24,
     "hours": 0.25,
-    "format": "Audiobook",
-    "length": "Essay (~15 mins)",
+    "format": "Book / Audiobook",
+    "length": "Essay (0h 15min)",
     "moods": [
       "Cosmere Lore Deep-Dive",
       "Short Palate Cleanser"
     ],
     "prereqs": [],
+    "unlockHints": [
+      "Background on a key Cosmere system",
+      "Lore that sets up late-timeline stories"
+    ],
     "keyCharacters": [
       "Khriss",
       "Autonomy (Patji)"
@@ -956,9 +1113,9 @@
     "era": "Far Future Space Age",
     "recOrder": 35,
     "chronoOrder": 23,
-    "hours": 16,
-    "format": "Audiobook",
-    "length": "Novel (~16 hrs)",
+    "hours": 16.88,
+    "format": "Book / Audiobook",
+    "length": "Novel (16h 53min)",
     "moods": [
       "Cosmere Lore Deep-Dive",
       "Sci-Fi / Space Age",
@@ -969,6 +1126,11 @@
       "lost-metal",
       "sunlit-man",
       "drominad-essay"
+    ],
+    "unlockHints": [
+      "Far-future Space Age Cosmere convergence",
+      "Payoffs from multiple eras and worlds",
+      "High-level Cosmere lore and factions"
     ],
     "keyCharacters": [
       "Sixth of the Dusk",

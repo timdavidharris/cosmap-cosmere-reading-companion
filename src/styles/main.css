@@ -564,3 +564,13 @@ tr.row-completed {
   color: var(--accent);
   border-color: var(--accent);
 }
+
+/* "Why wait?" notes on locked books */
+.why-list {
+  margin: 4px 0 0 18px;
+  padding: 0;
+  list-style: disc;
+}
+.why-list li {
+  margin: 2px 0;
+}

@@ -94,6 +94,12 @@ export function renderContent(state) {
     else if (isUpNext) statusBadge = `<span class="badge badge-upnext">⏭ Up Next</span>`;
     else if (st === "locked") statusBadge = `<span class="badge badge-locked">🔒 Locked</span>`;
 
+    // General, spoiler-safe notes on why this book is worth waiting for.
+    // Deliberately does NOT fall back to `crossovers` (which can contain spoilers).
+    const whyWait = Array.isArray(b.unlockHints) && b.unlockHints.length > 0
+      ? `<div class="chars-line"><strong>Why wait?</strong><ul class="why-list">${b.unlockHints.map((h) => `<li>${h}</li>`).join("")}</ul></div>`
+      : "";
+
     const loreSection = st === "locked"
       ? `
         <div class="lore-box">
@@ -101,7 +107,7 @@ export function renderContent(state) {
           <div class="prereq-pills">
             ${missing.map(m => `<button type="button" class="prereq-pill" data-jump="${m.id}">→ ${m.title}</button>`).join("")}
           </div>
-          <div class="chars-line"><strong>Why wait?</strong> ${b.crossovers}</div>
+          ${whyWait}
         </div>
       `
       : `
@@ -131,7 +137,7 @@ export function renderContent(state) {
           </div>
 
           <div class="meta-line" style="margin: 10px 0;">
-            <span>🎧 ${b.format}</span>
+            <span>${b.format}</span>
             <span>⏱ ${b.length}</span>
           </div>
 
