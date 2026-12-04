@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { BOOKS, BOOK_MAP, getStatus, getMissingPrereqs } from "../src/lib/progress.js";
 import { getFilteredAndSortedBooks } from "../src/lib/filters.js";
-import { renderWhyWait, renderListTieInsCell, renderCardLoreSection } from "../src/ui/bookViews.js";
+import { formatPublicationDate, renderWhyWait, renderListTieInsCell, renderCardLoreSection } from "../src/ui/bookViews.js";
 
 describe("book data integrity", () => {
   it("has unique ids", () => {
@@ -66,10 +66,41 @@ describe("publication date sorting", () => {
     );
   });
 
+
+  it("puts the seven suggested starting-path works first in the curated order", () => {
+    const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "recommended" });
+    expect(sorted.slice(0, 7).map((book) => book.id)).toEqual([
+      "warbreaker",
+      "final-empire",
+      "well-of-ascension",
+      "hero-of-ages",
+      "eleventh-metal",
+      "secret-history",
+      "way-of-kings",
+    ]);
+  });
+
   it("has a full ISO publication date for every work", () => {
     for (const book of BOOKS) {
       expect(book.publicationDate, book.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
+  });
+});
+
+
+describe("publication date display precision", () => {
+  it("shows month-only publication dates without implying a specific day", () => {
+    expect(formatPublicationDate({
+      publicationDate: "2023-01-01",
+      publicationDatePrecision: "month",
+    })).toBe("January 2023");
+  });
+
+  it("shows the day when the full publication date is known", () => {
+    expect(formatPublicationDate({
+      publicationDate: "2023-07-17",
+      publicationDatePrecision: "day",
+    })).toBe("July 17, 2023");
   });
 });
 
