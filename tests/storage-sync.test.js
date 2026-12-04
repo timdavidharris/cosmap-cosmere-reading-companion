@@ -139,10 +139,11 @@ describe("authenticated progress synchronization", () => {
 
     setActiveUserId("user-a");
     saveProgress({ completed: ["user-a-progress"], readingId: null, upNextId: null });
-    setActiveUserId("user-b");
-
-    pendingUserLookup.resolve({ data: { user: { id: "user-a" } }, error: null });
     await vi.waitFor(() => expect(mocks.getUser).toHaveBeenCalled());
+
+    setActiveUserId("user-b");
+    pendingUserLookup.resolve({ data: { user: { id: "user-a" } }, error: null });
+    await Promise.resolve();
 
     expect(mocks.builder.upsert).not.toHaveBeenCalled();
   });
