@@ -1,4 +1,5 @@
 import { BOOKS, getStatus } from "./progress.js";
+import { getMoodGroups } from "./moods.js";
 
 export function getFilteredAndSortedBooks(state) {
   const q = state.searchQuery.trim().toLowerCase();
@@ -10,7 +11,7 @@ export function getFilteredAndSortedBooks(state) {
     if (state.activeTab === "locked" && st !== "locked") return false;
     if (state.activeTab === "completed" && st !== "completed") return false;
 
-    if (state.moodFilter !== "ALL" && !b.moods.includes(state.moodFilter)) return false;
+    if (state.moodFilter !== "ALL" && !getMoodGroups(b).includes(state.moodFilter)) return false;
     if (state.worldFilter !== "ALL" && b.world !== state.worldFilter) return false;
 
     if (q) {
@@ -33,10 +34,17 @@ export function getFilteredAndSortedBooks(state) {
     if (state.sortBy === "readiness") {
       const wDiff = statusWeight(a) - statusWeight(b);
       if (wDiff !== 0) return wDiff;
-      return a.recOrder - b.recOrder;
+      return a.browseOrder - b.browseOrder;
+    }
+    if (state.sortBy === "recommended") {
+      const aOrder = a.startingPathOrder ?? Number.POSITIVE_INFINITY;
+      const bOrder = b.startingPathOrder ?? Number.POSITIVE_INFINITY;
+      return aOrder - bOrder || a.browseOrder - b.browseOrder;
     }
     if (state.sortBy === "chronological") return a.chronoOrder - b.chronoOrder;
+    if (state.sortBy === "publication-oldest") return a.publicationDate.localeCompare(b.publicationDate) || a.browseOrder - b.browseOrder;
+    if (state.sortBy === "publication-newest") return b.publicationDate.localeCompare(a.publicationDate) || a.browseOrder - b.browseOrder;
     if (state.sortBy === "shortest") return a.hours - b.hours;
-    return a.recOrder - b.recOrder;
+    return a.browseOrder - b.browseOrder;
   });
 }

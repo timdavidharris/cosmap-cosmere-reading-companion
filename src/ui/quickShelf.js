@@ -9,7 +9,7 @@ export function renderQuickShelf(state) {
       if (b.id === state.readingId) return 1;
       if (a.id === state.upNextId) return -1;
       if (b.id === state.upNextId) return 1;
-      return a.recOrder - b.recOrder;
+      return a.browseOrder - b.browseOrder;
     });
 
   if (unlockedBooks.length === 0) {
