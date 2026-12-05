@@ -4,7 +4,7 @@ import { getFeedbackEmbedUrl, getFeedbackPublicUrl } from "../src/ui/feedback.js
 describe("Tally feedback URLs", () => {
   it("builds the embed URL with the expected display options", () => {
     expect(getFeedbackEmbedUrl("kb6DX6")).toBe(
-      "https://tally.so/embed/kb6DX6?alignLeft=1&hideTitle=1&transparentBackground=1",
+      "https://tally.so/embed/kb6DX6?alignLeft=1&hideTitle=1",
     );
   });
 
