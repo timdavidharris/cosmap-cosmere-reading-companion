@@ -162,6 +162,17 @@
   </div>
   <main id="content-area"></main>
 </div>
+<dialog class="confirm-modal" id="clear-progress-modal" aria-labelledby="clear-progress-title" aria-describedby="clear-progress-description">
+  <form method="dialog" class="confirm-modal-content">
+    <div class="confirm-modal-icon" aria-hidden="true">!</div>
+    <h2 id="clear-progress-title">Clear all reading progress?</h2>
+    <p id="clear-progress-description">This will reset all of your reading progress. This action can't be undone.</p>
+    <div class="confirm-modal-actions">
+      <button type="submit" class="confirm-modal-cancel" value="cancel">Cancel</button>
+      <button type="button" class="confirm-modal-confirm" id="confirm-clear-progress">Clear progress</button>
+    </div>
+  </form>
+</dialog>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>
