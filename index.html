@@ -21,26 +21,27 @@
         <h1><span aria-hidden="true">✧</span> The CosMap</h1>
         <p>A Guide Through Brandon Sanderson’s Cosmere</p>
       </div>
-      <div class="account-panel" aria-label="Account">
-        <span id="account-label" class="account-label">Not signed in</span>
-        <div class="account-actions">
-          <button type="button" id="google-sign-in" class="auth-btn"><span aria-hidden="true">G</span> Sign in with Google</button>
-          <button type="button" id="sign-out" class="auth-btn auth-btn-secondary" hidden>Sign out</button>
+      <details class="account-menu" id="account-menu">
+        <summary class="account-avatar" aria-label="Open account menu" title="Account">
+          <svg class="account-profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M5.2 20c.55-3.45 3.2-5.35 6.8-5.35s6.25 1.9 6.8 5.35" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </summary>
+        <div class="account-dropdown">
+          <div class="account-menu-heading">
+            <span class="account-menu-title">Account</span>
+            <span id="account-label" class="account-label">Not signed in</span>
+          </div>
+          <div class="account-actions">
+            <button type="button" id="google-sign-in" class="auth-btn"><span aria-hidden="true">G</span> Sign in with Google</button>
+            <button type="button" id="sign-out" class="auth-btn auth-btn-secondary" hidden>Sign out</button>
+          </div>
+          <div class="account-menu-divider"></div>
+          <button type="button" class="reset-btn account-reset-btn" id="reset-btn">Clear all progress</button>
+          <p id="auth-message" class="auth-message" role="status" aria-live="polite" hidden></p>
         </div>
-        <p id="auth-message" class="auth-message" role="status" aria-live="polite" hidden></p>
-      </div>
-    </div>
-    <div class="progress-box">
-      <div class="progress-header">
-        <span>Your Cosmere progress</span>
-        <span id="progress-text">0 / 35 Read (0%)</span>
-      </div>
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="progress-fill"></div>
-      </div>
-      <div class="progress-actions">
-        <button type="button" class="reset-btn" id="reset-btn">Clear all progress</button>
-      </div>
+      </details>
     </div>
   </header>
 
@@ -51,7 +52,17 @@
         <h2 id="journey-title">A path through the Cosmere</h2>
         <p class="section-description">Keep track of where you are and see what’s ready when you are.</p>
       </div>
-      <div class="journey-stats" id="journey-stats" aria-label="Reading status summary"></div>
+      <div class="journey-overview">
+        <div class="journey-progress" id="journey-progress" role="progressbar" aria-label="Books completed" aria-valuemin="0" aria-valuemax="35" aria-valuenow="0">
+          <svg class="journey-progress-gauge" viewBox="0 0 160 92" aria-hidden="true" focusable="false">
+            <path class="journey-progress-track" d="M 12 80 A 68 68 0 0 1 148 80"/>
+            <path class="journey-progress-fill" id="progress-fill" d="M 12 80 A 68 68 0 0 1 148 80"/>
+          </svg>
+          <div class="journey-progress-value" id="progress-percent">0%</div>
+          <div class="journey-progress-count" id="progress-text">0 of 35 books read</div>
+        </div>
+        <div class="journey-stats" id="journey-stats" aria-label="Reading status summary"></div>
+      </div>
     </div>
     <div class="quick-shelf-header">
       <h3>Pick up where you left off</h3>

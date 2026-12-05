@@ -5,8 +5,15 @@ export function updateProgressAndCounts(state) {
   const done = state.completed.length;
   const pct = Math.round((done / total) * 100);
 
-  document.getElementById("progress-text").textContent = `${done} / ${total} Read (${pct}%)`;
-  document.getElementById("progress-fill").style.width = `${pct}%`;
+  document.getElementById("progress-text").textContent = `${done} of ${total} books read`;
+  document.getElementById("progress-percent").textContent = `${pct}%`;
+  const progressArc = document.getElementById("progress-fill");
+  const arcLength = progressArc.getTotalLength();
+  progressArc.style.strokeDasharray = arcLength;
+  progressArc.style.strokeDashoffset = arcLength * (1 - pct / 100);
+  const progressGauge = document.getElementById("journey-progress");
+  progressGauge.setAttribute("aria-valuemax", total);
+  progressGauge.setAttribute("aria-valuenow", done);
 
   let unlockedCount = 0;
   let lockedCount = 0;

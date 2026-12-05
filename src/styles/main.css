@@ -809,3 +809,230 @@ button,select,input { touch-action:manipulation; }
  .card-top { flex-direction:column; }
  .book-card .check-label { align-self:flex-start; }
 }
+
+
+/* Sticky navigation and compact account menu */
+.app-header {
+  position: sticky;
+  top: 10px;
+  z-index: 30;
+  display: block;
+  overflow: visible;
+  margin: 0 0 14px;
+  padding: 12px 18px;
+  background: rgba(255,253,248,.96);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(65,53,37,.08);
+  backdrop-filter: blur(12px);
+}
+.app-header::after { display: none; }
+.app-header .header-main {
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+}
+.app-header .title-block { flex: 1 1 auto; }
+.app-header .title-block h1 { font-size: clamp(1.25rem,3vw,1.65rem); }
+.app-header .title-block p { display: none; }
+.account-menu { position: relative; flex: 0 0 auto; z-index: 2; }
+.account-avatar {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  list-style: none;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: #f3eee4;
+  color: #345346;
+  font-size: 1.35rem;
+  transition: background .15s ease,border-color .15s ease;
+}
+.account-avatar::-webkit-details-marker { display: none; }
+.account-avatar:hover,.account-menu[open] .account-avatar {
+  background: #e8eee8;
+  border-color: #9aaf9e;
+}
+.account-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(280px, calc(100vw - 44px));
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(45,39,29,.16);
+}
+.account-menu-heading { display: flex; flex-direction: column; gap: 2px; }
+.account-menu-title { color: #263d3b; font-weight: 750; font-size: .9rem; }
+.account-label { color: var(--text-muted); font-size: .76rem; overflow-wrap: anywhere; }
+.account-actions { display: flex; flex-direction: column; gap: 8px; }
+.account-actions .auth-btn { justify-content: center; width: 100%; }
+.account-menu-divider { height: 1px; background: #e9e1d4; }
+.account-reset-btn {
+  width: 100%;
+  padding: 7px 0;
+  text-align: left;
+  color: #98563b;
+  font-size: .82rem;
+  text-decoration: none;
+}
+.account-reset-btn:hover { color: #773b29; }
+.auth-message { max-width: none; margin: 0; color: var(--text-muted); font-size: .76rem; overflow-wrap: anywhere; }
+.auth-message.is-error { color: #a33f32; }
+.progress-box {
+  position: static;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0 0 20px;
+}
+@media (min-width: 600px) {
+  .app-header { padding: 12px 20px; }
+  .progress-box { flex-basis: auto; max-width: none; }
+}
+@media (max-width: 760px) {
+  .app-header { padding: 10px 13px; }
+  .app-header .header-main { flex-direction: row; align-items: center; margin: 0; }
+  .app-header .header-main .account-panel { width: auto; }
+}
+@media (max-width: 420px) {
+  .app-header .header-main .account-panel { align-items: center; flex-direction: row; }
+}
+
+
+/* Compact sticky navigation; reading progress lives in the journey panel */
+.app-header { padding: 12px 18px; }
+.app-header .header-main { display:flex; flex-direction:row; align-items:center; gap:16px; min-width:0; }
+.app-header .title-block { flex:1 1 auto; min-width:0; }
+.app-header .title-block h1 { white-space:nowrap; }
+.account-avatar { width:42px; height:42px; flex:0 0 42px; }
+.account-profile-icon { display:block; width:22px; height:22px; }
+.journey-overview { display:flex; align-items:center; gap:22px; flex:0 0 auto; }
+.journey-progress {
+  position:relative; width:166px; min-width:150px; height:102px;
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+  padding-bottom:3px; color:#294c3a;
+}
+.journey-progress-gauge { position:absolute; inset:0 0 auto; width:100%; height:88px; overflow:visible; }
+.journey-progress-track,.journey-progress-fill { fill:none; stroke-linecap:round; stroke-width:9; }
+.journey-progress-track { stroke:#e8e1d5; }
+.journey-progress-fill { stroke:#78917a; transition:stroke-dashoffset .45s ease; }
+.journey-progress-value {
+  position:relative; z-index:1; color:#294c3a;
+  font-family:Georgia,"Times New Roman",serif; font-size:1.65rem; font-weight:700; line-height:1.05;
+}
+.journey-progress-count { position:relative; z-index:1; color:var(--text-muted); font-size:.68rem; }
+.journey-overview .journey-stats { gap:7px; }
+.journey-overview .journey-stat { min-width:62px; padding:8px 9px; }
+@media (max-width:760px) {
+  .app-header .header-main { flex-direction:row; align-items:center; gap:12px; }
+  .app-header .title-block { flex:1 1 auto; }
+  .journey-overview { width:100%; justify-content:space-between; gap:12px; }
+  .journey-progress { width:150px; min-width:135px; height:96px; }
+  .journey-progress-gauge { height:82px; }
+  .journey-overview .journey-stats { width:auto; flex:1 1 auto; }
+  .journey-overview .journey-stat { min-width:0; padding:8px 6px; }
+}
+@media (max-width:420px) {
+  .app-header { padding:10px 13px; }
+  .app-header .header-main { gap:9px; }
+  .app-header .title-block h1 { font-size:1.18rem; gap:6px; }
+  .account-avatar { width:38px; height:38px; flex-basis:38px; }
+  .journey-overview { align-items:center; gap:6px; }
+  .journey-progress { width:126px; min-width:118px; height:88px; }
+  .journey-progress-gauge { height:72px; }
+  .journey-progress-value { font-size:1.45rem; }
+  .journey-progress-count { font-size:.61rem; white-space:nowrap; }
+  .journey-overview .journey-stats { gap:5px; }
+  .journey-overview .journey-stat { padding:7px 4px; }
+  .journey-overview .journey-stat strong { font-size:1.12rem; }
+  .journey-overview .journey-stat span { font-size:.61rem; }
+}
+@media (max-width:350px) {
+  .journey-overview { flex-wrap:wrap; justify-content:center; }
+  .journey-overview .journey-stats { flex:1 1 100%; }
+}
+
+
+/* Slightly more compact reading progress gauge */
+.journey-progress {
+  width: 142px;
+  min-width: 130px;
+  height: 88px;
+}
+.journey-progress-gauge { height: 76px; }
+.journey-progress-value { font-size: 1.42rem; }
+.journey-progress-count { font-size: .62rem; }
+
+@media (max-width: 760px) {
+  .journey-progress {
+    width: 130px;
+    min-width: 120px;
+    height: 84px;
+  }
+  .journey-progress-gauge { height: 72px; }
+  .journey-progress-value { font-size: 1.35rem; }
+}
+
+@media (max-width: 420px) {
+  .journey-progress {
+    width: 112px;
+    min-width: 106px;
+    height: 78px;
+  }
+  .journey-progress-gauge { height: 66px; }
+  .journey-progress-value { font-size: 1.25rem; }
+  .journey-progress-count { font-size: .57rem; }
+}
+
+/* Expanded brand header that compacts after the reader starts scrolling */
+.app-header {
+  padding: 18px 22px;
+  transition: padding .22s ease;
+}
+.app-header .header-main {
+  align-items: center;
+}
+.app-header .title-block h1 {
+  font-size: clamp(1.65rem, 4vw, 2rem);
+  transition: font-size .22s ease;
+}
+.app-header .title-block p {
+  display: block;
+  max-height: 2rem;
+  margin-top: 4px;
+  overflow: hidden;
+  opacity: 1;
+  transform: translateY(0);
+  transition: max-height .22s ease, margin .22s ease, opacity .18s ease, transform .22s ease;
+}
+.app-header.is-scrolled {
+  padding: 10px 18px;
+}
+.app-header.is-scrolled .title-block h1 {
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+}
+.app-header.is-scrolled .title-block p {
+  max-height: 0;
+  margin-top: 0;
+  opacity: 0;
+  transform: translateY(-4px);
+}
+@media (max-width: 760px) {
+  .app-header { padding: 15px 17px; }
+  .app-header.is-scrolled { padding: 9px 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-header,
+  .app-header .title-block h1,
+  .app-header .title-block p {
+    transition: none;
+  }
+}
