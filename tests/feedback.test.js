@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { getFeedbackEmbedUrl } from "../src/ui/feedback.js";
+import { getFeedbackEmbedUrl, getFeedbackPublicUrl } from "../src/ui/feedback.js";
 
-describe("getFeedbackEmbedUrl", () => {
-  it("builds the Tally embed URL with the expected display options", () => {
+describe("Tally feedback URLs", () => {
+  it("builds the embed URL with the expected display options", () => {
     expect(getFeedbackEmbedUrl("kb6DX6")).toBe(
-      "https://tally.so/embed/kb6DX6?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1",
+      "https://tally.so/embed/kb6DX6?alignLeft=1&hideTitle=1&transparentBackground=1",
     );
+  });
+
+  it("builds the public form URL from the same configurable form ID", () => {
+    expect(getFeedbackPublicUrl("kb6DX6")).toBe("https://tally.so/r/kb6DX6");
   });
 
   it("URL-encodes the supplied form ID", () => {
