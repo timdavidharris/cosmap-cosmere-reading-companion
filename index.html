@@ -45,10 +45,7 @@
             <button type="button" id="google-sign-in" class="auth-btn"><span aria-hidden="true">G</span> Sign in with Google</button>
             <button type="button" id="sign-out" class="auth-btn auth-btn-secondary" hidden>Sign out</button>
           </div>
-          <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
-            <span aria-hidden="true" class="theme-toggle-icon">☾</span>
-            <span id="theme-toggle-label">Switch to dark mode</span>
-          </button>
+          <button type="button" class="theme-toggle" id="settings-btn">Settings</button>
           <div class="account-menu-divider"></div>
           <button type="button" class="theme-toggle feedback-menu-btn" id="feedback-btn">Send feedback</button>
           <button type="button" class="reset-btn account-reset-btn" id="reset-btn">Clear all progress</button>
@@ -173,6 +170,20 @@
       <button type="button" class="confirm-modal-confirm" id="confirm-clear-progress">Clear progress</button>
     </div>
   </form>
+</dialog>
+<dialog class="confirm-modal settings-modal" id="settings-modal" aria-labelledby="settings-title">
+  <div class="confirm-modal-content">
+    <h2 id="settings-title">Settings</h2>
+    <p>Customize your CosMap experience or get in touch with feedback and support.</p>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+      <span aria-hidden="true" class="theme-toggle-icon">☾</span>
+      <span id="theme-toggle-label">Switch to dark mode</span>
+    </button>
+    <button type="button" class="theme-toggle" id="settings-feedback-btn">Feedback &amp; Support</button>
+    <div class="confirm-modal-actions">
+      <button type="button" class="confirm-modal-cancel" id="close-settings">Close</button>
+    </div>
+  </div>
 </dialog>
 <dialog class="feedback-modal" id="feedback-modal" aria-labelledby="feedback-title">
   <div class="feedback-modal-content">
