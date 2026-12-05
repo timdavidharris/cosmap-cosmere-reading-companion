@@ -106,4 +106,9 @@ export function bindControls() {
     saveProgress(state);
     refreshAll();
   });
+
+  const accountMenu = document.getElementById("account-menu");
+  accountMenu.addEventListener("click", (event) => {
+    if (event.target.closest("button")) accountMenu.open = false;
+  });
 }

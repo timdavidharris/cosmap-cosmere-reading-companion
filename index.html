@@ -21,28 +21,35 @@
         <h1><span aria-hidden="true">✧</span> The CosMap</h1>
         <p>A Guide Through Brandon Sanderson’s Cosmere</p>
       </div>
-      <div class="account-panel" aria-label="Account">
-        <span id="account-label" class="account-label">Not signed in</span>
-        <div class="account-actions">
-          <button type="button" id="google-sign-in" class="auth-btn"><span aria-hidden="true">G</span> Sign in with Google</button>
-          <button type="button" id="sign-out" class="auth-btn auth-btn-secondary" hidden>Sign out</button>
+      <details class="account-menu" id="account-menu">
+        <summary class="account-avatar" aria-label="Open account menu" title="Account">
+          <span aria-hidden="true">♙</span>
+        </summary>
+        <div class="account-dropdown">
+          <div class="account-menu-heading">
+            <span class="account-menu-title">Account</span>
+            <span id="account-label" class="account-label">Not signed in</span>
+          </div>
+          <div class="account-actions">
+            <button type="button" id="google-sign-in" class="auth-btn"><span aria-hidden="true">G</span> Sign in with Google</button>
+            <button type="button" id="sign-out" class="auth-btn auth-btn-secondary" hidden>Sign out</button>
+          </div>
+          <div class="account-menu-divider"></div>
+          <button type="button" class="reset-btn account-reset-btn" id="reset-btn">Clear all progress</button>
+          <p id="auth-message" class="auth-message" role="status" aria-live="polite" hidden></p>
         </div>
-        <p id="auth-message" class="auth-message" role="status" aria-live="polite" hidden></p>
-      </div>
-    </div>
-    <div class="progress-box">
-      <div class="progress-header">
-        <span>Your Cosmere progress</span>
-        <span id="progress-text">0 / 35 Read (0%)</span>
-      </div>
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="progress-fill"></div>
-      </div>
-      <div class="progress-actions">
-        <button type="button" class="reset-btn" id="reset-btn">Clear all progress</button>
-      </div>
+      </details>
     </div>
   </header>
+  <section class="progress-box" aria-label="Reading progress">
+    <div class="progress-header">
+      <span>Your Cosmere progress</span>
+      <span id="progress-text">0 / 35 Read (0%)</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+  </section>
 
   <section class="quick-shelf journey-panel" id="quick-shelf" aria-labelledby="journey-title">
     <div class="section-heading journey-heading">
