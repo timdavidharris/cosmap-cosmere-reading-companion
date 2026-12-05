@@ -21,9 +21,22 @@
         <h1><span aria-hidden="true">✧</span> The CosMap</h1>
         <p>A Guide Through Brandon Sanderson’s Cosmere</p>
       </div>
+      <section class="progress-box" aria-label="Reading progress">
+        <div class="progress-header">
+          <span>Progress</span>
+          <span id="progress-text">0 / 35 · 0%</span>
+        </div>
+        <div class="progress-bar-bg" role="progressbar" aria-label="Books completed" aria-valuemin="0" aria-valuemax="35" aria-valuenow="0">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+      </section>
       <details class="account-menu" id="account-menu">
         <summary class="account-avatar" aria-label="Open account menu" title="Account">
-          <span aria-hidden="true">♙</span>
+          <svg class="account-orbit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="2.1" fill="currentColor"/>
+            <ellipse cx="12" cy="12" rx="9" ry="4.2" fill="none" stroke="currentColor" stroke-width="1.35" transform="rotate(-32 12 12)"/>
+            <circle cx="18.9" cy="7.2" r="1.5" fill="currentColor"/>
+          </svg>
         </summary>
         <div class="account-dropdown">
           <div class="account-menu-heading">
@@ -41,15 +54,6 @@
       </details>
     </div>
   </header>
-  <section class="progress-box" aria-label="Reading progress">
-    <div class="progress-header">
-      <span>Your Cosmere progress</span>
-      <span id="progress-text">0 / 35 Read (0%)</span>
-    </div>
-    <div class="progress-bar-bg">
-      <div class="progress-bar-fill" id="progress-fill"></div>
-    </div>
-  </section>
 
   <section class="quick-shelf journey-panel" id="quick-shelf" aria-labelledby="journey-title">
     <div class="section-heading journey-heading">

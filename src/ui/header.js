@@ -5,8 +5,11 @@ export function updateProgressAndCounts(state) {
   const done = state.completed.length;
   const pct = Math.round((done / total) * 100);
 
-  document.getElementById("progress-text").textContent = `${done} / ${total} Read (${pct}%)`;
+  document.getElementById("progress-text").textContent = `${done} / ${total} · ${pct}%`;
   document.getElementById("progress-fill").style.width = `${pct}%`;
+  const progressTrack = document.querySelector(".progress-bar-bg");
+  progressTrack.setAttribute("aria-valuemax", total);
+  progressTrack.setAttribute("aria-valuenow", done);
 
   let unlockedCount = 0;
   let lockedCount = 0;
