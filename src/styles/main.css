@@ -1036,3 +1036,10 @@ button,select,input { touch-action:manipulation; }
     transition: none;
   }
 }
+
+
+/* Keep the full brand tagline visible when it wraps on narrow screens. */
+.app-header .title-block p {
+  max-height: 4em;
+  line-height: 1.25;
+}
