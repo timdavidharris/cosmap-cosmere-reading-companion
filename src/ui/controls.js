@@ -5,6 +5,7 @@ import { setCompleted, toggleReading, toggleUpNext, clearProgress } from "../lib
 import { saveProgress } from "../lib/storage.js";
 import { refreshAll, renderContent } from "./render.js";
 import { jumpToBook } from "./jump.js";
+import { bindFeedbackForm } from "./feedback.js";
 
 export function populateFilterOptions() {
   const moodSelect = document.getElementById("mood-select");
@@ -35,6 +36,7 @@ function setActiveControl(buttons, activeButton) {
 }
 
 export function bindControls() {
+  bindFeedbackForm();
   document.getElementById("tabs-row").addEventListener("click", (event) => {
     const button = event.target.closest(".tab-btn");
     if (!button) return;
