@@ -100,11 +100,17 @@ export function bindControls() {
     if (jumpId) jumpToBook(jumpId);
   });
 
+  const clearProgressModal = document.getElementById("clear-progress-modal");
   document.getElementById("reset-btn").addEventListener("click", () => {
-    if (!window.confirm("Clear all of your reading progress? This can't be undone.")) return;
+    document.getElementById("account-menu").open = false;
+    clearProgressModal.showModal();
+  });
+
+  document.getElementById("confirm-clear-progress").addEventListener("click", () => {
     clearProgress(state);
     saveProgress(state);
     refreshAll();
+    clearProgressModal.close();
   });
 
   const themeToggle = document.getElementById("theme-toggle");
