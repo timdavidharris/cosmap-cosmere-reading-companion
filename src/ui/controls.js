@@ -107,6 +107,23 @@ export function bindControls() {
     refreshAll();
   });
 
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeLabel = document.getElementById("theme-toggle-label");
+  const themeIcon = document.querySelector(".theme-toggle-icon");
+  const applyTheme = (theme) => {
+    document.documentElement.dataset.theme = theme;
+    const isDark = theme === "dark";
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    themeLabel.textContent = isDark ? "Switch to light mode" : "Switch to dark mode";
+    themeIcon.textContent = isDark ? "☀" : "☾";
+  };
+  applyTheme(document.documentElement.dataset.theme || "light");
+  themeToggle.addEventListener("click", () => {
+    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(nextTheme);
+    try { localStorage.setItem("cosmap-theme", nextTheme); } catch { /* Theme still works for this session. */ }
+  });
+
   const accountMenu = document.getElementById("account-menu");
   accountMenu.addEventListener("click", (event) => {
     if (event.target.closest("button")) accountMenu.open = false;
