@@ -2200,3 +2200,99 @@ button,select,input {
 :root[data-theme="dark"] .confirm-modal-confirm:hover {
   background: #edb58f;
 }
+
+
+/* In-app Tally feedback dialog. */
+.feedback-modal {
+  width: min(760px, calc(100vw - 24px));
+  height: min(90dvh, 900px);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .3);
+}
+.feedback-modal::backdrop {
+  background: rgba(12, 16, 14, .62);
+  backdrop-filter: blur(3px);
+}
+.feedback-modal-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  gap: 12px;
+}
+.feedback-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.feedback-modal-header h2 {
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+.feedback-close-btn {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  background: var(--surface-2);
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.feedback-close-btn:hover {
+  background: var(--surface-hover);
+}
+.feedback-modal iframe {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 9px;
+  background: var(--surface);
+}
+.feedback-form-fallback {
+  color: var(--text-muted);
+  font-size: .78rem;
+  text-align: center;
+}
+.feedback-form-fallback a {
+  color: var(--accent);
+  font-weight: 650;
+}
+.feedback-menu-btn {
+  justify-content: flex-start;
+  cursor: pointer;
+}
+@media (max-width: 520px) {
+  .feedback-modal {
+    width: calc(100vw - 16px);
+    height: calc(100dvh - 16px);
+    max-height: calc(100dvh - 16px);
+    border-radius: 12px;
+  }
+  .feedback-modal-content {
+    padding: 13px;
+    gap: 9px;
+  }
+  .feedback-modal-header h2 {
+    font-size: 1.08rem;
+  }
+}

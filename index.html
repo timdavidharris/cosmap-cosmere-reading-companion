@@ -50,6 +50,7 @@
             <span id="theme-toggle-label">Switch to dark mode</span>
           </button>
           <div class="account-menu-divider"></div>
+          <button type="button" class="theme-toggle feedback-menu-btn" id="feedback-btn">Feedback &amp; Support</button>
           <button type="button" class="reset-btn account-reset-btn" id="reset-btn">Clear all progress</button>
           <p id="auth-message" class="auth-message" role="status" aria-live="polite" hidden></p>
         </div>
@@ -172,6 +173,24 @@
       <button type="button" class="confirm-modal-confirm" id="confirm-clear-progress">Clear progress</button>
     </div>
   </form>
+</dialog>
+<dialog class="feedback-modal" id="feedback-modal" aria-labelledby="feedback-title">
+  <div class="feedback-modal-content">
+    <div class="feedback-modal-header">
+      <div>
+        <p class="section-kicker">Help improve CosMap</p>
+        <h2 id="feedback-title">Bug report, feature request, or feedback</h2>
+      </div>
+      <button type="button" class="feedback-close-btn" id="close-feedback" aria-label="Close feedback form">×</button>
+    </div>
+    <iframe
+      id="feedback-form-frame"
+      title="CosMap feedback form"
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+    ></iframe>
+    <p class="feedback-form-fallback">Having trouble with the embedded form? <a id="feedback-form-link" href="#" target="_blank" rel="noopener noreferrer">Open it in a new tab</a>.</p>
+  </div>
 </dialog>
 <script type="module" src="/src/main.js"></script>
 </body>
