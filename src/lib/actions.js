@@ -42,28 +42,27 @@ export function setCompleted(state, id, isDone) {
   normalize(state);
 }
 
-export function toggleReading(state, id) {
+function toggleShelf(state, id, shelf, otherShelf) {
   if (!BOOK_MAP[id]) return;
+
   normalize(state);
-  if (state.readingIds.includes(id)) {
-    state.readingIds = state.readingIds.filter((x) => x !== id);
+
+  if (state[shelf].includes(id)) {
+    state[shelf] = state[shelf].filter((bookId) => bookId !== id);
   } else if (getStatus(BOOK_MAP[id], state.completed) === "unlocked") {
-    state.upNextIds = state.upNextIds.filter((x) => x !== id);
-    state.readingIds.push(id);
+    state[otherShelf] = state[otherShelf].filter((bookId) => bookId !== id);
+    state[shelf].push(id);
   }
+
   normalize(state);
 }
 
+export function toggleReading(state, id) {
+  toggleShelf(state, id, "readingIds", "upNextIds");
+}
+
 export function toggleUpNext(state, id) {
-  if (!BOOK_MAP[id]) return;
-  normalize(state);
-  if (state.upNextIds.includes(id)) {
-    state.upNextIds = state.upNextIds.filter((x) => x !== id);
-  } else if (getStatus(BOOK_MAP[id], state.completed) === "unlocked") {
-    state.readingIds = state.readingIds.filter((x) => x !== id);
-    state.upNextIds.push(id);
-  }
-  normalize(state);
+  toggleShelf(state, id, "upNextIds", "readingIds");
 }
 
 export function clearProgress(state) {

@@ -16,3 +16,24 @@ export function getMissingPrereqs(book, completed) {
     .map((pid) => BOOK_MAP[pid])
     .filter(Boolean);
 }
+
+
+export function getProgressSummary(completed) {
+  let completedCount = 0;
+  let unlockedCount = 0;
+  let lockedCount = 0;
+
+  for (const book of BOOKS) {
+    const status = getStatus(book, completed);
+    if (status === "completed") completedCount++;
+    else if (status === "unlocked") unlockedCount++;
+    else lockedCount++;
+  }
+
+  return {
+    total: BOOKS.length,
+    completed: completedCount,
+    unlocked: unlockedCount,
+    locked: lockedCount,
+  };
+}

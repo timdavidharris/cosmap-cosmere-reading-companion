@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { BOOKS, BOOK_MAP, getStatus, getMissingPrereqs } from "../src/lib/progress.js";
+import { BOOKS, BOOK_MAP, getStatus, getMissingPrereqs, getProgressSummary } from "../src/lib/progress.js";
 import { getFilteredAndSortedBooks } from "../src/lib/filters.js";
-import { formatPublicationDate, renderWhyWait, renderListTieInsCell, renderCardLoreSection } from "../src/ui/bookViews.js";
+import { formatPublicationDate, renderWhyWait, renderListTieInsCell, renderCardLoreSection, renderPrerequisitePills } from "../src/ui/bookViews.js";
 
 describe("book data integrity", () => {
   it("has unique ids", () => {
@@ -176,5 +176,32 @@ describe("locked-book spoiler-safe rendering", () => {
     expect(renderWhyWait(bookWithoutHints)).toContain("Details unlock when this book is ready.");
     expect(renderListTieInsCell(bookWithoutHints, "locked")).not.toContain("SENSITIVE CROSSOVER DETAILS");
     expect(renderCardLoreSection(bookWithoutHints, "locked", missing)).not.toContain("SENSITIVE CROSSOVER DETAILS");
+  });
+});
+
+
+describe("shared progress summary", () => {
+  it("counts completed, unlocked, and locked works consistently", () => {
+    const summary = getProgressSummary([]);
+    expect(summary.total).toBe(BOOKS.length);
+    expect(summary.completed).toBe(0);
+    expect(summary.unlocked + summary.locked).toBe(summary.total);
+
+    const completed = getProgressSummary(["warbreaker"]);
+    expect(completed.completed).toBe(1);
+    expect(completed.total).toBe(completed.completed + completed.unlocked + completed.locked);
+  });
+});
+
+describe("shared prerequisite rendering", () => {
+  it("escapes prerequisite labels and ids before inserting them into HTML", () => {
+    const html = renderPrerequisitePills([{ id: 'book" onclick="bad', title: "<unsafe>" }]);
+    expect(html).toContain("&lt;unsafe&gt;");
+    expect(html).toContain('book&quot; onclick=&quot;bad');
+    expect(html).not.toContain("<unsafe>");
+  });
+
+  it("shows the ready state when there are no missing prerequisites", () => {
+    expect(renderPrerequisitePills([])).toContain("Ready now");
   });
 });

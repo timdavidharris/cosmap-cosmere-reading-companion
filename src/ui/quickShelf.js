@@ -1,22 +1,17 @@
-import { BOOKS, getStatus } from "../lib/progress.js";
+import { BOOKS, getStatus, getProgressSummary } from "../lib/progress.js";
+import { escapeHtml } from "../lib/html.js";
 
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-  })[char]);
-}
 
 export function renderQuickShelf(state) {
   const shelfPills = document.getElementById("shelf-pills");
   const stats = document.getElementById("journey-stats");
+  const progress = getProgressSummary(state.completed);
   const unlocked = BOOKS.filter((book) => getStatus(book, state.completed) === "unlocked");
-  const lockedCount = BOOKS.filter((book) => getStatus(book, state.completed) === "locked").length;
-  const completedCount = state.completed.length;
 
   stats.innerHTML = [
-    { label: "Read", value: completedCount, className: "stat-read" },
-    { label: "Ready", value: unlocked.length, className: "stat-ready" },
-    { label: "To unlock", value: lockedCount, className: "stat-locked" },
+    { label: "Read", value: progress.completed, className: "stat-read" },
+    { label: "Ready", value: progress.unlocked, className: "stat-ready" },
+    { label: "To unlock", value: progress.locked, className: "stat-locked" },
   ].map((item) => `<div class="journey-stat ${item.className}"><strong>${item.value}</strong><span>${item.label}</span></div>`).join("");
 
   const prioritized = [

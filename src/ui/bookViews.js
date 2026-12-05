@@ -1,4 +1,5 @@
 import { getStatus, getMissingPrereqs, BOOKS } from "../lib/progress.js";
+import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 
 export function formatPublicationDate(book) {
@@ -9,11 +10,6 @@ export function formatPublicationDate(book) {
   return new Intl.DateTimeFormat("en", options).format(date);
 }
 
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-  })[char]);
-}
 
 // Shared locked-book rendering keeps card and list views spoiler-safe.
 export function renderWhyWait(book) {
@@ -33,14 +29,24 @@ export function renderListTieInsCell(book, status) {
     : book.crossovers;
 }
 
+export function renderPrerequisitePills(missing) {
+  if (missing.length === 0) {
+    return '<span class="ready-note">Ready now</span>';
+  }
+
+  const pills = missing.map((book) =>
+    `<button type="button" class="prereq-pill" data-jump="${escapeHtml(book.id)}">${escapeHtml(book.title)}</button>`
+  ).join("");
+
+  return `<div class="prereq-pills">${pills}</div>`;
+}
+
 export function renderCardLoreSection(book, status, missing) {
   if (status === "locked") {
     return `
       <div class="lore-box">
         <strong>Requires Groundwork From:</strong>
-        <div class="prereq-pills">
-          ${missing.map((m) => `<button type="button" class="prereq-pill" data-jump="${m.id}">${escapeHtml(m.title)}</button>`).join("")}
-        </div>
+        ${renderPrerequisitePills(missing)}
         ${renderWhyWait(book)}
       </div>
     `;
@@ -88,9 +94,7 @@ export function renderContent(state) {
     const rows = list.map((book) => {
       const status = getStatus(book, state.completed);
       const missing = getMissingPrereqs(book, state.completed);
-      const prereqHtml = missing.length > 0
-        ? `<div class="prereq-pills">${missing.map((item) => `<button type="button" class="prereq-pill" data-jump="${item.id}">${escapeHtml(item.title)}</button>`).join("")}</div>`
-        : '<span class="ready-note">Ready now</span>';
+      const prereqHtml = renderPrerequisitePills(missing);
 
       return `
         <tr id="book-${book.id}" class="${status === "completed" ? "row-completed" : ""}">
