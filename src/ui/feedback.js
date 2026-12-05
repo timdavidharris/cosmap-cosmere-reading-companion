@@ -12,38 +12,19 @@ export function getFeedbackPublicUrl(formId = TALLY_FORM_ID) {
 
 export function bindFeedbackForm() {
   const dialog = document.getElementById("feedback-modal");
-  const settingsDialog = document.getElementById("settings-modal");
-  const openButtons = [
-    document.getElementById("feedback-btn"),
-    document.getElementById("settings-feedback-btn"),
-  ].filter(Boolean);
+  const openButton = document.getElementById("feedback-btn");
   const closeButton = document.getElementById("close-feedback");
-  const settingsButton = document.getElementById("settings-btn");
-  const closeSettingsButton = document.getElementById("close-settings");
   const iframe = document.getElementById("feedback-form-frame");
   const fallbackLink = document.getElementById("feedback-form-link");
 
-  if (!dialog || !closeButton || !iframe || !fallbackLink) return;
+  if (!dialog || !openButton || !closeButton || !iframe || !fallbackLink) return;
 
   fallbackLink.href = getFeedbackPublicUrl();
 
-  const openFeedback = () => {
+  openButton.addEventListener("click", () => {
     document.getElementById("account-menu").open = false;
-    if (settingsDialog?.open) settingsDialog.close();
     if (!iframe.src) iframe.src = getFeedbackEmbedUrl();
     dialog.showModal();
-  };
-
-  openButtons.forEach((button) => button.addEventListener("click", openFeedback));
-
-  settingsButton?.addEventListener("click", () => {
-    document.getElementById("account-menu").open = false;
-    settingsDialog?.showModal();
-  });
-
-  closeSettingsButton?.addEventListener("click", () => settingsDialog?.close());
-  settingsDialog?.addEventListener("click", (event) => {
-    if (event.target === settingsDialog) settingsDialog.close();
   });
 
   closeButton.addEventListener("click", () => dialog.close());
