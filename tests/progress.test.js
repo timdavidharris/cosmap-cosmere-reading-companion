@@ -114,6 +114,14 @@ describe("getStatus / getMissingPrereqs", () => {
     expect(getStatus(wor, ["warbreaker", "way-of-kings"])).toBe("unlocked");
   });
 
+  it("unlocks Alloy of Law after Mistborn Era 1 without requiring later Cosmere books", () => {
+    const alloy = BOOK_MAP["alloy-of-law"];
+    expect(alloy.prereqs).toEqual(["hero-of-ages"]);
+    expect(getStatus(alloy, ["final-empire", "well-of-ascension"])).toBe("locked");
+    expect(getMissingPrereqs(alloy, ["final-empire", "well-of-ascension"]).map((b) => b.id)).toEqual(["hero-of-ages"]);
+    expect(getStatus(alloy, ["final-empire", "well-of-ascension", "hero-of-ages"])).toBe("unlocked");
+  });
+
   it("is completed once read, regardless of prerequisites", () => {
     expect(getStatus(wor, ["words-of-radiance"])).toBe("completed");
   });
