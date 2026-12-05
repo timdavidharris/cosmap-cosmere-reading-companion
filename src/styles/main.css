@@ -1077,8 +1077,9 @@ button,select,input { touch-action:manipulation; }
 :root[data-theme="dark"] .journey-pick:hover { background:#35423b; }
 :root[data-theme="dark"] .pick-open,
 :root[data-theme="dark"] .account-reset-btn { color:#d6a17d; }
-:root[data-theme="dark"] .more-filters summary,
-:root[data-theme="dark"] .book-details summary { color:#c0c9bf; }
+:root[data-theme="dark"] .more-filters summary { color:#c0c9bf; }
+:root[data-theme="dark"] .book-details summary { color:#f0f2e9; text-shadow:0 1px 0 rgba(0,0,0,.18); }
+:root[data-theme="dark"] .book-details summary:hover { color:#ffffff; }
 :root[data-theme="dark"] .tabs-row,
 :root[data-theme="dark"] .more-filters,
 :root[data-theme="dark"] .book-details { border-color:var(--border); }
