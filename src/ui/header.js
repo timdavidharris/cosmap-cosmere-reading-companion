@@ -18,6 +18,6 @@ export function updateProgressAndCounts(state) {
   document.getElementById("count-unlocked").textContent = unlockedCount;
   document.getElementById("count-unread").textContent = unlockedCount + lockedCount;
   document.getElementById("count-locked").textContent = lockedCount;
-  document.getElementById("count-completed").textContent = completedCount;
+  document.getElementById("count-completed").textContent = done;
   document.getElementById("count-all").textContent = total;
 }
