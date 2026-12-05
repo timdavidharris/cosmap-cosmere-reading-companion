@@ -21,21 +21,11 @@
         <h1><span aria-hidden="true">✧</span> The CosMap</h1>
         <p>A Guide Through Brandon Sanderson’s Cosmere</p>
       </div>
-      <section class="progress-box" aria-label="Reading progress">
-        <div class="progress-header">
-          <span>Progress</span>
-          <span id="progress-text">0 / 35 · 0%</span>
-        </div>
-        <div class="progress-bar-bg" role="progressbar" aria-label="Books completed" aria-valuemin="0" aria-valuemax="35" aria-valuenow="0">
-          <div class="progress-bar-fill" id="progress-fill"></div>
-        </div>
-      </section>
       <details class="account-menu" id="account-menu">
         <summary class="account-avatar" aria-label="Open account menu" title="Account">
-          <svg class="account-orbit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="2.1" fill="currentColor"/>
-            <ellipse cx="12" cy="12" rx="9" ry="4.2" fill="none" stroke="currentColor" stroke-width="1.35" transform="rotate(-32 12 12)"/>
-            <circle cx="18.9" cy="7.2" r="1.5" fill="currentColor"/>
+          <svg class="account-profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M5.2 20c.55-3.45 3.2-5.35 6.8-5.35s6.25 1.9 6.8 5.35" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
           </svg>
         </summary>
         <div class="account-dropdown">
@@ -62,7 +52,17 @@
         <h2 id="journey-title">A path through the Cosmere</h2>
         <p class="section-description">Keep track of where you are and see what’s ready when you are.</p>
       </div>
-      <div class="journey-stats" id="journey-stats" aria-label="Reading status summary"></div>
+      <div class="journey-overview">
+        <div class="journey-progress" id="journey-progress" role="progressbar" aria-label="Books completed" aria-valuemin="0" aria-valuemax="35" aria-valuenow="0">
+          <svg class="journey-progress-gauge" viewBox="0 0 160 92" aria-hidden="true" focusable="false">
+            <path class="journey-progress-track" d="M 12 80 A 68 68 0 0 1 148 80"/>
+            <path class="journey-progress-fill" id="progress-fill" d="M 12 80 A 68 68 0 0 1 148 80"/>
+          </svg>
+          <div class="journey-progress-value" id="progress-percent">0%</div>
+          <div class="journey-progress-count" id="progress-text">0 of 35 books read</div>
+        </div>
+        <div class="journey-stats" id="journey-stats" aria-label="Reading status summary"></div>
+      </div>
     </div>
     <div class="quick-shelf-header">
       <h3>Pick up where you left off</h3>
