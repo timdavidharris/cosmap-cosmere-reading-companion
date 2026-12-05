@@ -1086,7 +1086,7 @@ button,select,input { touch-action:manipulation; }
 :root[data-theme="dark"] .pick-open,
 :root[data-theme="dark"] .account-reset-btn { color:#e0a27a; }
 :root[data-theme="dark"] .more-filters summary { color:#c5cec6; }
-:root[data-theme="dark"] .book-details summary { color:#e9ece7; }
+:root[data-theme="dark"] .book-details summary { color:#edf0eb; }
 :root[data-theme="dark"] .book-details summary:hover { color:#fff; }
 :root[data-theme="dark"] .tabs-row,
 :root[data-theme="dark"] .more-filters,
