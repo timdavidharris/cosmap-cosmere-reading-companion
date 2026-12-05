@@ -1117,3 +1117,13 @@ button,select,input { touch-action:manipulation; }
 .theme-toggle { display:flex; align-items:center; gap:10px; width:100%; min-height:40px; padding:8px 10px; border:1px solid var(--border); border-radius:9px; background:#f7f2e9; color:var(--text); font:inherit; font-size:.82rem; font-weight:650; text-align:left; cursor:pointer; }
 .theme-toggle:hover { background:var(--surface-hover); }
 .theme-toggle-icon { width:18px; text-align:center; font-size:1rem; }
+
+
+/* Lift foreground surfaces slightly while preserving the true-black canvas. */
+:root[data-theme="dark"] {
+  --surface:#191d1a;
+  --surface-2:#252b27;
+  --surface-hover:#323a34;
+  --border:#39433c;
+}
+:root[data-theme="dark"] .book-card.status-locked { background:#121613; }
