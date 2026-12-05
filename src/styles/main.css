@@ -1088,6 +1088,8 @@ button,select,input { touch-action:manipulation; }
 :root[data-theme="dark"] .more-filters summary { color:#c5cec6; }
 :root[data-theme="dark"] .book-details summary { color:#edf0eb; }
 :root[data-theme="dark"] .book-details summary:hover { color:#fff; }
+:root[data-theme="dark"] .book-details .lore-box strong,
+:root[data-theme="dark"] .book-details .chars-line strong { color:#edf0eb; }
 :root[data-theme="dark"] .tabs-row,
 :root[data-theme="dark"] .more-filters,
 :root[data-theme="dark"] .book-details,
