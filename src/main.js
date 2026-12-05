@@ -23,8 +23,16 @@ await initializeAuth((user) => syncProgressForUser(user, state, normalize, refre
 // Expand the brand header at the top of the page and collapse it on scroll.
 const appHeader = document.querySelector(".app-header");
 if (appHeader) {
+  // Use separate collapse/expand thresholds to prevent flicker near the trigger.
+  const collapseAt = 80;
+  const expandAt = 24;
   const updateHeaderOnScroll = () => {
-    appHeader.classList.toggle("is-scrolled", window.scrollY > 32);
+    const scrollY = window.scrollY;
+    if (scrollY > collapseAt) {
+      appHeader.classList.add("is-scrolled");
+    } else if (scrollY < expandAt) {
+      appHeader.classList.remove("is-scrolled");
+    }
   };
   updateHeaderOnScroll();
   window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
