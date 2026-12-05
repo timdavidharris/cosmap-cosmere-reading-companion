@@ -3,7 +3,7 @@ const TALLY_FORM_ID = import.meta.env.VITE_TALLY_FORM_ID || DEFAULT_TALLY_FORM_I
 
 export function getFeedbackEmbedUrl(formId = TALLY_FORM_ID) {
   const encodedFormId = encodeURIComponent(formId.trim());
-  return `https://tally.so/embed/${encodedFormId}?alignLeft=1&hideTitle=1&transparentBackground=1`;
+  return `https://tally.so/embed/${encodedFormId}?alignLeft=1&hideTitle=1`;
 }
 
 export function getFeedbackPublicUrl(formId = TALLY_FORM_ID) {
