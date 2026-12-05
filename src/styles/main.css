@@ -1023,7 +1023,3 @@ button,select,input { touch-action:manipulation; }
   .app-header { padding: 15px 17px; }
   .app-header.is-scrolled { padding: 9px 13px; }
 }
-.app-header .title-block p {
-  max-height: 4em;
-  line-height: 1.25;
-}
