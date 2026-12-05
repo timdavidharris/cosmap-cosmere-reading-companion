@@ -959,3 +959,35 @@ button,select,input { touch-action:manipulation; }
   .journey-overview { flex-wrap:wrap; justify-content:center; }
   .journey-overview .journey-stats { flex:1 1 100%; }
 }
+
+
+/* Slightly more compact reading progress gauge */
+.journey-progress {
+  width: 142px;
+  min-width: 130px;
+  height: 88px;
+}
+.journey-progress-gauge { height: 76px; }
+.journey-progress-value { font-size: 1.42rem; }
+.journey-progress-count { font-size: .62rem; }
+
+@media (max-width: 760px) {
+  .journey-progress {
+    width: 130px;
+    min-width: 120px;
+    height: 84px;
+  }
+  .journey-progress-gauge { height: 72px; }
+  .journey-progress-value { font-size: 1.35rem; }
+}
+
+@media (max-width: 420px) {
+  .journey-progress {
+    width: 112px;
+    min-width: 106px;
+    height: 78px;
+  }
+  .journey-progress-gauge { height: 66px; }
+  .journey-progress-value { font-size: 1.25rem; }
+  .journey-progress-count { font-size: .57rem; }
+}
