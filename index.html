@@ -10,6 +10,14 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="The CosMap: A Guide Through Brandon Sanderson's Cosmere" />
   <meta name="twitter:description" content="A spoiler-safe guide to exploring Brandon Sanderson's Cosmere, finding your next read, and tracking your progress." />
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("cosmap-theme");
+        document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      } catch { document.documentElement.dataset.theme = "light"; }
+    })();
+  </script>
   <title>The CosMap: A Guide Through Brandon Sanderson's Cosmere</title>
 </head>
 <body>
@@ -37,6 +45,10 @@
             <button type="button" id="google-sign-in" class="auth-btn"><span aria-hidden="true">G</span> Sign in with Google</button>
             <button type="button" id="sign-out" class="auth-btn auth-btn-secondary" hidden>Sign out</button>
           </div>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+            <span aria-hidden="true" class="theme-toggle-icon">☾</span>
+            <span id="theme-toggle-label">Switch to dark mode</span>
+          </button>
           <div class="account-menu-divider"></div>
           <button type="button" class="reset-btn account-reset-btn" id="reset-btn">Clear all progress</button>
           <p id="auth-message" class="auth-message" role="status" aria-live="polite" hidden></p>
