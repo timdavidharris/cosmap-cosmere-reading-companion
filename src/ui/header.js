@@ -5,7 +5,7 @@ export function updateProgressAndCounts(state) {
   const done = state.completed.length;
   const pct = Math.round((done / total) * 100);
 
-  document.getElementById("progress-text").textContent = `${done} of `${total} books read`;
+  document.getElementById("progress-text").textContent = `${done} of ${total} books read`;
   document.getElementById("progress-percent").textContent = `${pct}%`;
   const progressArc = document.getElementById("progress-fill");
   const arcLength = progressArc.getTotalLength();
