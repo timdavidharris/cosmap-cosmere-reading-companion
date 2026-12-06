@@ -73,17 +73,45 @@ export function bindControls() {
     renderContent();
   });
 
-  // Locked completion is a deliberate reader override, never a silent checkbox mutation.
+  // Locked completion uses the same in-app confirmation modal as other account actions.
+  const lockedCompletionModal = document.getElementById("locked-completion-modal");
+  let pendingLockedCompletion = null;
+
+  lockedCompletionModal.addEventListener("close", () => {
+    if (lockedCompletionModal.returnValue !== "confirm" && pendingLockedCompletion) {
+      pendingLockedCompletion.checkbox.checked = false;
+    }
+    pendingLockedCompletion = null;
+  });
+
+  document.getElementById("confirm-locked-completion").addEventListener("click", () => {
+    if (!pendingLockedCompletion) {
+      lockedCompletionModal.close("cancel");
+      return;
+    }
+
+    const { toggleId, checkbox } = pendingLockedCompletion;
+    setCompleted(state, toggleId, true, { allowLocked: true });
+    checkbox.checked = true;
+    saveProgress(state);
+    refreshAll();
+    lockedCompletionModal.close("confirm");
+  });
+
   document.body.addEventListener("change", (event) => {
     const toggleId = event.target.dataset.toggle;
     if (!toggleId) return;
     const book = BOOKS.find((item) => item.id === toggleId);
     const lockedOverride = event.target.checked && book && getStatus(book, state.completed) === "locked";
-    if (lockedOverride && !window.confirm("This item is still locked. Mark it as read anyway? Confirming will record it as completed and make its additional details available.")) {
+
+    if (lockedOverride) {
       event.target.checked = false;
+      pendingLockedCompletion = { toggleId, checkbox: event.target };
+      lockedCompletionModal.showModal();
       return;
     }
-    setCompleted(state, toggleId, event.target.checked, { allowLocked: Boolean(lockedOverride) });
+
+    setCompleted(state, toggleId, event.target.checked);
     saveProgress(state);
     refreshAll();
   });
