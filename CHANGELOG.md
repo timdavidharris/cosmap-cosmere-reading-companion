@@ -1,12 +1,24 @@
 # Changelog
 
-Notable changes to CosMap are documented here. This file follows a Keep a Changelog-style structure.
+Notable changes to The CosMap are documented here. This file follows a Keep a Changelog-style structure.
 
 ## [Unreleased]
 
 ### Added
 
 - _Nothing yet._
+
+## [0.1.2] - Unreleased
+
+### Added
+
+- Current application version and a changelog link in the account/settings menu.
+- An in-app unofficial fan-project disclaimer footer.
+
+### Changed
+
+- Reorganized the README to introduce The CosMap and its reader-facing capabilities before contributor and technical setup information.
+- Updated application package metadata to version 0.1.2.
 
 ## [0.1.1] - 2026-12-05
 
