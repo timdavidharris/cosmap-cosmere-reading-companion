@@ -79,7 +79,7 @@ export function bindControls() {
     if (!toggleId) return;
     const book = BOOKS.find((item) => item.id === toggleId);
     const lockedOverride = event.target.checked && book && getStatus(book, state.completed) === "locked";
-    if (lockedOverride && !window.confirm("This item is not yet unlocked. Mark it as read anyway? This will record your progress without changing its protected details.")) {
+    if (lockedOverride && !window.confirm("This item is still locked. Mark it as read anyway? Confirming will record it as completed and make its additional details available.")) {
       event.target.checked = false;
       return;
     }
