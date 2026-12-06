@@ -8,7 +8,7 @@ Notable changes to The CosMap are documented here. This file follows a Keep a Ch
 
 - _Nothing yet._
 
-## [0.1.2] - Unreleased
+## [0.1.2] - 2026-12-05
 
 ### Added
 
