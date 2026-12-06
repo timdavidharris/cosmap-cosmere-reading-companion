@@ -2296,3 +2296,29 @@ button,select,input {
     font-size: 1.08rem;
   }
 }
+
+
+/* Release metadata and unobtrusive fan-project footer. */
+.account-version {
+  color:var(--text-muted);
+  font-size:.72rem;
+  line-height:1.35;
+  padding:0 2px;
+}
+.account-changelog-link {
+  text-decoration:none;
+}
+.account-changelog-link:focus-visible {
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+}
+.app-disclaimer {
+  max-width:90ch;
+  margin:30px auto 0;
+  padding:14px 8px 0;
+  border-top:1px solid var(--border);
+  color:var(--text-muted);
+  font-size:.72rem;
+  line-height:1.6;
+  text-align:center;
+}
