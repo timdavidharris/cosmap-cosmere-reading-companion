@@ -1,5 +1,5 @@
 import { state } from "../state.js";
-import { BOOKS } from "../lib/progress.js";
+import { BOOKS, getStatus } from "../lib/progress.js";
 import { MOOD_GROUPS } from "../lib/moods.js";
 import { setCompleted, toggleReading, toggleUpNext, clearProgress } from "../lib/actions.js";
 import { saveProgress } from "../lib/storage.js";
@@ -73,10 +73,44 @@ export function bindControls() {
     renderContent();
   });
 
-  // Read/unread checkboxes (cards and table views).
+  // Locked completion uses the same in-app confirmation modal as other account actions.
+  const lockedCompletionModal = document.getElementById("locked-completion-modal");
+  let pendingLockedCompletion = null;
+
+  lockedCompletionModal.addEventListener("close", () => {
+    if (lockedCompletionModal.returnValue !== "confirm" && pendingLockedCompletion) {
+      pendingLockedCompletion.checkbox.checked = false;
+    }
+    pendingLockedCompletion = null;
+  });
+
+  document.getElementById("confirm-locked-completion").addEventListener("click", () => {
+    if (!pendingLockedCompletion) {
+      lockedCompletionModal.close("cancel");
+      return;
+    }
+
+    const { toggleId, checkbox } = pendingLockedCompletion;
+    setCompleted(state, toggleId, true, { allowLocked: true });
+    checkbox.checked = true;
+    saveProgress(state);
+    refreshAll();
+    lockedCompletionModal.close("confirm");
+  });
+
   document.body.addEventListener("change", (event) => {
     const toggleId = event.target.dataset.toggle;
     if (!toggleId) return;
+    const book = BOOKS.find((item) => item.id === toggleId);
+    const lockedOverride = event.target.checked && book && getStatus(book, state.completed) === "locked";
+
+    if (lockedOverride) {
+      event.target.checked = false;
+      pendingLockedCompletion = { toggleId, checkbox: event.target };
+      lockedCompletionModal.showModal();
+      return;
+    }
+
     setCompleted(state, toggleId, event.target.checked);
     saveProgress(state);
     refreshAll();

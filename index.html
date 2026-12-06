@@ -177,6 +177,17 @@
     </div>
   </form>
 </dialog>
+<dialog class="confirm-modal" id="locked-completion-modal" aria-labelledby="locked-completion-title" aria-describedby="locked-completion-description">
+  <form method="dialog" class="confirm-modal-content">
+    <div class="confirm-modal-icon" aria-hidden="true">!</div>
+    <h2 id="locked-completion-title">Mark this locked book as completed?</h2>
+    <p id="locked-completion-description">This book is still locked. Marking it as completed may reveal spoilers, including additional story details and connections. Continue only if you have already read it and are comfortable seeing those details.</p>
+    <div class="confirm-modal-actions">
+      <button type="submit" class="confirm-modal-cancel" value="cancel">Cancel</button>
+      <button type="button" class="confirm-modal-confirm" id="confirm-locked-completion">Mark as completed</button>
+    </div>
+  </form>
+</dialog>
 <dialog class="feedback-modal" id="feedback-modal" aria-labelledby="feedback-title">
   <div class="feedback-modal-content">
     <div class="feedback-modal-header">

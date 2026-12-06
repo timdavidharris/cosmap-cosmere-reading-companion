@@ -1,0 +1,89 @@
+import { describe, it, expect } from "vitest";
+import { setCompleted, toggleReading, toggleUpNext, normalize } from "../src/lib/actions.js";
+import { getBookSearchText } from "../src/lib/filters.js";
+import { validatePrerequisiteGraph } from "../src/lib/progress.js";
+
+const emptyProgress = () => ({ completed: [], readingIds: [], upNextIds: [] });
+
+describe("deliberate completion overrides", () => {
+  it("rejects completion of a locked catalog item without explicit authorization", () => {
+    const state = emptyProgress();
+    expect(setCompleted(state, "words-of-radiance", true)).toBe(false);
+    expect(state.completed).toEqual([]);
+  });
+
+  it("allows a deliberate locked completion override", () => {
+    const state = emptyProgress();
+    expect(setCompleted(state, "words-of-radiance", true, { allowLocked: true })).toBe(true);
+    expect(state.completed).toEqual(["words-of-radiance"]);
+  });
+
+  it("continues to preserve previously recorded out-of-order completion", () => {
+    const state = { ...emptyProgress(), completed: ["words-of-radiance"] };
+    normalize(state);
+    expect(state.completed).toEqual(["words-of-radiance"]);
+  });
+
+  it("does not allow locked items onto either active shelf", () => {
+    const state = emptyProgress();
+    toggleReading(state, "words-of-radiance");
+    toggleUpNext(state, "words-of-radiance");
+    expect(state.readingIds).toEqual([]);
+    expect(state.upNextIds).toEqual([]);
+  });
+});
+
+describe("locked search metadata", () => {
+  const synthetic = {
+    title: "Visible Title",
+    series: "Visible Series",
+    world: "Visible World",
+    vibe: "Visible summary",
+    length: "Short",
+    publicationDate: "2001-01-01",
+    moods: ["Visible Mood"],
+    keyCharacters: ["Protected Entity Token"],
+    crossovers: "Protected Connection Token",
+  };
+
+  it("searches approved visible metadata but excludes protected metadata while locked", () => {
+    const text = getBookSearchText(synthetic, "locked");
+    expect(text).toContain("visible title");
+    expect(text).toContain("visible mood");
+    expect(text).not.toContain("protected entity token");
+    expect(text).not.toContain("protected connection token");
+  });
+
+  it("makes expanded metadata searchable after unlock", () => {
+    const text = getBookSearchText(synthetic, "unlocked");
+    expect(text).toContain("protected entity token");
+    expect(text).toContain("protected connection token");
+  });
+});
+
+describe("prerequisite graph validation", () => {
+  it("detects missing, self, duplicate, and cyclic references", () => {
+    const findings = validatePrerequisiteGraph([
+      { id: "a", prereqs: ["missing", "a", "b", "b"] },
+      { id: "b", prereqs: ["a"] },
+    ]);
+    expect(findings.map((finding) => finding.type)).toEqual(expect.arrayContaining([
+      "missing-reference",
+      "self-reference",
+      "duplicate-reference",
+      "cycle",
+    ]));
+  });
+
+  it("returns no findings for a valid acyclic graph", () => {
+    expect(validatePrerequisiteGraph([
+      { id: "a", prereqs: [] },
+      { id: "b", prereqs: ["a"] },
+      { id: "c", prereqs: ["a", "b"] },
+    ])).toEqual([]);
+  });
+
+  it("validates the shipped catalog without exposing catalog prose in test output", () => {
+    expect(validatePrerequisiteGraph()).toEqual([]);
+  });
+});

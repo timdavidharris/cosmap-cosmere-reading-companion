@@ -1,6 +1,24 @@
 import { BOOKS, getStatus } from "./progress.js";
 import { getMoodGroups } from "./moods.js";
 
+// Locked-item search is limited to fields already approved for locked presentation.
+// Protected entity and connection metadata is searchable only after unlock.
+export function getBookSearchText(book, status) {
+  const visibleFields = [
+    book.title,
+    book.series,
+    book.world,
+    book.vibe,
+    book.length,
+    book.publicationDate,
+    ...(book.moods ?? []),
+  ];
+  if (status !== "locked") {
+    visibleFields.push(...(book.keyCharacters ?? []), book.crossovers);
+  }
+  return visibleFields.filter((value) => typeof value === "string").join(" ").toLowerCase();
+}
+
 export function getFilteredAndSortedBooks(state) {
   const q = state.searchQuery.trim().toLowerCase();
 
@@ -14,10 +32,7 @@ export function getFilteredAndSortedBooks(state) {
     if (state.moodFilter !== "ALL" && !getMoodGroups(b).includes(state.moodFilter)) return false;
     if (state.worldFilter !== "ALL" && b.world !== state.worldFilter) return false;
 
-    if (q) {
-      const hay = `${b.title} ${b.series} ${b.world} ${b.vibe} ${b.keyCharacters.join(" ")}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
+    if (q && !getBookSearchText(b, st).includes(q)) return false;
     return true;
   });
 
