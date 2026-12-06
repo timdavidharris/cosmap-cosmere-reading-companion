@@ -1,0 +1,23 @@
+# Product context
+
+## Purpose
+
+CosMap is a reader companion for navigating Brandon Sanderson's Cosmere. It helps readers choose a sensible next book, understand reading prerequisites at a safe level, explore the collection by interest, and keep track of reading progress.
+
+## Audience
+
+Readers at different stages of familiarity with the books, including newcomers who need a carefully gated path and experienced readers who want broader discovery. The product must work for readers who have not completed the collection.
+
+## Product principles
+
+- **Spoiler safety by default:** reveal only information appropriate to a reader's progress. A reader should not need prior Cosmere knowledge to use the app safely.
+- **Reader agency:** provide a curated starting path without presenting it as the only valid reading order.
+- **Explain prerequisites, not surprises:** communicate why preparation is useful without disclosing plot outcomes or future connections.
+- **Transparent uncertainty:** distinguish verified information from editorial guidance and avoid overstating precision.
+- **Useful browsing:** support discovery by status, world/system, mood, title, and practical reading metadata.
+- **Respect progress and privacy:** make progress usable locally and support account-backed sync when configured.
+- **Focused scope:** improve navigation and confidence without turning the app into a spoiler encyclopedia.
+
+## Product language
+
+Prefer neutral, practical descriptions such as “ready to read,” “requires groundwork,” and “suggested starting path.” Avoid marketing copy that promises a universally correct reading order. Do not expose advanced lore as a reward for simply opening a locked item.
