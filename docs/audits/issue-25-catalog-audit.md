@@ -253,6 +253,17 @@ A work can be `standalone` and still have several `recommendedContext` entries. 
 - Allow readers to mark a work as reading/up next when only optional context remains incomplete.
 - Consider a deliberate “I understand this may contain spoilers” override only for true spoiler-sensitive recommendations, not for every optional recommendation. The app already has a deliberate completion override for locked items; the model should make that exception rare and explicit.
 
+### One additional distinction: reading access vs spoiler-detail access
+
+Removing optional context from hard prerequisites must not accidentally expose every crossover detail as soon as a standalone work becomes readable. The current implementation uses one status for both reading access and metadata visibility. Those should become separate decisions.
+
+A future model should distinguish:
+- `requiredPrereqs`: controls whether the work is considered in sequence / eligible for normal reading-status actions.
+- `recommendedContext`: advice only; never blocks reading or shelf actions.
+- `spoilerPrereqs` (or an equivalent per-detail spoiler threshold): controls when protected connection/entity explanations may be shown. It does not prevent the reader from opening or reading the work.
+
+This allows a standalone book to be marked ready immediately while CosMap continues to hide particular cross-work details until the reader has completed the relevant earlier material. Prefer per-connection spoiler thresholds where possible rather than one broad threshold for the entire book. The user should see a safe explanation that some connection details are still hidden, without learning what those details are.
+
 ### Decision
 
 Adopt an explicit story-independence classification and separate required sequence from recommended context. Do not simply rename `prereqs`: the data model and UI semantics need to change together. The current graph should be migrated edge-by-edge with a recorded reason, confidence, and spoiler-safe note. This requires a separate implementation scope after maintainer approval.
