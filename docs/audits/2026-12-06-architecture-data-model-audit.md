@@ -277,69 +277,83 @@ Use synthetic catalog fixtures with non-lore identifiers and sentinel protected 
 
 Severity reflects architectural/user risk, not confirmed catalog inaccuracies. R4 is a code-level safety defect identified by inspection; it is not evidence of an exploitable deployed payload.
 
-## 8. Target-state recommendations and maintainer decisions
+## 8. Target-state recommendations and decisions confirmed
 
-### Recommendations
+### Confirmed product and data-model decisions
 
-1. **Model relationships explicitly.** Required prerequisites and recommended context should be separate relationship types with distinct behavior. Keep narrative role independent from both.
-2. **Separate access from disclosure.** Reading readiness answers “may this reader reasonably start this work?” Metadata visibility answers “may this particular field/relationship be shown at this progress point?” Do not use one status as the universal policy for both.
-3. **Use a central policy evaluator.** A small pure function should decide whether a field/relationship is visible given reader progress and its spoiler threshold. Renderers, search, filters, accessibility labels, and navigation should consume the same policy rather than re-implementing conditions.
-4. **Add provenance as editorial metadata.** Record source, verification date, evidence class, confidence, and review status for claims that need verification. Avoid making provenance a reader-facing field.
-5. **Adopt schema validation.** Validate IDs, required fields, field types, relationship targets/types, dates/precision, taxonomy values, ordering constraints, and provenance shape. Keep validation output identifier-only and spoiler-safe.
-6. **Keep work and edition modeling proportionate.** Start with a stable work entity and add edition records only if the product needs edition-specific discovery or metadata.
-7. **Preserve the current stack.** Keep vanilla JS, Vite, Vitest, local-first progress, and optional Supabase. Add boundaries incrementally rather than migrating frameworks.
-8. **Treat server-side spoiler delivery as a separate decision.** The current product appears to need accidental-disclosure protection; stronger confidentiality requires a threat model and product justification, not merely more UI conditionals.
+The maintainer reviewed the audit's design questions on 2026-12-06 and confirmed the following direction. These decisions define the target model; they do not authorize implementation or catalog changes in this audit PR.
 
-### Decisions requiring maintainer input
+1. **Narrative roles are multi-valued.** A work may have more than one controlled narrative role (for example, a work may be both standalone and an entry point). Roles describe the work's narrative function and do not create reading dependencies.
+2. **Relationships have distinct semantics.**
+   - **Required prerequisite:** a hard dependency that controls readiness.
+   - **Recommended context:** optional preparation that may improve the experience but never blocks access.
+   - **Related work:** an informational association with no implied reading order.
+   Each relationship may carry a spoiler-safe explanation and its own provenance/confidence and visibility policy where appropriate.
+3. **Spoiler visibility is independent of readiness.** Use a conservative default, with explicit granular exceptions where a later threshold is justified. Unlocking or completing a work must not automatically expose every metadata field or relationship.
+4. **Provenance is structured editorial metadata.** Track source, evidence type (explicit, inferred, or editorial), confidence, verification date, and review status. Editorial recommendations and inferred claims are valid data, but must not be represented as official/canonical facts.
+5. **Reader-facing entries should represent the work readers intend to read; acquisition information should explain what to obtain.** Keep individual stories and books as the primary journey entries. Represent collections/anthologies as publications that contain works, rather than forcing a collection to become a separate journey stop. A work may be available as a standalone publication and also appear in a collection. Story cards should identify other publications containing the work (including *Arcanum Unbounded* where verified), while the collection's contents should be unambiguous. Prefer the most commonly encountered/practical acquisition format for the primary display, without implying universal retailer or library availability.
+6. **Preserve and evolve the current architecture incrementally.** Keep vanilla JavaScript, Vite, Vitest, local-first progress, and optional Supabase sync. Split work into small, testable issues rather than undertaking a broad rewrite.
 
-- Should narrative role be a small controlled taxonomy (e.g. standalone / entry / continuation / companion / reference), or should the model allow multiple roles?
-- Should recommended context be a typed relationship with optional priority and safe explanation, or a separate recommendation collection?
-- What progress threshold vocabulary is understandable and maintainable for protected metadata: completion of named works, completion of a prerequisite set, or a named milestone?
-- Should spoiler thresholds apply to individual fields, relationship records, or a small set of metadata groups? Field-level precision is expressive but increases editorial maintenance.
-- Is edition-level modeling a near-term product need, or should the initial design explicitly defer it?
-- Should source provenance be stored per field/claim or per record with field references? Claim-level precision is stronger but more verbose.
-- Is local progress expected to remain on a shared browser after sign-out, or should sign-out offer/perform local cleanup?
+### Additional architecture recommendations
 
-## 9. Dependency-ordered implementation roadmap
+- Keep a stable work identity independent of publication/edition identity. Model publication containment only to the degree needed to answer “what can I buy or borrow that includes this work?” Defer detailed edition/manifestation modeling unless edition-specific behavior becomes necessary.
+- Use a central pure policy evaluator for metadata visibility. Cards, table view, search, filters, accessibility labels, navigation, and quick-shelf surfaces should consume the same decision.
+- Keep chronology, publication order, recommendation paths, and required prerequisites as separate concepts. Document chronology ties and deterministic sorting behavior.
+- Treat client-side spoiler gating as accidental-disclosure protection only; the full catalog remains available in the browser bundle. Server-mediated delivery remains a separate future architecture decision.
+- Preserve local-first progress and account isolation. Add a versioned storage envelope/migration registry when a persisted shape change warrants it, and strengthen failure-path tests without redesigning Supabase pre-emptively.
 
-The following is a proposed sequence of separate issues. It intentionally avoids changing application behavior in this audit.
+## 9. Recommended follow-up plan: nine scoped issues
 
-### Phase 0 — Complete evidence gathering
+The audit should lead to **nine focused follow-up issues**, in addition to the already-open source-validation issue #25. This is a deliberate balance: each issue has a coherent deliverable and test boundary, while the work remains small enough to review and validate independently. The issues below are a recommended breakdown, not issues created by this audit PR.
 
-**A. Finish issue #25 source audit.**  
-Establish verified, supported, editorial, and needs-review statuses for catalog claims. Do not silently change catalog values. Its output should be the evidence input for schema design.
+### 1. Define and approve the target catalog domain model
 
-### Phase 1 — Agree on the target model (before prerequisite implementation)
+Document the work/publication distinction, multi-valued narrative-role taxonomy, relationship types, spoiler-threshold vocabulary, provenance shape, chronology/recommendation semantics, and migration mapping from current fields. Include safe examples and explicit non-goals. This is a design-only issue; no runtime or catalog behavior changes.
 
-**B. Create a catalog domain-model and relationship-semantics design issue.**  
-Define work identity, narrative role, required prerequisite edges, recommended-context edges, chronology/recommendation semantics, metadata visibility thresholds, and provenance. Include migration mapping from current fields and explicit maintainer decisions. No runtime changes in this phase.
+### 2. Add a machine-checkable catalog schema and validator
 
-**C. Create a catalog schema and validation implementation issue.**  
-Once B is approved, add a machine-checkable schema/validator and structural CI checks. Initially validate the existing catalog without changing its meaning. Add safe synthetic fixtures and a migration report.
+After issue 1 is approved, define the catalog contract and add structural validation to tests/CI. Cover required fields, controlled values, typed relationship targets, publication containment references, date precision, ordering rules, and provenance shape. Validate the existing catalog without silently changing its meaning; use synthetic, spoiler-neutral fixtures and identifier-only diagnostics.
 
-### Phase 2 — Implement semantics in small increments
+### 3. Migrate readiness to explicit required-prerequisite relationships
 
-**D. Implement the new relationship/readiness model.**  
-Migrate current `prereqs` into explicit required relationships without changing intended current behavior. Add separate advisory-context data only where issue #25 and maintainer review support it. Preserve legacy progress IDs and existing out-of-order completion.
+Replace the implicit prereqs contract with the approved typed required relationship while preserving current intended unlock behavior, existing progress IDs, and deliberate out-of-order completion. Keep narrative roles independent from readiness; do not infer “standalone” from an empty prerequisite list. Add graph and regression tests.
 
-**E. Implement centralized metadata visibility policy.**  
-Apply approved thresholds consistently to cards, table, search, filters, sorting, navigation, quick shelf, accessibility text, and empty states. Do not claim this protects bundled data from deliberate inspection.
+### 4. Add recommended-context and related-work relationships
 
-**F. Migrate catalog provenance and verified corrections.**  
-Apply only the corrections approved after issue #25, with source/date/confidence records. Keep editorial recommendations visibly distinct from verified facts.
+Introduce the two non-gating relationship tiers, with safe reader-facing explanations and optional priority where needed. Verify that neither tier affects readiness, progress actions, or locked-state completion. Populate only relationships supported by issue #25 or explicitly approved editorial review.
 
-### Phase 3 — Hardening and follow-up architecture
+### 5. Centralize spoiler metadata visibility
 
-**G. Persistence hardening.**  
-Add a versioned local-storage envelope/migration registry and fill the network/storage/account lifecycle test gaps. Avoid changing Supabase schema unless a concrete new persistence requirement emerges.
+Implement the conservative-by-default visibility policy with explicit granular exceptions. Apply it consistently to cards, table view, search, filters, sorting, navigation, quick shelf, accessibility text, and empty states. Add synthetic tests proving that protected values do not leak through alternate UI paths; document the client-bundle limitation.
 
-**H. Focused UI/data-safety fixes.**  
-Address unlocked table-cell escaping and add integration-style regression tests for metadata visibility and cross-view consistency.
+### 6. Model publications and work containment for acquisition guidance
 
-**I. Reassess server-mediated metadata delivery only if needed.**  
-If the product's threat model changes from accidental disclosure to confidentiality, create a separate architecture/security issue with hosting, caching, availability, and operational trade-offs.
+Keep individual works as the primary reading-journey entries. Add the minimum publication/collection representation needed to show where a work can be acquired or borrowed, including standalone and anthology appearances. Show “also included in” information within the relevant story card; use a practical primary acquisition format without claiming universal availability. Verify *Arcanum Unbounded* contents and alternate publication details through issue #25's evidence process before changing real catalog data.
 
-**Recommended ordering:** A → B → C → D → E → F, with G and H independently schedulable after their prerequisites. The relationship-semantics redesign from issue #25 should not be implemented before B/C establish the target concepts and validation contract.
+### 7. Add provenance records and apply approved source-audit corrections
+
+Use issue #25's reviewed findings to populate source, evidence type, confidence, verification date, and review status. Distinguish explicit facts, inferences, and editorial recommendations. Apply only approved corrections, and keep sensitive source explanations and plot context out of public-facing fields and GitHub artifacts.
+
+### 8. Harden local progress persistence and account lifecycle coverage
+
+Introduce a versioned local-storage envelope and migration registry when aligned with the new data contract, then expand tests for storage failures, cloud read/write errors, sign-out, account switching, and anonymous-progress import. Preserve local-first operation and per-account isolation; do not expand Supabase schema without a concrete requirement.
+
+### 9. Fix focused UI/data-safety gaps and add cross-view regression coverage
+
+Escape unlocked table connection text in renderListTieInsCell and add a synthetic HTML-injection regression test. Add integration-style coverage to verify consistent metadata visibility across card, table, search, navigation, and other exposed surfaces. Keep this issue separate from the domain-model migration.
+
+### Dependency and sequencing
+
+Recommended sequence:
+
+- **Evidence input:** issue #25 source validation (already open).
+- **Design and contract:** issue 1 → issue 2.
+- **Core semantics:** issue 3 and issue 4 after the approved model/validator; issue 5 after the visibility vocabulary is approved.
+- **Acquisition model:** issue 6 after the work/publication concepts are defined; use issue #25 evidence for real collection contents and publication claims.
+- **Catalog evidence migration:** issue 7 after issue #25 review and the schema contract.
+- **Independent hardening:** issues 8 and 9 can be scheduled separately once their focused scopes are agreed; issue 9 should not be bundled into the relationship migration.
+
+Do not combine all nine into one implementation branch. Each issue should have its own acceptance criteria, tests, and PR, with branches cut from the latest main in accordance with docs/agents/GITHUB_WORKFLOW.md.
 
 ## 10. Validation performed and limitations
 
