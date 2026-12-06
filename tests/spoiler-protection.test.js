@@ -79,7 +79,7 @@ describe("prerequisite graph validation", () => {
     expect(validatePrerequisiteGraph([
       { id: "a", prereqs: [] },
       { id: "b", prereqs: ["a"] },
-      { id: "c", prereqs: ["a", "b"],
+      { id: "c", prereqs: ["a", "b"] },
     ])).toEqual([]);
   });
 
