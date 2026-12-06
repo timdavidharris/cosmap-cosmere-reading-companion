@@ -30,9 +30,14 @@ export function normalize(state) {
   delete state.upNextId;
 }
 
-export function setCompleted(state, id, isDone) {
-  if (!BOOK_MAP[id]) return;
+// Locked completion is allowed only through an explicit caller-authorized override.
+// Existing completed IDs are retained during normalization for out-of-order readers.
+export function setCompleted(state, id, isDone, { allowLocked = false } = {}) {
+  const book = BOOK_MAP[id];
+  if (!book) return false;
+
   if (isDone) {
+    if (getStatus(book, state.completed) === "locked" && !allowLocked) return false;
     if (!state.completed.includes(id)) state.completed.push(id);
     state.readingIds = (state.readingIds ?? []).filter((x) => x !== id);
     state.upNextIds = (state.upNextIds ?? []).filter((x) => x !== id);
@@ -40,6 +45,7 @@ export function setCompleted(state, id, isDone) {
     state.completed = state.completed.filter((x) => x !== id);
   }
   normalize(state);
+  return true;
 }
 
 function toggleShelf(state, id, shelf, otherShelf) {

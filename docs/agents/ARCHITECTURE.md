@@ -29,3 +29,7 @@ CosMap is a browser application built with vanilla JavaScript ES modules and Vit
 - Supabase progress is scoped to the authenticated user by row-level security.
 - Book metadata is data, not a trusted source of truth. Follow [DATA_GUIDELINES.md](DATA_GUIDELINES.md) for changes.
 - Preserve spoiler gating consistently across every rendering mode and navigation path.
+
+## Spoiler-protection boundary
+
+Spoiler gating in this browser-only architecture is an accidental-disclosure safeguard, not a confidentiality or access-control boundary. The complete catalog is shipped to the client, so a determined user can inspect downloaded assets or runtime data regardless of presentation rules. Search and rendering must still avoid surfacing protected fields for locked items through normal app interactions. Stronger protection would require separating gated metadata from the public client payload (for example, server-mediated data delivery); that architecture change is deferred until a separately scoped decision justifies its operational and product trade-offs.

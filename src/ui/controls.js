@@ -1,5 +1,6 @@
 import { state } from "../state.js";
 import { BOOKS } from "../lib/progress.js";
+import { getStatus } from "../lib/progress.js";
 import { MOOD_GROUPS } from "../lib/moods.js";
 import { setCompleted, toggleReading, toggleUpNext, clearProgress } from "../lib/actions.js";
 import { saveProgress } from "../lib/storage.js";
@@ -73,11 +74,17 @@ export function bindControls() {
     renderContent();
   });
 
-  // Read/unread checkboxes (cards and table views).
+  // Locked completion is a deliberate reader override, never a silent checkbox mutation.
   document.body.addEventListener("change", (event) => {
     const toggleId = event.target.dataset.toggle;
     if (!toggleId) return;
-    setCompleted(state, toggleId, event.target.checked);
+    const book = BOOKS.find((item) => item.id === toggleId);
+    const lockedOverride = event.target.checked && book && getStatus(book, state.completed) === "locked";
+    if (lockedOverride && !window.confirm("This item is not yet unlocked. Mark it as read anyway? This will record your progress without changing its protected details.")) {
+      event.target.checked = false;
+      return;
+    }
+    setCompleted(state, toggleId, event.target.checked, { allowLocked: Boolean(lockedOverride) });
     saveProgress(state);
     refreshAll();
   });
