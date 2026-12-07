@@ -89,6 +89,19 @@ describe("catalog metadata visibility", () => {
     expect(isMetadataVisible(wrapped("after_completion", { workId: "work-gate" }), {
       completedWorkIds: ["work-gate"],
     })).toBe(true);
+    const readyOrCompleted = wrapped("after_prerequisites_or_completion", { workId: "work-gate" });
+    expect(isMetadataVisible(readyOrCompleted, {
+      completedWorkIds: ["work-a", "work-b"],
+      requiredPrerequisiteIds: ["work-a", "work-b"],
+    })).toBe(true);
+    expect(isMetadataVisible(readyOrCompleted, {
+      completedWorkIds: ["work-gate"],
+      requiredPrerequisiteIds: ["work-a", "work-b"],
+    })).toBe(true);
+    expect(isMetadataVisible(readyOrCompleted, {
+      completedWorkIds: ["work-a"],
+      requiredPrerequisiteIds: ["work-a", "work-b"],
+    })).toBe(false);
   });
 
   it("permits explicit opt-in only for a valid policy", () => {
