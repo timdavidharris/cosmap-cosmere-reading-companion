@@ -68,8 +68,9 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).toContain("Requires Groundwork From:");
 
     for (const book of BOOKS) {
-      expect(getWorkMetadataValue(book, "crossovers", [])).toBeUndefined();
-      expect(getWorkMetadataValue(book, "keyCharacters", [])).toBeUndefined();
+      const locked = getStatus(book, []) === "locked";
+      expect(getWorkMetadataValue(book, "crossovers", []) === undefined).toBe(locked);
+      expect(getWorkMetadataValue(book, "keyCharacters", []) === undefined).toBe(locked);
     }
   });
 
@@ -90,6 +91,8 @@ describe("book view rendering", () => {
     expect(article).not.toBeNull();
     expect(article[1]).not.toContain("Why wait?");
     expect(article[1]).not.toContain("why-list");
+    expect(article[1]).toContain('class="lore-box"');
+    expect(article[1]).toContain("Cosmere connections");
   });
 
   it("renders all catalog works in the table without runtime errors", () => {
