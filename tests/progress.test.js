@@ -146,10 +146,10 @@ describe("locked-book spoiler-safe rendering", () => {
   };
   const missing = [{ id: "prerequisite-book", title: "Prerequisite Book" }];
 
-  it("hides editorial hints and connection details while locked", () => {
+  it("shows approved hints while keeping connection details hidden before completion", () => {
     const html = renderListTieInsCell(book, "locked");
-    expect(html).toContain("Additional reading context");
-    expect(html).not.toContain("A spoiler-safe hint");
+    expect(html).toContain("Reading context");
+    expect(html).toContain("A spoiler-safe hint");
     expect(html).not.toContain("SENSITIVE CROSSOVER DETAILS");
     expect(html).not.toContain("Sensitive Character");
     expect(html).not.toContain("prerequisite-book");
@@ -157,7 +157,8 @@ describe("locked-book spoiler-safe rendering", () => {
 
   it("keeps the card free of protected labels and jump targets before completion", () => {
     const html = renderCardLoreSection(book, "locked", missing);
-    expect(html).toContain("Additional reading context");
+    expect(html).toContain("Reading context");
+    expect(html).toContain("A spoiler-safe hint");
     expect(html).not.toContain("Prerequisite Book");
     expect(html).not.toContain("data-jump");
     expect(html).not.toContain("A spoiler-safe hint");
