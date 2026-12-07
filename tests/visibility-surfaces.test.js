@@ -1,0 +1,77 @@
+import { describe, expect, it } from "vitest";
+import {
+  getVisibleWorkRelationships,
+  getWorkMetadataValue,
+  isMetadataVisible,
+} from "../src/lib/catalog.js";
+import { getBookSearchText } from "../src/lib/filters.js";
+import { getMoodGroups } from "../src/lib/moods.js";
+import {
+  renderCardLoreSection,
+  renderListTieInsCell,
+  renderWhyWait,
+} from "../src/ui/bookViews.js";
+
+const SENTINEL = "SYNTHETIC_PROTECTED_SENTINEL";
+const work = {
+  id: "synthetic-work",
+  title: "Synthetic title",
+  series: "Synthetic series",
+  world: "Synthetic world",
+  length: "Synthetic length",
+  publicationDate: "2000-01-01",
+  vibe: SENTINEL,
+  moods: [SENTINEL],
+  unlockHints: [SENTINEL],
+  keyCharacters: [SENTINEL],
+  crossovers: SENTINEL,
+  relationships: [{ targetId: "synthetic-prerequisite", type: "required_prerequisite" }],
+};
+
+describe("shared metadata visibility across reader surfaces", () => {
+  it("keeps later-threshold fields hidden while locked and ready-but-unread", () => {
+    for (const completedWorkIds of [[], ["synthetic-prerequisite"]]) {
+      for (const field of ["vibe", "moods", "unlockHints", "keyCharacters", "crossovers"]) {
+        expect(getWorkMetadataValue(work, field, completedWorkIds)).toBeUndefined();
+      }
+      expect(getVisibleWorkRelationships(work, completedWorkIds)).toEqual([]);
+      expect(getMoodGroups(work, completedWorkIds)).toEqual([]);
+      expect(getBookSearchText(work, completedWorkIds)).not.toContain(SENTINEL.toLowerCase());
+      expect(renderWhyWait(work, completedWorkIds)).not.toContain(SENTINEL);
+      expect(renderListTieInsCell(work, "unlocked", completedWorkIds)).not.toContain(SENTINEL);
+      const card = renderCardLoreSection(work, "unlocked", [], completedWorkIds);
+      expect(card).not.toContain(SENTINEL);
+      expect(card).not.toContain("data-jump");
+    }
+  });
+
+  it("reveals later-threshold fields and relationship labels only after target completion", () => {
+    const completed = ["synthetic-work"];
+    for (const field of ["vibe", "moods", "unlockHints", "keyCharacters", "crossovers"]) {
+      expect(getWorkMetadataValue(work, field, completed)).toEqual(
+        field === "moods" || field === "unlockHints" || field === "keyCharacters"
+          ? [SENTINEL]
+          : SENTINEL,
+      );
+    }
+    expect(getVisibleWorkRelationships(work, completed)).toEqual(work.relationships);
+    expect(getBookSearchText(work, completed)).toContain(SENTINEL.toLowerCase());
+    expect(renderWhyWait(work, completed)).toContain(SENTINEL);
+    expect(renderListTieInsCell(work, "completed", completed)).toContain(SENTINEL);
+    expect(isMetadataVisible({
+      value: SENTINEL,
+      visibility: { type: "after_completion", workId: "synthetic-work" },
+    }, { completedWorkIds: completed })).toBe(true);
+  });
+
+  it("fails closed for unclassified metadata fields, even with unrelated progress", () => {
+    expect(getWorkMetadataValue(work, "unclassifiedField", ["synthetic-work"])).toBeUndefined();
+    expect(getVisibleWorkRelationships(work, [])).toEqual([]);
+  });
+
+  it("does not use readiness as a substitute for completion", () => {
+    const completedPrerequisiteOnly = ["synthetic-prerequisite"];
+    expect(getWorkMetadataValue(work, "crossovers", completedPrerequisiteOnly)).toBeUndefined();
+    expect(getWorkMetadataValue(work, "crossovers", ["synthetic-work"])).toBe(SENTINEL);
+  });
+});
