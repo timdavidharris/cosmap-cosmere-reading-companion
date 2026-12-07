@@ -2,9 +2,13 @@ import RAW_WORKS from "../data/works.json";
 import { getVisibleMetadataValue, isMetadataVisible } from "./visibility.js";
 
 function requiredPrerequisiteIds(work) {
-  return (Array.isArray(work?.relationships) ? work.relationships : [])
-    .filter((relationship) => relationship?.type === "required_prerequisite")
-    .map((relationship) => relationship.targetId);
+  if (Array.isArray(work?.relationships)) {
+    return work.relationships
+      .filter((relationship) => relationship?.type === "required_prerequisite")
+      .map((relationship) => relationship.targetId);
+  }
+  // Accept the legacy shape only for compatibility validation and older callers.
+  return Array.isArray(work?.prereqs) ? [...work.prereqs] : [];
 }
 
 // Preserve the migrated source records while exposing the legacy read-model
