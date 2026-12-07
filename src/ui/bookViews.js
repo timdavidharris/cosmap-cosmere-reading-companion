@@ -1,4 +1,4 @@
-import { getStatus, getMissingPrereqs, BOOKS } from "../lib/catalog.js";
+import { getStatus, getVisibleWorkPrerequisites, getWorkMetadataValue, BOOKS } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 
@@ -11,22 +11,23 @@ export function formatPublicationDate(book) {
 }
 
 
-// Shared locked-book rendering keeps card and list views spoiler-safe.
-export function renderWhyWait(book) {
-  const hints = Array.isArray(book.unlockHints) ? book.unlockHints : [];
-  if (hints.length === 0) {
-    return '<p class="why-empty">Details unlock when this book is ready.</p>';
+// Never surface editorial hints before the owning work is completed.
+export function renderWhyWait(book, completedWorkIds = []) {
+  const hints = getWorkMetadataValue(book, "unlockHints", completedWorkIds);
+  if (!Array.isArray(hints) || hints.length === 0) {
+    return '<p class="why-empty">Additional reading context appears after this work is read.</p>';
   }
 
-  return `<div class="chars-line"><strong>Why wait?</strong><ul class="why-list">${hints
+  return `<div class="chars-line"><strong>Reading context</strong><ul class="why-list">${hints
     .map((hint) => `<li>${escapeHtml(hint)}</li>`)
     .join("")}</ul></div>`;
 }
 
-export function renderListTieInsCell(book, status) {
-  return status === "locked"
-    ? renderWhyWait(book)
-    : book.crossovers;
+export function renderListTieInsCell(book, status, completedWorkIds = []) {
+  const crossovers = getWorkMetadataValue(book, "crossovers", completedWorkIds);
+  return crossovers === undefined
+    ? renderWhyWait(book, completedWorkIds)
+    : escapeHtml(crossovers);
 }
 
 export function renderPrerequisitePills(missing) {
@@ -41,22 +42,29 @@ export function renderPrerequisitePills(missing) {
   return `<div class="prereq-pills">${pills}</div>`;
 }
 
-export function renderCardLoreSection(book, status, missing) {
-  if (status === "locked") {
+export function renderCardLoreSection(book, status, missing, completedWorkIds = []) {
+  const crossovers = getWorkMetadataValue(book, "crossovers", completedWorkIds);
+  const keyCharacters = getWorkMetadataValue(book, "keyCharacters", completedWorkIds);
+  const prerequisites = getVisibleWorkPrerequisites(book, completedWorkIds);
+
+  if (crossovers === undefined && keyCharacters === undefined && prerequisites.length === 0) {
     return `
       <div class="lore-box">
-        <strong>Requires Groundwork From:</strong>
-        ${renderPrerequisitePills(missing)}
-        ${renderWhyWait(book)}
+        ${renderWhyWait(book, completedWorkIds)}
       </div>
     `;
   }
 
   return `
     <div class="lore-box">
-      <strong>Cosmere connections</strong>
-      <div>${escapeHtml(book.crossovers)}</div>
-      <div class="chars-line"><strong>Key entities:</strong> ${book.keyCharacters.map(escapeHtml).join(", ")}</div>
+      ${prerequisites.length
+        ? `<strong>Prerequisite context</strong>${renderPrerequisitePills(prerequisites)}`
+        : ""}
+      ${crossovers === undefined ? "" : `<strong>Cosmere connections</strong><div>${escapeHtml(crossovers)}</div>`}
+      ${Array.isArray(keyCharacters) && keyCharacters.length
+        ? `<div class="chars-line"><strong>Key entities:</strong> ${keyCharacters.map(escapeHtml).join(", ")}</div>`
+        : ""}
+      ${renderWhyWait(book, completedWorkIds)}
     </div>
   `;
 }
@@ -93,7 +101,7 @@ export function renderContent(state) {
   if (state.viewMode === "list") {
     const rows = list.map((book) => {
       const status = getStatus(book, state.completed);
-      const missing = getMissingPrereqs(book, state.completed);
+      const visiblePrerequisites = getVisibleWorkPrerequisites(book, state.completed);
       const prereqHtml = renderPrerequisitePills(missing);
 
       return `
@@ -105,7 +113,7 @@ export function renderContent(state) {
           <td>${escapeHtml(book.length)}</td>
           <td>${formatPublicationDate(book)}</td>
           <td>${prereqHtml}</td>
-          <td class="tie-in-cell">${renderListTieInsCell(book, status)}</td>
+          <td class="tie-in-cell">${renderListTieInsCell(book, status, state.completed)}</td>
         </tr>
       `;
     }).join("");
@@ -127,7 +135,7 @@ export function renderContent(state) {
     const isReading = status !== "completed" && state.readingIds.includes(book.id);
     const isUpNext = status !== "completed" && state.upNextIds.includes(book.id);
     const cardClass = isReading ? "status-reading" : isUpNext ? "status-upnext" : `status-${status}`;
-    const loreSection = renderCardLoreSection(book, status, missing);
+    const loreSection = renderCardLoreSection(book, status, visiblePrerequisites, state.completed);
 
     return `
       <article class="book-card ${cardClass}" id="book-${book.id}">
@@ -144,13 +152,13 @@ export function renderContent(state) {
             </label>
           </div>
           <div class="meta-line"><span>${escapeHtml(book.length)}</span><span>Published ${formatPublicationDate(book)}</span></div>
-          <p class="vibe-text">${escapeHtml(book.vibe)}</p>
+          ${getWorkMetadataValue(book, "vibe", state.completed) === undefined ? "" : `<p class="vibe-text">${escapeHtml(getWorkMetadataValue(book, "vibe", state.completed))}</p>`}
           ${shelfActions(book, status, state)}
         </div>
         <details class="book-details">
           <summary>Book details <span aria-hidden="true">＋</span></summary>
           <div class="book-details-content">
-            <div class="mood-tags">${book.moods.map((mood) => `<span class="mood-tag">${escapeHtml(mood)}</span>`).join("")}</div>
+            <div class="mood-tags">${(getWorkMetadataValue(book, "moods", state.completed) ?? []).map((mood) => `<span class="mood-tag">${escapeHtml(mood)}</span>`).join("")}</div>
             ${loreSection}
           </div>
         </details>
