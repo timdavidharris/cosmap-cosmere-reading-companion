@@ -1,4 +1,4 @@
-import { getStatus, getMissingPrereqs, getVisibleWorkPrerequisites, getWorkMetadataValue, BOOKS } from "../lib/catalog.js";
+import { getStatus, getMissingPrereqs, getWorkMetadataValue, BOOKS } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 
