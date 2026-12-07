@@ -160,7 +160,7 @@ export function renderContent(state) {
               <div class="book-series">${escapeHtml(book.series)}</div>
             </div>
             <label class="check-label">
-              <input type="checkbox" data-toggle="${book.id}" ${status === "completed" ? "checked" : ""} aria-label="Mark ${escapeHtml(book.title)} read" />
+              <input type="checkbox" data-toggle="${book.id}" ${status === "completed" ? "checked" : ""} aria-label="${escapeHtml(getBookAccessibleLabel(book, state.completed))}" />
               <span>Read</span>
             </label>
           </div>
