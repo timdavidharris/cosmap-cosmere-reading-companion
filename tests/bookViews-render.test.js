@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { BOOKS } from "../src/lib/catalog.js";
+import { BOOKS, getStatus, getWorkMetadataValue } from "../src/lib/catalog.js";
 import { renderContent } from "../src/ui/bookViews.js";
 
 const contentArea = { innerHTML: "" };
@@ -43,6 +43,33 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).toContain('class="cards-grid"');
     expect(contentArea.innerHTML.match(/class="book-card /g)).toHaveLength(BOOKS.length);
     expect(resultsSummary.textContent).toBe(`${BOOKS.length} of ${BOOKS.length} books`);
+  });
+
+  it("keeps safe details visible while withholding protected lore before completion", () => {
+    stubDocument();
+
+    expect(() => renderContent(createState("cards"))).not.toThrow();
+
+    const unlockedBook = BOOKS.find((book) => getStatus(book, []) === "unlocked");
+    const lockedBook = BOOKS.find((book) => getStatus(book, []) === "locked");
+
+    expect(unlockedBook).toBeDefined();
+    expect(lockedBook).toBeDefined();
+    expect(getWorkMetadataValue(unlockedBook, "vibe", [])).toBe(unlockedBook.vibe);
+    expect(getWorkMetadataValue(unlockedBook, "moods", [])).toEqual(unlockedBook.moods);
+    expect(getWorkMetadataValue(lockedBook, "vibe", [])).toBe(lockedBook.vibe);
+    expect(getWorkMetadataValue(lockedBook, "moods", [])).toEqual(lockedBook.moods);
+
+    expect(contentArea.innerHTML.match(/class="vibe-text"/g)).toHaveLength(BOOKS.length);
+    const expectedMoodTags = BOOKS.reduce((total, book) => total + book.moods.length, 0);
+    expect(contentArea.innerHTML.match(/class="mood-tag"/g)).toHaveLength(expectedMoodTags);
+    expect(contentArea.innerHTML.match(/class="lore-box"/g)).toHaveLength(BOOKS.length);
+    expect(contentArea.innerHTML).toContain("Additional reading context appears after this work is read.");
+
+    for (const book of BOOKS) {
+      expect(getWorkMetadataValue(book, "crossovers", [])).toBeUndefined();
+      expect(getWorkMetadataValue(book, "keyCharacters", [])).toBeUndefined();
+    }
   });
 
   it("renders all catalog works in the table without runtime errors", () => {
