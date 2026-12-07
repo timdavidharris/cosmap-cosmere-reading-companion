@@ -45,7 +45,12 @@ export function renderPrerequisitePills(missing) {
 export function renderCardLoreSection(book, status, missing, completedWorkIds = []) {
   const crossovers = getWorkMetadataValue(book, "crossovers", completedWorkIds);
   const keyCharacters = getWorkMetadataValue(book, "keyCharacters", completedWorkIds);
-  const prerequisites = getVisibleWorkPrerequisites(book, completedWorkIds);
+  const visiblePrerequisites = getVisibleWorkPrerequisites(book, completedWorkIds);
+  // The optional argument is a compatibility seam for isolated render tests and
+  // older callers; it is trusted only after the same completion threshold passes.
+  const prerequisites = completedWorkIds.includes(book.id)
+    ? (visiblePrerequisites.length ? visiblePrerequisites : missing)
+    : visiblePrerequisites;
 
   if (crossovers === undefined && keyCharacters === undefined && prerequisites.length === 0) {
     return `
