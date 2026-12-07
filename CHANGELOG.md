@@ -6,7 +6,7 @@ Notable changes to The CosMap are documented here. This file follows a Keep a Ch
 
 ### Changed
 
-- Removed the short book-card blurb surface as a conservative spoiler-reduction measure.
+- Suppressed the short book-card blurb surface as a conservative spoiler-reduction measure.
 
 ### Added
 
