@@ -16,14 +16,14 @@ export function getBookAccessibleLabel(book, completedWorkIds = []) {
 }
 
 
-// Never surface editorial hints before the owning work is completed.
+// Approved high-level reading guidance is visible even while a work is locked.
 export function renderWhyWait(book, completedWorkIds = []) {
   const hints = getWorkMetadataValue(book, "unlockHints", completedWorkIds);
   if (!Array.isArray(hints) || hints.length === 0) {
     return '<p class="why-empty">Additional reading context appears after this work is read.</p>';
   }
 
-  return `<div class="chars-line"><strong>Reading context</strong><ul class="why-list">${hints
+  return `<div class="chars-line"><strong>Why wait?</strong><ul class="why-list">${hints
     .map((hint) => `<li>${escapeHtml(hint)}</li>`)
     .join("")}</ul></div>`;
 }
@@ -53,12 +53,7 @@ export function renderPrerequisitePills(missing, visible = true) {
 export function renderCardLoreSection(book, status, missing, completedWorkIds = []) {
   const crossovers = getWorkMetadataValue(book, "crossovers", completedWorkIds);
   const keyCharacters = getWorkMetadataValue(book, "keyCharacters", completedWorkIds);
-  const visiblePrerequisites = getVisibleWorkPrerequisites(book, completedWorkIds);
-  // The optional argument is a compatibility seam for isolated render tests and
-  // older callers; it is trusted only after the same completion threshold passes.
-  const prerequisites = completedWorkIds.includes(book.id)
-    ? (visiblePrerequisites.length ? visiblePrerequisites : missing)
-    : visiblePrerequisites;
+  const prerequisites = getVisibleWorkPrerequisites(book);
 
   if (crossovers === undefined && keyCharacters === undefined && prerequisites.length === 0) {
     return `
@@ -71,7 +66,7 @@ export function renderCardLoreSection(book, status, missing, completedWorkIds = 
   return `
     <div class="lore-box">
       ${prerequisites.length
-        ? `<strong>Prerequisite context</strong>${renderPrerequisitePills(prerequisites)}`
+        ? `<strong>Requires Groundwork From:</strong>${renderPrerequisitePills(prerequisites)}`
         : ""}
       ${crossovers === undefined ? "" : `<strong>Cosmere connections</strong><div>${escapeHtml(crossovers)}</div>`}
       ${Array.isArray(keyCharacters) && keyCharacters.length
@@ -115,8 +110,7 @@ export function renderContent(state) {
     const rows = list.map((book) => {
       const status = getStatus(book, state.completed);
       const visiblePrerequisites = getVisibleWorkPrerequisites(book, state.completed);
-      const prerequisitesVisible = state.completed.includes(book.id);
-      const prereqHtml = renderPrerequisitePills(visiblePrerequisites, prerequisitesVisible);
+      const prereqHtml = renderPrerequisitePills(visiblePrerequisites);
 
       return `
         <tr id="book-${book.id}" class="${status === "completed" ? "row-completed" : ""}">
