@@ -35,6 +35,26 @@ function validCalendarDate(value) {
     && date.getUTCDate() === day;
 }
 
+function validateOptionalField(record, field, expectedType, recordId, add) {
+  if (!Object.hasOwn(record, field)) return;
+
+  const candidate = record[field];
+  const value = isRecord(candidate) && Object.hasOwn(candidate, "value")
+    ? candidate.value
+    : candidate;
+  const path = isRecord(candidate) && Object.hasOwn(candidate, "value")
+    ? `${field}.value`
+    : field;
+
+  const valid = expectedType === "string"
+    ? nonEmptyString(value)
+    : Array.isArray(value) && value.every(nonEmptyString);
+
+  if (!valid) {
+    add("invalid-field-type", recordId, path);
+  }
+}
+
 function validateDate(record, recordId, add) {
   if (record.publicationDate !== undefined && !validCalendarDate(record.publicationDate)) {
     add("invalid-date", recordId, "publicationDate");
@@ -175,6 +195,14 @@ export function validateWorksCatalog(works, collections = []) {
     if (work.worlds !== undefined
       && (!Array.isArray(work.worlds) || work.worlds.some((world) => !nonEmptyString(world)))) {
       add("invalid-worlds", id, "worlds");
+    }
+    // These mapped legacy fields remain optional until migration settles their semantics.
+    // Validate only their basic shapes; do not impose controlled vocabularies or reinterpret values.
+    for (const field of ["series", "era", "format", "crossovers", "recommendationGroup", "vibe"]) {
+      validateOptionalField(work, field, "string", id, add);
+    }
+    for (const field of ["moods", "keyCharacters", "unlockHints"]) {
+      validateOptionalField(work, field, "array", id, add);
     }
     validateDate(work, id, add);
     for (const field of ["chronoOrder", "browseOrder"]) {
