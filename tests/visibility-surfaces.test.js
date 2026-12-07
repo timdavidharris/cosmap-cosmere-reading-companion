@@ -60,7 +60,7 @@ describe("shared metadata visibility across reader surfaces", () => {
   });
 
   it("reveals later-threshold fields and relationship labels only after target completion", () => {
-    const completed = ["synthetic-work"];
+    const completed = ["synthetic-prerequisite", "synthetic-work"];
     for (const field of ["vibe", "moods", "unlockHints", "keyCharacters", "crossovers"]) {
       expect(getWorkMetadataValue(work, field, completed)).toEqual(
         field === "moods" ? [SAFE_MOOD]
