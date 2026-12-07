@@ -1,4 +1,4 @@
-import { getStatus, getMissingPrereqs, BOOKS } from "../lib/progress.js";
+import { getStatus, getMissingPrereqs, BOOKS } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 
