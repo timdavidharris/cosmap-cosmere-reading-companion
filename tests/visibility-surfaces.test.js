@@ -71,6 +71,11 @@ describe("shared metadata visibility across reader surfaces", () => {
     expect(getWorkMetadataValue(work, "unclassifiedField", ["synthetic-work"])).toBeUndefined();
     expect(getVisibleWorkRelationships(work, [])).toEqual([]);
   });
+  it("keeps accessibility labels on baseline-safe metadata only", () => {
+    const label = getBookAccessibleLabel(work, []);
+    expect(label).toBe("Mark Synthetic title read");
+    expect(label).not.toContain(SENTINEL);
+  });
 
   it("does not use readiness as a substitute for completion", () => {
     const completedPrerequisiteOnly = ["synthetic-prerequisite"];
