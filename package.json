@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "migrate:catalog": "node scripts/migrate-catalog.js --write",
+    "verify:catalog-migration": "node scripts/migrate-catalog.js --check"
   },
   "devDependencies": {
     "vite": "^7.0.0",
