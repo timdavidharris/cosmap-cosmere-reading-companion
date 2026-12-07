@@ -2,7 +2,7 @@ import { BOOKS, getStatus, getWorkMetadataValue } from "./catalog.js";
 import { getMoodGroups } from "./moods.js";
 
 // Search indexes only fields approved by the same policy used by rendering.
-// Completion—not readiness—controls later-threshold metadata.
+// The access layer preserves the legacy rule: connection metadata is searchable once prerequisites are complete.
 export function getBookSearchText(book, completedWorkIds = []) {
   const visibleFields = [
     "title",
@@ -12,7 +12,6 @@ export function getBookSearchText(book, completedWorkIds = []) {
     "publicationDate",
     "vibe",
     "moods",
-    "unlockHints",
     "keyCharacters",
     "crossovers",
   ].flatMap((field) => {
@@ -68,14 +67,7 @@ export function getFilteredAndSortedBooks(state) {
       const bOrder = b.startingPathOrder ?? Number.POSITIVE_INFINITY;
       return aOrder - bOrder || a.browseOrder - b.browseOrder;
     }
-    if (state.sortBy === "chronological") {
-      const chronologyIsVisible = BOOKS.every((book) => (
-        getWorkMetadataValue(book, "chronoOrder", state.completed) !== undefined
-      ));
-      return chronologyIsVisible
-        ? a.chronoOrder - b.chronoOrder
-        : a.browseOrder - b.browseOrder;
-    }
+    if (state.sortBy === "chronological") return a.chronoOrder - b.chronoOrder;
     if (state.sortBy === "publication-oldest") return a.publicationDate.localeCompare(b.publicationDate) || a.browseOrder - b.browseOrder;
     if (state.sortBy === "publication-newest") return b.publicationDate.localeCompare(a.publicationDate) || a.browseOrder - b.browseOrder;
     if (state.sortBy === "shortest") return a.hours - b.hours || a.browseOrder - b.browseOrder;
