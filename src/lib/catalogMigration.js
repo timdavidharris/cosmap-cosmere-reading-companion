@@ -103,6 +103,11 @@ export function compareCatalogMigration(legacyBooks, works) {
   if (legacyBooks.length !== works.length) {
     addDifference(findings, "record-count-mismatch", null, "works");
   }
+  const legacyOrder = legacyBooks.map((book) => isRecord(book) ? book.id : null);
+  const workOrder = works.map((work) => isRecord(work) ? work.id : null);
+  if (stableStringify(legacyOrder) !== stableStringify(workOrder)) {
+    addDifference(findings, "record-order-mismatch", null, "works");
+  }
 
   for (const [id, legacyBook] of legacyById) {
     const work = worksById.get(id);
@@ -117,12 +122,15 @@ export function compareCatalogMigration(legacyBooks, works) {
     }
 
     const legacyPrerequisites = Array.isArray(legacyBook.prereqs) ? legacyBook.prereqs : [];
-    const migratedPrerequisites = Array.isArray(work.relationships)
-      ? work.relationships
-        .filter((relationship) => relationship?.type === "required_prerequisite")
-        .map((relationship) => relationship.targetId)
-      : [];
+    const relationships = Array.isArray(work.relationships) ? work.relationships : [];
+    const migratedPrerequisites = relationships
+      .filter((relationship) => relationship?.type === "required_prerequisite")
+      .map((relationship) => relationship.targetId);
 
+    if (relationships.length !== legacyPrerequisites.length
+      || relationships.some((relationship) => relationship?.type !== "required_prerequisite")) {
+      addDifference(findings, "unexpected-relationship", id, "relationships");
+    }
     if (stableStringify(legacyPrerequisites) !== stableStringify(migratedPrerequisites)) {
       addDifference(findings, "prerequisite-edge-mismatch", id, "relationships");
     }
