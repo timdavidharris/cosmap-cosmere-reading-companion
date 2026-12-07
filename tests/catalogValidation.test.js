@@ -38,6 +38,7 @@ describe("target catalog validation", () => {
         relationships: [{ targetId: "work-a", type: "required_prerequisite" }],
         publicationDate: "2000-05-01",
         publicationDatePrecision: "month",
+        optionalMetadata: { value: "Synthetic", visibility: { type: "after_required_prerequisites" } },
       }),
     ];
     const collections = [{
@@ -59,9 +60,10 @@ describe("target catalog validation", () => {
 
   it("reports missing fields and invalid primitive types without echoing values", () => {
     const findings = validateWorksCatalog([
-      { id: "work-a", title: "Sensitive fixture text", relationships: "not-an-array", chronoOrder: "unknown" },
+      { id: "work-a", relationships: "not-an-array", chronoOrder: "unknown" },
     ]);
     expect(findings).toEqual(expect.arrayContaining([
+      expect.objectContaining({ code: "missing-title", recordId: "work-a", path: "title" }),
       expect.objectContaining({ code: "invalid-array", recordId: "work-a", path: "relationships" }),
       expect.objectContaining({ code: "invalid-number", recordId: "work-a", path: "chronoOrder" }),
     ]));
