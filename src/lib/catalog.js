@@ -141,16 +141,16 @@ const METADATA_VISIBILITY = Object.freeze({
   publicationDate: "always",
   publicationDatePrecision: "always",
   hours: "always",
-  chronoOrder: "after_completion",
+  chronoOrder: "always",
   startingPathOrder: "always",
   browseOrder: "always",
-  // General discovery copy remains visible before reading; gated lore stays protected.
+  // Preserve the legacy presentation thresholds while resolving values through this boundary.
   vibe: "always",
   moods: "always",
-  // Approved high-level reading guidance is safe to show before a work is unlocked.
+  // Approved high-level reading guidance remains available to locked-work details.
   unlockHints: "always",
-  keyCharacters: "after_completion",
-  crossovers: "after_completion",
+  keyCharacters: "after_required_prerequisites",
+  crossovers: "after_required_prerequisites",
 });
 
 /**
