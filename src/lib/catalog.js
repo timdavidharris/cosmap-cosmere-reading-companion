@@ -132,4 +132,64 @@ export function validatePrerequisiteGraph(works = WORKS) {
   return findings;
 }
 
+
+const METADATA_VISIBILITY = Object.freeze({
+  title: "always",
+  series: "always",
+  world: "always",
+  length: "always",
+  publicationDate: "always",
+  publicationDatePrecision: "always",
+  vibe: "after_completion",
+  moods: "after_completion",
+  unlockHints: "after_completion",
+  keyCharacters: "after_completion",
+  crossovers: "after_completion",
+});
+
+/**
+ * Resolve a field through the shared visibility policy. Unknown fields fail
+ * closed. The policy is deliberately independent of readiness status.
+ */
+export function getWorkMetadataValue(work, field, completedWorkIds = []) {
+  const threshold = METADATA_VISIBILITY[field];
+  if (!work || !threshold) return undefined;
+  const visibility = threshold === "after_completion"
+    ? { type: threshold, workId: work.id }
+    : { type: threshold };
+  return getVisibleMetadataValue(
+    { value: work[field], visibility },
+    {
+      completedWorkIds,
+      requiredPrerequisiteIds: getRequiredPrerequisiteIds(work),
+    },
+  );
+}
+
+/**
+ * Relationship labels and jump targets are hidden until the owning work has
+ * been completed. Returning an empty array keeps hidden edges out of the DOM.
+ */
+export function getVisibleWorkRelationships(work, completedWorkIds = []) {
+  if (!work) return [];
+  return getVisibleMetadataValue(
+    {
+      value: getWorkRelationships(work),
+      visibility: { type: "after_completion", workId: work.id },
+    },
+    {
+      completedWorkIds,
+      requiredPrerequisiteIds: getRequiredPrerequisiteIds(work),
+    },
+  ) ?? [];
+}
+
+export function getVisibleWorkPrerequisites(work, completedWorkIds = []) {
+  return getVisibleWorkRelationships(work, completedWorkIds)
+    .filter((relationship) => relationship.type === "required_prerequisite")
+    .map((relationship) => WORK_MAP[relationship.targetId])
+    .filter(Boolean);
+}
+
 export { getVisibleMetadataValue, isMetadataVisible };
+
