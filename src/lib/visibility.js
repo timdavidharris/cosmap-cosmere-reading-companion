@@ -1,6 +1,7 @@
 const VISIBILITY_TYPES = new Set([
   "always",
   "after_required_prerequisites",
+  "after_prerequisites_or_completion",
   "after_completion",
 ]);
 
@@ -32,6 +33,15 @@ export function isMetadataVisible(metadata, {
   );
 
   if (visibility.type === "after_required_prerequisites") {
+    if (!Array.isArray(requiredPrerequisiteIds)) return false;
+    return requiredPrerequisiteIds.every((id) => (
+      typeof id === "string" && completed.has(id)
+    ));
+  }
+
+  if (visibility.type === "after_prerequisites_or_completion") {
+    if (typeof visibility.workId !== "string" || visibility.workId.length === 0) return false;
+    if (completed.has(visibility.workId)) return true;
     if (!Array.isArray(requiredPrerequisiteIds)) return false;
     return requiredPrerequisiteIds.every((id) => (
       typeof id === "string" && completed.has(id)
