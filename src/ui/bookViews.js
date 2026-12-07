@@ -155,7 +155,6 @@ export function renderContent(state) {
             </label>
           </div>
           <div class="meta-line"><span>${escapeHtml(book.length)}</span><span>Published ${formatPublicationDate(book)}</span></div>
-          ${getWorkMetadataValue(book, "vibe", state.completed) === undefined ? "" : `<p class="vibe-text">${escapeHtml(getWorkMetadataValue(book, "vibe", state.completed))}</p>`}
           ${shelfActions(book, status, state)}
         </div>
         <details class="book-details">
