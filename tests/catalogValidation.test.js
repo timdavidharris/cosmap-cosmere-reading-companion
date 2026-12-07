@@ -1,0 +1,208 @@
+import { describe, expect, it } from "vitest";
+import { BOOKS } from "../src/lib/progress.js";
+import {
+  validateLegacyBooksCatalog,
+  validateWorksCatalog,
+} from "../src/lib/catalogValidation.js";
+
+const validWork = (id, overrides = {}) => ({
+  id,
+  title: "Synthetic Work",
+  relationships: [],
+  ...overrides,
+});
+
+describe("target catalog validation", () => {
+  it("accepts valid works, typed measurements, visibility, and collections", () => {
+    const works = [
+      validWork("work-a", {
+        worlds: ["Synthetic World"],
+        publicationDate: "2000-01-01",
+        publicationDatePrecision: "year",
+        chronoOrder: 1,
+        browseOrder: 1,
+        startingPathOrder: 1,
+        measurements: {
+          pages: [{ value: 384, edition: "Synthetic edition", source: "Synthetic source", verificationStatus: "cross_validated" }],
+          audio: [
+            { type: "standard_audiobook", hours: 12.5, verificationStatus: "verified" },
+            { type: "dramatized_adaptation", hours: 13.25, source: "Synthetic source" },
+          ],
+        },
+        keyCharacters: {
+          value: [],
+          visibility: { type: "after_completion", workId: "work-b" },
+        },
+      }),
+      validWork("work-b", {
+        relationships: [{ targetId: "work-a", type: "required_prerequisite" }],
+        publicationDate: "2000-05-01",
+        publicationDatePrecision: "month",
+      }),
+    ];
+    const collections = [{
+      id: "collection-a",
+      title: "Synthetic Collection",
+      workIds: ["work-a", "work-b"],
+    }];
+
+    expect(validateWorksCatalog(works, collections)).toEqual([]);
+  });
+
+  it("allows chronology ties and null recommendation positions", () => {
+    const works = [
+      validWork("work-a", { chronoOrder: 2, startingPathOrder: null }),
+      validWork("work-b", { chronoOrder: 2, startingPathOrder: null }),
+    ];
+    expect(validateWorksCatalog(works)).toEqual([]);
+  });
+
+  it("reports missing fields and invalid primitive types without echoing values", () => {
+    const findings = validateWorksCatalog([
+      { id: "work-a", title: "Sensitive fixture text", relationships: "not-an-array", chronoOrder: "unknown" },
+    ]);
+    expect(findings).toEqual(expect.arrayContaining([
+      expect.objectContaining({ code: "invalid-array", recordId: "work-a", path: "relationships" }),
+      expect.objectContaining({ code: "invalid-number", recordId: "work-a", path: "chronoOrder" }),
+    ]));
+    expect(JSON.stringify(findings)).not.toContain("Sensitive fixture text");
+  });
+
+  it("rejects missing, self, duplicate, invalid-type, and cyclic relationships", () => {
+    const findings = validateWorksCatalog([
+      validWork("work-a", {
+        relationships: [
+          { targetId: "missing-work", type: "required_prerequisite" },
+          { targetId: "work-a", type: "required_prerequisite" },
+          { targetId: "work-b", type: "required_prerequisite" },
+          { targetId: "work-b", type: "required_prerequisite" },
+          { targetId: "work-b", type: "unsupported" },
+        ],
+      }),
+      validWork("work-b", {
+        relationships: [{ targetId: "work-a", type: "required_prerequisite" }],
+      }),
+    ]);
+    expect(findings.map((finding) => finding.code)).toEqual(expect.arrayContaining([
+      "missing-reference",
+      "self-reference",
+      "duplicate-relationship",
+      "invalid-relationship-type",
+      "prerequisite-cycle",
+    ]));
+  });
+
+  it("does not treat optional relationships as prerequisite edges", () => {
+    const works = [
+      validWork("work-a", { relationships: [{ targetId: "work-b", type: "related_work" }] }),
+      validWork("work-b", { relationships: [{ targetId: "work-a", type: "recommended_context" }] }),
+    ];
+    expect(validateWorksCatalog(works)).toEqual([]);
+  });
+
+  it("validates calendar dates and precision semantics", () => {
+    const findings = validateWorksCatalog([
+      validWork("work-a", { publicationDate: "2001-02-29", publicationDatePrecision: "day" }),
+      validWork("work-b", { publicationDate: "2001-03-02", publicationDatePrecision: "month" }),
+      validWork("work-c", { publicationDate: "2001-02-01", publicationDatePrecision: "century" }),
+      validWork("work-d", { publicationDate: "2001-03-01", publicationDatePrecision: "year" }),
+    ]);
+    expect(findings.map((finding) => finding.code)).toEqual(expect.arrayContaining([
+      "invalid-date",
+      "month-precision-requires-first-day",
+      "invalid-date-precision",
+      "year-precision-requires-january-first",
+    ]));
+  });
+
+  it("validates page counts, audio types, durations, and optional provenance", () => {
+    const findings = validateWorksCatalog([
+      validWork("work-a", {
+        measurements: {
+          pages: [{ value: 0, source: "" }],
+          audio: [
+            { type: "unknown", hours: 2 },
+            { type: "standard_audiobook", hours: 0, verificationStatus: "unconfirmed" },
+          ],
+        },
+      }),
+    ]);
+    expect(findings.map((finding) => finding.code)).toEqual(expect.arrayContaining([
+      "invalid-page-count",
+      "invalid-source-note",
+      "invalid-audio-type",
+      "invalid-audio-hours",
+      "invalid-verification-status",
+    ]));
+  });
+
+  it("validates collection identifiers and work containment references", () => {
+    const findings = validateWorksCatalog(
+      [validWork("work-a")],
+      [
+        { id: "work-a", title: "Synthetic", workIds: ["work-a"] },
+        { id: "collection-b", title: "Synthetic", workIds: ["missing-work", "work-a", "work-a"] },
+        { id: "collection-b", title: "Synthetic", workIds: [] },
+      ],
+    );
+    expect(findings.map((finding) => finding.code)).toEqual(expect.arrayContaining([
+      "duplicate-or-colliding-id",
+      "missing-work-reference",
+      "duplicate-work-reference",
+    ]));
+  });
+
+  it("fails closed on invalid or unresolved visibility policies", () => {
+    const findings = validateWorksCatalog([
+      validWork("work-a", {
+        protectedMetadata: { value: [], visibility: { type: "unknown" } },
+      }),
+      validWork("work-b", {
+        protectedMetadata: { value: [], visibility: { type: "after_completion", workId: "missing-work" } },
+      }),
+    ]);
+    expect(findings.map((finding) => finding.code)).toEqual(expect.arrayContaining([
+      "invalid-visibility-policy",
+      "missing-visibility-work-reference",
+    ]));
+  });
+});
+
+describe("legacy catalog validation", () => {
+  it("validates the frozen current catalog without modifying it", () => {
+    expect(validateLegacyBooksCatalog(BOOKS)).toEqual([]);
+  });
+
+  it("reports malformed legacy relationships and duration fields safely", () => {
+    const findings = validateLegacyBooksCatalog([
+      {
+        id: "work-a",
+        title: "Synthetic Work",
+        series: "Synthetic Series",
+        world: "Synthetic World",
+        era: "Synthetic Era",
+        chronoOrder: 1,
+        hours: 3,
+        format: "Synthetic Format",
+        length: "Unparseable display",
+        moods: [],
+        prereqs: ["missing-work", "work-a"],
+        unlockHints: [],
+        keyCharacters: [],
+        vibe: "Synthetic summary",
+        crossovers: "Synthetic connection",
+        publicationDate: "2000-01-01",
+        startingPathOrder: null,
+        recommendationGroup: "explore",
+        browseOrder: 1,
+      },
+    ]);
+    expect(findings.map((finding) => finding.code)).toEqual(expect.arrayContaining([
+      "unparseable-duration-display",
+      "missing-reference",
+      "self-reference",
+    ]));
+    expect(JSON.stringify(findings)).not.toContain("Synthetic summary");
+    expect(JSON.stringify(findings)).not.toContain("Synthetic connection");
+  });
+});
