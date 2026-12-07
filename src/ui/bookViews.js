@@ -31,7 +31,7 @@ export function renderWhyWait(book, completedWorkIds = []) {
 export function renderListTieInsCell(book, status, completedWorkIds = []) {
   const crossovers = getWorkMetadataValue(book, "crossovers", completedWorkIds);
   return crossovers === undefined
-    ? renderWhyWait(book, completedWorkIds)
+    ? (status === "locked" ? renderWhyWait(book, completedWorkIds) : "")
     : escapeHtml(crossovers);
 }
 
@@ -60,11 +60,13 @@ export function renderCardLoreSection(book, status, missing, completedWorkIds = 
     : visiblePrerequisites;
 
   if (crossovers === undefined && keyCharacters === undefined && prerequisites.length === 0) {
-    return `
-      <div class="lore-box">
-        ${renderWhyWait(book, completedWorkIds)}
-      </div>
-    `;
+    return status === "locked"
+      ? `
+        <div class="lore-box">
+          ${renderWhyWait(book, completedWorkIds)}
+        </div>
+      `
+      : "";
   }
 
   return `
@@ -76,7 +78,7 @@ export function renderCardLoreSection(book, status, missing, completedWorkIds = 
       ${Array.isArray(keyCharacters) && keyCharacters.length
         ? `<div class="chars-line"><strong>Key entities:</strong> ${keyCharacters.map(escapeHtml).join(", ")}</div>`
         : ""}
-      ${completedWorkIds.includes(book.id) ? "" : renderWhyWait(book, completedWorkIds)}
+      ${status === "locked" ? renderWhyWait(book, completedWorkIds) : ""}
     </div>
   `;
 }
