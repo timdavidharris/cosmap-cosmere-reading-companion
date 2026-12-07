@@ -46,16 +46,22 @@ describe("locked search metadata", () => {
     crossovers: "Protected Connection Token",
   };
 
-  it("searches approved visible metadata but excludes protected metadata while locked", () => {
-    const text = getBookSearchText(synthetic, "locked");
+  it("searches only baseline-approved metadata before the work is completed", () => {
+    const text = getBookSearchText(synthetic, []);
     expect(text).toContain("visible title");
-    expect(text).toContain("visible mood");
+    expect(text).toContain("visible series");
+    expect(text).toContain("visible world");
+    expect(text).toContain("short");
+    expect(text).not.toContain("visible summary");
+    expect(text).not.toContain("visible mood");
     expect(text).not.toContain("protected entity token");
     expect(text).not.toContain("protected connection token");
   });
 
-  it("makes expanded metadata searchable after unlock", () => {
-    const text = getBookSearchText(synthetic, "unlocked");
+  it("indexes later-threshold metadata only after the owning work is completed", () => {
+    const text = getBookSearchText({ ...synthetic, id: "synthetic-work" }, ["synthetic-work"]);
+    expect(text).toContain("visible summary");
+    expect(text).toContain("visible mood");
     expect(text).toContain("protected entity token");
     expect(text).toContain("protected connection token");
   });
