@@ -4,6 +4,10 @@ Notable changes to The CosMap are documented here. This file follows a Keep a Ch
 
 ## [Unreleased]
 
+### Fixed
+
+- Hide pre-reading wait guidance from completed work details.
+
 ### Added
 
 - Added spoiler-safe structural validators for the frozen legacy catalog and the right-sized works/collections model, with synthetic fixtures.
