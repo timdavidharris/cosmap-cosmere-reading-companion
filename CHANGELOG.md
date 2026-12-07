@@ -6,7 +6,7 @@ Notable changes to The CosMap are documented here. This file follows a Keep a Ch
 
 ### Added
 
-- _Nothing yet._
+- Added spoiler-safe structural validators for the frozen legacy catalog and the right-sized works/collections model, with synthetic fixtures.
 
 ## [0.1.2] - 2026-12-05
 
