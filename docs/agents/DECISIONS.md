@@ -2,6 +2,15 @@
 
 Record durable product and technical decisions here. Keep entries concise, spoiler-safe, and focused on the decision and its rationale. Add new decisions at the top.
 
+## 2026-12-07 — Right-sized catalog model and migration contract
+
+- **Decision:** Keep the catalog in human-readable `works.json`, optional `collections.json`, and one `src/lib/catalog.js` access boundary; do not introduce a database, per-entity files, or generic join/provenance infrastructure for the current catalog.
+- **Decision:** A work remains the stable, progress-tracked identity. Collections represent packaging/containment only and do not create duplicate progress identities; create a collections file only when the source contains supported collection records.
+- **Decision:** Represent relationships as typed embedded edges. Only `required_prerequisite` edges affect readiness; other relationship types remain non-blocking.
+- **Decision:** Preserve unresolved legacy semantics rather than guessing: copy the legacy classification into `legacyWorld`, retain unclassified duration fields as-is, preserve optional-field absence, and defer factual corrections to the source audit.
+- **Decision:** Treat migration equivalence as proof of structural preservation only, not factual verification. Keep the frozen legacy source and stable work IDs so rollback and saved-progress compatibility remain straightforward.
+- **Rationale:** These choices implement the maintainer-approved, right-sized design in #30/#31/#45 while avoiding premature normalization or silent editorial changes.
+
 ## 2026-12-05 — Issue-first planning and implementation handoff
 
 - **Decision:** Use GitHub issues as the durable handoff between planning and implementation; keep planning and implementation sessions focused and separate where practical.

@@ -1,4 +1,4 @@
-import { getStatus, getMissingPrereqs, BOOKS } from "../lib/progress.js";
+import { getStatus, getMissingPrereqs, getWorkMetadataValue, BOOKS } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 
@@ -10,11 +10,15 @@ export function formatPublicationDate(book) {
   return new Intl.DateTimeFormat("en", options).format(date);
 }
 
+export function getBookAccessibleLabel(book, completedWorkIds = []) {
+  const title = getWorkMetadataValue(book, "title", completedWorkIds);
+  return title ? `Mark ${title} read` : "Mark work read";
+}
 
-// Shared locked-book rendering keeps card and list views spoiler-safe.
-export function renderWhyWait(book) {
-  const hints = Array.isArray(book.unlockHints) ? book.unlockHints : [];
-  if (hints.length === 0) {
+// Keep the legacy copy and placement for locked work details.
+export function renderWhyWait(book, completedWorkIds = []) {
+  const hints = getWorkMetadataValue(book, "unlockHints", completedWorkIds);
+  if (!Array.isArray(hints) || hints.length === 0) {
     return '<p class="why-empty">Details unlock when this book is ready.</p>';
   }
 
@@ -23,13 +27,17 @@ export function renderWhyWait(book) {
     .join("")}</ul></div>`;
 }
 
-export function renderListTieInsCell(book, status) {
+export function renderListTieInsCell(book, status, completedWorkIds = []) {
+  const crossovers = getWorkMetadataValue(book, "crossovers", completedWorkIds);
   return status === "locked"
-    ? renderWhyWait(book)
-    : book.crossovers;
+    ? renderWhyWait(book, completedWorkIds)
+    : (crossovers === undefined ? "" : escapeHtml(crossovers));
 }
 
-export function renderPrerequisitePills(missing) {
+export function renderPrerequisitePills(missing, visible = true) {
+  if (!visible) {
+    return '<span class="why-empty">Prerequisite details appear after this work is read.</span>';
+  }
   if (missing.length === 0) {
     return '<span class="ready-note">Ready now</span>';
   }
@@ -41,22 +49,25 @@ export function renderPrerequisitePills(missing) {
   return `<div class="prereq-pills">${pills}</div>`;
 }
 
-export function renderCardLoreSection(book, status, missing) {
+export function renderCardLoreSection(book, status, missing, completedWorkIds = []) {
   if (status === "locked") {
     return `
       <div class="lore-box">
         <strong>Requires Groundwork From:</strong>
         ${renderPrerequisitePills(missing)}
-        ${renderWhyWait(book)}
+        ${renderWhyWait(book, completedWorkIds)}
       </div>
     `;
   }
 
+  const crossovers = getWorkMetadataValue(book, "crossovers", completedWorkIds);
+  const keyCharacters = getWorkMetadataValue(book, "keyCharacters", completedWorkIds);
+
   return `
     <div class="lore-box">
       <strong>Cosmere connections</strong>
-      <div>${escapeHtml(book.crossovers)}</div>
-      <div class="chars-line"><strong>Key entities:</strong> ${book.keyCharacters.map(escapeHtml).join(", ")}</div>
+      <div>${escapeHtml(crossovers ?? "")}</div>
+      <div class="chars-line"><strong>Key entities:</strong> ${(Array.isArray(keyCharacters) ? keyCharacters : []).map(escapeHtml).join(", ")}</div>
     </div>
   `;
 }
@@ -98,14 +109,14 @@ export function renderContent(state) {
 
       return `
         <tr id="book-${book.id}" class="${status === "completed" ? "row-completed" : ""}">
-          <td><input type="checkbox" data-toggle="${book.id}" ${status === "completed" ? "checked" : ""} aria-label="Mark ${escapeHtml(book.title)} read" /></td>
+          <td><input type="checkbox" data-toggle="${book.id}" ${status === "completed" ? "checked" : ""} aria-label="${escapeHtml(getBookAccessibleLabel(book, state.completed))}" /></td>
           <td><strong>${escapeHtml(book.title)}</strong><div class="table-series">${escapeHtml(book.series)}</div></td>
           <td>${statusLabel(book, status, state)}${shelfActions(book, status, state)}</td>
           <td>${escapeHtml(book.world)}</td>
           <td>${escapeHtml(book.length)}</td>
           <td>${formatPublicationDate(book)}</td>
           <td>${prereqHtml}</td>
-          <td class="tie-in-cell">${renderListTieInsCell(book, status)}</td>
+          <td class="tie-in-cell">${renderListTieInsCell(book, status, state.completed)}</td>
         </tr>
       `;
     }).join("");
@@ -127,7 +138,7 @@ export function renderContent(state) {
     const isReading = status !== "completed" && state.readingIds.includes(book.id);
     const isUpNext = status !== "completed" && state.upNextIds.includes(book.id);
     const cardClass = isReading ? "status-reading" : isUpNext ? "status-upnext" : `status-${status}`;
-    const loreSection = renderCardLoreSection(book, status, missing);
+    const loreSection = renderCardLoreSection(book, status, missing, state.completed);
 
     return `
       <article class="book-card ${cardClass}" id="book-${book.id}">
@@ -139,18 +150,18 @@ export function renderContent(state) {
               <div class="book-series">${escapeHtml(book.series)}</div>
             </div>
             <label class="check-label">
-              <input type="checkbox" data-toggle="${book.id}" ${status === "completed" ? "checked" : ""} aria-label="Mark ${escapeHtml(book.title)} read" />
+              <input type="checkbox" data-toggle="${book.id}" ${status === "completed" ? "checked" : ""} aria-label="${escapeHtml(getBookAccessibleLabel(book, state.completed))}" />
               <span>Read</span>
             </label>
           </div>
           <div class="meta-line"><span>${escapeHtml(book.length)}</span><span>Published ${formatPublicationDate(book)}</span></div>
-          <p class="vibe-text">${escapeHtml(book.vibe)}</p>
+          ${getWorkMetadataValue(book, "vibe", state.completed) === undefined ? "" : `<p class="vibe-text">${escapeHtml(getWorkMetadataValue(book, "vibe", state.completed))}</p>`}
           ${shelfActions(book, status, state)}
         </div>
         <details class="book-details">
           <summary>Book details <span aria-hidden="true">＋</span></summary>
           <div class="book-details-content">
-            <div class="mood-tags">${book.moods.map((mood) => `<span class="mood-tag">${escapeHtml(mood)}</span>`).join("")}</div>
+            <div class="mood-tags">${(getWorkMetadataValue(book, "moods", state.completed) ?? []).map((mood) => `<span class="mood-tag">${escapeHtml(mood)}</span>`).join("")}</div>
             ${loreSection}
           </div>
         </details>

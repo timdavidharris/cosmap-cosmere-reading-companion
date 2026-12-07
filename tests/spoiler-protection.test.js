@@ -42,22 +42,33 @@ describe("locked search metadata", () => {
     length: "Short",
     publicationDate: "2001-01-01",
     moods: ["Visible Mood"],
+    id: "synthetic-work",
+    relationships: [{ targetId: "synthetic-prerequisite", type: "required_prerequisite" }],
+    unlockHints: ["Approved hint is not part of search"],
     keyCharacters: ["Protected Entity Token"],
     crossovers: "Protected Connection Token",
   };
 
-  it("searches approved visible metadata but excludes protected metadata while locked", () => {
-    const text = getBookSearchText(synthetic, "locked");
+  it("indexes safe discovery metadata but excludes protected lore before completion", () => {
+    const text = getBookSearchText(synthetic, []);
     expect(text).toContain("visible title");
+    expect(text).toContain("visible series");
+    expect(text).toContain("visible world");
+    expect(text).toContain("short");
+    expect(text).toContain("visible summary");
     expect(text).toContain("visible mood");
     expect(text).not.toContain("protected entity token");
     expect(text).not.toContain("protected connection token");
+    expect(text).not.toContain("approved hint is not part of search");
   });
 
-  it("makes expanded metadata searchable after unlock", () => {
-    const text = getBookSearchText(synthetic, "unlocked");
+  it("indexes connection metadata once required prerequisites are complete", () => {
+    const text = getBookSearchText(synthetic, ["synthetic-prerequisite"]);
+    expect(text).toContain("visible summary");
+    expect(text).toContain("visible mood");
     expect(text).toContain("protected entity token");
     expect(text).toContain("protected connection token");
+    expect(text).not.toContain("approved hint is not part of search");
   });
 });
 

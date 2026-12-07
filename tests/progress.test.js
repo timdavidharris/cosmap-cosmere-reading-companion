@@ -146,33 +146,51 @@ describe("locked-book spoiler-safe rendering", () => {
   };
   const missing = [{ id: "prerequisite-book", title: "Prerequisite Book" }];
 
-  it("uses spoiler-safe hints in list view instead of crossover details", () => {
+  it("shows approved hints while keeping connection details hidden before completion", () => {
     const html = renderListTieInsCell(book, "locked");
     expect(html).toContain("Why wait?");
     expect(html).toContain("A spoiler-safe hint");
-    expect(html).not.toContain("SENSITIVE CROSSOVER DETAILS");
-    expect(html).not.toContain("<script>");
     expect(html).toContain("&lt;script&gt;");
+    expect(html).not.toContain("SENSITIVE CROSSOVER DETAILS");
+    expect(html).not.toContain("Sensitive Character");
+    expect(html).not.toContain("prerequisite-book");
   });
 
-  it("uses spoiler-safe hints in card view instead of crossover details", () => {
+  it("shows safe prerequisites while keeping protected lore hidden before completion", () => {
     const html = renderCardLoreSection(book, "locked", missing);
-    expect(html).toContain("Requires Groundwork From:");
-    expect(html).toContain("Prerequisite Book");
     expect(html).toContain("Why wait?");
+    expect(html).toContain("A spoiler-safe hint");
+    expect(html).toContain("Prerequisite Book");
+    expect(html).toContain('data-jump="prerequisite-book"');
     expect(html).not.toContain("SENSITIVE CROSSOVER DETAILS");
     expect(html).not.toContain("Sensitive Character");
   });
 
-  it("preserves detailed crossover content for unlocked books", () => {
-    expect(renderListTieInsCell(book, "unlocked")).toBe("SENSITIVE CROSSOVER DETAILS");
-    const html = renderCardLoreSection(book, "unlocked", []);
-    expect(html).toContain("SENSITIVE CROSSOVER DETAILS");
-    expect(html).toContain("Sensitive Character");
+  it("omits wait guidance from unlocked but unread works", () => {
+    expect(renderCardLoreSection(book, "unlocked", []))
+      .not.toContain("Why wait?");
+    expect(renderCardLoreSection(book, "unlocked", []))
+      .not.toContain("A spoiler-safe hint");
+    expect(renderListTieInsCell(book, "unlocked"))
+      .not.toContain("Why wait?");
+    expect(renderListTieInsCell(book, "unlocked"))
+      .not.toContain("A spoiler-safe hint");
   });
 
-  it("does not fall back to crossover details when locked hints are missing", () => {
-    const bookWithoutHints = { ...book, unlockHints: [] };
+  it("shows completed metadata without pre-reading wait guidance", () => {
+    const completedBook = { ...book, id: "example-book" };
+    const html = renderCardLoreSection(completedBook, "completed", missing, ["example-book"]);
+    expect(html).toContain("SENSITIVE CROSSOVER DETAILS");
+    expect(html).toContain("Sensitive Character");
+    expect(html).not.toContain("Why wait?");
+    expect(html).not.toContain("A spoiler-safe hint");
+    expect(html).not.toContain("Prerequisite Book");
+    expect(renderListTieInsCell(completedBook, "completed", ["example-book"]))
+      .toContain("SENSITIVE CROSSOVER DETAILS");
+  });
+
+  it("does not fall back to protected values when editorial hints are absent", () => {
+    const bookWithoutHints = { ...book, id: "example-book", unlockHints: [] };
     expect(renderWhyWait(bookWithoutHints)).toContain("Details unlock when this book is ready.");
     expect(renderListTieInsCell(bookWithoutHints, "locked")).not.toContain("SENSITIVE CROSSOVER DETAILS");
     expect(renderCardLoreSection(bookWithoutHints, "locked", missing)).not.toContain("SENSITIVE CROSSOVER DETAILS");
@@ -203,5 +221,11 @@ describe("shared prerequisite rendering", () => {
 
   it("shows the ready state when there are no missing prerequisites", () => {
     expect(renderPrerequisitePills([])).toContain("Ready now");
+  });
+  it("does not imply prerequisite relationships are absent before their visibility threshold", () => {
+    const html = renderPrerequisitePills([], false);
+    expect(html).toContain("Prerequisite details appear after this work is read.");
+    expect(html).not.toContain("Ready now");
+    expect(html).not.toContain("data-jump");
   });
 });

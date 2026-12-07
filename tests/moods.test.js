@@ -17,7 +17,7 @@ describe("mood groups", () => {
 
   it("maps each book's original mood tags to its matching broad categories", () => {
     for (const book of BOOKS) {
-      const groups = getMoodGroups(book);
+      const groups = getMoodGroups(book, [book.id]);
       for (const mood of book.moods) {
         const isFilterMood = Object.values(MOOD_GROUPS).some((moods) => moods.includes(mood));
         if (isFilterMood) {
@@ -28,7 +28,7 @@ describe("mood groups", () => {
   });
 
   it("allows a book to match more than one category", () => {
-    expect(getMoodGroups({ moods: ["Dark / Thriller", "Apocalyptic Stakes", "Cosmere Lore Deep-Dive"] }))
+    expect(getMoodGroups({ id: "synthetic-work", moods: ["Dark / Thriller", "Apocalyptic Stakes", "Cosmere Lore Deep-Dive"] }, ["synthetic-work"]))
       .toEqual(["Dark & Intense", "Magic & Worldbuilding"]);
   });
 });

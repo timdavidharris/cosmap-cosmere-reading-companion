@@ -1,4 +1,4 @@
-import { BOOKS, getStatus, getProgressSummary } from "../lib/progress.js";
+import { BOOKS, getStatus, getProgressSummary } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 
 
