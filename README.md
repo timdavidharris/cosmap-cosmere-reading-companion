@@ -19,19 +19,19 @@ The CosMap favors reader choice, transparent guidance, and spoiler safety. Its s
 
 The current application version is **v0.1.2** (maintenance and product-polish increment).
 
-See the [changelog](CHANGELOG.md) for release history and updates. The [feature catalog](FEATURES.md) describes the capabilities included in the MVP baseline.
+See the [project roadmap](ROADMAP.md) for forward-looking priorities, the [changelog](CHANGELOG.md) for release history and updates, and the [feature catalog](FEATURES.md) for capabilities included in the MVP baseline.
 
 ## For contributors
 
 ### Project layout
 
-- `index.html` — application shell and static interface structure.
+- `index.html` — application shell and modal markup.
 - `src/main.js` — startup, initialization, and event setup.
 - `src/lib/` — progress rules, actions, filtering, storage, and authentication helpers.
 - `src/ui/` — DOM rendering and interface controls.
 - `src/styles/main.css` — application styling and theme rules.
 - `src/data/books.json` — book catalog metadata (follow the spoiler and data guidelines before inspecting or editing).
-- `tests/` — Vitest unit tests.
+- `tests/` — Vitest tests.
 - `supabase/schema.sql` — progress table and row-level security policies.
 
 ### Prerequisites and local development
