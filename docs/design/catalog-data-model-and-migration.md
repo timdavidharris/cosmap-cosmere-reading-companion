@@ -4,6 +4,7 @@
 **Status:** Proposed design; maintainer approval required before implementation  
 **Baseline branch:** `main`  
 **Baseline commit:** `379ec9914e818d82b79607ad8f4622e9601c71de`  
+**Baseline catalog blob SHA:** `f257c94fa4e370ecbb1740da015fa4a152d9822c`  
 **Baseline source:** `src/data/books.json` (35 records; 20 top-level fields)  
 **Scope:** Spoiler-neutral structural design. No catalog prose or protected lore is reproduced.
 
