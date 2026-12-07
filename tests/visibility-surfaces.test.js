@@ -5,7 +5,9 @@ import {
   isMetadataVisible,
 } from "../src/lib/catalog.js";
 import { getBookSearchText } from "../src/lib/filters.js";
-import { getMoodGroups } from "../src/lib/moods.js";\nimport { BOOKS } from "../src/lib/catalog.js";\nimport { getFilteredAndSortedBooks } from "../src/lib/filters.js";
+import { getMoodGroups } from "../src/lib/moods.js";
+import { BOOKS } from "../src/lib/catalog.js";
+import { getFilteredAndSortedBooks } from "../src/lib/filters.js";
 import {
   renderCardLoreSection,
   renderListTieInsCell,
@@ -19,7 +21,8 @@ const work = {
   series: "Synthetic series",
   world: "Synthetic world",
   length: "Synthetic length",
-  publicationDate: "2000-01-01",\n  chronoOrder: 4,
+  publicationDate: "2000-01-01",
+  chronoOrder: 4,
   vibe: SENTINEL,
   moods: [SENTINEL],
   unlockHints: [SENTINEL],
