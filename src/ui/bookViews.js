@@ -30,7 +30,10 @@ export function renderListTieInsCell(book, status, completedWorkIds = []) {
     : escapeHtml(crossovers);
 }
 
-export function renderPrerequisitePills(missing) {
+export function renderPrerequisitePills(missing, visible = true) {
+  if (!visible) {
+    return '<span class="why-empty">Prerequisite details appear after this work is read.</span>';
+  }
   if (missing.length === 0) {
     return '<span class="ready-note">Ready now</span>';
   }
