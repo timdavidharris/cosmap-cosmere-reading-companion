@@ -56,7 +56,7 @@ describe("shared metadata visibility across reader surfaces", () => {
       expect(card).toContain(SAFE_HINT);
       expect(card).toContain("Requires Groundwork From:");
       expect(card).toContain("Warbreaker");
-      expect(card).not.toContain("data-jump");
+      expect(card).toContain('data-jump="warbreaker"');
     }
   });
 
