@@ -144,9 +144,11 @@ const METADATA_VISIBILITY = Object.freeze({
   chronoOrder: "after_completion",
   startingPathOrder: "always",
   browseOrder: "always",
-  vibe: "after_completion",
-  moods: "after_completion",
-  unlockHints: "after_completion",
+  // General discovery copy remains visible before reading; gated lore stays protected.
+  vibe: "always",
+  moods: "always",
+  // Approved high-level hints may appear once all required groundwork is complete.
+  unlockHints: "after_required_prerequisites",
   keyCharacters: "after_completion",
   crossovers: "after_completion",
 });
