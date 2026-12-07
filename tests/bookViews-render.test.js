@@ -45,6 +45,15 @@ describe("book view rendering", () => {
     expect(resultsSummary.textContent).toBe(`${BOOKS.length} of ${BOOKS.length} books`);
   });
 
+  it("does not render the short card blurb surface", () => {
+    stubDocument();
+
+    renderContent(createState("cards"));
+
+    expect(contentArea.innerHTML.match(/class="book-card /g)).toHaveLength(BOOKS.length);
+    expect(contentArea.innerHTML).not.toContain('class="vibe-text"');
+  });
+
   it("keeps safe details visible while withholding protected lore before completion", () => {
     stubDocument();
 
