@@ -149,8 +149,8 @@ describe("locked-book spoiler-safe rendering", () => {
   it("shows approved hints while keeping connection details hidden before completion", () => {
     const html = renderListTieInsCell(book, "locked");
     expect(html).toContain("Why wait?");
-    expect(html).not.toContain("Why wait?");
-    expect(html).not.toContain("A spoiler-safe hint");
+    expect(html).toContain("A spoiler-safe hint");
+    expect(html).toContain("&lt;script&gt;");
     expect(html).not.toContain("SENSITIVE CROSSOVER DETAILS");
     expect(html).not.toContain("Sensitive Character");
     expect(html).not.toContain("prerequisite-book");
