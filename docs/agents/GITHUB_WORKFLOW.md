@@ -14,6 +14,14 @@ For every development request:
 
 Do not begin implementation of a new feature/fix until the plan is agreed and an issue exists. When the maintainer explicitly asks to implement an existing issue, that issue is the handoff and planning agreement.
 
+## Roadmap maintenance
+
+- Use the root [ROADMAP.md](../../ROADMAP.md) as a concise, forward-looking summary of agreed priorities and clearly exploratory possibilities.
+- Update it when the maintainer agrees to a material change in priority or sequencing; do not churn it for every issue-status change.
+- Link to GitHub issues rather than copying their scope or acceptance criteria. Issues remain authoritative for status and implementation handoff.
+- Keep the document boundaries distinct: `ROADMAP.md` is forward-looking, `FEATURES.md` catalogs accepted and released capabilities, and `CHANGELOG.md` records release changes.
+- Do not add delivery dates, release promises, or unapproved proposals to the roadmap. Keep all content spoiler-safe.
+
 ## Implementation
 
 1. Start from the latest `main` and create a dedicated, focused branch from it. Do not branch from another feature branch.
