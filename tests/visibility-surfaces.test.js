@@ -16,6 +16,9 @@ import {
 } from "../src/ui/bookViews.js";
 
 const SENTINEL = "SYNTHETIC_PROTECTED_SENTINEL";
+const SAFE_DESCRIPTION = "SYNTHETIC_SAFE_DESCRIPTION";
+const SAFE_MOOD = "SYNTHETIC_SAFE_MOOD";
+const SAFE_HINT = "SYNTHETIC_SAFE_HINT";
 const work = {
   id: "synthetic-work",
   title: "Synthetic title",
@@ -24,27 +27,34 @@ const work = {
   length: "Synthetic length",
   publicationDate: "2000-01-01",
   chronoOrder: 4,
-  vibe: SENTINEL,
-  moods: [SENTINEL],
-  unlockHints: [SENTINEL],
+  vibe: SAFE_DESCRIPTION,
+  moods: [SAFE_MOOD],
+  unlockHints: [SAFE_HINT],
   keyCharacters: [SENTINEL],
   crossovers: SENTINEL,
   relationships: [{ targetId: "synthetic-prerequisite", type: "required_prerequisite" }],
 };
 
 describe("shared metadata visibility across reader surfaces", () => {
-  it("keeps later-threshold fields hidden while locked and ready-but-unread", () => {
+  it("shows safe discovery metadata while keeping protected lore gated", () => {
     for (const completedWorkIds of [[], ["synthetic-prerequisite"]]) {
-      for (const field of ["vibe", "moods", "unlockHints", "keyCharacters", "crossovers"]) {
-        expect(getWorkMetadataValue(work, field, completedWorkIds)).toBeUndefined();
-      }
+      expect(getWorkMetadataValue(work, "vibe", completedWorkIds)).toBe(SAFE_DESCRIPTION);
+      expect(getWorkMetadataValue(work, "moods", completedWorkIds)).toEqual([SAFE_MOOD]);
+      expect(getWorkMetadataValue(work, "keyCharacters", completedWorkIds)).toBeUndefined();
+      expect(getWorkMetadataValue(work, "crossovers", completedWorkIds)).toBeUndefined();
+      expect(getWorkMetadataValue(work, "unlockHints", completedWorkIds))
+        .toEqual(completedWorkIds.includes("synthetic-prerequisite") ? [SAFE_HINT] : undefined);
       expect(getVisibleWorkRelationships(work, completedWorkIds)).toEqual([]);
       expect(getMoodGroups(work, completedWorkIds)).toEqual([]);
-      expect(getBookSearchText(work, completedWorkIds)).not.toContain(SENTINEL.toLowerCase());
+      const searchText = getBookSearchText(work, completedWorkIds);
+      expect(searchText).toContain(SAFE_DESCRIPTION.toLowerCase());
+      expect(searchText).toContain(SAFE_MOOD.toLowerCase());
+      expect(searchText).not.toContain(SENTINEL.toLowerCase());
       expect(renderWhyWait(work, completedWorkIds)).not.toContain(SENTINEL);
       expect(renderListTieInsCell(work, "unlocked", completedWorkIds)).not.toContain(SENTINEL);
       const card = renderCardLoreSection(work, "unlocked", [], completedWorkIds);
       expect(card).not.toContain(SENTINEL);
+      expect(card).toContain(completedWorkIds.includes("synthetic-prerequisite") ? SAFE_HINT : "Additional reading context");
       expect(card).not.toContain("data-jump");
     }
   });
@@ -53,14 +63,17 @@ describe("shared metadata visibility across reader surfaces", () => {
     const completed = ["synthetic-work"];
     for (const field of ["vibe", "moods", "unlockHints", "keyCharacters", "crossovers"]) {
       expect(getWorkMetadataValue(work, field, completed)).toEqual(
-        field === "moods" || field === "unlockHints" || field === "keyCharacters"
-          ? [SENTINEL]
-          : SENTINEL,
+        field === "moods" ? [SAFE_MOOD]
+        : field === "vibe" ? SAFE_DESCRIPTION
+          : field === "unlockHints" ? [SAFE_HINT]
+            : field === "keyCharacters" ? [SENTINEL]
+              : SENTINEL,
       );
     }
     expect(getVisibleWorkRelationships(work, completed)).toEqual(work.relationships);
     expect(getBookSearchText(work, completed)).toContain(SENTINEL.toLowerCase());
-    expect(renderWhyWait(work, completed)).toContain(SENTINEL);
+    expect(getBookSearchText(work, completed)).toContain(SAFE_DESCRIPTION.toLowerCase());
+    expect(renderWhyWait(work, completed)).toContain(SAFE_HINT);
     expect(renderListTieInsCell(work, "completed", completed)).toContain(SENTINEL);
     expect(isMetadataVisible({
       value: SENTINEL,
@@ -81,6 +94,7 @@ describe("shared metadata visibility across reader surfaces", () => {
   it("does not use readiness as a substitute for completion", () => {
     const completedPrerequisiteOnly = ["synthetic-prerequisite"];
     expect(getWorkMetadataValue(work, "crossovers", completedPrerequisiteOnly)).toBeUndefined();
+    expect(getWorkMetadataValue(work, "unlockHints", completedPrerequisiteOnly)).toEqual([SAFE_HINT]);
     expect(getWorkMetadataValue(work, "crossovers", ["synthetic-work"])).toBe(SENTINEL);
   });
   it("keeps chronology-based ordering from consulting hidden chronology values", () => {
