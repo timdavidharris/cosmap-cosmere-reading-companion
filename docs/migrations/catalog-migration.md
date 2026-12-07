@@ -34,3 +34,7 @@ No `collections.json` is created: the frozen source contains no collection repre
 The comparison checks the full record payload after reversing the documented mapping, including array order and optional-field presence. It also explicitly compares prerequisite target IDs and order. Findings contain only codes, record IDs, and field paths; they never include field values.
 
 A passing equivalence check proves structural preservation only. It does not verify canon, bibliographic accuracy, or editorial correctness. Issue #25 remains paused until migration equivalence and application compatibility have been reviewed and accepted.
+
+## Rollback
+
+The legacy `src/data/books.json` remains unchanged and is retained throughout this migration. Before the new access layer is accepted, rollback is a branch revert with no persisted-progress conversion required. After consumer cutover, reverting the migration/access-layer commits restores the legacy import path; progress records remain compatible because work IDs are unchanged. No local-storage key, Supabase table, column, or row format is changed by this catalog migration.
