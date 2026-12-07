@@ -166,6 +166,17 @@ describe("locked-book spoiler-safe rendering", () => {
     expect(html).not.toContain("Sensitive Character");
   });
 
+  it("omits wait guidance from unlocked but unread works", () => {
+    expect(renderCardLoreSection(book, "unlocked", []))
+      .not.toContain("Why wait?");
+    expect(renderCardLoreSection(book, "unlocked", []))
+      .not.toContain("A spoiler-safe hint");
+    expect(renderListTieInsCell(book, "unlocked"))
+      .not.toContain("Why wait?");
+    expect(renderListTieInsCell(book, "unlocked"))
+      .not.toContain("A spoiler-safe hint");
+  });
+
   it("shows completed metadata without pre-reading wait guidance", () => {
     const completedBook = { ...book, id: "example-book" };
     const html = renderCardLoreSection(completedBook, "completed", missing, ["example-book"]);
