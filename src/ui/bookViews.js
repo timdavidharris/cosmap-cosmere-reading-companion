@@ -15,12 +15,11 @@ export function getBookAccessibleLabel(book, completedWorkIds = []) {
   return title ? `Mark ${title} read` : "Mark work read";
 }
 
-
-// Approved high-level reading guidance is visible even while a work is locked.
+// Keep the legacy copy and placement for locked work details.
 export function renderWhyWait(book, completedWorkIds = []) {
   const hints = getWorkMetadataValue(book, "unlockHints", completedWorkIds);
   if (!Array.isArray(hints) || hints.length === 0) {
-    return '<p class="why-empty">Additional reading context appears after this work is read.</p>';
+    return '<p class="why-empty">Details unlock when this book is ready.</p>';
   }
 
   return `<div class="chars-line"><strong>Why wait?</strong><ul class="why-list">${hints
@@ -30,9 +29,9 @@ export function renderWhyWait(book, completedWorkIds = []) {
 
 export function renderListTieInsCell(book, status, completedWorkIds = []) {
   const crossovers = getWorkMetadataValue(book, "crossovers", completedWorkIds);
-  return crossovers === undefined
-    ? (status === "locked" ? renderWhyWait(book, completedWorkIds) : "")
-    : escapeHtml(crossovers);
+  return status === "locked"
+    ? renderWhyWait(book, completedWorkIds)
+    : (crossovers === undefined ? "" : escapeHtml(crossovers));
 }
 
 export function renderPrerequisitePills(missing, visible = true) {
@@ -51,34 +50,24 @@ export function renderPrerequisitePills(missing, visible = true) {
 }
 
 export function renderCardLoreSection(book, status, missing, completedWorkIds = []) {
+  if (status === "locked") {
+    return `
+      <div class="lore-box">
+        <strong>Requires Groundwork From:</strong>
+        ${renderPrerequisitePills(missing)}
+        ${renderWhyWait(book, completedWorkIds)}
+      </div>
+    `;
+  }
+
   const crossovers = getWorkMetadataValue(book, "crossovers", completedWorkIds);
   const keyCharacters = getWorkMetadataValue(book, "keyCharacters", completedWorkIds);
-  const visiblePrerequisites = getVisibleWorkPrerequisites(book);
-  // Preserve the legacy render-test/caller seam only after the work is complete.
-  const prerequisites = completedWorkIds.includes(book.id)
-    ? (visiblePrerequisites.length ? visiblePrerequisites : missing)
-    : visiblePrerequisites;
-
-  if (crossovers === undefined && keyCharacters === undefined && prerequisites.length === 0) {
-    return status === "locked"
-      ? `
-        <div class="lore-box">
-          ${renderWhyWait(book, completedWorkIds)}
-        </div>
-      `
-      : "";
-  }
 
   return `
     <div class="lore-box">
-      ${prerequisites.length
-        ? `<strong>Requires Groundwork From:</strong>${renderPrerequisitePills(prerequisites)}`
-        : ""}
-      ${crossovers === undefined ? "" : `<strong>Cosmere connections</strong><div>${escapeHtml(crossovers)}</div>`}
-      ${Array.isArray(keyCharacters) && keyCharacters.length
-        ? `<div class="chars-line"><strong>Key entities:</strong> ${keyCharacters.map(escapeHtml).join(", ")}</div>`
-        : ""}
-      ${status === "locked" ? renderWhyWait(book, completedWorkIds) : ""}
+      <strong>Cosmere connections</strong>
+      <div>${escapeHtml(crossovers ?? "")}</div>
+      <div class="chars-line"><strong>Key entities:</strong> ${(Array.isArray(keyCharacters) ? keyCharacters : []).map(escapeHtml).join(", ")}</div>
     </div>
   `;
 }
@@ -115,8 +104,8 @@ export function renderContent(state) {
   if (state.viewMode === "list") {
     const rows = list.map((book) => {
       const status = getStatus(book, state.completed);
-      const visiblePrerequisites = getVisibleWorkPrerequisites(book, state.completed);
-      const prereqHtml = renderPrerequisitePills(visiblePrerequisites);
+      const missing = getMissingPrereqs(book, state.completed);
+      const prereqHtml = renderPrerequisitePills(missing);
 
       return `
         <tr id="book-${book.id}" class="${status === "completed" ? "row-completed" : ""}">
