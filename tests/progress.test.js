@@ -161,7 +161,6 @@ describe("locked-book spoiler-safe rendering", () => {
     expect(html).toContain("A spoiler-safe hint");
     expect(html).not.toContain("Prerequisite Book");
     expect(html).not.toContain("data-jump");
-    expect(html).not.toContain("A spoiler-safe hint");
     expect(html).not.toContain("SENSITIVE CROSSOVER DETAILS");
     expect(html).not.toContain("Sensitive Character");
   });
