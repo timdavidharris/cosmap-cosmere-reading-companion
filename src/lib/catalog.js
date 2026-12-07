@@ -1,0 +1,131 @@
+import RAW_WORKS from "../data/works.json";
+import { getVisibleMetadataValue, isMetadataVisible } from "./visibility.js";
+
+function requiredPrerequisiteIds(work) {
+  return (Array.isArray(work?.relationships) ? work.relationships : [])
+    .filter((relationship) => relationship?.type === "required_prerequisite")
+    .map((relationship) => relationship.targetId);
+}
+
+// Preserve the migrated source records while exposing the legacy read-model
+// aliases needed by the current UI. Only required-prerequisite edges affect
+// readiness; other relationship types remain available to callers.
+export const WORKS = RAW_WORKS.map((work) => Object.freeze({
+  ...work,
+  world: work.legacyWorld,
+  prereqs: requiredPrerequisiteIds(work),
+}));
+
+export const WORK_MAP = Object.freeze(
+  Object.fromEntries(WORKS.map((work) => [work.id, work])),
+);
+
+// Compatibility aliases for modules not yet migrated to work terminology.
+export const BOOKS = WORKS;
+export const BOOK_MAP = WORK_MAP;
+
+export function getWorkById(id) {
+  return WORK_MAP[id];
+}
+
+export function getWorkRelationships(work, type) {
+  const relationships = Array.isArray(work?.relationships) ? work.relationships : [];
+  return type === undefined
+    ? [...relationships]
+    : relationships.filter((relationship) => relationship?.type === type);
+}
+
+export function getRequiredPrerequisiteIds(work) {
+  return requiredPrerequisiteIds(work);
+}
+
+export function getStatus(work, completed = []) {
+  if (!work || !Array.isArray(completed)) return "locked";
+  if (completed.includes(work.id)) return "completed";
+  const completedIds = new Set(completed);
+  return getRequiredPrerequisiteIds(work).every((id) => completedIds.has(id))
+    ? "unlocked"
+    : "locked";
+}
+
+export function getMissingPrereqs(work, completed = []) {
+  const completedIds = new Set(Array.isArray(completed) ? completed : []);
+  return getRequiredPrerequisiteIds(work)
+    .filter((id) => !completedIds.has(id))
+    .map((id) => WORK_MAP[id])
+    .filter(Boolean);
+}
+
+export function getProgressSummary(completed = []) {
+  let completedCount = 0;
+  let unlockedCount = 0;
+  let lockedCount = 0;
+
+  for (const work of WORKS) {
+    const status = getStatus(work, completed);
+    if (status === "completed") completedCount += 1;
+    else if (status === "unlocked") unlockedCount += 1;
+    else lockedCount += 1;
+  }
+
+  return {
+    total: WORKS.length,
+    completed: completedCount,
+    unlocked: unlockedCount,
+    locked: lockedCount,
+  };
+}
+
+// Structural validation reports identifiers and finding types only.
+export function validatePrerequisiteGraph(works = WORKS) {
+  const findings = [];
+  const byId = new Map(works.map((work) => [work.id, work]));
+  const reportedCycles = new Set();
+  const visitState = new Map();
+  const stack = [];
+
+  for (const work of works) {
+    const seen = new Set();
+    for (const prerequisiteId of getRequiredPrerequisiteIds(work)) {
+      if (!byId.has(prerequisiteId)) {
+        findings.push({ type: "missing-reference", bookId: work.id, prerequisiteId });
+      }
+      if (prerequisiteId === work.id) {
+        findings.push({ type: "self-reference", bookId: work.id, prerequisiteId });
+      }
+      if (seen.has(prerequisiteId)) {
+        findings.push({ type: "duplicate-reference", bookId: work.id, prerequisiteId });
+      }
+      seen.add(prerequisiteId);
+    }
+  }
+
+  function visit(id) {
+    const state = visitState.get(id);
+    if (state === "done" || state === "visiting") return;
+    visitState.set(id, "visiting");
+    stack.push(id);
+    const work = byId.get(id);
+    for (const prerequisiteId of getRequiredPrerequisiteIds(work)) {
+      if (!byId.has(prerequisiteId)) continue;
+      if (visitState.get(prerequisiteId) === "visiting") {
+        const start = stack.indexOf(prerequisiteId);
+        const cycle = [...stack.slice(start), prerequisiteId];
+        const canonical = cycle.slice(0, -1).sort().join("|");
+        if (!reportedCycles.has(canonical)) {
+          reportedCycles.add(canonical);
+          findings.push({ type: "cycle", bookId: id, prerequisiteId });
+        }
+      } else {
+        visit(prerequisiteId);
+      }
+    }
+    stack.pop();
+    visitState.set(id, "done");
+  }
+
+  for (const work of works) visit(work.id);
+  return findings;
+}
+
+export { getVisibleMetadataValue, isMetadataVisible };
