@@ -22,10 +22,10 @@ if (actualBlobSha !== EXPECTED_SOURCE_BLOB_SHA) {
 }
 
 const migratedWorks = migrateLegacyBooks(LEGACY_BOOKS);
-const findings = validateWorksCatalog(migratedWorks);
+const generatedFindings = validateWorksCatalog(migratedWorks);
 
-if (findings.length > 0) {
-  throw new Error(`catalog-target-validation-failed:${findings.map(({ code, recordId, path }) =>
+if (generatedFindings.length > 0) {
+  throw new Error(`catalog-target-validation-failed:${generatedFindings.map(({ code, recordId, path }) =>
     [code, recordId ?? "", path].join(":")).join(",")}`);
 }
 
@@ -38,6 +38,11 @@ if (mode === "--write") {
   );
   process.stdout.write(`Catalog migration generated: ${migratedWorks.length} work records.\n`);
 } else if (mode === "--check") {
+  const targetFindings = validateWorksCatalog(WORKS);
+  if (targetFindings.length > 0) {
+    throw new Error(`catalog-target-validation-failed:${targetFindings.map(({ code, recordId, path }) =>
+      [code, recordId ?? "", path].join(":")).join(",")}`);
+  }
   const equivalenceFindings = compareCatalogMigration(LEGACY_BOOKS, WORKS);
   if (equivalenceFindings.length > 0) {
     throw new Error(`catalog-equivalence-failed:${equivalenceFindings.map(({ code, recordId, path }) =>
