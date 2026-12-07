@@ -36,7 +36,7 @@ const work = {
 };
 
 describe("shared metadata visibility across reader surfaces", () => {
-  it("shows safe discovery metadata while keeping protected lore gated", () => {
+  it("preserves locked-work details while keeping protected lore gated", () => {
     for (const completedWorkIds of [[], ["synthetic-prerequisite"]]) {
       expect(getWorkMetadataValue(work, "vibe", completedWorkIds)).toBe(SAFE_DESCRIPTION);
       expect(getWorkMetadataValue(work, "moods", completedWorkIds)).toEqual([SAFE_MOOD]);
@@ -50,8 +50,8 @@ describe("shared metadata visibility across reader surfaces", () => {
       expect(searchText).toContain(SAFE_MOOD.toLowerCase());
       expect(searchText).not.toContain(SENTINEL.toLowerCase());
       expect(renderWhyWait(work, completedWorkIds)).not.toContain(SENTINEL);
-      expect(renderListTieInsCell(work, "unlocked", completedWorkIds)).not.toContain(SENTINEL);
-      const card = renderCardLoreSection(work, "unlocked", [], completedWorkIds);
+      expect(renderListTieInsCell(work, "locked", completedWorkIds)).not.toContain(SENTINEL);
+      const card = renderCardLoreSection(work, "locked", [{ id: "warbreaker", title: "Warbreaker" }], completedWorkIds);
       expect(card).not.toContain(SENTINEL);
       expect(card).toContain(SAFE_HINT);
       expect(card).toContain("Requires Groundwork From:");
@@ -104,11 +104,13 @@ describe("shared metadata visibility across reader surfaces", () => {
     expect(label).not.toContain(SENTINEL);
   });
 
-  it("does not use readiness as a substitute for completion", () => {
-    const completedPrerequisiteOnly = ["synthetic-prerequisite"];
-    expect(getWorkMetadataValue(work, "crossovers", completedPrerequisiteOnly)).toBeUndefined();
+  it("uses prerequisite readiness for connection metadata but completion for relationship labels", () => {
+    const completedPrerequisiteOnly = ["warbreaker"];
+    expect(getWorkMetadataValue(work, "crossovers", completedPrerequisiteOnly)).toBe(SENTINEL);
+    expect(getWorkMetadataValue(work, "keyCharacters", completedPrerequisiteOnly)).toEqual([SENTINEL]);
     expect(getWorkMetadataValue(work, "unlockHints", completedPrerequisiteOnly)).toEqual([SAFE_HINT]);
-    expect(getWorkMetadataValue(work, "crossovers", ["synthetic-work"])).toBe(SENTINEL);
+    expect(getVisibleWorkRelationships(work, completedPrerequisiteOnly)).toEqual([]);
+    expect(getVisibleWorkRelationships(work, ["warbreaker", "synthetic-work"])).toEqual(work.relationships);
   });
   it("keeps chronology-based ordering from consulting hidden chronology values", () => {
     expect(getWorkMetadataValue(work, "chronoOrder", [])).toBe(4);
