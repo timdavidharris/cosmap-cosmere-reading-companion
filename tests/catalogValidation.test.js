@@ -50,6 +50,11 @@ describe("target catalog validation", () => {
     expect(validateWorksCatalog(works, collections)).toEqual([]);
   });
 
+  it("rejects duplicate work identifiers", () => {
+    const findings = validateWorksCatalog([validWork("work-a"), validWork("work-a")]);
+    expect(findings).toContainEqual({ code: "duplicate-id", recordId: "work-a", path: "id" });
+  });
+
   it("allows chronology ties and null recommendation positions", () => {
     const works = [
       validWork("work-a", { chronoOrder: 2, startingPathOrder: null }),
