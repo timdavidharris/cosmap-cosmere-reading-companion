@@ -76,7 +76,7 @@ export function renderCardLoreSection(book, status, missing, completedWorkIds = 
       ${Array.isArray(keyCharacters) && keyCharacters.length
         ? `<div class="chars-line"><strong>Key entities:</strong> ${keyCharacters.map(escapeHtml).join(", ")}</div>`
         : ""}
-      ${renderWhyWait(book, completedWorkIds)}
+      ${completedWorkIds.includes(book.id) ? "" : renderWhyWait(book, completedWorkIds)}
     </div>
   `;
 }
