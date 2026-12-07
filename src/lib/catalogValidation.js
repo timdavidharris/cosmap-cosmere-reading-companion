@@ -187,9 +187,6 @@ export function validateWorksCatalog(works, collections = []) {
       && !Number.isFinite(work.startingPathOrder)) {
       add("invalid-number-or-null", id, "startingPathOrder");
     }
-    if (work.relationships !== undefined && !Array.isArray(work.relationships)) {
-      add("invalid-array", id, "relationships");
-    }
     if (work.measurements !== undefined) {
       if (!isRecord(work.measurements)) {
         add("invalid-object", id, "measurements");
