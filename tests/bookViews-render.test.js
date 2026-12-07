@@ -64,7 +64,8 @@ describe("book view rendering", () => {
     const expectedMoodTags = BOOKS.reduce((total, book) => total + book.moods.length, 0);
     expect(contentArea.innerHTML.match(/class="mood-tag"/g)).toHaveLength(expectedMoodTags);
     expect(contentArea.innerHTML.match(/class="lore-box"/g)).toHaveLength(BOOKS.length);
-    expect(contentArea.innerHTML).toContain("Additional reading context appears after this work is read.");
+    expect(contentArea.innerHTML).toContain("Why wait?");
+    expect(contentArea.innerHTML).toContain("Requires Groundwork From:");
 
     for (const book of BOOKS) {
       expect(getWorkMetadataValue(book, "crossovers", [])).toBeUndefined();
@@ -78,7 +79,6 @@ describe("book view rendering", () => {
     expect(() => renderContent(createState("list"))).not.toThrow();
     expect(contentArea.innerHTML).toContain('class="list-table-wrap"');
     expect(contentArea.innerHTML.match(/<tr id="book-/g)).toHaveLength(BOOKS.length);
-    expect(contentArea.innerHTML).toContain("Prerequisite details appear after this work is read.");
-    expect(contentArea.innerHTML).not.toContain('class="prereq-pill"');
+    expect(contentArea.innerHTML).not.toContain("Prerequisite details appear after this work is read.");
   });
 });
