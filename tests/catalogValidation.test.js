@@ -50,6 +50,71 @@ describe("target catalog validation", () => {
     expect(validateWorksCatalog(works, collections)).toEqual([]);
   });
 
+  it("validates the basic shape of optional fields mapped from the legacy catalog", () => {
+    const valid = validWork("work-a", {
+      series: "Synthetic Series",
+      era: "Synthetic Era",
+      format: "Synthetic Format",
+      moods: ["Synthetic Mood"],
+      keyCharacters: {
+        value: ["Synthetic Character"],
+        visibility: { type: "after_required_prerequisites" },
+      },
+      unlockHints: ["Synthetic Hint"],
+      vibe: {
+        value: "Synthetic tone",
+        visibility: { type: "always" },
+      },
+      crossovers: "Synthetic connection note",
+      recommendationGroup: "synthetic-group",
+    });
+    expect(validateWorksCatalog([valid])).toEqual([]);
+  });
+
+  it("reports malformed optional mapped fields without echoing their values", () => {
+    const findings = validateWorksCatalog([
+      validWork("work-a", {
+        series: 42,
+        era: null,
+        format: {},
+        moods: "not-an-array",
+        keyCharacters: { value: "not-an-array" },
+        unlockHints: [false],
+        vibe: { value: ["not-a-string"] },
+        crossovers: [],
+        recommendationGroup: "",
+      }),
+    ]);
+
+    const invalidPaths = findings
+      .filter((finding) => finding.code === "invalid-field-type")
+      .map((finding) => finding.path);
+    expect(invalidPaths).toEqual(expect.arrayContaining([
+      "series",
+      "era",
+      "format",
+      "moods",
+      "keyCharacters.value",
+      "unlockHints",
+      "vibe.value",
+      "crossovers",
+      "recommendationGroup",
+    ]));
+    expect(JSON.stringify(findings)).not.toContain("not-an-array");
+    expect(JSON.stringify(findings)).not.toContain("not-a-string");
+  });
+
+  it("keeps mapped fields optional and does not impose unresolved vocabularies", () => {
+    expect(validateWorksCatalog([
+      validWork("work-a", {
+        series: "Unclassified series label",
+        era: "Unclassified era label",
+        format: "Unclassified format label",
+        moods: [],
+      }),
+    ])).toEqual([]);
+  });
+
   it("rejects duplicate work identifiers", () => {
     const findings = validateWorksCatalog([validWork("work-a"), validWork("work-a")]);
     expect(findings).toContainEqual({ code: "duplicate-id", recordId: "work-a", path: "id" });
