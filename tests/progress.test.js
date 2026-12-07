@@ -149,7 +149,8 @@ describe("locked-book spoiler-safe rendering", () => {
   it("shows approved hints while keeping connection details hidden before completion", () => {
     const html = renderListTieInsCell(book, "locked");
     expect(html).toContain("Why wait?");
-    expect(html).toContain("A spoiler-safe hint");
+    expect(html).not.toContain("Why wait?");
+    expect(html).not.toContain("A spoiler-safe hint");
     expect(html).not.toContain("SENSITIVE CROSSOVER DETAILS");
     expect(html).not.toContain("Sensitive Character");
     expect(html).not.toContain("prerequisite-book");
@@ -165,7 +166,7 @@ describe("locked-book spoiler-safe rendering", () => {
     expect(html).not.toContain("Sensitive Character");
   });
 
-  it("shows approved later-threshold metadata only after completion", () => {
+  it("shows completed metadata without pre-reading wait guidance", () => {
     const completedBook = { ...book, id: "example-book" };
     const html = renderCardLoreSection(completedBook, "completed", missing, ["example-book"]);
     expect(html).toContain("SENSITIVE CROSSOVER DETAILS");
