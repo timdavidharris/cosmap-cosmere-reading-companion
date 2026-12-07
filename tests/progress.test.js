@@ -209,4 +209,10 @@ describe("shared prerequisite rendering", () => {
   it("shows the ready state when there are no missing prerequisites", () => {
     expect(renderPrerequisitePills([])).toContain("Ready now");
   });
+  it("does not imply prerequisite relationships are absent before their visibility threshold", () => {
+    const html = renderPrerequisitePills([], false);
+    expect(html).toContain("Prerequisite details appear after this work is read.");
+    expect(html).not.toContain("Ready now");
+    expect(html).not.toContain("data-jump");
+  });
 });
