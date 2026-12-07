@@ -149,8 +149,8 @@ const METADATA_VISIBILITY = Object.freeze({
   moods: "always",
   // Approved high-level reading guidance remains available to locked-work details.
   unlockHints: "always",
-  keyCharacters: "after_required_prerequisites",
-  crossovers: "after_required_prerequisites",
+  keyCharacters: "after_prerequisites_or_completion",
+  crossovers: "after_prerequisites_or_completion",
 });
 
 /**
