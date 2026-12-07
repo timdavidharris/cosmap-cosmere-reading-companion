@@ -1,4 +1,4 @@
-import { getProgressSummary } from "../lib/progress.js";
+import { getProgressSummary } from "../lib/catalog.js";
 
 export function updateProgressAndCounts(state) {
   const { total, completed: done, unlocked: unlockedCount, locked: lockedCount } = getProgressSummary(state.completed);
