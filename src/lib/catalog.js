@@ -160,7 +160,7 @@ const METADATA_VISIBILITY = Object.freeze({
 export function getWorkMetadataValue(work, field, completedWorkIds = []) {
   const threshold = METADATA_VISIBILITY[field];
   if (!work || !threshold) return undefined;
-  const visibility = threshold === "after_completion"
+  const visibility = threshold === "after_completion" || threshold === "after_prerequisites_or_completion"
     ? { type: threshold, workId: work.id }
     : { type: threshold };
   return getVisibleMetadataValue(
