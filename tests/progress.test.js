@@ -160,8 +160,8 @@ describe("locked-book spoiler-safe rendering", () => {
     const html = renderCardLoreSection(book, "locked", missing);
     expect(html).toContain("Why wait?");
     expect(html).toContain("A spoiler-safe hint");
-    expect(html).not.toContain("Prerequisite Book");
-    expect(html).not.toContain("data-jump");
+    expect(html).toContain("Prerequisite Book");
+    expect(html).toContain('data-jump="prerequisite-book"');
     expect(html).not.toContain("SENSITIVE CROSSOVER DETAILS");
     expect(html).not.toContain("Sensitive Character");
   });
@@ -184,7 +184,7 @@ describe("locked-book spoiler-safe rendering", () => {
     expect(html).toContain("Sensitive Character");
     expect(html).not.toContain("Why wait?");
     expect(html).not.toContain("A spoiler-safe hint");
-    expect(html).toContain("Prerequisite Book");
+    expect(html).not.toContain("Prerequisite Book");
     expect(renderListTieInsCell(completedBook, "completed", ["example-book"]))
       .toContain("SENSITIVE CROSSOVER DETAILS");
   });
