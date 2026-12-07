@@ -73,6 +73,25 @@ describe("book view rendering", () => {
     }
   });
 
+
+  it("hides the why-wait section for completed works", () => {
+    stubDocument();
+
+    const completedBook = BOOKS[0];
+    const state = createState("cards");
+    state.completed = [completedBook.id];
+
+    renderContent(state);
+
+    const article = contentArea.innerHTML.match(
+      new RegExp(`<article class="book-card [^"]+" id="book-${completedBook.id}">([\\s\\S]*?)</article>`),
+    );
+
+    expect(article).not.toBeNull();
+    expect(article[1]).not.toContain("Why wait?");
+    expect(article[1]).not.toContain("why-list");
+  });
+
   it("renders all catalog works in the table without runtime errors", () => {
     stubDocument();
 
