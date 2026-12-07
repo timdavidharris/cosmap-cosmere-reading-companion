@@ -45,15 +45,6 @@ describe("book view rendering", () => {
     expect(resultsSummary.textContent).toBe(`${BOOKS.length} of ${BOOKS.length} books`);
   });
 
-  it("does not render the short card blurb surface", () => {
-    stubDocument();
-
-    renderContent(createState("cards"));
-
-    expect(contentArea.innerHTML.match(/class="book-card /g)).toHaveLength(BOOKS.length);
-    expect(contentArea.innerHTML).not.toContain('class="vibe-text"');
-  });
-
   it("keeps safe details visible while withholding protected lore before completion", () => {
     stubDocument();
 
@@ -69,7 +60,7 @@ describe("book view rendering", () => {
     expect(getWorkMetadataValue(lockedBook, "vibe", [])).toBe(lockedBook.vibe);
     expect(getWorkMetadataValue(lockedBook, "moods", [])).toEqual(lockedBook.moods);
 
-    expect(contentArea.innerHTML.match(/class="vibe-text"/g)).toHaveLength(BOOKS.length);
+    expect(contentArea.innerHTML).not.toContain('class="vibe-text"');
     const expectedMoodTags = BOOKS.reduce((total, book) => total + book.moods.length, 0);
     expect(contentArea.innerHTML.match(/class="mood-tag"/g)).toHaveLength(expectedMoodTags);
     expect(contentArea.innerHTML.match(/class="lore-box"/g)).toHaveLength(BOOKS.length);
