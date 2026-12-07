@@ -46,14 +46,14 @@ describe("locked search metadata", () => {
     crossovers: "Protected Connection Token",
   };
 
-  it("searches only baseline-approved metadata before the work is completed", () => {
+  it("indexes safe discovery metadata but excludes protected lore before completion", () => {
     const text = getBookSearchText(synthetic, []);
     expect(text).toContain("visible title");
     expect(text).toContain("visible series");
     expect(text).toContain("visible world");
     expect(text).toContain("short");
-    expect(text).not.toContain("visible summary");
-    expect(text).not.toContain("visible mood");
+    expect(text).toContain("visible summary");
+    expect(text).toContain("visible mood");
     expect(text).not.toContain("protected entity token");
     expect(text).not.toContain("protected connection token");
   });
