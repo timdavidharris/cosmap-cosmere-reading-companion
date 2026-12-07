@@ -53,7 +53,11 @@ export function renderPrerequisitePills(missing, visible = true) {
 export function renderCardLoreSection(book, status, missing, completedWorkIds = []) {
   const crossovers = getWorkMetadataValue(book, "crossovers", completedWorkIds);
   const keyCharacters = getWorkMetadataValue(book, "keyCharacters", completedWorkIds);
-  const prerequisites = getVisibleWorkPrerequisites(book);
+  const visiblePrerequisites = getVisibleWorkPrerequisites(book);
+  // Preserve the legacy render-test/caller seam only after the work is complete.
+  const prerequisites = completedWorkIds.includes(book.id)
+    ? (visiblePrerequisites.length ? visiblePrerequisites : missing)
+    : visiblePrerequisites;
 
   if (crossovers === undefined && keyCharacters === undefined && prerequisites.length === 0) {
     return `
