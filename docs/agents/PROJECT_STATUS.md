@@ -1,13 +1,12 @@
 # Project status
 
-_Last reviewed: 2026-12-05_
+_Last reviewed: 2026-12-06_
 
 ## Current baseline
 
 - Repository default branch: `main`.
 - Application: vanilla JavaScript + Vite browser app.
-- Current release metadata before issue #18: `0.1.0`.
-- Issue #18 establishes the agent guidance and release workflow for `0.1.1`.
+- Current release: `0.1.2` (maintenance and product-polish increment).
 - Existing MVP functionality is cataloged as the `0.1.0` rollout baseline; this is a baseline designation, not a claim about individual historical release dates.
 
 ## Current capabilities
@@ -25,4 +24,4 @@ See [FEATURES.md](../../FEATURES.md) for the user-facing capability catalog.
 
 ## Maintenance
 
-Keep this file short. Update the review date, release metadata, architecture summary, and genuinely current priorities when they change. Do not turn this into a second changelog or copy volatile issue lists here.
+Keep this file short. Update the review date, release metadata, architecture summary, and genuinely current priorities when they change. Use the root [ROADMAP.md](../../ROADMAP.md) for forward-looking priorities; do not turn this file into a second changelog or copy volatile issue lists here.
