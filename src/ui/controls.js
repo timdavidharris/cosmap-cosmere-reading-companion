@@ -1,5 +1,5 @@
 import { state } from "../state.js";
-import { BOOKS, getStatus } from "../lib/progress.js";
+import { BOOKS, getStatus } from "../lib/catalog.js";
 import { MOOD_GROUPS } from "../lib/moods.js";
 import { setCompleted, toggleReading, toggleUpNext, clearProgress } from "../lib/actions.js";
 import { saveProgress } from "../lib/storage.js";
