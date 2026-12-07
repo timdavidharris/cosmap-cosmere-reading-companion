@@ -10,6 +10,11 @@ export function formatPublicationDate(book) {
   return new Intl.DateTimeFormat("en", options).format(date);
 }
 
+export function getBookAccessibleLabel(book, completedWorkIds = []) {
+  const title = getWorkMetadataValue(book, "title", completedWorkIds);
+  return title ? `Mark ${title} read` : "Mark work read";
+}
+
 
 // Never surface editorial hints before the owning work is completed.
 export function renderWhyWait(book, completedWorkIds = []) {
@@ -114,7 +119,7 @@ export function renderContent(state) {
 
       return `
         <tr id="book-${book.id}" class="${status === "completed" ? "row-completed" : ""}">
-          <td><input type="checkbox" data-toggle="${book.id}" ${status === "completed" ? "checked" : ""} aria-label="Mark ${escapeHtml(book.title)} read" /></td>
+          <td><input type="checkbox" data-toggle="${book.id}" ${status === "completed" ? "checked" : ""} aria-label="${escapeHtml(getBookAccessibleLabel(book, state.completed))}" /></td>
           <td><strong>${escapeHtml(book.title)}</strong><div class="table-series">${escapeHtml(book.series)}</div></td>
           <td>${statusLabel(book, status, state)}${shelfActions(book, status, state)}</td>
           <td>${escapeHtml(book.world)}</td>
