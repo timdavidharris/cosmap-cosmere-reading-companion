@@ -32,7 +32,7 @@ const work = {
   unlockHints: [SAFE_HINT],
   keyCharacters: [SENTINEL],
   crossovers: SENTINEL,
-  relationships: [{ targetId: "synthetic-prerequisite", type: "required_prerequisite" }],
+  relationships: [{ targetId: "warbreaker", type: "required_prerequisite" }],
 };
 
 describe("shared metadata visibility across reader surfaces", () => {
@@ -55,7 +55,7 @@ describe("shared metadata visibility across reader surfaces", () => {
       expect(card).not.toContain(SENTINEL);
       expect(card).toContain(SAFE_HINT);
       expect(card).toContain("Requires Groundwork From:");
-      expect(card).toContain("Synthetic prerequisite");
+      expect(card).toContain("Warbreaker");
       expect(card).not.toContain("data-jump");
     }
   });
