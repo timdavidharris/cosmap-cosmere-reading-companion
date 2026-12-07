@@ -156,7 +156,7 @@ describe("locked-book spoiler-safe rendering", () => {
     expect(html).not.toContain("prerequisite-book");
   });
 
-  it("keeps the card free of protected labels and jump targets before completion", () => {
+  it("shows safe prerequisites while keeping protected lore hidden before completion", () => {
     const html = renderCardLoreSection(book, "locked", missing);
     expect(html).toContain("Why wait?");
     expect(html).toContain("A spoiler-safe hint");
