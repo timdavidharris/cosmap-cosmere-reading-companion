@@ -171,7 +171,8 @@ describe("locked-book spoiler-safe rendering", () => {
     const html = renderCardLoreSection(completedBook, "completed", missing, ["example-book"]);
     expect(html).toContain("SENSITIVE CROSSOVER DETAILS");
     expect(html).toContain("Sensitive Character");
-    expect(html).toContain("A spoiler-safe hint");
+    expect(html).not.toContain("Why wait?");
+    expect(html).not.toContain("A spoiler-safe hint");
     expect(html).toContain("Prerequisite Book");
     expect(renderListTieInsCell(completedBook, "completed", ["example-book"]))
       .toContain("SENSITIVE CROSSOVER DETAILS");
