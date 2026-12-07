@@ -1,4 +1,4 @@
-import { BOOKS, getStatus } from "./progress.js";
+import { BOOKS, getStatus } from "./catalog.js";
 import { getMoodGroups } from "./moods.js";
 
 // Locked-item search is limited to fields already approved for locked presentation.
