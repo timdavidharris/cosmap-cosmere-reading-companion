@@ -42,8 +42,7 @@ describe("shared metadata visibility across reader surfaces", () => {
       expect(getWorkMetadataValue(work, "moods", completedWorkIds)).toEqual([SAFE_MOOD]);
       expect(getWorkMetadataValue(work, "keyCharacters", completedWorkIds)).toBeUndefined();
       expect(getWorkMetadataValue(work, "crossovers", completedWorkIds)).toBeUndefined();
-      expect(getWorkMetadataValue(work, "unlockHints", completedWorkIds))
-        .toEqual(completedWorkIds.includes("synthetic-prerequisite") ? [SAFE_HINT] : undefined);
+      expect(getWorkMetadataValue(work, "unlockHints", completedWorkIds)).toEqual([SAFE_HINT]);
       expect(getVisibleWorkRelationships(work, completedWorkIds)).toEqual([]);
       expect(getMoodGroups(work, completedWorkIds)).toEqual([]);
       const searchText = getBookSearchText(work, completedWorkIds);
@@ -54,7 +53,9 @@ describe("shared metadata visibility across reader surfaces", () => {
       expect(renderListTieInsCell(work, "unlocked", completedWorkIds)).not.toContain(SENTINEL);
       const card = renderCardLoreSection(work, "unlocked", [], completedWorkIds);
       expect(card).not.toContain(SENTINEL);
-      expect(card).toContain(completedWorkIds.includes("synthetic-prerequisite") ? SAFE_HINT : "Additional reading context");
+      expect(card).toContain(SAFE_HINT);
+      expect(card).toContain("Requires Groundwork From:");
+      expect(card).toContain("Synthetic prerequisite");
       expect(card).not.toContain("data-jump");
     }
   });
