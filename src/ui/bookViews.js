@@ -1,4 +1,4 @@
-import { getStatus, getVisibleWorkPrerequisites, getWorkMetadataValue, BOOKS } from "../lib/catalog.js";
+import { getStatus, getMissingPrereqs, getVisibleWorkPrerequisites, getWorkMetadataValue, BOOKS } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 
@@ -115,7 +115,8 @@ export function renderContent(state) {
     const rows = list.map((book) => {
       const status = getStatus(book, state.completed);
       const visiblePrerequisites = getVisibleWorkPrerequisites(book, state.completed);
-      const prereqHtml = renderPrerequisitePills(missing);
+      const prerequisitesVisible = state.completed.includes(book.id);
+      const prereqHtml = renderPrerequisitePills(visiblePrerequisites, prerequisitesVisible);
 
       return `
         <tr id="book-${book.id}" class="${status === "completed" ? "row-completed" : ""}">
@@ -148,7 +149,7 @@ export function renderContent(state) {
     const isReading = status !== "completed" && state.readingIds.includes(book.id);
     const isUpNext = status !== "completed" && state.upNextIds.includes(book.id);
     const cardClass = isReading ? "status-reading" : isUpNext ? "status-upnext" : `status-${status}`;
-    const loreSection = renderCardLoreSection(book, status, visiblePrerequisites, state.completed);
+    const loreSection = renderCardLoreSection(book, status, missing, state.completed);
 
     return `
       <article class="book-card ${cardClass}" id="book-${book.id}">
