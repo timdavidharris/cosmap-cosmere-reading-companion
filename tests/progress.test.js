@@ -191,7 +191,7 @@ describe("locked-book spoiler-safe rendering", () => {
 
   it("does not fall back to protected values when editorial hints are absent", () => {
     const bookWithoutHints = { ...book, id: "example-book", unlockHints: [] };
-    expect(renderWhyWait(bookWithoutHints)).toContain("Additional reading context");
+    expect(renderWhyWait(bookWithoutHints)).toContain("Details unlock when this book is ready.");
     expect(renderListTieInsCell(bookWithoutHints, "locked")).not.toContain("SENSITIVE CROSSOVER DETAILS");
     expect(renderCardLoreSection(bookWithoutHints, "locked", missing)).not.toContain("SENSITIVE CROSSOVER DETAILS");
   });
