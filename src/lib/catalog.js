@@ -147,8 +147,8 @@ const METADATA_VISIBILITY = Object.freeze({
   // General discovery copy remains visible before reading; gated lore stays protected.
   vibe: "always",
   moods: "always",
-  // Approved high-level hints may appear once all required groundwork is complete.
-  unlockHints: "after_required_prerequisites",
+  // Approved high-level reading guidance is safe to show before a work is unlocked.
+  unlockHints: "always",
   keyCharacters: "after_completion",
   crossovers: "after_completion",
 });
@@ -190,10 +190,10 @@ export function getVisibleWorkRelationships(work, completedWorkIds = []) {
   ) ?? [];
 }
 
-export function getVisibleWorkPrerequisites(work, completedWorkIds = []) {
-  return getVisibleWorkRelationships(work, completedWorkIds)
-    .filter((relationship) => relationship.type === "required_prerequisite")
-    .map((relationship) => WORK_MAP[relationship.targetId])
+export function getVisibleWorkPrerequisites(work) {
+  // Prerequisite titles are approved reading-order context, not gated lore.
+  return getRequiredPrerequisiteIds(work)
+    .map((id) => WORK_MAP[id])
     .filter(Boolean);
 }
 
