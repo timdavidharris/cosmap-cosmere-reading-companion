@@ -109,8 +109,9 @@ describe("shared metadata visibility across reader surfaces", () => {
     expect(getWorkMetadataValue(work, "crossovers", completedPrerequisiteOnly)).toBe(SENTINEL);
     expect(getWorkMetadataValue(work, "keyCharacters", completedPrerequisiteOnly)).toEqual([SENTINEL]);
     expect(getWorkMetadataValue(work, "unlockHints", completedPrerequisiteOnly)).toEqual([SAFE_HINT]);
+    expect(getWorkMetadataValue(work, "crossovers", ["synthetic-work"])).toBe(SENTINEL);
     expect(getVisibleWorkRelationships(work, completedPrerequisiteOnly)).toEqual([]);
-    expect(getVisibleWorkRelationships(work, ["warbreaker", "synthetic-work"])).toEqual(work.relationships);
+    expect(getVisibleWorkRelationships(work, ["synthetic-work"])).toEqual(work.relationships);
   });
   it("keeps chronology-based ordering from consulting hidden chronology values", () => {
     expect(getWorkMetadataValue(work, "chronoOrder", [])).toBe(4);
