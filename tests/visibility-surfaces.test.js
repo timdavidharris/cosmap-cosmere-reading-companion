@@ -9,6 +9,7 @@ import { getMoodGroups } from "../src/lib/moods.js";
 import { BOOKS } from "../src/lib/catalog.js";
 import { getFilteredAndSortedBooks } from "../src/lib/filters.js";
 import {
+  getBookAccessibleLabel,
   renderCardLoreSection,
   renderListTieInsCell,
   renderWhyWait,
