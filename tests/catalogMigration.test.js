@@ -72,6 +72,21 @@ describe("catalog migration", () => {
     expect(JSON.stringify(findings)).not.toContain("Changed Synthetic Value");
   });
 
+
+  it("detects reordered work records", () => {
+    const legacy = [
+      { id: "synthetic-work-a", title: "Synthetic A", world: "Setting", prereqs: [] },
+      { id: "synthetic-work-b", title: "Synthetic B", world: "Setting", prereqs: [] },
+    ];
+    const changed = migrateLegacyBooks(legacy).reverse();
+
+    expect(compareCatalogMigration(legacy, changed)).toContainEqual({
+      code: "record-order-mismatch",
+      recordId: null,
+      path: "works",
+    });
+  });
+
   it("fails on reordered prerequisite edges", () => {
     const legacy = [{
       id: "synthetic-work",
