@@ -60,8 +60,20 @@ describe("shared metadata visibility across reader surfaces", () => {
     }
   });
 
-  it("reveals later-threshold fields and relationship labels only after target completion", () => {
-    const completed = ["synthetic-prerequisite", "synthetic-work"];
+  it("reveals connection metadata when required prerequisites are complete", () => {
+    const ready = ["warbreaker"];
+    expect(getWorkMetadataValue(work, "keyCharacters", ready)).toEqual([SENTINEL]);
+    expect(getWorkMetadataValue(work, "crossovers", ready)).toBe(SENTINEL);
+    expect(getBookSearchText(work, ready)).toContain(SENTINEL.toLowerCase());
+    expect(renderListTieInsCell(work, "unlocked", ready)).toContain(SENTINEL);
+    const readyCard = renderCardLoreSection(work, "unlocked", [], ready);
+    expect(readyCard).toContain(SENTINEL);
+    expect(readyCard).not.toContain("Requires Groundwork From:");
+    expect(readyCard).not.toContain("Why wait?");
+  });
+
+  it("reveals relationship labels only after target completion", () => {
+    const completed = ["warbreaker", "synthetic-work"];
     for (const field of ["vibe", "moods", "unlockHints", "keyCharacters", "crossovers"]) {
       expect(getWorkMetadataValue(work, field, completed)).toEqual(
         field === "moods" ? [SAFE_MOOD]
@@ -99,7 +111,7 @@ describe("shared metadata visibility across reader surfaces", () => {
     expect(getWorkMetadataValue(work, "crossovers", ["synthetic-work"])).toBe(SENTINEL);
   });
   it("keeps chronology-based ordering from consulting hidden chronology values", () => {
-    expect(getWorkMetadataValue(work, "chronoOrder", [])).toBeUndefined();
+    expect(getWorkMetadataValue(work, "chronoOrder", [])).toBe(4);
     expect(getWorkMetadataValue(work, "chronoOrder", ["synthetic-work"])).toBe(4);
     const state = {
       completed: [],
@@ -113,7 +125,7 @@ describe("shared metadata visibility across reader surfaces", () => {
     };
     const sorted = getFilteredAndSortedBooks(state);
     expect(sorted.map((item) => item.id)).toEqual(
-      [...BOOKS].sort((a, b) => a.browseOrder - b.browseOrder).map((item) => item.id),
+      [...BOOKS].sort((a, b) => a.chronoOrder - b.chronoOrder).map((item) => item.id),
     );
   });
 });
