@@ -1,22 +1,28 @@
-import { BOOKS, getStatus } from "./catalog.js";
+import { BOOKS, getStatus, getWorkMetadataValue } from "./catalog.js";
 import { getMoodGroups } from "./moods.js";
 
-// Locked-item search is limited to fields already approved for locked presentation.
-// Protected entity and connection metadata is searchable only after unlock.
-export function getBookSearchText(book, status) {
+// Search indexes only fields approved by the same policy used by rendering.
+// Completion—not readiness—controls later-threshold metadata.
+export function getBookSearchText(book, completedWorkIds = []) {
   const visibleFields = [
-    book.title,
-    book.series,
-    book.world,
-    book.vibe,
-    book.length,
-    book.publicationDate,
-    ...(book.moods ?? []),
-  ];
-  if (status !== "locked") {
-    visibleFields.push(...(book.keyCharacters ?? []), book.crossovers);
-  }
-  return visibleFields.filter((value) => typeof value === "string").join(" ").toLowerCase();
+    "title",
+    "series",
+    "world",
+    "length",
+    "publicationDate",
+    "vibe",
+    "moods",
+    "unlockHints",
+    "keyCharacters",
+    "crossovers",
+  ].flatMap((field) => {
+    const value = getWorkMetadataValue(book, field, completedWorkIds);
+    return Array.isArray(value) ? value : [value];
+  });
+  return visibleFields
+    .filter((value) => typeof value === "string")
+    .join(" ")
+    .toLowerCase();
 }
 
 export function getFilteredAndSortedBooks(state) {
@@ -29,10 +35,10 @@ export function getFilteredAndSortedBooks(state) {
     if (state.activeTab === "locked" && st !== "locked") return false;
     if (state.activeTab === "completed" && st !== "completed") return false;
 
-    if (state.moodFilter !== "ALL" && !getMoodGroups(b).includes(state.moodFilter)) return false;
+    if (state.moodFilter !== "ALL" && !getMoodGroups(b, state.completed).includes(state.moodFilter)) return false;
     if (state.worldFilter !== "ALL" && b.world !== state.worldFilter) return false;
 
-    if (q && !getBookSearchText(b, st).includes(q)) return false;
+    if (q && !getBookSearchText(b, state.completed).includes(q)) return false;
     return true;
   });
 
