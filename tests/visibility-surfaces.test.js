@@ -5,7 +5,7 @@ import {
   isMetadataVisible,
 } from "../src/lib/catalog.js";
 import { getBookSearchText } from "../src/lib/filters.js";
-import { getMoodGroups } from "../src/lib/moods.js";
+import { getMoodGroups } from "../src/lib/moods.js";\nimport { BOOKS } from "../src/lib/catalog.js";\nimport { getFilteredAndSortedBooks } from "../src/lib/filters.js";
 import {
   renderCardLoreSection,
   renderListTieInsCell,
@@ -19,7 +19,7 @@ const work = {
   series: "Synthetic series",
   world: "Synthetic world",
   length: "Synthetic length",
-  publicationDate: "2000-01-01",
+  publicationDate: "2000-01-01",\n  chronoOrder: 4,
   vibe: SENTINEL,
   moods: [SENTINEL],
   unlockHints: [SENTINEL],
@@ -73,5 +73,23 @@ describe("shared metadata visibility across reader surfaces", () => {
     const completedPrerequisiteOnly = ["synthetic-prerequisite"];
     expect(getWorkMetadataValue(work, "crossovers", completedPrerequisiteOnly)).toBeUndefined();
     expect(getWorkMetadataValue(work, "crossovers", ["synthetic-work"])).toBe(SENTINEL);
+  });
+  it("keeps chronology-based ordering from consulting hidden chronology values", () => {
+    expect(getWorkMetadataValue(work, "chronoOrder", [])).toBeUndefined();
+    expect(getWorkMetadataValue(work, "chronoOrder", ["synthetic-work"])).toBe(4);
+    const state = {
+      completed: [],
+      readingIds: [],
+      upNextIds: [],
+      activeTab: "all",
+      moodFilter: "ALL",
+      worldFilter: "ALL",
+      searchQuery: "",
+      sortBy: "chronological",
+    };
+    const sorted = getFilteredAndSortedBooks(state);
+    expect(sorted.map((item) => item.id)).toEqual(
+      [...BOOKS].sort((a, b) => a.browseOrder - b.browseOrder).map((item) => item.id),
+    );
   });
 });
