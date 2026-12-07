@@ -4,6 +4,10 @@ Notable changes to The CosMap are documented here. This file follows a Keep a Ch
 
 ## [Unreleased]
 
+### Changed
+
+- Removed the short book-card blurb surface as a conservative spoiler-reduction measure.
+
 ### Added
 
 - Added spoiler-safe structural validators for the frozen legacy catalog and the right-sized works/collections model, with synthetic fixtures.
