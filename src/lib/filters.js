@@ -68,7 +68,7 @@ export function getFilteredAndSortedBooks(state) {
       const bOrder = b.startingPathOrder ?? Number.POSITIVE_INFINITY;
       return aOrder - bOrder || a.browseOrder - b.browseOrder;
     }
-    if (state.sortBy === "chronological") return a.chronoOrder - b.chronoOrder;
+    if (state.sortBy === "chronological") {\n      const chronologyIsVisible = BOOKS.every((book) => (\n        getWorkMetadataValue(book, "chronoOrder", state.completed) !== undefined\n      ));\n      return chronologyIsVisible\n        ? a.chronoOrder - b.chronoOrder\n        : a.browseOrder - b.browseOrder;\n    }
     if (state.sortBy === "publication-oldest") return a.publicationDate.localeCompare(b.publicationDate) || a.browseOrder - b.browseOrder;
     if (state.sortBy === "publication-newest") return b.publicationDate.localeCompare(a.publicationDate) || a.browseOrder - b.browseOrder;
     if (state.sortBy === "shortest") return a.hours - b.hours || a.browseOrder - b.browseOrder;
