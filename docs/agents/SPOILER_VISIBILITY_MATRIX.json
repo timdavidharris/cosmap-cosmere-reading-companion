@@ -29,19 +29,19 @@
       "description": "Visible only after explicit safe review approval of the exact value or rule.",
       "requiresSafeReview": true
     },
-    "after_all_required_prerequisites": {
-      "description": "Visible only after every required prerequisite of the owning work is complete.",
-      "requiresSafeReview": true
-    },
-    "after_work_completion": {
-      "description": "Visible only after the owning work is explicitly complete.",
-      "requiresSafeReview": true
-    },
     "after_all_works_completed": {
       "description": "Visible only after every work ID enumerated in requiredWorkIds is explicitly complete.",
       "requiresSafeReview": true,
       "requiredProperty": "requiredWorkIds",
       "semantics": "all"
+    },
+    "after_required_prerequisites": {
+      "description": "Visible only after every required prerequisite of the owning work is complete.",
+      "requiresSafeReview": true
+    },
+    "after_completion": {
+      "description": "Visible only after the owning work is explicitly complete.",
+      "requiresSafeReview": true
     }
   },
   "disallowedLegacyVocabulary": {
@@ -83,26 +83,26 @@
     "work.legacyWorld": {
       "category": "worldbuilding_information",
       "readerFacing": true,
-      "recommendedVisibility": "after_work_completion",
+      "recommendedVisibility": "after_completion",
       "safeReviewRequired": true
     },
     "work.worlds": {
       "category": "worldbuilding_information",
       "readerFacing": true,
-      "recommendedVisibility": "after_work_completion",
+      "recommendedVisibility": "after_completion",
       "safeReviewRequired": true
     },
     "work.era": {
       "category": "worldbuilding_information",
       "readerFacing": true,
-      "recommendedVisibility": "after_work_completion",
+      "recommendedVisibility": "after_completion",
       "safeReviewRequired": true
     },
     "work.chronoOrder": {
       "category": "derived_or_aggregate_disclosure",
       "readerFacing": false,
-      "recommendedVisibility": "deny",
-      "note": "Do not expose raw chronology metadata or derive a visible order without review."
+      "note": "Do not expose raw chronology metadata or derive a visible order without review.",
+      "defaultDecision": "deny"
     },
     "work.publicationDate": {
       "category": "bibliographic_metadata",
@@ -144,67 +144,67 @@
     "work.vibe": {
       "category": "editorial_teaser",
       "readerFacing": true,
-      "recommendedVisibility": "after_work_completion",
+      "recommendedVisibility": "after_completion",
       "safeReviewRequired": true
     },
     "work.moods": {
       "category": "reading_guidance",
       "readerFacing": true,
-      "recommendedVisibility": "after_work_completion",
+      "recommendedVisibility": "after_completion",
       "safeReviewRequired": true
     },
     "work.unlockHints": {
       "category": "reading_guidance",
       "readerFacing": true,
-      "recommendedVisibility": "after_work_completion",
+      "recommendedVisibility": "after_completion",
       "safeReviewRequired": true,
       "exception": "An exact hint may use always only after explicit spoiler-safe review for the intended progress state."
     },
     "work.keyCharacters": {
       "category": "character_information",
       "readerFacing": true,
-      "recommendedVisibility": "after_work_completion",
+      "recommendedVisibility": "after_completion",
       "safeReviewRequired": true,
       "note": "Main-character names are scoped to the completed work; stricter per-entry requirements win."
     },
     "work.crossovers": {
       "category": "relationship_metadata",
       "readerFacing": true,
-      "recommendedVisibility": "after_work_completion",
+      "recommendedVisibility": "after_completion",
       "safeReviewRequired": true
     },
     "work.recommendationGroup": {
       "category": "derived_or_aggregate_disclosure",
       "readerFacing": false,
-      "recommendedVisibility": "deny",
-      "note": "Group membership, labels, and counts require their own explicit review."
+      "note": "Group membership, labels, and counts require their own explicit review.",
+      "defaultDecision": "deny"
     },
     "work.startingPathOrder": {
       "category": "derived_or_aggregate_disclosure",
       "readerFacing": false,
-      "recommendedVisibility": "deny",
-      "note": "A user-facing reading path must be reviewed as guidance; do not expose raw order values."
+      "note": "A user-facing reading path must be reviewed as guidance; do not expose raw order values.",
+      "defaultDecision": "deny"
     },
     "work.browseOrder": {
       "category": "derived_or_aggregate_disclosure",
       "readerFacing": false,
-      "recommendedVisibility": "deny",
-      "note": "Internal display ordering only; resulting order still requires disclosure review."
+      "note": "Internal display ordering only; resulting order still requires disclosure review.",
+      "defaultDecision": "deny"
     },
     "relationship.targetId": {
       "category": "relationship_metadata",
       "readerFacing": false,
-      "recommendedVisibility": "deny"
+      "defaultDecision": "deny"
     },
     "relationship.type": {
       "category": "relationship_metadata",
       "readerFacing": false,
-      "recommendedVisibility": "deny"
+      "defaultDecision": "deny"
     },
     "collection.id": {
       "category": "internal_identifier",
       "readerFacing": false,
-      "recommendedVisibility": "deny"
+      "defaultDecision": "deny"
     },
     "collection.title": {
       "category": "bibliographic_metadata",
@@ -215,23 +215,49 @@
     "collection.workIds": {
       "category": "relationship_metadata",
       "readerFacing": false,
-      "recommendedVisibility": "deny",
-      "note": "Membership and its ordering require explicit classification before any reader-facing derivation."
+      "note": "Membership and its ordering require explicit classification before any reader-facing derivation.",
+      "defaultDecision": "deny"
     },
     "provenance.source": {
       "category": "provenance_and_review_metadata",
       "readerFacing": false,
-      "recommendedVisibility": "deny"
+      "defaultDecision": "deny"
     },
     "provenance.verificationStatus": {
       "category": "provenance_and_review_metadata",
       "readerFacing": false,
-      "recommendedVisibility": "deny"
+      "defaultDecision": "deny"
+    },
+    "work.world": {
+      "category": "worldbuilding_information",
+      "readerFacing": true,
+      "inheritsFrom": [
+        "work.legacyWorld",
+        "work.worlds"
+      ],
+      "note": "Compatibility projection only; do not classify independently of its canonical source field."
+    },
+    "work.relationships": {
+      "category": "relationship_metadata",
+      "readerFacing": false,
+      "defaultDecision": "deny",
+      "note": "Each edge must be evaluated using relationshipRules and its per-edge review/visibility metadata."
+    },
+    "work.measurements.pages[]": {
+      "category": "measurement_metadata",
+      "readerFacing": true,
+      "recommendedVisibility": "always",
+      "safeReviewRequired": true
+    },
+    "work.measurements.audio[]": {
+      "category": "measurement_metadata",
+      "readerFacing": true,
+      "recommendedVisibility": "always",
+      "safeReviewRequired": true
     }
   },
   "relationshipRules": {
     "required_prerequisite": {
-      "defaultVisibility": "deny",
       "approvedException": {
         "disclosure": [
           "target_work_title",
@@ -245,25 +271,26 @@
         "allowed": true,
         "requiresExactTextSafeReview": true,
         "genericOnly": true
-      }
+      },
+      "defaultDecision": "deny"
     },
     "recommended_context": {
-      "defaultVisibility": "deny",
       "requiresPerEdgeSafeReview": true,
-      "recommendedVisibility": "after_work_completion"
+      "recommendedVisibility": "after_completion",
+      "defaultDecision": "deny"
     },
     "related_work": {
-      "defaultVisibility": "deny",
       "requiresPerEdgeSafeReview": true,
-      "recommendedVisibility": "after_work_completion"
+      "recommendedVisibility": "after_completion",
+      "defaultDecision": "deny"
     },
     "derived_from": {
-      "defaultVisibility": "deny",
       "requiresPerEdgeSafeReview": true,
-      "recommendedVisibility": "after_work_completion"
+      "recommendedVisibility": "after_completion",
+      "defaultDecision": "deny"
     },
     "unknown": {
-      "defaultVisibility": "deny"
+      "defaultDecision": "deny"
     }
   },
   "explicitExceptions": {
@@ -379,5 +406,9 @@
     "implementationBeforeApprovalAllowed": false,
     "catalogReclassificationBeforeApprovalAllowed": false,
     "coordinatedUserFacingRelease": true
+  },
+  "decisionOutcomes": {
+    "deny": "Do not expose this field, relationship, or derived disclosure. This is a default decision, not a visibility threshold.",
+    "allow": "Expose only when the configured visibility requirement and all safe-review requirements are satisfied."
   }
 }
