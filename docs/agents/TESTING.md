@@ -11,7 +11,7 @@ npm run build
 - `npm run build` runs the Vite production build.
 - `npm run dev` starts the local development server.
 
-CI currently runs `npm test` on pushes to `main`, pull requests targeting `main`, and manual dispatch. Netlify runs tests before the production build.
+CI runs `npm test` and the production build on pushes to `main` and `feature/48-spoiler-policy`, pull requests targeting either branch, and manual dispatch. The integration-branch trigger keeps the coordinated phase PR workflow covered by the same checks. Netlify runs tests before the production build.
 
 ## Expectations
 
