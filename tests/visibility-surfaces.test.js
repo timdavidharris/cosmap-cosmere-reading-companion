@@ -72,6 +72,21 @@ describe("shared metadata visibility across reader surfaces", () => {
     expect(readyCard).not.toContain("Why wait?");
   });
 
+  it("renders unlocked table connection markup as inert text", () => {
+    const injectedText = '<img src=x onerror="SYNTHETIC_EXECUTION_SENTINEL">';
+    const injectionWork = {
+      ...work,
+      relationships: [],
+      crossovers: injectedText,
+    };
+
+    const html = renderListTieInsCell(injectionWork, "unlocked");
+
+    expect(html).toBe("&lt;img src=x onerror=&quot;SYNTHETIC_EXECUTION_SENTINEL&quot;&gt;");
+    expect(html).not.toContain("<img");
+    expect(html).not.toContain('onerror="');
+  });
+
   it("reveals relationship labels only after target completion", () => {
     const completed = ["warbreaker", "synthetic-work"];
     for (const field of ["vibe", "moods", "unlockHints", "keyCharacters", "crossovers"]) {
