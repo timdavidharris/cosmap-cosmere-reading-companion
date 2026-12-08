@@ -32,5 +32,3 @@ The app remains usable with local browser storage when Supabase environment vari
 ## Supabase setup
 
 For local cloud-auth testing, configure a Supabase project, enable Google under Authentication → Providers, set allowed redirect URLs, and apply `supabase/schema.sql`. Use only the publishable key in browser configuration. See the root README for the full setup sequence.
-
-<!-- Temporary no-op deployment trigger; this line will be reverted immediately. -->
