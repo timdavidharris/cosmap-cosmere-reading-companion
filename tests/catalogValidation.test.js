@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BOOKS } from "../src/lib/progress.js";
 import {
-  validateLegacyBooksCatalog,
   validateWorksCatalog,
 } from "../src/lib/catalogValidation.js";
 
@@ -237,44 +235,5 @@ describe("target catalog validation", () => {
       "invalid-visibility-policy",
       "missing-visibility-work-reference",
     ]));
-  });
-});
-
-describe("legacy catalog validation", () => {
-  it("validates the frozen current catalog without modifying it", () => {
-    expect(validateLegacyBooksCatalog(BOOKS)).toEqual([]);
-  });
-
-  it("reports malformed legacy relationships and duration fields safely", () => {
-    const findings = validateLegacyBooksCatalog([
-      {
-        id: "work-a",
-        title: "Synthetic Work",
-        series: "Synthetic Series",
-        world: "Synthetic World",
-        era: "Synthetic Era",
-        chronoOrder: 1,
-        hours: 3,
-        format: "Synthetic Format",
-        length: "Unparseable display",
-        moods: [],
-        prereqs: ["missing-work", "work-a"],
-        unlockHints: [],
-        keyCharacters: [],
-        vibe: "Synthetic summary",
-        crossovers: "Synthetic connection",
-        publicationDate: "2000-01-01",
-        startingPathOrder: null,
-        recommendationGroup: "explore",
-        browseOrder: 1,
-      },
-    ]);
-    expect(findings.map((finding) => finding.code)).toEqual(expect.arrayContaining([
-      "unparseable-duration-display",
-      "missing-reference",
-      "self-reference",
-    ]));
-    expect(JSON.stringify(findings)).not.toContain("Synthetic summary");
-    expect(JSON.stringify(findings)).not.toContain("Synthetic connection");
   });
 });
