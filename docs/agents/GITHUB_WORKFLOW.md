@@ -31,6 +31,12 @@ Do not begin implementation of a new feature/fix until the plan is agreed and an
 5. Run the relevant tests and build; report exact outcomes.
 6. Open a pull request targeting `main`, link the issue, summarize changes, and include test results. Do not include spoilers or sensitive source explanations.
 
+## Pull request assignment
+
+- Assign every pull request opened by the agent to the maintainer's GitHub account, `timdavidharris`, in addition to any other explicitly requested assignees. This makes agent-authored PRs visible in the maintainer's assigned pull request list, including in the GitHub mobile app.
+- Do not assign agent-authored PRs to the agent account as a substitute for assigning the maintainer.
+- Apply this to all PRs, including phase PRs targeting an integration branch and final PRs targeting `main`.
+
 ## Review and merge
 
 - Request or perform review as appropriate and address feedback on the branch.
