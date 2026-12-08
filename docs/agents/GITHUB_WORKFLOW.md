@@ -22,6 +22,20 @@ Do not begin implementation of a new feature/fix until the plan is agreed and an
 - Keep the document boundaries distinct: `ROADMAP.md` is forward-looking, `FEATURES.md` catalogs accepted and released capabilities, and `CHANGELOG.md` records release changes.
 - Do not add delivery dates, release promises, or unapproved proposals to the roadmap. Keep all content spoiler-safe.
 
+## Coordinated feature-branch workflow
+
+For a maintainer-approved effort that explicitly calls for a coordinated, multi-phase release, the issue may define an integration-branch exception to the standard branch-from-`main` workflow above. This exception must be explicit in the issue and approved by the maintainer.
+
+- Create one issue-scoped integration branch from the latest `main` (for example, `feature/48-spoiler-policy`).
+- Implement each named phase in its own focused work branch, branched from the integration branch, and open a PR targeting the integration branch. Do not target `main` with phase PRs.
+- Keep phase PRs independently reviewable, tested, and scoped. Integrate each phase only after its review and required checks pass; preserve a coherent, usable integration branch.
+- Do not start a later phase before its stated prerequisites and approval gates are satisfied.
+- Do not treat phase completion or integration-branch checks as authorization to release or merge to `main`.
+- After all phases are integrated, run the complete cross-phase validation and satisfy the issue's final acceptance/release gate. Then open one final PR from the integration branch into `main`.
+- The final PR still requires explicit maintainer approval before merge. Do not merge the integration branch automatically.
+
+This is a deliberate coordination strategy for the named effort, not a replacement for the normal focused-branch workflow on unrelated issues.
+
 ## Implementation
 
 1. Start from the latest `main` and create a dedicated, focused branch from it. Do not branch from another feature branch.
