@@ -26,5 +26,6 @@ Start with the project context below before changing code or data. Keep all work
 7. Apply [SPOILER_POLICY.md](docs/agents/SPOILER_POLICY.md) to research, code, tests, data, docs, commits, PRs, and conversation.
 8. Do not guess about canon, prerequisites, chronology, or technical behavior. Verify consequential claims and record uncertainty.
 9. Keep changes scoped, test them, and update release records when appropriate.
+10. Assign every pull request you open to the maintainer's GitHub account, `timdavidharris`, so it appears in the maintainer's assigned PR list. Do not assign it to the agent account.
 
 When instructions conflict, follow the stricter spoiler-safety requirement and ask the maintainer when product intent is unclear.
