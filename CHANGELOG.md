@@ -10,9 +10,9 @@ Notable changes to The CosMap are documented here. This file follows a Keep a Ch
 
 ### Added
 
-- Added spoiler-safe structural validators for the frozen legacy catalog and the right-sized works/collections model, with synthetic fixtures.
+- Added a spoiler-safe structural validator for the canonical works/collections model, with synthetic fixtures.
 - Added a shared, completion-independent metadata and relationship visibility policy across catalog access, search, filters, cards, tables, and navigation.
-- Added a reversible catalog migration, spoiler-neutral equivalence checks, and provenance documentation for the frozen baseline.
+- Finalized the data-preserving catalog migration, retired the duplicate legacy catalog, and retained spoiler-neutral migration provenance.
 
 ## [0.1.2] - 2026-12-05
 
