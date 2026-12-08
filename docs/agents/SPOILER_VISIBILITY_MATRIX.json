@@ -85,19 +85,19 @@
     "work.legacyWorld": {
       "category": "worldbuilding_information",
       "readerFacing": true,
-      "recommendedVisibility": "after_completion",
+      "recommendedVisibility": "always",
       "safeReviewRequired": true
     },
     "work.worlds": {
       "category": "worldbuilding_information",
       "readerFacing": true,
-      "recommendedVisibility": "after_completion",
+      "recommendedVisibility": "always",
       "safeReviewRequired": true
     },
     "work.era": {
       "category": "worldbuilding_information",
       "readerFacing": true,
-      "recommendedVisibility": "after_completion",
+      "recommendedVisibility": "always",
       "safeReviewRequired": true
     },
     "work.chronoOrder": {
@@ -146,13 +146,13 @@
     "work.vibe": {
       "category": "editorial_teaser",
       "readerFacing": true,
-      "recommendedVisibility": "after_completion",
+      "recommendedVisibility": "always",
       "safeReviewRequired": true
     },
     "work.moods": {
       "category": "reading_guidance",
       "readerFacing": true,
-      "recommendedVisibility": "after_completion",
+      "recommendedVisibility": "always",
       "safeReviewRequired": true
     },
     "work.unlockHints": {
@@ -256,6 +256,13 @@
       "readerFacing": true,
       "recommendedVisibility": "always",
       "safeReviewRequired": true
+    },
+    "work.description": {
+      "category": "work_description",
+      "readerFacing": true,
+      "defaultVisibility": "deny",
+      "safeReviewRequired": true,
+      "note": "Hide existing descriptions by default until the exact content has been vetted and assigned an explicit visibility rule. Do not reuse, redact, or paraphrase spoiler-bearing descriptions as teasers; use only the separately defined newly authored teaser exception."
     }
   },
   "relationshipRules": {
