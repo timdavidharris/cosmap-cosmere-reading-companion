@@ -63,8 +63,8 @@ The default for new, unknown, or unreviewed content is hidden. An explicit `alwa
 The matrix defines the normative vocabulary:
 
 - `always`: visible only when the value has an explicit, current safe-review approval. This is not an implicit default.
-- `after_all_required_prerequisites`: visible only after every required prerequisite of the owning work is complete. Use only for individually approved, spoiler-neutral reading guidance; it does not unlock the target work's detailed metadata.
-- `after_work_completion`: visible only after the owning work is explicitly complete.
+- `after_required_prerequisites`: visible only after every required prerequisite of the owning work is complete. Use only for individually approved, spoiler-neutral reading guidance; it does not unlock the target work's detailed metadata.
+- `after_completion`: visible only after the owning work is explicitly complete.
 - `after_all_works_completed`: visible only after every work ID explicitly listed in the rule is complete.
 
 No other visibility type is valid for new policy metadata. In particular, legacy OR-style or unknown thresholds must not be interpreted permissively. The current implementation's legacy `after_prerequisites_or_completion` behavior is not a normative policy rule and must not be used for new classifications; any migration or removal is implementation work after this specification is approved.
