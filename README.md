@@ -30,7 +30,7 @@ See the [project roadmap](ROADMAP.md) for forward-looking priorities, the [chang
 - `src/lib/` — progress rules, actions, filtering, storage, and authentication helpers.
 - `src/ui/` — DOM rendering and interface controls.
 - `src/styles/main.css` — application styling and theme rules.
-- `src/data/books.json` — book catalog metadata (follow the spoiler and data guidelines before inspecting or editing).
+- `src/data/works.json` — canonical work catalog (follow the spoiler and data guidelines before inspecting or editing).
 - `tests/` — Vitest tests.
 - `supabase/schema.sql` — progress table and row-level security policies.
 

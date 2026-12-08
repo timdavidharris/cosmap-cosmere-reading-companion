@@ -8,7 +8,9 @@ CosMap is a browser application built with vanilla JavaScript ES modules and Vit
 
 - `src/main.js`: imports styles, restores saved progress, initializes filters and rendering, binds controls, initializes authentication, and manages the collapsing header.
 - `src/state.js`: shared in-memory UI and reading-progress state.
-- `src/data/books.json`: structured book catalog and its metadata. Treat values as potentially spoiler-bearing; consult [SPOILER_POLICY.md](SPOILER_POLICY.md) before inspecting them.
+- `src/data/works.json`: canonical structured work catalog and metadata. Treat values as potentially spoiler-bearing; consult [SPOILER_POLICY.md](SPOILER_POLICY.md) before inspecting them.
+- `src/lib/catalog.js`: unified catalog loading, relationship resolution, readiness, and policy-aware metadata access.
+- `src/lib/catalogValidation.js`: spoiler-neutral structural validator for the canonical catalog model.
 - `src/lib/progress.js`: catalog access, prerequisite-based status, missing prerequisites, and progress summaries.
 - `src/lib/actions.js`: normalized progress transitions and mutually exclusive reading shelves.
 - `src/lib/filters.js`, `src/lib/moods.js`: filtering, sorting, and mood grouping.

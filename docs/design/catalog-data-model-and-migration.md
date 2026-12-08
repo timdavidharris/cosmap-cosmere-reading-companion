@@ -1,12 +1,12 @@
 # Right-Sized JSON Catalog Model and Data-Preserving Migration Plan
 
 **Issue:** #30  
-**Status:** Revised proposal; maintainer approval required before implementation  
+**Status:** Accepted design; implementation and migration equivalence completed  
 **Baseline branch:** `main`  
 **Baseline commit:** `379ec9914e818d82b79607ad8f4622e9601c71de`  
 **Baseline catalog blob SHA:** `f257c94fa4e370ecbb1740da015fa4a152d9822c`  
 **Baseline source:** `src/data/books.json` (35 records; 20 top-level fields)  
-**Scope:** Design only. No catalog prose or protected lore is reproduced.
+**Scope:** Historical design record. The canonical model is implemented; migration provenance and acceptance are recorded in [the migration closeout](../migrations/catalog-migration.md). No catalog prose or protected lore is reproduced.
 
 ## 1. Design decision
 
@@ -405,9 +405,8 @@ The typed relationship and spoiler-visibility work remains valuable. Its impleme
 - [x] All 20 legacy fields mapped or explicitly marked unresolved.
 - [x] Initial normalized multi-file design reviewed and reconsidered against catalog scale.
 - [x] Revised right-sized design documented in this proposal.
-- [ ] Maintainer approval of the revised model and unresolved mappings.
-- [ ] Focused validator work (#31).
-- [ ] Data-preserving migration and equivalence verification.
-- [ ] Resume #25 after migration acceptance.
+- [x] Focused validator work (#31).
+- [x] Data-preserving migration and equivalence verification.
+- [x] Resume #25 against the accepted canonical structure (factual review remains a separate workstream).
 
-This document is a proposal only. No catalog files, runtime code, tests, or reader-facing behavior have been changed.
+This document records the design decisions that preceded implementation. The canonical catalog and access layer are implemented; the legacy baseline and migration-only tooling have been retired after acceptance. Factual verification and spoiler classification remain separate downstream work.
