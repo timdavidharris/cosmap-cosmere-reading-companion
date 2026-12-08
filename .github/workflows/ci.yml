@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - main
+      - feature/48-spoiler-policy
   pull_request:
     branches:
       - main
+      - feature/48-spoiler-policy
   workflow_dispatch:
 
 permissions:

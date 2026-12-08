@@ -11,7 +11,7 @@ npm run build
 - `npm run build` runs the Vite production build.
 - `npm run dev` starts the local development server.
 
-CI currently runs `npm test` on pushes to `main`, pull requests targeting `main`, and manual dispatch. Netlify runs tests before the production build.
+CI runs `npm test` and the production build on pushes to `main` and `feature/48-spoiler-policy`, pull requests targeting either branch, and manual dispatch. The integration-branch trigger keeps the coordinated phase PR workflow covered by the same checks. Netlify runs tests before the production build.
 
 ## Expectations
 
@@ -20,5 +20,5 @@ CI currently runs `npm test` on pushes to `main`, pull requests targeting `main`
 - Add or update unit tests for business rules, progress transitions, sorting/filtering, storage behavior, and URL/configuration helpers as appropriate.
 - For UI changes, manually verify the relevant flows in both light and dark themes and at narrow/mobile and desktop widths.
 - For persistence/auth changes, verify local-only operation, sign-in/sign-out behavior when configured, per-account isolation, and error/fallback behavior.
-- For book-data or spoiler-gating changes, use the approved data-verification process and test both locked and unlocked presentation without placing protected details in test output.
+- For book-data or spoiler-gating changes, follow [SPOILER_POLICY.md](SPOILER_POLICY.md) and its [visibility matrix](SPOILER_VISIBILITY_MATRIX.json). Use synthetic fictional sentinels only; test both locked and authorized presentation, revocation, search/filter/aggregation, accessibility, DOM, and navigation paths without placing protected details in test output.
 - Do not claim a check passed unless it was actually run. Record unavailable checks and reasons in the PR.

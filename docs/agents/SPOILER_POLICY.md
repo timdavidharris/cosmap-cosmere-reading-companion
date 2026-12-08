@@ -1,33 +1,178 @@
-# Spoiler policy
+# CosMap spoiler-protection policy
 
-This policy is mandatory for every person and agent working on CosMap. The maintainer is developing the app without having read the complete Cosmere; assume that unexpected details can spoil the reading experience.
+**Status: Phase 2 specification — draft for maintainer approval.**  
+**Scope:** Canonical product, data, and engineering policy for accidental-spoiler protection.  
+**Machine-readable companion:** [SPOILER_VISIBILITY_MATRIX.json](SPOILER_VISIBILITY_MATRIX.json)  
+**Decision authority:** Maintainer approval is required for changes to this policy, its visibility vocabulary, and its exceptions.
 
-## Default rule
+This document is the single authoritative source for spoiler-protection rules. Other agent and architecture documents must link here rather than restating field thresholds or independent rules. The companion JSON matrix expresses the policy in a form suitable for validation and automated tests. If prose and matrix conflict, the policy is incomplete: do not guess; fail closed and request correction.
 
-Do not reveal, repeat, summarize, hint at, or unnecessarily inspect plot-sensitive information beyond what is essential for the task. When uncertain whether a detail is a spoiler, treat it as one.
+## 1. Purpose and product promise
 
-## Development and research
+CosMap helps readers navigate the Cosmere, understand safe reading prerequisites, discover useful reading paths, and track progress. It must protect total newcomers from accidental spoilers during ordinary use while preserving genuinely useful, spoiler-safe guidance.
 
-- Prefer structural inspection (field names, IDs, counts, dependency references, tests, and UI behavior) over reading spoiler-bearing book descriptions, crossover notes, character references, or lore text.
-- Do not open, quote, paste, or summarize spoiler-rich source passages in ordinary development conversations.
-- If lore verification is essential, isolate the research and report only the minimum safe implementation conclusion. Do not relay the source's explanation.
-- Never use a plot reveal as an example, test name, fixture, screenshot, commit detail, or documentation example.
-- Keep any unavoidable sensitive research out of public issue/PR text and general developer notes. If a task cannot be completed without exposing a spoiler, pause and ask the maintainer to choose how to proceed.
+Use **spoiler-safe**, not **spoiler-free**. The policy is not a guarantee against deliberate inspection. The complete catalog is delivered to the browser, so this is a presentation and accidental-disclosure safeguard, not a confidentiality or security boundary. Never claim that hidden catalog values are secret from a technically determined user.
 
-## Data and UI
+Suggested low-prominence reader-facing wording:
 
-- Locked content must not disclose protected connections, character details, or other gated information.
-- Show only safe prerequisite titles and approved high-level hints before a reader has completed the relevant groundwork.
-- Verify that card, table, search, empty-state, accessibility, metadata, and quick-navigation paths obey the same gating rules.
-- Do not infer that a title or relationship is safe merely because it appears in existing data.
-- Avoid placing spoiler-bearing values in page titles, meta descriptions, analytics, logs, error messages, or client-visible attributes.
+> CosMap is designed to be spoiler-safe. If you encounter a spoiler, please report it through User Settings → Feedback.
 
-## GitHub and communication
+A report is a signal for review, not evidence that all unreported content is safe.
 
-Apply this policy to issue titles and bodies, comments, branch names, commit messages, PR titles and descriptions, review comments, release notes, screenshots, test output, and user-facing responses. Keep these artifacts spoiler-safe even when the source material is public or the maintainer has authorized research.
+## 2. Core authorization rule
 
-Use broad descriptions such as “gated connection metadata” or “prerequisite validation.” Do not explain the plot reason behind a dependency.
+A catalog value or derived signal may be exposed only when its explicit classification, review state, and visibility requirement all authorize that disclosure for the reader's validated completion state.
 
-## If a spoiler is encountered
+Apply the most restrictive applicable rule across the value, its containing record, its relationships, and the surface that presents it.
 
-Stop reading at the first unnecessary reveal. Do not repeat it to explain what happened. Continue only with the safe structural information needed for the task, and tell the maintainer that spoiler-bearing material was encountered without describing it.
+- **Readiness is not spoiler authorization.** Ready/unlocked status, prerequisite satisfaction, ownership, availability, publication order, chronology, series membership, recommendation grouping, and browse order do not independently authorize protected metadata.
+- **Completion is explicit.** A work is complete for spoiler evaluation only when the reader has explicitly marked it read, or a supported import has been validated as an explicit completion record.
+- **No inferred completion.** Do not infer completion from reading order, elapsed time, ownership, library presence, prerequisites, or another work's completion.
+- **Fail closed.** Missing, unknown, unclassified, malformed, disputed, insufficiently reviewed, or evaluation-error cases do not authorize disclosure.
+- **Revoke promptly.** When a work is unmarked as read, recalculate visibility and remove any value or derived signal whose requirements are no longer met.
+- **No early-reveal bypass.** There is no global spoiler opt-in or user override that bypasses this policy. The runtime must not treat an override flag as authorization.
+
+The policy uses work-completion milestones only. It does not define chapter, section, page, or partial-progress thresholds.
+
+## 3. Completion-state contract
+
+The policy evaluator receives a validated set of completed work IDs.
+
+1. An explicit reader completion record counts even when prerequisite works are not complete. This preserves deliberate out-of-order reading.
+2. Started, in-progress, up-next, ready, unlocked, or prerequisite-satisfied states do not count as completion.
+3. An imported completion counts only when a supported import explicitly represents completion and the import has been validated. Ownership, purchase, availability, or presence in a library is insufficient.
+4. Unknown work IDs, malformed progress structures, ambiguous imports, and conflicting/unvalidated records must not grant visibility. If the completion input itself is malformed, evaluate as no completed works.
+5. Unmarking completion immediately revokes access derived from that completion, including character lists and relationships.
+
+A field may require completion of its owning work, completion of all required prerequisites, or completion of a specifically enumerated set of works. Every work in an all-of requirement must be complete. Do not introduce implicit OR behavior: if a policy intends an alternative, enumerate and approve that alternative explicitly.
+
+## 4. Classification model
+
+Every current and future work field, metadata item, relationship, collection field, editorial string, and derived disclosure must have an explicit classification before it is exposed.
+
+Classification considers both:
+- **Information category:** what the value communicates (for example, bibliographic metadata, reading guidance, character information, or a cross-work connection).
+- **Reveal point:** when a newcomer can safely know it without confirming or hinting at unreached information.
+
+A field name or data type does not establish safety. Titles, labels, identifiers, counts, ordering, grouping, relationship existence, link targets, filter options, and the presence of a control may all disclose information.
+
+The default for new, unknown, or unreviewed content is hidden. An explicit `always` requirement is permitted only after the individual value or rule has been reviewed as safe for a total newcomer. Do not bulk-mark an entire category safe based only on its technical shape.
+
+### Visibility vocabulary
+
+The matrix defines the normative vocabulary:
+
+- `always`: visible only when the value has an explicit, current safe-review approval. This is not an implicit default.
+- `after_required_prerequisites`: visible only after every required prerequisite of the owning work is complete. The prerequisite set must be present, valid, and non-empty; an empty or malformed set does not authorize disclosure. Use only for individually approved, spoiler-neutral reading guidance; it does not unlock the target work's detailed metadata.
+- `after_completion`: visible only after the owning work is explicitly complete.
+- `after_all_works_completed`: visible only after every work ID explicitly listed in the rule is complete. The required-work list must be present, valid, and non-empty; an empty or malformed list does not authorize disclosure.
+
+No other visibility type is valid for new policy metadata. In particular, legacy OR-style or unknown thresholds must not be interpreted permissively. The current implementation's legacy `after_prerequisites_or_completion` behavior is not a normative policy rule and must not be used for new classifications; any migration or removal is implementation work after this specification is approved.
+
+A rule may add a stricter requirement at the individual-value level. The effective requirement is the strictest combination of all applicable rules.
+
+## 5. Field and information-category rules
+
+The authoritative field-level recommendations and required review flags are enumerated in the companion matrix. The following principles govern those entries:
+
+- Internal IDs and provenance fields are not reader-facing content. Do not expose them as labels or use them as suggestive placeholders.
+- Work titles and bibliographic/navigation metadata may be shown only when explicitly reviewed and marked safe. Do not assume that every title, series label, world/system label, date, format, duration, or ordering value is safe in every context.
+- Vibe copy, mood/tags, teaser text, unlock hints, recommendation text, and editorial explanations are content, not harmless decoration. Keep them hidden unless the exact text has been reviewed and its visibility requirement is satisfied.
+- Existing spoiler-bearing descriptions must not be split, redacted, paraphrased, or repurposed as teasers. A pre-completion teaser must be newly authored, vague, newcomer-friendly, contain no character names or plot-sensitive details, and receive explicit safe review.
+- Character names, descriptions, identities, roles, appearances, and relationships are protected. Do not substitute suggestive placeholders.
+- Measurement and bibliographic facts must be classified individually. Their apparent factual or numeric form does not make them spoiler-safe.
+- Provenance, verification status, and internal confidence information support review and must not be repurposed as reader-facing content.
+
+## 6. Character information and completed-work reference
+
+Character information is protected unless its own explicit requirement is met.
+
+**Narrow approved allowance:** once a reader marks a work as read, CosMap may show the names of that work's main characters in that work's character list.
+
+- Before that specific work is marked read, its main-character names remain hidden.
+- The list is scoped to the completed work; it does not unlock a global character directory.
+- Completing one work does not reveal that character's details or appearances in other unread works.
+- An individual character entry may require a stricter threshold than the containing work; the stricter requirement wins.
+- Unmarking the work as read revokes the list and any dependent visibility.
+- Do not reveal a name or a suggestive substitute such as “mysterious figure” or “unknown POV” before authorization.
+
+## 7. Relationships, prerequisites, and reading guidance
+
+Treat every relationship type and every individual edge as potentially spoiler-bearing. The existence of an edge, its type, label, count, grouping, direction, link, jump target, and navigation affordance are all disclosures that require classification.
+
+### 7.1 Required prerequisites
+
+CosMap may show the **name and link** of a required prerequisite before the reader completes it only when that specific prerequisite disclosure has been explicitly reviewed and approved as spoiler-safe. This is a deliberate, narrow product allowance; it is not a blanket rule that every relationship is visible.
+
+The approved link navigates to the prerequisite work's card. It does not authorize detailed metadata about that work.
+
+### 7.2 “Why wait?” and spoiler-safe guidance
+
+Preserve the useful “Why wait?” experience, including when the reader has completed no works, provided the exact content is reviewed and approved:
+
+- Show approved prerequisite work names as links.
+- Explain in broad, generic, spoiler-neutral language why completing groundwork first may make a later work more rewarding.
+- Keep navigation to the prerequisite work's card.
+- Do not explain the plot reason behind a prerequisite or imply a protected identity, appearance, event, outcome, or connection.
+
+CosMap should actively support multiple valid reading paths where they exist. Recommendations and hints may describe broad themes, context, or the general value of preparation only when the exact wording and its existence have been reviewed for the reader's current progress. Do not imply one universally correct order when multiple paths are valid.
+
+### 7.3 Other relationship types
+
+Recommended-context, related-work, derived-from, chronology, series, publication-containment, and future relationship types do not inherit the prerequisite allowance. Each edge and each associated label or target must have an explicit review and visibility requirement. Hidden edges must be omitted from all derived outputs.
+
+A recommendation label does not make a relationship safe. A relationship must not be inferred from series membership, publication order, chronology, or recommendation grouping alone.
+
+## 8. Derived disclosures and complete surface coverage
+
+A protected value remains protected when transformed, indexed, summarized, counted, sorted, grouped, linked, cached, or exposed through assistive technology.
+
+Apply the same authorization decision to:
+- cards, tables, detail views, lists, indexes, quick shelves, and empty states;
+- search indexes, suggestions, filters, facets, sort choices, result counts, and mood/group aggregations;
+- relationship labels, links, navigation targets, tooltips, popovers, dialogs, and recommendation explanations;
+- accessible names, descriptions, focus order, and other assistive output;
+- DOM text and attributes, page titles, metadata, URLs, browser storage, and caches;
+- analytics, logs, diagnostics, errors, screenshots, exports, shares, and future integrations.
+
+Do not merely hide a visible snippet while leaving protected text searchable. Exclude unauthorized values before matching, filtering, sorting, aggregation, or rendering. Counts, ordering, grouping, empty-state differences, and control presence must be evaluated as possible indirect disclosures.
+
+## 9. Enforcement and fail-closed contract
+
+The central policy-aware catalog access boundary is the sole authorization point for catalog values and relationships.
+
+- UI modules and derived-data modules must not read protected raw catalog fields directly.
+- Rendering, search, filters, mood grouping, sorting, navigation, accessibility output, and future consumers must use policy-authorized data.
+- The evaluator must validate the policy shape, supported visibility type, required work IDs, completion input, and review approval before returning a value.
+- Unknown fields, unknown relationship types, missing classifications, malformed requirements, invalid references, unreviewed values, and evaluation exceptions fail closed.
+- A failure must not fall back to raw values or a less restrictive legacy path.
+- Readiness calculation and spoiler authorization remain separate concerns.
+- The full catalog remains client-delivered. Do not describe this boundary as access control or confidentiality.
+
+Any architecture change that removes protected metadata from the public client payload requires a separately scoped and approved decision.
+
+## 10. Testing and release requirements
+
+All tests and verification artifacts use synthetic, fictional sentinel values only. Do not use real plot-sensitive material in fixtures, test names, test output, diagnostics, screenshots, logs, commits, documentation, or GitHub artifacts.
+
+Automated tests must cover the policy vocabulary, classification defaults, safe-review requirements, completion transitions, multi-work thresholds, relationship exceptions, revocation, malformed inputs, and all relevant disclosure surfaces. Assert absence of protected sentinels from rendered output, search/filter results, counts and grouping, accessibility output, DOM attributes, navigation targets, and other derived paths.
+
+Every confirmed leak fix requires a targeted synthetic regression test. Every new or changed field, relationship type, policy rule, access path, or reader-facing feature requires relevant spoiler tests. CI must fail if a protected sentinel appears through an unauthorized path.
+
+Treat the protection system as one coordinated user-facing release, implemented through small independently reviewable phase PRs on the approved integration branch. Do not ship partial changes that imply comprehensive protection or expose a partially classified catalog.
+
+## 11. Review, confidence, and maintenance
+
+Use assistant-led first-pass review for content classification, following the project's data-verification guidance. Uncertain, disputed, or insufficiently supported content stays hidden. The maintainer approves policy, process, and risk tolerance; the maintainer is not expected to perform lore-level classification.
+
+The policy is ready to authorize implementation only after:
+1. The maintainer approves this prose policy and its companion matrix together.
+2. Every current catalog field and relationship type has a documented classification rule or remains hidden by default.
+3. The structural catalog/access-path audit is complete and confirmed gaps have focused follow-up work.
+4. The central access boundary and its fail-closed behavior are specified without unresolved ambiguity.
+5. The synthetic cross-surface test plan and objective release gate are accepted.
+6. Existing approved behavior, including “Why wait?” and the scoped completed-work character list, is accounted for.
+
+Describe the result as spoiler-safe, not perfectly spoiler-proof. A passing test suite is evidence against tested leak classes, not proof that all editorial classification is infallible.
+
+This policy applies to all current and future catalog content. Changes require explicit maintainer review and approval. Duplicated agent guidance must link to this document and must not maintain conflicting thresholds or exceptions.
