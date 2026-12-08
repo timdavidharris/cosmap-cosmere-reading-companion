@@ -406,8 +406,8 @@ The typed relationship and spoiler-visibility work remains valuable. Its impleme
 - [x] Initial normalized multi-file design reviewed and reconsidered against catalog scale.
 - [x] Revised right-sized design documented in this proposal.
 - [ ] Maintainer approval of the revised model and unresolved mappings.
-- [ ] Focused validator work (#31).
-- [ ] Data-preserving migration and equivalence verification.
-- [ ] Resume #25 after migration acceptance.
+- [x] Focused validator work (#31).
+- [x] Data-preserving migration and equivalence verification.
+- [x] Resume #25 against the accepted canonical structure (factual review remains a separate workstream).
 
 This document is a proposal only. No catalog files, runtime code, tests, or reader-facing behavior have been changed.
