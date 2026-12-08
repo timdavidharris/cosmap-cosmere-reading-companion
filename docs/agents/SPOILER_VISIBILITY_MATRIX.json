@@ -33,11 +33,13 @@
       "description": "Visible only after every work ID enumerated in requiredWorkIds is explicitly complete.",
       "requiresSafeReview": true,
       "requiredProperty": "requiredWorkIds",
-      "semantics": "all"
+      "semantics": "all",
+      "requiresNonEmptyRequiredWorkIds": true
     },
     "after_required_prerequisites": {
       "description": "Visible only after every required prerequisite of the owning work is complete.",
-      "requiresSafeReview": true
+      "requiresSafeReview": true,
+      "requiresNonEmptyPrerequisiteSet": true
     },
     "after_completion": {
       "description": "Visible only after the owning work is explicitly complete.",
@@ -395,7 +397,9 @@
       "counts_sorting_and_grouping_do_not_leak",
       "accessibility_and_dom_do_not_leak",
       "navigation_targets_do_not_leak",
-      "errors_logs_and_metadata_do_not_leak"
+      "errors_logs_and_metadata_do_not_leak",
+      "empty_prerequisite_set_does_not_authorize_disclosure",
+      "empty_all_works_required_list_does_not_authorize_disclosure"
     ],
     "ciMustFailOnUnauthorizedSentinel": true
   },
