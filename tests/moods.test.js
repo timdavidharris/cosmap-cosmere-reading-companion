@@ -5,6 +5,7 @@ import { BOOKS } from "../src/lib/progress.js";
 function approvedClaim(value) {
   return {
     value,
+    context: null,
     review: {
       factualVerification: {
         status: "verified",
@@ -16,7 +17,7 @@ function approvedClaim(value) {
         status: "approved",
         visibilityRequirement: { type: "always" },
         reviewedValue: structuredClone(value),
-        reviewedContext: undefined,
+        reviewedContext: null,
         reviewedVisibilityRequirement: { type: "always" },
       },
     },
