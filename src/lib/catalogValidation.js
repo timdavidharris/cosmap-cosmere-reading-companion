@@ -192,6 +192,7 @@ const SAFE_AS_IS_WORK_FIELDS = new Set([
   "title",
   "legacyWorld",
   "worlds",
+  "workType",
   "relationships",
   "prereqs",
 ]);
