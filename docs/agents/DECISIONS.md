@@ -2,6 +2,18 @@
 
 Record durable product and technical decisions here. Keep entries concise, spoiler-safe, and focused on the decision and its rationale. Add new decisions at the top.
 
+## 2026-12-09 — Canonical content baseline decisions (#59)
+
+- **Decision 1 — Preserve the application and progress foundation:** Retain the normalized catalog architecture, stable work IDs, typed relationship architecture, structural validation, central catalog-access boundary, and all existing reader progress. Reset content eligibility and approval state only; do not reset the app or progress foundation.
+- **Decision 2 — Existing-content approval boundary:** Existing reader-facing values and relationship edges remain unapproved candidates until they meet the applicable factual-verification and spoiler-review requirements, except for these categories, which are safe to retain and display as-is: book title; planetary systems; book collection (for example, *Arcanum Unbounded*); the information currently shown in “Requires Groundwork From”; and type of work (for example, Novel or Essay). Retaining that display does not automatically approve each underlying relationship as a readiness-gating prerequisite.
+- **Decision 3 — Legacy descriptions:** Remove existing `vibe` and `crossovers` description content from the new reader-facing baseline. Do not reuse, split, redact, or lightly paraphrase it. Any future description or teaser must be newly authored and independently fact-verified and spoiler-reviewed. Preserve prior wording in Git history.
+- **Decision 4 — Relationship edges:** Treat every existing edge as an unapproved candidate and review it individually as a genuine required prerequisite, optional recommendation, contextual connection that does not affect reading readiness, or unnecessary/removable. Do not grandfather existing `required_prerequisite` labels.
+- **Decision 5 — Chronology and classification metadata:** Exclude existing chronology, eras, recommendation groups, starting-path order, character references, and other connection metadata from the reader-facing baseline until each has a clear product purpose and explicit review disposition. Preserve internal metadata where appropriate for application behavior.
+- **Decision 6 — Factual evidence:** Reuse #25's existing evidence register and keep remaining factual research in #25. Mapping evidence to the new catalog structure does not itself verify a claim under the new lifecycle.
+- **Decision 7 — Implementation follow-ups:** After the baseline plan is finalized, create separate, independently reviewable issues for schema/access enforcement, content migration, and synthetic verification, each with distinct acceptance criteria and coordinated with the #48 integration and release gates.
+
+**Rationale:** Establish an intentionally conservative reader-facing baseline without discarding the application/progress foundation, duplicating factual research, or combining distinct implementation risks. The maintainer approved all seven decisions in #59 on 2026-12-09.
+
 ## 2026-12-08 — Accept canonical catalog and retire migration baseline
 
 - **Decision:** Accept `src/data/works.json` as the sole canonical catalog source after migration equivalence, target validation, and application compatibility were reviewed and accepted in PR #47.
