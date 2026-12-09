@@ -51,8 +51,6 @@ export function createDefaultReview() {
       reviewedValue: null,
       reviewedContext: null,
       reviewedVisibilityRequirement: null,
-      reviewedContext: null,
-      reviewedVisibilityRequirement: null,
     },
   };
 }
@@ -127,6 +125,8 @@ export function invalidateReview(claim, change = "content") {
       status: "not_reviewed",
       visibilityRequirement: null,
       reviewedValue: null,
+      reviewedContext: null,
+      reviewedVisibilityRequirement: null,
     };
   } else if (change === "evidence") {
     review.factualVerification = {
