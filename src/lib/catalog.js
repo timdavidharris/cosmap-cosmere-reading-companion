@@ -1,6 +1,6 @@
 import RAW_WORKS from "../data/works.json";
 import { getVisibleMetadataValue, isMetadataVisible } from "./visibility.js";
-import { isClaimEligible } from "./review.js";
+import { createClaim, createDefaultReview, isClaimEligible } from "./review.js";
 
 function requiredPrerequisiteIds(work) {
   if (Array.isArray(work?.relationships)) {
@@ -12,14 +12,71 @@ function requiredPrerequisiteIds(work) {
   return Array.isArray(work?.prereqs) ? [...work.prereqs] : [];
 }
 
-// Preserve the migrated source records while exposing the legacy read-model
-// aliases needed by the current UI. Only required-prerequisite edges affect
-// readiness; other relationship types remain available to callers.
-export const WORKS = RAW_WORKS.map((work) => Object.freeze({
-  ...work,
-  world: work.legacyWorld,
-  prereqs: requiredPrerequisiteIds(work),
-}));
+const SAFE_RAW_WORK_FIELDS = new Set([
+  "id",
+  "title",
+  "legacyWorld",
+  "worlds",
+  "workType",
+  "relationships",
+  "prereqs",
+]);
+
+function isClaimEnvelope(value) {
+  return value !== null && typeof value === "object"
+    && Object.hasOwn(value, "value")
+    && Object.hasOwn(value, "context")
+    && value.review !== null && typeof value.review === "object";
+}
+
+function normalizeMeasurementItems(measurements) {
+  if (!measurements || typeof measurements !== "object" || Array.isArray(measurements)) return measurements;
+  const normalized = { ...measurements };
+  for (const type of ["pages", "audio"]) {
+    if (!Array.isArray(normalized[type])) continue;
+    normalized[type] = normalized[type].map((item) => (
+      isClaimEnvelope(item) ? item : createClaim(item)
+    ));
+  }
+  return normalized;
+}
+
+/**
+ * Add default, ineligible review envelopes at the runtime boundary without
+ * rewriting the legacy source catalog. #66 can persist the normalized schema
+ * after the content baseline is rebuilt.
+ */
+export function normalizeWorkReviewContracts(work) {
+  if (!work || typeof work !== "object" || Array.isArray(work)) return work;
+  const normalized = { ...work };
+  for (const [field, value] of Object.entries(work)) {
+    if (SAFE_RAW_WORK_FIELDS.has(field)) continue;
+    if (field === "measurements") {
+      normalized[field] = normalizeMeasurementItems(value);
+    } else if (!isClaimEnvelope(value)) {
+      normalized[field] = createClaim(value);
+    }
+  }
+  normalized.relationships = Array.isArray(work.relationships)
+    ? work.relationships.map((edge) => ({
+      ...edge,
+      context: edge.context ?? null,
+      review: edge.review ?? createDefaultReview(),
+    }))
+    : work.relationships;
+  return normalized;
+}
+
+// Preserve stable source records while exposing the legacy read-model aliases.
+// Every policy-controlled field and edge receives a default-deny review envelope.
+export const WORKS = RAW_WORKS.map((rawWork) => {
+  const work = normalizeWorkReviewContracts(rawWork);
+  return Object.freeze({
+    ...work,
+    world: rawWork.legacyWorld,
+    prereqs: requiredPrerequisiteIds(rawWork),
+  });
+});
 
 export const WORK_MAP = Object.freeze(
   Object.fromEntries(WORKS.map((work) => [work.id, work])),
