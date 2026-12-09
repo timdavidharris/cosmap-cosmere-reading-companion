@@ -66,10 +66,10 @@ The following is a conservative starting proposal. “Retain” means preserve t
 |---|---|---|
 | Stable work IDs | **Retain** | Keep IDs unchanged and use them to preserve progress and relationship references. Internal IDs remain non-reader-facing. |
 | Book titles | **Retain as safe baseline** | Existing book-title values are explicitly grandfathered for reader-facing display as-is. This exception does not extend to other metadata. |
+| Type of work | **Retain as safe baseline** | Existing work-type values (for example, Novel or Essay) are explicitly grandfathered for reader-facing display as-is. | 
 | Series, format, publication dates and precision | **Revise** | Preserve as candidates; reconcile with #25 evidence and review each claim before exposure. The separately approved type-of-work field is grandfathered. |
 | Planetary systems and other world/era metadata | **Retain / defer** | Existing planetary-system values are grandfathered for display as-is. Other world/era classifications remain out of reader-facing filters, labels, and sorting until their purpose and review disposition are explicit. |
 | Length and duration | **Revise** | Preserve distinctions between page counts, standard audiobook runtime, and dramatized adaptations. Review each measurement with its edition/context; do not treat legacy scalar values as approved measurements. |
-| Legacy `vibe`/description copy | **Remove from the reader-facing baseline** | Do not display, split, redact, paraphrase, or reuse legacy description text as a teaser. Any future teaser must be newly authored and reviewed as its own exact content entry. |
 | Mood tags | **Defer / replace** | Do not carry tags forward automatically. Rebuild only the individually reviewed reading-guidance entries that have a clear reader benefit. |
 | Unlock hints | **Revise** | Replace blanket legacy hint behavior with exact, generic, spoiler-neutral guidance. Each exact text entry needs its own factual and spoiler review; the prerequisite-title/link exception does not authorize target metadata. |
 | Character metadata | **Defer / rebuild** | No global directory or inherited approval. Any retained character entry is scoped to its owning work and must meet its own review and visibility requirement. |
@@ -81,9 +81,9 @@ The following is a conservative starting proposal. “Retain” means preserve t
 
 ### Relationship-specific rule
 
-The 52 existing edges are all structurally represented as required prerequisites, but the existing shape records only a target ID and type. They are therefore **legacy candidates**, not individually verified or spoiler-approved edges. The baseline inventory must assign every edge one of the five dispositions and record its eventual readiness role separately from its disclosure permission.
+The 52 existing edges are all structurally represented as required prerequisites, but the existing shape records only a target ID and type. They are therefore **legacy candidates**, not individually verified or spoiler-approved edges. The baseline inventory must assign every edge one of the four relationship dispositions and record its eventual readiness role separately from its disclosure permission.
 
-The approved prerequisite exception is deliberately narrow: an individually reviewed prerequisite edge may expose the prerequisite work's title and card link. It does not authorize that work's other metadata. All other edge types and disclosures remain denied until their own review and visibility requirements are satisfied.
+The existing “Requires Groundwork From” display information is grandfathered for display as-is; this does not approve the underlying edges or their readiness-gating semantics. Beyond that narrow display exception, an individually reviewed prerequisite edge may expose the prerequisite work's title and card link under the approved policy. It does not authorize that work's other metadata. All other edge types and disclosures remain denied until their own review and visibility requirements are satisfied.
 
 ## 5. Smallest useful initial content baseline
 
@@ -92,7 +92,7 @@ Keep the initial baseline intentionally small. A work can exist structurally wit
 ### Required structural identity
 
 - Stable `id` that remains compatible with existing progress records.
-- A title claim associated with the work. The title is not reader-visible merely because it is required structurally; it must pass the review/visibility contract below.
+- A title claim associated with the work. Existing book-title values are grandfathered for reader-facing display as-is under the explicit exception in section 2; new or materially changed title claims must satisfy the review/visibility contract below.
 - A `relationships` collection, which may be empty. Every populated edge has a valid target and an explicitly supported type.
 
 ### Required review envelope for each reader-facing claim or entry
@@ -119,7 +119,7 @@ Only individually approved `required_prerequisite` edges may affect readiness. A
 
 ### Optional content
 
-Bibliographic details, world/era classifications, measurements, reading guidance, character entries, and non-gating relationships are optional. Add them only when they have a clear product purpose, adequate evidence, and the complete review envelope. Descriptions and teasers are different content types; no legacy description is an implicit teaser.
+Bibliographic details, world/era classifications, measurements, reading guidance, character entries, and non-gating relationships are optional. Add them only when they have a clear product purpose, adequate evidence, and the complete review envelope. The unchanged values in the narrow safe-as-is categories listed in section 2 remain grandfathered; this does not extend to adjacent metadata. New or materially changed claims must meet the review contract. Descriptions and teasers are different content types; no legacy description is an implicit teaser.
 
 This proposal intentionally does not prescribe a new database, per-work files, or generic join/provenance platform. Keep the existing human-readable catalog and embedded typed-edge approach unless implementation design identifies a concrete requirement that the current model cannot satisfy.
 
