@@ -1,3 +1,7 @@
+import { validateReviewEnvelope } from "./review.js";
+
+export { validateReviewEnvelope };
+
 const RELATIONSHIP_TYPES = new Set([
   "required_prerequisite",
   "recommended_context",
@@ -5,9 +9,9 @@ const RELATIONSHIP_TYPES = new Set([
   "derived_from",
 ]);
 const VERIFICATION_STATUSES = new Set([
-  "unverified",
+  "draft",
+  "needs_verification",
   "verified",
-  "cross_validated",
   "disputed",
 ]);
 const VISIBILITY_TYPES = new Set([
@@ -45,6 +49,10 @@ function validateOptionalField(record, field, expectedType, recordId, add) {
   const path = isRecord(candidate) && Object.hasOwn(candidate, "value")
     ? `${field}.value`
     : field;
+  if (isRecord(candidate) && Object.hasOwn(candidate, "review")
+    && !validateReviewEnvelope(candidate)) {
+    add("invalid-review-envelope", recordId, `${field}.review`);
+  }
 
   const valid = expectedType === "string"
     ? nonEmptyString(value)
@@ -114,6 +122,13 @@ function validateRelationshipGraph(records, idField, relationshipField, add) {
       const key = `${relationship.type}| ${relationship.targetId}`;
       if (seen.has(key)) add("duplicate-relationship", recordId, path);
       seen.add(key);
+      if (Object.hasOwn(relationship, "review")) {
+        const edgeClaim = {
+          value: { targetId: relationship.targetId, type: relationship.type },
+          review: relationship.review,
+        };
+        if (!validateReviewEnvelope(edgeClaim)) add("invalid-review-envelope", recordId, `${path}.review`);
+      }
       if (relationship.type === "required_prerequisite" && nonEmptyString(relationship.targetId)) {
         edges.push([recordId, relationship.targetId]);
       }
