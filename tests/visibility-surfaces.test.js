@@ -28,6 +28,9 @@ function approvedReview(value, visibilityRequirement = { type: "always" }) {
       evidence,
       reviewedEvidence: structuredClone(evidence),
       reviewedValue: structuredClone(value),
+      reviewedAt: "2026-12-09",
+      uncertainty: null,
+      reviewedUncertainty: null,
     },
     spoilerReview: {
       status: "approved",
