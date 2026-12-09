@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  getCollectionMetadataValue,
   getVisibleWorkRelationships,
   getWorkMetadataValue,
   isMetadataVisible,
@@ -130,6 +131,19 @@ describe("shared metadata visibility across reader surfaces", () => {
     expect(getWorkMetadataValue(work, "unclassifiedField", ["warbreaker"])).toBeUndefined();
     expect(getWorkMetadataValue({ ...work, moods: [SAFE_MOOD] }, "moods", ["warbreaker"])).toBeUndefined();
     expect(getVisibleWorkRelationships({ ...work, relationships: [{ targetId: "final-empire", type: "required_prerequisite" }] }, ["warbreaker"])).toEqual([]);
+  });
+
+  it("preserves only the explicit safe-as-is field exceptions", () => {
+    expect(getWorkMetadataValue(work, "title")).toBe("Synthetic title");
+    expect(getWorkMetadataValue(work, "world")).toBe("Synthetic world");
+    expect(getWorkMetadataValue({ ...work, worlds: ["Synthetic planetary system"] }, "worlds"))
+      .toEqual(["Synthetic planetary system"]);
+    expect(getWorkMetadataValue({ ...work, workType: "Synthetic essay" }, "workType"))
+      .toBe("Synthetic essay");
+    expect(getCollectionMetadataValue({ id: "synthetic-collection", title: "Synthetic collection" }, "title"))
+      .toBe("Synthetic collection");
+    expect(getCollectionMetadataValue({ id: "synthetic-collection", title: "Synthetic collection", workIds: ["warbreaker"] }, "workIds"))
+      .toBeUndefined();
   });
 
   it("keeps accessibility labels on baseline-safe metadata only", () => {
