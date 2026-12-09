@@ -93,7 +93,8 @@ export function createClaim(value, context = null) {
 }
 
 export function validateReviewEnvelope(claim) {
-  if (!isRecord(claim) || !Object.hasOwn(claim, "value") || claim.value === undefined
+  if (!hasOnlyKeys(claim, new Set(["value", "context", "review"]))
+    || !Object.hasOwn(claim, "value") || claim.value === undefined
     || !Object.hasOwn(claim, "context")
     || (claim.context !== null && !isRecord(claim.context))
     || !hasOnlyKeys(claim.review, new Set(["factualVerification", "spoilerReview"]))) {
