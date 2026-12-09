@@ -116,8 +116,8 @@ export function renderContent(state) {
           <td><input type="checkbox" data-toggle="${book.id}" ${status === "completed" ? "checked" : ""} aria-label="${escapeHtml(getBookAccessibleLabel(book, state.completed))}" /></td>
           <td><strong>${escapeHtml(getWorkMetadataValue(book, "title", state.completed) ?? "")}</strong><div class="table-series">${escapeHtml(getWorkMetadataValue(book, "series", state.completed) ?? "")}</div></td>
           <td>${statusLabel(book, status, state)}${shelfActions(book, status, state)}</td>
-          <td>${escapeHtml(book.world)}</td>
-          <td>${escapeHtml(book.length)}</td>
+          <td>${escapeHtml(getWorkMetadataValue(book, "world", state.completed) ?? "")}</td>
+          <td>${escapeHtml(getWorkMetadataValue(book, "length", state.completed) ?? "")}</td>
           <td>${formatPublicationDate(book)}</td>
           <td>${prereqHtml}</td>
           <td class="tie-in-cell">${renderListTieInsCell(book, status, state.completed)}</td>
