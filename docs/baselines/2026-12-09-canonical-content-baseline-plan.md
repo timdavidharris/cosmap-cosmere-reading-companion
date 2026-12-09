@@ -9,7 +9,7 @@
 
 Reset the **content baseline**, not the application foundation.
 
-Retain the normalized work catalog, stable work identifiers, typed relationship model, structural validation, central catalog-access boundary, and all existing reader progress. Treat current editorial and factual values as legacy candidates—not as approved content. Rebuild reader-facing content from individually reviewed claims and relationship edges, with factual verification and spoiler review tracked independently.
+Retain the normalized work catalog, stable work identifiers, typed relationship model, structural validation, central catalog-access boundary, and all existing reader progress. Treat all other current editorial and factual values as legacy candidates—not as approved content—subject to the narrow safe-as-is categories in section 2. Rebuild remaining reader-facing content from individually reviewed claims and relationship edges, with factual verification and spoiler review tracked independently.
 
 This issue was planning-only. The dispositions below incorporate all seven maintainer decisions recorded in #59. They establish the approved baseline and implementation handoff; they do not authorize catalog edits, deletion, reclassification, or runtime changes.
 
@@ -62,7 +62,7 @@ The matrix also describes structured measurement entries and optional collection
 
 The following dispositions incorporate the maintainer-approved decisions in section 9. “Retain” means preserve the structural role; it does not mean every value outside the explicit safe-as-is exceptions is factually verified or spoiler-approved.
 
-| Content category | Proposed disposition | Baseline treatment |
+| Content category | Approved disposition | Baseline treatment |
 |---|---|---|
 | Stable work IDs | **Retain** | Keep IDs unchanged and use them to preserve progress and relationship references. Internal IDs remain non-reader-facing. |
 | Book titles | **Retain as safe baseline** | Existing book-title values are explicitly grandfathered for reader-facing display as-is. This exception does not extend to other metadata. |
