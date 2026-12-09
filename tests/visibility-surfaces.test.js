@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   getCollectionMetadataValue,
+  getWorkById,
+  getWorkRelationships,
   getVisibleWorkRelationships,
   getWorkMetadataValue,
   isMetadataVisible,
@@ -147,6 +149,15 @@ describe("shared metadata visibility across reader surfaces", () => {
       .toBe("Synthetic collection");
     expect(getCollectionMetadataValue({ id: "synthetic-collection", title: "Synthetic collection", workIds: ["warbreaker"] }, "workIds"))
       .toBeUndefined();
+  });
+
+  it("keeps public catalog record and relationship helpers behind the access boundary", () => {
+    const safeWork = getWorkById("warbreaker");
+    expect(safeWork.title).toBeDefined();
+    expect(safeWork.world).toBeDefined();
+    expect(safeWork.vibe).toBeUndefined();
+    expect(safeWork.crossovers).toBeUndefined();
+    expect(getWorkRelationships(work)).toEqual([]);
   });
 
   it("keeps accessibility labels on baseline-safe metadata only", () => {
