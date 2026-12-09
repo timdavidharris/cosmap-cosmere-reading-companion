@@ -9,7 +9,7 @@ import {
 } from "../src/lib/catalog.js";
 import { getBookSearchText, getFilteredAndSortedBooks } from "../src/lib/filters.js";
 import { getMoodGroups } from "../src/lib/moods.js";
-import { BOOKS } from "../src/lib/catalog.js";
+import { BOOKS, WORKS } from "../src/lib/catalog.js";
 import {
   getBookAccessibleLabel,
   renderCardLoreSection,
@@ -117,6 +117,46 @@ describe("shared metadata visibility across reader surfaces", () => {
     expect(renderListTieInsCell(work, "completed", completed)).toContain(SENTINEL);
     expect(renderCardLoreSection(work, "completed", [], completed)).toContain(SENTINEL);
     expect(renderWhyWait(work, completed)).toContain(SAFE_HINT);
+  });
+
+
+  it("returns only approved relationship fields and rejects malformed references", () => {
+    const knownTargetId = WORKS.find(({ id }) => id !== work.id).id;
+    const approvedEdge = (targetId, type, extra = {}) => {
+      const value = { targetId, type };
+      return {
+        ...value,
+        context: null,
+        review: approvedReview(
+          value,
+          { type: "after_completion", workId: work.id },
+        ),
+        ...extra,
+      };
+    };
+
+    const safeRelationships = getVisibleWorkRelationships({
+      ...work,
+      relationships: [approvedEdge(knownTargetId, "related_work", {
+        internalMarker: "SYNTHETIC_INTERNAL_SENTINEL",
+        evidence: ["SYNTHETIC_EVIDENCE_SENTINEL"],
+      })],
+    }, [work.id]);
+    expect(safeRelationships).toEqual([{
+      targetId: knownTargetId,
+      type: "related_work",
+    }]);
+    expect(JSON.stringify(safeRelationships)).not.toContain("SYNTHETIC_INTERNAL_SENTINEL");
+    expect(JSON.stringify(safeRelationships)).not.toContain("SYNTHETIC_EVIDENCE_SENTINEL");
+
+    expect(getVisibleWorkRelationships({
+      ...work,
+      relationships: [approvedEdge("synthetic-unknown-target", "related_work")],
+    }, [work.id])).toEqual([]);
+    expect(getVisibleWorkRelationships({
+      ...work,
+      relationships: [approvedEdge(knownTargetId, "synthetic-unsupported-type")],
+    }, [work.id])).toEqual([]);
   });
 
   it("renders approved untrusted text as inert text", () => {
