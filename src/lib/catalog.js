@@ -2,6 +2,13 @@ import RAW_WORKS from "../data/works.json";
 import { getVisibleMetadataValue, isMetadataVisible } from "./visibility.js";
 import { isClaimEligible, normalizeWorkReviewContracts } from "./review.js";
 
+const REVIEWED_WORK_FIELDS = new Set([
+  "series", "era", "format", "length", "hours", "publicationDate",
+  "publicationDatePrecision", "chronoOrder", "startingPathOrder", "browseOrder",
+  "recommendationGroup", "vibe", "moods", "unlockHints", "keyCharacters",
+  "crossovers", "description", "measurements",
+]);
+
 const RELATIONSHIP_TYPES = new Set([
   "required_prerequisite",
   "recommended_context",
@@ -47,9 +54,7 @@ export function getWorkById(id, completedWorkIds = []) {
     if (value !== undefined) safeWork[field] = value;
   }
   for (const field of [
-    "series", "era", "format", "length", "hours", "publicationDate",
-    "publicationDatePrecision", "measurements", "vibe", "moods", "unlockHints",
-    "keyCharacters", "crossovers", "description",
+    ...REVIEWED_WORK_FIELDS,
   ]) {
     const value = getWorkMetadataValue(work, field, completedWorkIds);
     if (value !== undefined) safeWork[field] = value;
@@ -185,6 +190,30 @@ export function getWorkMetadataValue(work, field, completedWorkIds = []) {
       && candidate.every((value) => typeof value === "string" && value.trim())) return candidate;
     return undefined;
   }
+  if (!REVIEWED_WORK_FIELDS.has(field)) return undefined;
+  if (field === "measurements") {
+    if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) return undefined;
+    const visibleEntries = (entries) => Array.isArray(entries)
+      ? entries.flatMap((entry) => {
+        if (!isClaimEligible(entry)) return [];
+        const visible = getVisibleMetadataValue(
+          {
+            value: entry.value,
+            visibility: entry.review.spoilerReview.visibilityRequirement,
+          },
+          {
+            completedWorkIds,
+            requiredPrerequisiteIds: getRequiredPrerequisiteIds(work),
+            knownWorkIds: Object.keys(WORK_MAP),
+          },
+        );
+        return visible === undefined ? [] : [visible];
+      })
+      : [];
+    const pages = visibleEntries(candidate.pages);
+    const audio = visibleEntries(candidate.audio);
+    return pages.length || audio.length ? { pages, audio } : undefined;
+  }
   if (!candidate || typeof candidate !== "object" || !Object.hasOwn(candidate, "value")) {
     return undefined;
   }
@@ -216,7 +245,7 @@ export function getCollectionMetadataValue(collection, field) {
       ? collection.title
       : undefined;
   }
-  return getWorkMetadataValue(collection, field, []);
+  return undefined;
 }
 
 export function getVisibleWorkRelationships(work, completedWorkIds = []) {
