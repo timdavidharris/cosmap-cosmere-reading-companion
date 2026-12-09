@@ -189,7 +189,7 @@ describe("shared metadata visibility across reader surfaces", () => {
           approvedClaim({ value: 321, edition: "Synthetic edition" }),
           { value: { value: 999 }, context: null, review: {} },
         ],
-        audio: [approvedClaim({ type: "standard_audiobook", hours: 12.5 })],
+        audio: [approvedClaim({ type: "standard_audiobook", hours: 12.5 }, { type: "after_completion", workId: KNOWN_TARGET_ID })],
       },
     };
     expect(getWorkMetadataValue(measuredWork, "measurements")).toEqual({
