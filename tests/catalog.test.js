@@ -126,8 +126,13 @@ describe("public catalog exports", () => {
 });
 
 describe("visibility reference validation", () => {
+  const gatedClaim = (type, extra = {}) => ({
+    value: protectedSentinel,
+    visibility: { type, ...extra },
+  });
+
   it("fails closed when known work IDs are missing or malformed", () => {
-    const gated = wrapped("after_completion", { workId: "synthetic-work" });
+    const gated = gatedClaim("after_completion", { workId: "synthetic-work" });
     expect(isMetadataVisible(gated, { completedWorkIds: ["synthetic-work"] })).toBe(false);
     expect(isMetadataVisible(gated, {
       completedWorkIds: ["synthetic-work"],
