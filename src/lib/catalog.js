@@ -139,13 +139,17 @@ export function validatePrerequisiteGraph(works = WORKS) {
  * All other fields require a claim-level review envelope; raw catalog values
  * are candidates, not approvals.
  */
-const SAFE_AS_IS_FIELDS = new Set(["title", "world"]);
+const SAFE_AS_IS_FIELDS = new Set(["title", "world", "worlds", "workType"]);
 
 export function getWorkMetadataValue(work, field, completedWorkIds = []) {
   if (!work || typeof field !== "string") return undefined;
   const candidate = work[field];
   if (SAFE_AS_IS_FIELDS.has(field)) {
-    return typeof candidate === "string" && candidate.trim() ? candidate : undefined;
+    if (typeof candidate === "string" && candidate.trim()) return candidate;
+    if (field === "worlds" && Array.isArray(candidate)
+      && candidate.length > 0
+      && candidate.every((value) => typeof value === "string" && value.trim())) return candidate;
+    return undefined;
   }
   if (!candidate || typeof candidate !== "object" || !Object.hasOwn(candidate, "value")) {
     return undefined;
@@ -169,6 +173,20 @@ export function getWorkMetadataValue(work, field, completedWorkIds = []) {
  * edge. The separate prerequisite-title display exception is handled by
  * getVisibleWorkPrerequisites and does not approve edge semantics.
  */
+/**
+ * Collection titles are a separate #59 safe-as-is exception. Membership and
+ * every other collection claim remain review-controlled.
+ */
+export function getCollectionMetadataValue(collection, field) {
+  if (!collection || typeof field !== "string") return undefined;
+  if (field === "title") {
+    return typeof collection.title === "string" && collection.title.trim()
+      ? collection.title
+      : undefined;
+  }
+  return getWorkMetadataValue(collection, field, []);
+}
+
 export function getVisibleWorkRelationships(work, completedWorkIds = []) {
   if (!work || !Array.isArray(work.relationships)) return [];
   return work.relationships.filter((relationship) => {
