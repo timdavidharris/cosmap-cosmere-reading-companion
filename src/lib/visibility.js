@@ -1,30 +1,33 @@
 const VISIBILITY_TYPES = new Set([
   "always",
   "after_required_prerequisites",
-  "after_prerequisites_or_completion",
   "after_completion",
+  "after_all_works_completed",
 ]);
 
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
+function validIds(value) {
+  return Array.isArray(value)
+    && value.length > 0
+    && value.every((id) => typeof id === "string" && id.trim().length > 0);
+}
+
 /**
- * Decide whether a wrapped metadata field may be presented to a reader.
- * Missing or malformed policy metadata fails closed. Visibility is independent
- * of the target work's ready/completed status.
+ * Decide whether a reviewed metadata claim may be presented to a reader.
+ * Review eligibility is checked by the catalog boundary before this function.
+ * Readiness is never treated as spoiler authorization.
  */
 export function isMetadataVisible(metadata, {
   completedWorkIds = [],
   requiredPrerequisiteIds = [],
-  spoilerOptIn = false,
 } = {}) {
   if (!isRecord(metadata) || !Object.hasOwn(metadata, "value")) return false;
 
   const visibility = metadata.visibility;
   if (!isRecord(visibility) || !VISIBILITY_TYPES.has(visibility.type)) return false;
-  if (spoilerOptIn === true) return true;
-  if (visibility.type === "always") return true;
 
   const completed = new Set(
     Array.isArray(completedWorkIds)
@@ -32,30 +35,24 @@ export function isMetadataVisible(metadata, {
       : [],
   );
 
+  if (visibility.type === "always") return true;
+
   if (visibility.type === "after_required_prerequisites") {
-    if (!Array.isArray(requiredPrerequisiteIds)) return false;
-    return requiredPrerequisiteIds.every((id) => (
-      typeof id === "string" && completed.has(id)
-    ));
+    if (!validIds(requiredPrerequisiteIds)) return false;
+    return requiredPrerequisiteIds.every((id) => completed.has(id));
   }
 
-  if (visibility.type === "after_prerequisites_or_completion") {
-    if (typeof visibility.workId !== "string" || visibility.workId.length === 0) return false;
-    if (completed.has(visibility.workId)) return true;
-    if (!Array.isArray(requiredPrerequisiteIds)) return false;
-    return requiredPrerequisiteIds.every((id) => (
-      typeof id === "string" && completed.has(id)
-    ));
+  if (visibility.type === "after_all_works_completed") {
+    if (!validIds(visibility.requiredWorkIds)) return false;
+    return visibility.requiredWorkIds.every((id) => completed.has(id));
   }
 
   return typeof visibility.workId === "string"
-    && visibility.workId.length > 0
+    && visibility.workId.trim().length > 0
     && completed.has(visibility.workId);
 }
 
-/**
- * Return only the approved value. Undefined means the field is not visible.
- */
+/** Return only the approved value. Undefined means the field is not visible. */
 export function getVisibleMetadataValue(metadata, context) {
   return isMetadataVisible(metadata, context) ? metadata.value : undefined;
 }
