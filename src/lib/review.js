@@ -44,6 +44,9 @@ export function createDefaultReview() {
       evidence: [],
       reviewedValue: null,
       reviewedEvidence: null,
+      reviewedAt: null,
+      uncertainty: null,
+      reviewedUncertainty: null,
     },
     spoilerReview: {
       status: "not_reviewed",
@@ -74,12 +77,23 @@ export function validateReviewEnvelope(claim) {
     || typeof item.id !== "string" || !item.id.trim()
     || !EVIDENCE_TYPES.has(item.sourceType)
   ))) return false;
+  if (new Set(factualVerification.evidence.map((item) => item.id)).size !== factualVerification.evidence.length) return false;
+  if (factualVerification.uncertainty !== null
+    && (typeof factualVerification.uncertainty !== "string" || !factualVerification.uncertainty.trim())) return false;
   if (!isRecord(spoilerReview) || !SPOILER_STATUSES.has(spoilerReview.status)) return false;
 
   if (factualVerification.status === "verified") {
     if (factualVerification.evidence.length === 0) return false;
     if (!sameReviewedContent(factualVerification.reviewedValue, claim.value)) return false;
     if (!sameReviewedContent(factualVerification.reviewedEvidence, factualVerification.evidence)) return false;
+    if (typeof factualVerification.reviewedAt !== "string"
+      || !/^\\d{4}-\\d{2}-\\d{2}$/.test(factualVerification.reviewedAt)) return false;
+    const [year, month, day] = factualVerification.reviewedAt.split("-").map(Number);
+    const reviewDate = new Date(Date.UTC(year, month - 1, day));
+    if (reviewDate.getUTCFullYear() !== year || reviewDate.getUTCMonth() !== month - 1
+      || reviewDate.getUTCDate() !== day) return false;
+    if (!Object.hasOwn(factualVerification, "reviewedUncertainty")
+      || !sameReviewedContent(factualVerification.reviewedUncertainty, factualVerification.uncertainty)) return false;
   }
   if (spoilerReview.status === "approved") {
     const requirement = spoilerReview.visibilityRequirement;
@@ -119,6 +133,9 @@ export function invalidateReview(claim, change = "content") {
       status: "draft",
       reviewedValue: null,
       reviewedEvidence: null,
+      reviewedAt: null,
+      uncertainty: null,
+      reviewedUncertainty: null,
     };
     review.spoilerReview = {
       ...review.spoilerReview,
