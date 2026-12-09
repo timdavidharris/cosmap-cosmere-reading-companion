@@ -23,33 +23,35 @@ function validIds(value) {
 export function isMetadataVisible(metadata, {
   completedWorkIds = [],
   requiredPrerequisiteIds = [],
+  knownWorkIds,
 } = {}) {
   if (!isRecord(metadata) || !Object.hasOwn(metadata, "value")) return false;
 
   const visibility = metadata.visibility;
   if (!isRecord(visibility) || !VISIBILITY_TYPES.has(visibility.type)) return false;
 
+  const known = Array.isArray(knownWorkIds) ? new Set(knownWorkIds) : null;
+  const isKnown = (id) => typeof id === "string" && id.trim().length > 0
+    && (!known || known.has(id));
   const completed = new Set(
     Array.isArray(completedWorkIds)
-      ? completedWorkIds.filter((id) => typeof id === "string")
+      ? completedWorkIds.filter(isKnown)
       : [],
   );
 
   if (visibility.type === "always") return true;
 
   if (visibility.type === "after_required_prerequisites") {
-    if (!validIds(requiredPrerequisiteIds)) return false;
+    if (!validIds(requiredPrerequisiteIds) || !requiredPrerequisiteIds.every(isKnown)) return false;
     return requiredPrerequisiteIds.every((id) => completed.has(id));
   }
 
   if (visibility.type === "after_all_works_completed") {
-    if (!validIds(visibility.requiredWorkIds)) return false;
+    if (!validIds(visibility.requiredWorkIds) || !visibility.requiredWorkIds.every(isKnown)) return false;
     return visibility.requiredWorkIds.every((id) => completed.has(id));
   }
 
-  return typeof visibility.workId === "string"
-    && visibility.workId.trim().length > 0
-    && completed.has(visibility.workId);
+  return isKnown(visibility.workId) && completed.has(visibility.workId);
 }
 
 /** Return only the approved value. Undefined means the field is not visible. */
