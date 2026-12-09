@@ -91,6 +91,48 @@ describe("claim review envelope", () => {
     expect(validateReviewEnvelope(invalidSpoilerDate)).toBe(false);
   });
 
+  it("rejects unknown envelope fields, malformed contexts, and stale non-approved snapshots", () => {
+    const extraEnvelope = { ...approvedClaim(), unexpected: "SYNTHETIC" };
+    expect(validateReviewEnvelope(extraEnvelope)).toBe(false);
+
+    const extraReviewField = approvedClaim();
+    extraReviewField.review.unexpected = {};
+    expect(validateReviewEnvelope(extraReviewField)).toBe(false);
+
+    const malformedContext = approvedClaim();
+    malformedContext.context = "not-an-object";
+    expect(validateReviewEnvelope(malformedContext)).toBe(false);
+
+    const extraEvidenceField = approvedClaim();
+    extraEvidenceField.review.factualVerification.evidence[0].locator = "SYNTHETIC";
+    expect(validateReviewEnvelope(extraEvidenceField)).toBe(false);
+
+    const staleDraft = createClaim("SYNTHETIC");
+    staleDraft.review.factualVerification.reviewedValue = "SYNTHETIC";
+    expect(validateReviewEnvelope(staleDraft)).toBe(false);
+
+    const stalePendingSpoiler = createClaim("SYNTHETIC");
+    stalePendingSpoiler.review.spoilerReview.reviewedAt = "2026-12-09";
+    expect(validateReviewEnvelope(stalePendingSpoiler)).toBe(false);
+  });
+
+  it("validates exact visibility requirement shapes and unique completion references", () => {
+    const extraRequirementField = createClaim("SYNTHETIC");
+    extraRequirementField.review.spoilerReview.visibilityRequirement = {
+      type: "after_completion",
+      workId: "synthetic-work",
+      allowEarly: true,
+    };
+    expect(validateReviewEnvelope(extraRequirementField)).toBe(false);
+
+    const duplicateRequiredIds = createClaim("SYNTHETIC");
+    duplicateRequiredIds.review.spoilerReview.visibilityRequirement = {
+      type: "after_all_works_completed",
+      requiredWorkIds: ["synthetic-work", "synthetic-work"],
+    };
+    expect(validateReviewEnvelope(duplicateRequiredIds)).toBe(false);
+  });
+
   it("invalidates only the review dimension affected by a scoped change", () => {
     const evidenceChanged = invalidateReview(approvedClaim(), "evidence");
     expect(evidenceChanged.review.factualVerification.status).toBe("needs_verification");
