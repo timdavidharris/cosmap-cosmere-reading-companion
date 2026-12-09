@@ -237,13 +237,24 @@ export function validateReviewContracts(works, collections = []) {
   }
 
   const workIds = new Set(works.filter(isRecord).map((work) => work.id).filter(nonEmptyString));
-  const validateClaimReferences = (claim, recordId, path) => {
+  const validateClaimReferences = (claim, recordId, path, owningWork = null) => {
     if (!validateReviewEnvelope(claim)) {
       add("invalid-review-envelope", recordId, path);
       return;
     }
     const requirement = claim.review.spoilerReview.visibilityRequirement;
     if (!requirement) return;
+    if (requirement.type === "after_required_prerequisites") {
+      const prerequisiteIds = Array.isArray(owningWork?.relationships)
+        ? owningWork.relationships
+          .filter((edge) => edge?.type === "required_prerequisite")
+          .map((edge) => edge.targetId)
+        : [];
+      if (prerequisiteIds.length === 0 || !prerequisiteIds.every((id) => workIds.has(id))) {
+        add("missing-required-prerequisites", recordId, path);
+      }
+      return;
+    }
     const requiredIds = requirement.type === "after_completion"
       ? [requirement.workId]
       : requirement.type === "after_all_works_completed"
@@ -274,7 +285,7 @@ export function validateReviewContracts(works, collections = []) {
             if (!isRecord(item) || !Object.hasOwn(item, "review")) {
               add("missing-review-envelope", id, `measurements.${type}[${index}].review`);
             } else {
-              validateClaimReferences(item, id, `measurements.${type}[${index}].review`);
+              validateClaimReferences(item, id, `measurements.${type}[${index}].review`, work);
             }
           }
         }
@@ -284,7 +295,7 @@ export function validateReviewContracts(works, collections = []) {
         || !Object.hasOwn(candidate, "review")) {
         add("missing-review-envelope", id, field);
       } else {
-        validateClaimReferences(candidate, id, `${field}.review`);
+        validateClaimReferences(candidate, id, `${field}.review`, work);
       }
     }
 
@@ -298,7 +309,7 @@ export function validateReviewContracts(works, collections = []) {
           review: edge.review,
         };
         if (!Object.hasOwn(edge, "review")) add("missing-review-envelope", id, `${path}.review`);
-        else validateClaimReferences(claim, id, `${path}.review`);
+        else validateClaimReferences(claim, id, `${path}.review`, work);
       });
     }
   }
