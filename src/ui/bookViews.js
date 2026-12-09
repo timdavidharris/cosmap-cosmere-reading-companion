@@ -66,6 +66,7 @@ export function renderCardLoreSection(book, status, missing, completedWorkIds = 
 
   const crossovers = getWorkMetadataValue(book, "crossovers", completedWorkIds);
   const keyCharacters = getWorkMetadataValue(book, "keyCharacters", completedWorkIds);
+  if (crossovers === undefined && keyCharacters === undefined) return "";
 
   return `
     <div class="lore-box">
