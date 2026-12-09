@@ -187,11 +187,81 @@ function validateVisibility(record, recordId, workIds, add) {
   }
 }
 
+const SAFE_AS_IS_WORK_FIELDS = new Set([
+  "id",
+  "title",
+  "legacyWorld",
+  "worlds",
+  "relationships",
+  "prereqs",
+]);
+
+/**
+ * Strict claim/edge contract check for migration and authoring workflows.
+ * Existing catalog validation remains backward-compatible until #66 migrates
+ * the legacy values; policy-controlled raw values are never exposed meanwhile.
+ */
+export function validateReviewContracts(works, collections = []) {
+  const findings = [];
+  const add = (code, recordId, path) => findings.push({ code, recordId, path });
+
+  if (!Array.isArray(works)) {
+    add("invalid-array", null, "works");
+    return findings;
+  }
+
+  for (const work of works) {
+    if (!isRecord(work)) continue;
+    const id = nonEmptyString(work.id) ? work.id : null;
+
+    for (const [field, candidate] of Object.entries(work)) {
+      if (SAFE_AS_IS_WORK_FIELDS.has(field)) continue;
+      if (!isRecord(candidate) || !Object.hasOwn(candidate, "value")
+        || !Object.hasOwn(candidate, "review")) {
+        add("missing-review-envelope", id, field);
+      } else if (!validateReviewEnvelope(candidate)) {
+        add("invalid-review-envelope", id, `${field}.review`);
+      }
+    }
+
+    if (Array.isArray(work.relationships)) {
+      work.relationships.forEach((edge, index) => {
+        const path = `relationships[${index}]`;
+        if (!isRecord(edge)) return;
+        const claim = {
+          value: { targetId: edge.targetId, type: edge.type },
+          context: edge.context,
+          review: edge.review,
+        };
+        if (!Object.hasOwn(edge, "review")) add("missing-review-envelope", id, `${path}.review`);
+        else if (!validateReviewEnvelope(claim)) add("invalid-review-envelope", id, `${path}.review`);
+      });
+    }
+  }
+
+  for (const collection of Array.isArray(collections) ? collections : []) {
+    if (!isRecord(collection) || !Array.isArray(collection.workIds)) continue;
+    const id = nonEmptyString(collection.id) ? collection.id : null;
+    collection.workIds.forEach((edge, index) => {
+      const path = `workIds[${index}]`;
+      if (!isRecord(edge)) {
+        add("missing-review-envelope", id, path);
+        return;
+      }
+      const claim = { value: edge.targetId, context: edge.context, review: edge.review };
+      if (!Object.hasOwn(edge, "review")) add("missing-review-envelope", id, `${path}.review`);
+      else if (!validateReviewEnvelope(claim)) add("invalid-review-envelope", id, `${path}.review`);
+    });
+  }
+
+  return findings;
+}
+
 /**
  * Validate the proposed works.json and optional collections.json structures.
  * Findings contain identifiers, field paths, and codes only—never catalog prose.
  */
-export function validateWorksCatalog(works, collections = []) {
+export function validateWorksCatalog(works, collections = [], { requireReviewContracts = false } = {}) {
   const findings = [];
   const add = (code, recordId = null, path = "") => findings.push({ code, recordId, path });
   if (!Array.isArray(works)) {
@@ -295,6 +365,7 @@ export function validateWorksCatalog(works, collections = []) {
       }
     }
   }
+  if (requireReviewContracts) findings.push(...validateReviewContracts(works, collections));
   return findings;
 }
 
