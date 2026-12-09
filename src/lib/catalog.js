@@ -1,5 +1,6 @@
 import RAW_WORKS from "../data/works.json";
 import { getVisibleMetadataValue, isMetadataVisible } from "./visibility.js";
+import { isClaimEligible } from "./review.js";
 
 function requiredPrerequisiteIds(work) {
   if (Array.isArray(work?.relationships)) {
@@ -133,38 +134,26 @@ export function validatePrerequisiteGraph(works = WORKS) {
 }
 
 
-const METADATA_VISIBILITY = Object.freeze({
-  title: "always",
-  series: "always",
-  world: "always",
-  length: "always",
-  publicationDate: "always",
-  publicationDatePrecision: "always",
-  hours: "always",
-  chronoOrder: "always",
-  startingPathOrder: "always",
-  browseOrder: "always",
-  // Preserve the legacy presentation thresholds while resolving values through this boundary.
-  vibe: "always",
-  moods: "always",
-  // Approved high-level reading guidance remains available to locked-work details.
-  unlockHints: "always",
-  keyCharacters: "after_prerequisites_or_completion",
-  crossovers: "after_prerequisites_or_completion",
-});
-
 /**
- * Resolve a field through the shared visibility policy. Unknown fields fail
- * closed. The policy is deliberately independent of readiness status.
+ * Only the explicit #59 safe-as-is exceptions are grandfathered here.
+ * All other fields require a claim-level review envelope; raw catalog values
+ * are candidates, not approvals.
  */
+const SAFE_AS_IS_FIELDS = new Set(["title", "world"]);
+
 export function getWorkMetadataValue(work, field, completedWorkIds = []) {
-  const threshold = METADATA_VISIBILITY[field];
-  if (!work || !threshold) return undefined;
-  const visibility = threshold === "after_completion" || threshold === "after_prerequisites_or_completion"
-    ? { type: threshold, workId: work.id }
-    : { type: threshold };
+  if (!work || typeof field !== "string") return undefined;
+  const candidate = work[field];
+  if (SAFE_AS_IS_FIELDS.has(field)) {
+    return typeof candidate === "string" && candidate.trim() ? candidate : undefined;
+  }
+  if (!candidate || typeof candidate !== "object" || !Object.hasOwn(candidate, "value")) {
+    return undefined;
+  }
+  if (!isClaimEligible(candidate)) return undefined;
+  const visibility = candidate.review.spoilerReview.visibilityRequirement;
   return getVisibleMetadataValue(
-    { value: work[field], visibility },
+    { value: candidate.value, visibility },
     {
       completedWorkIds,
       requiredPrerequisiteIds: getRequiredPrerequisiteIds(work),
@@ -173,25 +162,35 @@ export function getWorkMetadataValue(work, field, completedWorkIds = []) {
 }
 
 /**
- * Relationship labels and jump targets are hidden until the owning work has
- * been completed. Returning an empty array keeps hidden edges out of the DOM.
+ * Relationship disclosures require an independently approved review on each
+ * edge. The separate prerequisite-title display exception is handled by
+ * getVisibleWorkPrerequisites and does not approve edge semantics.
  */
 export function getVisibleWorkRelationships(work, completedWorkIds = []) {
-  if (!work) return [];
-  return getVisibleMetadataValue(
-    {
-      value: getWorkRelationships(work),
-      visibility: { type: "after_completion", workId: work.id },
-    },
-    {
-      completedWorkIds,
-      requiredPrerequisiteIds: getRequiredPrerequisiteIds(work),
-    },
-  ) ?? [];
+  if (!work || !Array.isArray(work.relationships)) return [];
+  return work.relationships.filter((relationship) => {
+    if (!relationship || typeof relationship !== "object") return false;
+    const claim = {
+      value: { targetId: relationship.targetId, type: relationship.type },
+      review: relationship.review,
+    };
+    if (!isClaimEligible(claim)) return false;
+    return isMetadataVisible(
+      {
+        value: true,
+        visibility: relationship.review.spoilerReview.visibilityRequirement,
+      },
+      {
+        completedWorkIds,
+        requiredPrerequisiteIds: getRequiredPrerequisiteIds(work),
+      },
+    );
+  });
 }
 
 export function getVisibleWorkPrerequisites(work) {
-  // Prerequisite titles are approved reading-order context, not gated lore.
+  // The narrow #59 display exception preserves the existing prerequisite
+  // title/link presentation without approving an edge's readiness semantics.
   return getRequiredPrerequisiteIds(work)
     .map((id) => WORK_MAP[id])
     .filter(Boolean);
