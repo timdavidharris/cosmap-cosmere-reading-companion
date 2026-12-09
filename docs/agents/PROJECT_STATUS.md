@@ -1,6 +1,6 @@
 # Project status
 
-_Last reviewed: 2026-12-06_
+_Last reviewed: 2026-12-09_
 
 ## Current baseline
 
@@ -18,7 +18,7 @@ See [FEATURES.md](../../FEATURES.md) for the user-facing capability catalog.
 ## Known technical shape
 
 - Tests use Vitest; production bundling uses Vite.
-- GitHub Actions runs the test suite for main-branch pushes and PRs to main.
+- GitHub Actions runs the test suite and production build on pushes to `main` and `feature/48-spoiler-policy`, PRs targeting either branch, and manual dispatch. The integration-branch trigger validates coordinated Phase 2/3 PRs without releasing partial work.
 - Netlify runs tests and a production build before publishing `dist`.
 - Supabase is optional; local browser persistence remains available without it.
 
