@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "policyId": "cosmap-spoiler-protection",
-  "policyStatus": "draft_for_maintainer_approval",
+  "policyStatus": "approved",
   "policyDocument": "SPOILER_POLICY.md",
   "purpose": "Machine-readable companion to the canonical CosMap spoiler policy. This file defines rules, not current catalog classifications.",
   "defaults": {
@@ -312,9 +312,13 @@
           "target_work_title",
           "target_work_card_link"
         ],
-        "requiresPerEdgeSafeReview": true,
+        "requiresPerEdgeSafeReview": false,
         "allowedBeforeCompletion": true,
-        "doesNotAuthorizeTargetMetadata": true
+        "doesNotAuthorizeTargetMetadata": true,
+        "scope": "grandfathered existing prerequisite-title and card-link values already shown in the Requires Groundwork From display",
+        "appliesOnlyToExistingDisplayedValues": true,
+        "newOrChangedEdgesRequireReview": true,
+        "doesNotAuthorizeReadinessSemantics": true
       },
       "guidanceText": {
         "allowed": true,
@@ -324,7 +328,7 @@
       "defaultDecision": "deny",
       "requiresPerEdgeSafeReview": true,
       "requiresExplicitVisibilityRequirement": true,
-      "note": "The individually reviewed prerequisite-title/link allowance is a narrow exception; all other edge disclosures remain denied unless separately authorized. The exception does not authorize target-work metadata."
+      "note": "The existing Requires Groundwork From title/link display is a narrow grandfathered safe-as-is exception and does not require new per-edge spoiler review for continued display. The exception applies only to values already shown in that surface; new or changed edges and all other disclosures require individual review and explicit visibility. It does not authorize or preserve readiness-gating semantics, which are reviewed separately."
     },
     "recommended_context": {
       "requiresPerEdgeSafeReview": true,
@@ -370,8 +374,14 @@
   },
   "explicitExceptions": {
     "approvedPrerequisiteTitleAndLink": {
-      "scope": "the individually reviewed prerequisite edge only",
-      "revealsNoTargetMetadata": true
+      "scope": "existing prerequisite-title and card-link values already shown in the Requires Groundwork From display",
+      "requirement": "grandfathered_safe_as_is_for_continued_display",
+      "requiresPerEdgeSafeReview": false,
+      "appliesOnlyToExistingDisplayedValues": true,
+      "newOrChangedEdgesRequireReview": true,
+      "allowedBeforeCompletion": true,
+      "doesNotAuthorizeReadinessSemantics": true,
+      "doesNotAuthorizeTargetMetadata": true
     },
     "whyWaitGuidance": {
       "scope": "broad generic spoiler-neutral text plus approved prerequisite title/link",
@@ -466,7 +476,6 @@
       "unvalidated_import_does_not_count",
       "all_of_multi_work_threshold",
       "unmark_completion_revokes_visibility",
-      "prerequisite_title_link_exception_is_edge_scoped",
       "why_wait_is_safe_with_no_completed_works",
       "completed_work_character_list_is_scoped",
       "stricter_character_threshold_wins",
@@ -487,7 +496,10 @@
       "content_change_invalidates_both_reviews",
       "evidence_change_invalidates_factual_review",
       "visibility_or_context_change_invalidates_spoiler_review",
-      "review_approval_is_claim_entry_scoped"
+      "review_approval_is_claim_entry_scoped",
+      "grandfathered_prerequisite_display_is_existing_only",
+      "new_or_changed_prerequisite_edges_require_review",
+      "prerequisite_display_exception_does_not_authorize_readiness_semantics"
     ],
     "ciMustFailOnUnauthorizedSentinel": true
   },
