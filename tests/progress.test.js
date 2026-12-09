@@ -27,7 +27,7 @@ describe("book data integrity", () => {
 
   it("keeps works outside the starting path in the explore group", () => {
     for (const book of BOOKS.filter((b) => b.startingPathOrder?.value === null)) {
-      expect(book.recommendationGroup).toBe("explore");
+      expect(book.recommendationGroup.value).toBe("explore");
     }
   });
 
