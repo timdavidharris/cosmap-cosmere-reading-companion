@@ -174,7 +174,7 @@ describe("shared metadata visibility across reader surfaces", () => {
   it("fails closed for unclassified or malformed metadata", () => {
     expect(getWorkMetadataValue(work, "unclassifiedField", ["synthetic-work"])).toBeUndefined();
     expect(getWorkMetadataValue({ ...work, moods: [SAFE_MOOD] }, "moods", ["synthetic-work"])).toBeUndefined();
-    expect(getVisibleWorkRelationships({ ...work, relationships: [{ targetId: KNOWN_TARGET_ID, type: "required_prerequisite" }] }, ["warbreaker"])).toEqual([]);
+    expect(getVisibleWorkRelationships({ ...work, relationships: [{ targetId: KNOWN_TARGET_ID, type: "required_prerequisite" }] }, [])).toEqual([]);
   });
 
   it("returns only individually approved measurement entries", () => {
@@ -233,7 +233,7 @@ describe("shared metadata visibility across reader surfaces", () => {
 
   it("does not consult unreviewed chronology for derived ordering", () => {
     expect(getWorkMetadataValue(work, "chronoOrder", [])).toBeUndefined();
-    expect(getWorkMetadataValue(work, "chronoOrder", ["synthetic-work"])).toBe(4);
+    expect(getWorkMetadataValue(work, "chronoOrder", ["synthetic-work"])).toBeUndefined();
     const state = {
       completed: [],
       readingIds: [],
@@ -252,10 +252,10 @@ describe("shared metadata visibility across reader surfaces", () => {
     expect(isMetadataVisible({
       value: SENTINEL,
       visibility: { type: "after_all_works_completed", requiredWorkIds: [] },
-    }, { completedWorkIds: ["warbreaker"], spoilerOptIn: true })).toBe(false);
+    }, { completedWorkIds: ["synthetic-work"], knownWorkIds: ["synthetic-work"], spoilerOptIn: true })).toBe(false);
     expect(isMetadataVisible({
       value: SENTINEL,
-      visibility: { type: "after_prerequisites_or_completion", workId: "warbreaker" },
-    }, { completedWorkIds: ["warbreaker"], spoilerOptIn: true })).toBe(false);
+      visibility: { type: "after_prerequisites_or_completion", workId: "synthetic-work" },
+    }, { completedWorkIds: ["synthetic-work"], knownWorkIds: ["synthetic-work"], spoilerOptIn: true })).toBe(false);
   });
 });
