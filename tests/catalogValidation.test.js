@@ -21,7 +21,7 @@ describe("target catalog validation", () => {
         browseOrder: 1,
         startingPathOrder: 1,
         measurements: {
-          pages: [{ value: 384, edition: "Synthetic edition", source: "Synthetic source", verificationStatus: "cross_validated" }],
+          pages: [{ value: 384, edition: "Synthetic edition", source: "Synthetic source", verificationStatus: "verified" }],
           audio: [
             { type: "standard_audiobook", hours: 12.5, verificationStatus: "verified" },
             { type: "dramatized_adaptation", hours: 13.25, source: "Synthetic source" },
