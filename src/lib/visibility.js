@@ -33,11 +33,9 @@ export function isMetadataVisible(metadata, {
   const known = Array.isArray(knownWorkIds) ? new Set(knownWorkIds) : null;
   const isKnown = (id) => typeof id === "string" && id.trim().length > 0
     && (!known || known.has(id));
-  const completed = new Set(
-    Array.isArray(completedWorkIds)
-      ? completedWorkIds.filter(isKnown)
-      : [],
-  );
+  const progressIsValid = Array.isArray(completedWorkIds)
+    && completedWorkIds.every(isKnown);
+  const completed = new Set(progressIsValid ? completedWorkIds : []);
 
   if (visibility.type === "always") return true;
 
