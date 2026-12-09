@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  createClaim,
   createDefaultReview,
   invalidateReview,
+  normalizeWorkReviewContracts,
   isClaimEligible,
   sameReviewedContent,
   validateReviewEnvelope,
@@ -33,11 +35,21 @@ const approvedClaim = () => ({
 });
 
 describe("claim review envelope", () => {
-  it("defaults new claims to independent unapproved states", () => {
+  it("defaults new claims and normalized legacy entries to independent unapproved states", () => {
     const review = createDefaultReview();
     expect(review.factualVerification.status).toBe("draft");
     expect(review.spoilerReview.status).toBe("not_reviewed");
-    expect(isClaimEligible({ value, review })).toBe(false);
+    expect(isClaimEligible({ value, context: null, review })).toBe(false);
+    const normalized = normalizeWorkReviewContracts({
+      id: "synthetic-work",
+      title: "Synthetic title",
+      series: "Synthetic unreviewed value",
+      relationships: [{ targetId: "synthetic-target", type: "related_work" }],
+    });
+    expect(normalized.series.review.factualVerification.status).toBe("draft");
+    expect(normalized.series.review.spoilerReview.status).toBe("not_reviewed");
+    expect(normalized.relationships[0].review.factualVerification.status).toBe("draft");
+    expect(isClaimEligible(createClaim("Synthetic new value"))).toBe(false);
   });
 
   it("requires valid independent factual and spoiler approvals", () => {
@@ -58,6 +70,15 @@ describe("claim review envelope", () => {
     const missingEvidence = approvedClaim();
     missingEvidence.review.factualVerification.evidence = [];
     expect(validateReviewEnvelope(missingEvidence)).toBe(false);
+    const changedEvidence = approvedClaim();
+    changedEvidence.review.factualVerification.evidence.push({ id: "synthetic-evidence-2", sourceType: "official" });
+    expect(validateReviewEnvelope(changedEvidence)).toBe(false);
+    const changedContext = approvedClaim();
+    changedContext.context = { surface: "synthetic-card" };
+    expect(validateReviewEnvelope(changedContext)).toBe(false);
+    const changedVisibility = approvedClaim();
+    changedVisibility.review.spoilerReview.visibilityRequirement.type = "always";
+    expect(validateReviewEnvelope(changedVisibility)).toBe(false);
     const unknown = approvedClaim();
     unknown.review.spoilerReview.status = "safe";
     expect(validateReviewEnvelope(unknown)).toBe(false);
