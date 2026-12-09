@@ -161,9 +161,7 @@ export function getWorkMetadataValue(work, field, completedWorkIds = []) {
   return getVisibleMetadataValue(
     { value: candidate.value, visibility },
     {
-      completedWorkIds: Array.isArray(completedWorkIds)
-        ? completedWorkIds.filter((id) => Object.hasOwn(WORK_MAP, id))
-        : [],
+      completedWorkIds,
       requiredPrerequisiteIds: getRequiredPrerequisiteIds(work),
       knownWorkIds: Object.keys(WORK_MAP),
     },
@@ -205,9 +203,7 @@ export function getVisibleWorkRelationships(work, completedWorkIds = []) {
         visibility: relationship.review.spoilerReview.visibilityRequirement,
       },
       {
-        completedWorkIds: Array.isArray(completedWorkIds)
-          ? completedWorkIds.filter((id) => Object.hasOwn(WORK_MAP, id))
-          : [],
+        completedWorkIds,
         requiredPrerequisiteIds: getRequiredPrerequisiteIds(work),
         knownWorkIds: Object.keys(WORK_MAP),
       },
