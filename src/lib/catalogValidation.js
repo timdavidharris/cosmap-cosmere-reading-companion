@@ -304,12 +304,16 @@ export function validateReviewContracts(works, collections = []) {
   }
 
   for (const collection of Array.isArray(collections) ? collections : []) {
-    if (!isRecord(collection) || !Array.isArray(collection.workIds)) continue;
+    if (!isRecord(collection)) continue;
     const id = nonEmptyString(collection.id) ? collection.id : null;
     for (const field of Object.keys(collection)) {
       if (!["id", "title", "workIds"].includes(field)) {
         add("unclassified-collection-field", id, field);
       }
+    }
+    if (!Array.isArray(collection.workIds)) {
+      add("missing-review-envelope", id, "workIds");
+      continue;
     }
     collection.workIds.forEach((edge, index) => {
       const path = `workIds[${index}]`;
