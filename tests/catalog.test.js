@@ -83,6 +83,7 @@ describe("catalog metadata visibility", () => {
     expect(isMetadataVisible(metadata, {
       completedWorkIds: ["work-a", "work-b"],
       requiredPrerequisiteIds: ["work-a", "work-b"],
+      knownWorkIds: ["work-a", "work-b", "work-gate"],
     })).toBe(true);
     expect(isMetadataVisible(wrapped("after_completion", { workId: "work-gate" }), {
       completedWorkIds: ["work-a"],
