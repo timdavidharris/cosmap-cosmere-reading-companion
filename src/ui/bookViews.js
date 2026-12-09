@@ -119,7 +119,7 @@ export function renderContent(state) {
           <td>${statusLabel(book, status, state)}${shelfActions(book, status, state)}</td>
           <td>${escapeHtml(getWorkMetadataValue(book, "world", state.completed) ?? "")}</td>
           <td>${escapeHtml(getWorkMetadataValue(book, "length", state.completed) ?? "")}</td>
-          <td>${formatPublicationDate(book)}</td>
+          <td>${formatPublicationDate(book, state.completed)}</td>
           <td>${prereqHtml}</td>
           <td class="tie-in-cell">${renderListTieInsCell(book, status, state.completed)}</td>
         </tr>
