@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   validateWorksCatalog,
 } from "../src/lib/catalogValidation.js";
+import { createClaim } from "../src/lib/review.js";
 
 const validWork = (id, overrides = {}) => ({
   id,
@@ -236,4 +237,34 @@ describe("target catalog validation", () => {
       "missing-visibility-work-reference",
     ]));
   });
+  it("supports strict claim and edge review-contract validation", () => {
+    const edgeValue = { targetId: "work-b", type: "required_prerequisite" };
+    const edgeClaim = createClaim(edgeValue);
+    const valid = [
+      validWork("work-a", {
+        legacyWorld: "Synthetic World",
+        customMetadata: createClaim("Synthetic claim"),
+        relationships: [{
+          ...edgeValue,
+          context: edgeClaim.context,
+          review: edgeClaim.review,
+        }],
+      }),
+      validWork("work-b"),
+    ];
+    expect(validateWorksCatalog(valid, [], { requireReviewContracts: true })).toEqual([]);
+
+    const incomplete = [
+      validWork("work-a", {
+        customMetadata: "Unreviewed value",
+        relationships: [{ targetId: "work-b", type: "required_prerequisite" }],
+      }),
+      validWork("work-b"),
+    ];
+    const findings = validateWorksCatalog(incomplete, [], { requireReviewContracts: true });
+    expect(findings.map((finding) => finding.code)).toEqual(expect.arrayContaining([
+      "missing-review-envelope",
+    ]));
+  });
+
 });
