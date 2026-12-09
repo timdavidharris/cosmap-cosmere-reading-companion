@@ -19,6 +19,7 @@ function approvedClaim(value) {
       spoilerReview: {
         status: "approved",
         visibilityRequirement: { type: "always" },
+        reviewedAt: "2026-12-09",
         reviewedValue: structuredClone(value),
         reviewedContext: null,
         reviewedVisibilityRequirement: { type: "always" },
