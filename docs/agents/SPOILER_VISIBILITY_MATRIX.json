@@ -321,25 +321,51 @@
         "requiresExactTextSafeReview": true,
         "genericOnly": true
       },
-      "defaultDecision": "deny"
+      "defaultDecision": "deny",
+      "requiresPerEdgeSafeReview": true,
+      "requiresExplicitVisibilityRequirement": true,
+      "note": "The individually reviewed prerequisite-title/link allowance is a narrow exception; all other edge disclosures remain denied unless separately authorized. The exception does not authorize target-work metadata."
     },
     "recommended_context": {
       "requiresPerEdgeSafeReview": true,
       "recommendedVisibility": "after_completion",
-      "defaultDecision": "deny"
+      "defaultDecision": "deny",
+      "requiresExplicitVisibilityRequirement": true
     },
     "related_work": {
       "requiresPerEdgeSafeReview": true,
       "recommendedVisibility": "after_completion",
-      "defaultDecision": "deny"
+      "defaultDecision": "deny",
+      "requiresExplicitVisibilityRequirement": true
     },
     "derived_from": {
       "requiresPerEdgeSafeReview": true,
       "recommendedVisibility": "after_completion",
-      "defaultDecision": "deny"
+      "defaultDecision": "deny",
+      "requiresExplicitVisibilityRequirement": true
     },
     "unknown": {
-      "defaultDecision": "deny"
+      "defaultDecision": "deny",
+      "requiresPerEdgeSafeReview": true,
+      "requiresExplicitVisibilityRequirement": true
+    },
+    "chronology": {
+      "requiresPerEdgeSafeReview": true,
+      "requiresExplicitVisibilityRequirement": true,
+      "defaultDecision": "deny",
+      "note": "No inherited or category-wide authorization; the individual edge and every derived disclosure require explicit review and visibility metadata."
+    },
+    "series": {
+      "requiresPerEdgeSafeReview": true,
+      "requiresExplicitVisibilityRequirement": true,
+      "defaultDecision": "deny",
+      "note": "No inherited or category-wide authorization; the individual edge and every derived disclosure require explicit review and visibility metadata."
+    },
+    "publication_containment": {
+      "requiresPerEdgeSafeReview": true,
+      "requiresExplicitVisibilityRequirement": true,
+      "defaultDecision": "deny",
+      "note": "No inherited or category-wide authorization; the individual edge and every derived disclosure require explicit review and visibility metadata."
     }
   },
   "explicitExceptions": {
