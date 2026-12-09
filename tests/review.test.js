@@ -110,7 +110,7 @@ describe("claim review envelope", () => {
     expect(isMetadataVisible({
       value: "SYNTHETIC",
       visibility: { type: "after_all_works_completed", requiredWorkIds: ["synthetic-work"] },
-    }, { completedWorkIds: ["synthetic-work"], spoilerOptIn: true })).toBe(true);
+    }, { completedWorkIds: ["synthetic-work"], knownWorkIds: ["synthetic-work"], spoilerOptIn: true })).toBe(true);
     expect(isMetadataVisible({
       value: "SYNTHETIC",
       visibility: { type: "after_all_works_completed", requiredWorkIds: ["synthetic-work"] },
