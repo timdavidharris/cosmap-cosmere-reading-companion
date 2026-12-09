@@ -23,6 +23,15 @@ function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
+function validReviewDate(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split("-").map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year
+    && date.getUTCMonth() === month - 1
+    && date.getUTCDate() === day;
+}
+
 function canonicalize(value) {
   if (Array.isArray(value)) return value.map(canonicalize);
   if (isRecord(value)) {
@@ -51,6 +60,7 @@ export function createDefaultReview() {
     spoilerReview: {
       status: "not_reviewed",
       visibilityRequirement: null,
+      reviewedAt: null,
       reviewedValue: null,
       reviewedContext: null,
       reviewedVisibilityRequirement: null,
@@ -86,12 +96,7 @@ export function validateReviewEnvelope(claim) {
     if (factualVerification.evidence.length === 0) return false;
     if (!sameReviewedContent(factualVerification.reviewedValue, claim.value)) return false;
     if (!sameReviewedContent(factualVerification.reviewedEvidence, factualVerification.evidence)) return false;
-    if (typeof factualVerification.reviewedAt !== "string"
-      || !/^\d{4}-\d{2}-\d{2}$/.test(factualVerification.reviewedAt)) return false;
-    const [year, month, day] = factualVerification.reviewedAt.split("-").map(Number);
-    const reviewDate = new Date(Date.UTC(year, month - 1, day));
-    if (reviewDate.getUTCFullYear() !== year || reviewDate.getUTCMonth() !== month - 1
-      || reviewDate.getUTCDate() !== day) return false;
+    if (!validReviewDate(factualVerification.reviewedAt)) return false;
     if (!Object.hasOwn(factualVerification, "reviewedUncertainty")
       || !sameReviewedContent(factualVerification.reviewedUncertainty, factualVerification.uncertainty)) return false;
   }
@@ -101,7 +106,8 @@ export function validateReviewEnvelope(claim) {
       || !sameReviewedContent(spoilerReview.reviewedValue, claim.value)
       || !Object.hasOwn(spoilerReview, "reviewedContext")
       || !sameReviewedContent(spoilerReview.reviewedContext, claim.context)
-      || !sameReviewedContent(spoilerReview.reviewedVisibilityRequirement, requirement)) return false;
+      || !sameReviewedContent(spoilerReview.reviewedVisibilityRequirement, requirement)
+      || !validReviewDate(spoilerReview.reviewedAt)) return false;
     if (requirement.type === "after_completion"
       && (typeof requirement.workId !== "string" || !requirement.workId.trim())) return false;
     if (requirement.type === "after_all_works_completed"
@@ -141,6 +147,7 @@ export function invalidateReview(claim, change = "content") {
       ...review.spoilerReview,
       status: "not_reviewed",
       visibilityRequirement: null,
+      reviewedAt: null,
       reviewedValue: null,
       reviewedContext: null,
       reviewedVisibilityRequirement: null,
@@ -159,6 +166,7 @@ export function invalidateReview(claim, change = "content") {
       ...review.spoilerReview,
       status: "needs_review",
       visibilityRequirement: null,
+      reviewedAt: null,
       reviewedValue: null,
       reviewedContext: null,
       reviewedVisibilityRequirement: null,
