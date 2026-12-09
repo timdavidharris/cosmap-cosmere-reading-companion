@@ -31,14 +31,34 @@ export const WORK_MAP = Object.freeze(
 export const BOOKS = WORKS;
 export const BOOK_MAP = WORK_MAP;
 
-export function getWorkById(id) {
-  return WORK_MAP[id];
+export function getWorkById(id, completedWorkIds = []) {
+  const work = WORK_MAP[id];
+  if (!work) return undefined;
+  const safeWork = { id: work.id };
+  for (const field of ["title", "world", "worlds", "workType"]) {
+    const value = getWorkMetadataValue(work, field, completedWorkIds);
+    if (value !== undefined) safeWork[field] = value;
+  }
+  for (const field of [
+    "series", "era", "format", "length", "hours", "publicationDate",
+    "publicationDatePrecision", "measurements", "vibe", "moods", "unlockHints",
+    "keyCharacters", "crossovers", "description",
+  ]) {
+    const value = getWorkMetadataValue(work, field, completedWorkIds);
+    if (value !== undefined) safeWork[field] = value;
+  }
+  safeWork.relationships = getVisibleWorkRelationships(work, completedWorkIds);
+  safeWork.prerequisites = getVisibleWorkPrerequisites(work).map(({ id: targetId, title }) => ({
+    id: targetId,
+    title,
+  }));
+  return safeWork;
 }
 
-export function getWorkRelationships(work, type) {
-  const relationships = Array.isArray(work?.relationships) ? work.relationships : [];
+export function getWorkRelationships(work, type, completedWorkIds = []) {
+  const relationships = getVisibleWorkRelationships(work, completedWorkIds);
   return type === undefined
-    ? [...relationships]
+    ? relationships
     : relationships.filter((relationship) => relationship?.type === type);
 }
 
