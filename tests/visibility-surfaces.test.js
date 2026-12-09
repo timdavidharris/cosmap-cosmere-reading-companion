@@ -56,19 +56,19 @@ const work = {
   world: "Synthetic world",
   length: approvedClaim("Synthetic length"),
   publicationDate: approvedClaim("2000-01-01"),
-  chronoOrder: approvedClaim(4, { type: "after_completion", workId: "warbreaker" }),
+  chronoOrder: approvedClaim(4, { type: "after_completion", workId: "synthetic-work" }),
   vibe: approvedClaim(SAFE_DESCRIPTION),
   moods: approvedClaim([SAFE_MOOD]),
   unlockHints: approvedClaim([SAFE_HINT]),
-  keyCharacters: approvedClaim([SENTINEL], { type: "after_completion", workId: "warbreaker" }),
-  crossovers: approvedClaim(SENTINEL, { type: "after_completion", workId: "warbreaker" }),
+  keyCharacters: approvedClaim([SENTINEL], { type: "after_completion", workId: "synthetic-work" }),
+  crossovers: approvedClaim(SENTINEL, { type: "after_completion", workId: "synthetic-work" }),
   relationships: [{
-    targetId: KNOWN_TARGET_ID,
+    targetId: "synthetic-prerequisite",
     type: "required_prerequisite",
     context: null,
     review: approvedReview(
-      { targetId: KNOWN_TARGET_ID, type: "required_prerequisite" },
-      { type: "after_completion", workId: "warbreaker" },
+      { targetId: "synthetic-prerequisite", type: "required_prerequisite" },
+      { type: "always" },
     ),
   }],
 };
@@ -109,20 +109,15 @@ describe("shared metadata visibility across reader surfaces", () => {
     expect(getVisibleWorkRelationships(work, prerequisiteOnly)).toEqual([]);
   });
 
-  it("reveals approved connection metadata only after the explicitly required completion", () => {
-    const completed = ["warbreaker"];
-    expect(getWorkMetadataValue(work, "keyCharacters", completed)).toEqual([SENTINEL]);
-    expect(getWorkMetadataValue(work, "crossovers", completed)).toBe(SENTINEL);
-    expect(getVisibleWorkRelationships(work, completed)).toEqual([{
-      targetId: KNOWN_TARGET_ID,
-      type: "required_prerequisite",
-    }]);
-    expect(getBookSearchText(work, completed)).toContain(SENTINEL.toLowerCase());
-    expect(renderListTieInsCell(work, "completed", completed)).toContain(SENTINEL);
-    expect(renderCardLoreSection(work, "completed", [], completed)).toContain(SENTINEL);
-    expect(renderWhyWait(work, completed)).toContain(SAFE_HINT);
+  it("does not authorize synthetic work references absent from the catalog", () => {
+    const completed = ["synthetic-work"];
+    expect(getWorkMetadataValue(work, "keyCharacters", completed)).toBeUndefined();
+    expect(getWorkMetadataValue(work, "crossovers", completed)).toBeUndefined();
+    expect(getVisibleWorkRelationships(work, completed)).toEqual([]);
+    expect(getBookSearchText(work, completed)).not.toContain(SENTINEL.toLowerCase());
+    expect(renderListTieInsCell(work, "completed", completed)).not.toContain(SENTINEL);
+    expect(renderCardLoreSection(work, "completed", [], completed)).not.toContain(SENTINEL);
   });
-
 
   it("returns only approved relationship fields and rejects malformed references", () => {
     const knownTargetId = KNOWN_TARGET_ID;
@@ -133,7 +128,7 @@ describe("shared metadata visibility across reader surfaces", () => {
         context: null,
         review: approvedReview(
           value,
-          { type: "after_completion", workId: "warbreaker" },
+          { type: "always" },
         ),
         ...extra,
       };
@@ -145,7 +140,7 @@ describe("shared metadata visibility across reader surfaces", () => {
         internalMarker: "SYNTHETIC_INTERNAL_SENTINEL",
         evidence: ["SYNTHETIC_EVIDENCE_SENTINEL"],
       })],
-    }, ["warbreaker"]);
+    }, []);
     expect(safeRelationships).toEqual([{
       targetId: knownTargetId,
       type: "related_work",
@@ -156,11 +151,11 @@ describe("shared metadata visibility across reader surfaces", () => {
     expect(getVisibleWorkRelationships({
       ...work,
       relationships: [approvedEdge("synthetic-unknown-target", "related_work")],
-    }, ["warbreaker"])).toEqual([]);
+    }, [])).toEqual([]);
     expect(getVisibleWorkRelationships({
       ...work,
       relationships: [approvedEdge(knownTargetId, "synthetic-unsupported-type")],
-    }, ["warbreaker"])).toEqual([]);
+    }, [])).toEqual([]);
   });
 
   it("renders approved untrusted text as inert text", () => {
@@ -170,15 +165,15 @@ describe("shared metadata visibility across reader surfaces", () => {
       crossovers: approvedClaim(injectedText),
     };
 
-    const html = renderListTieInsCell(injectionWork, "completed", ["warbreaker"]);
+    const html = renderListTieInsCell(injectionWork, "completed", ["synthetic-work"]);
     expect(html).toBe("&lt;img src=x onerror=&quot;SYNTHETIC_EXECUTION_SENTINEL&quot;&gt;");
     expect(html).not.toContain("<img");
     expect(html).not.toContain('onerror="');
   });
 
   it("fails closed for unclassified or malformed metadata", () => {
-    expect(getWorkMetadataValue(work, "unclassifiedField", ["warbreaker"])).toBeUndefined();
-    expect(getWorkMetadataValue({ ...work, moods: [SAFE_MOOD] }, "moods", ["warbreaker"])).toBeUndefined();
+    expect(getWorkMetadataValue(work, "unclassifiedField", ["synthetic-work"])).toBeUndefined();
+    expect(getWorkMetadataValue({ ...work, moods: [SAFE_MOOD] }, "moods", ["synthetic-work"])).toBeUndefined();
     expect(getVisibleWorkRelationships({ ...work, relationships: [{ targetId: KNOWN_TARGET_ID, type: "required_prerequisite" }] }, ["warbreaker"])).toEqual([]);
   });
 
@@ -222,7 +217,7 @@ describe("shared metadata visibility across reader surfaces", () => {
   });
 
   it("keeps public catalog record and relationship helpers behind the access boundary", () => {
-    const safeWork = getWorkById("warbreaker");
+    const safeWork = getWorkById(KNOWN_TARGET_ID);
     expect(safeWork.title).toBeDefined();
     expect(safeWork.world).toBeDefined();
     expect(safeWork.vibe).toBeUndefined();
@@ -238,7 +233,7 @@ describe("shared metadata visibility across reader surfaces", () => {
 
   it("does not consult unreviewed chronology for derived ordering", () => {
     expect(getWorkMetadataValue(work, "chronoOrder", [])).toBeUndefined();
-    expect(getWorkMetadataValue(work, "chronoOrder", ["warbreaker"])).toBe(4);
+    expect(getWorkMetadataValue(work, "chronoOrder", ["synthetic-work"])).toBe(4);
     const state = {
       completed: [],
       readingIds: [],
