@@ -80,7 +80,12 @@ export function getMissingPrereqs(work, completed = []) {
   return getRequiredPrerequisiteIds(work)
     .filter((id) => !completedIds.has(id))
     .map((id) => WORK_MAP[id])
-    .filter(Boolean);
+    .filter(Boolean)
+    .map((target) => ({
+      id: target.id,
+      title: getWorkMetadataValue(target, "title"),
+      world: getWorkMetadataValue(target, "world"),
+    }));
 }
 
 export function getProgressSummary(completed = []) {
@@ -236,7 +241,12 @@ export function getVisibleWorkPrerequisites(work) {
   // title/link presentation without approving an edge's readiness semantics.
   return getRequiredPrerequisiteIds(work)
     .map((id) => WORK_MAP[id])
-    .filter(Boolean);
+    .filter(Boolean)
+    .map((target) => ({
+      id: target.id,
+      title: getWorkMetadataValue(target, "title"),
+      world: getWorkMetadataValue(target, "world"),
+    }));
 }
 
 export { getVisibleMetadataValue, isMetadataVisible };
