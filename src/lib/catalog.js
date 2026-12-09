@@ -1,5 +1,12 @@
 import RAW_WORKS from "../data/works.json";
 import { getVisibleMetadataValue, isMetadataVisible } from "./visibility.js";
+
+const RELATIONSHIP_TYPES = new Set([
+  "required_prerequisite",
+  "recommended_context",
+  "related_work",
+  "derived_from",
+]);
 import { isClaimEligible, normalizeWorkReviewContracts } from "./review.js";
 
 function requiredPrerequisiteIds(work) {
@@ -215,7 +222,10 @@ export function getCollectionMetadataValue(collection, field) {
 export function getVisibleWorkRelationships(work, completedWorkIds = []) {
   if (!work || !Array.isArray(work.relationships)) return [];
   return work.relationships.filter((relationship) => {
-    if (!relationship || typeof relationship !== "object") return false;
+    if (!relationship || typeof relationship !== "object"
+      || !RELATIONSHIP_TYPES.has(relationship.type)
+      || typeof relationship.targetId !== "string"
+      || !Object.hasOwn(WORK_MAP, relationship.targetId)) return false;
     const claim = {
       value: { targetId: relationship.targetId, type: relationship.type },
       context: relationship.context,
@@ -233,7 +243,7 @@ export function getVisibleWorkRelationships(work, completedWorkIds = []) {
         knownWorkIds: Object.keys(WORK_MAP),
       },
     );
-  });
+  }).map(({ targetId, type }) => ({ targetId, type }));
 }
 
 export function getVisibleWorkPrerequisites(work) {
@@ -249,5 +259,5 @@ export function getVisibleWorkPrerequisites(work) {
     }));
 }
 
-export { getVisibleMetadataValue, isMetadataVisible };
+export { isMetadataVisible };
 
