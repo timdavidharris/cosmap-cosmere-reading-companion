@@ -247,7 +247,8 @@ describe("target catalog validation", () => {
         relationships: [{
           targetId: "work-b",
           type: "required_prerequisite",
-          ...createClaim({ targetId: "work-b", type: "required_prerequisite" }),
+          context: null,
+          review: createClaim({ targetId: "work-b", type: "required_prerequisite" }).review,
         }],
         series: claim,
       }),
