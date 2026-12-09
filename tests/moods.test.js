@@ -2,6 +2,27 @@ import { describe, expect, it } from "vitest";
 import { MOOD_GROUPS, getMoodGroups } from "../src/lib/moods.js";
 import { BOOKS } from "../src/lib/progress.js";
 
+function approvedClaim(value) {
+  return {
+    value,
+    review: {
+      factualVerification: {
+        status: "verified",
+        evidence: [{ id: "synthetic-mood-source", sourceType: "official" }],
+        reviewedValue: structuredClone(value),
+        reviewedEvidence: [{ id: "synthetic-mood-source", sourceType: "official" }],
+      },
+      spoilerReview: {
+        status: "approved",
+        visibilityRequirement: { type: "always" },
+        reviewedValue: structuredClone(value),
+        reviewedContext: undefined,
+        reviewedVisibilityRequirement: { type: "always" },
+      },
+    },
+  };
+}
+
 describe("mood groups", () => {
   it("exposes the seven simplified reader-facing categories", () => {
     expect(Object.keys(MOOD_GROUPS)).toEqual([
@@ -15,20 +36,16 @@ describe("mood groups", () => {
     ]);
   });
 
-  it("maps each book's original mood tags to its matching broad categories", () => {
+  it("does not expose mood groups from unreviewed catalog values", () => {
     for (const book of BOOKS) {
-      const groups = getMoodGroups(book, [book.id]);
-      for (const mood of book.moods) {
-        const isFilterMood = Object.values(MOOD_GROUPS).some((moods) => moods.includes(mood));
-        if (isFilterMood) {
-          expect(groups.length).toBeGreaterThan(0);
-        }
-      }
+      expect(getMoodGroups(book, [book.id])).toEqual([]);
     }
   });
 
-  it("allows a book to match more than one category", () => {
-    expect(getMoodGroups({ id: "synthetic-work", moods: ["Dark / Thriller", "Apocalyptic Stakes", "Cosmere Lore Deep-Dive"] }, ["synthetic-work"]))
-      .toEqual(["Dark & Intense", "Magic & Worldbuilding"]);
+  it("maps approved synthetic mood claims to their broad categories", () => {
+    expect(getMoodGroups({
+      id: "synthetic-work",
+      moods: approvedClaim(["Dark / Thriller", "Apocalyptic Stakes", "Cosmere Lore Deep-Dive"]),
+    }, [])).toEqual(["Dark & Intense", "Magic & Worldbuilding"]);
   });
 });
