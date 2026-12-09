@@ -11,6 +11,9 @@ function approvedClaim(value) {
         status: "verified",
         evidence: [{ id: "synthetic-mood-source", sourceType: "official" }],
         reviewedValue: structuredClone(value),
+        reviewedAt: "2026-12-09",
+        uncertainty: null,
+        reviewedUncertainty: null,
         reviewedEvidence: [{ id: "synthetic-mood-source", sourceType: "official" }],
       },
       spoilerReview: {
