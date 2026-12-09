@@ -1,5 +1,6 @@
 import RAW_WORKS from "../data/works.json";
 import { getVisibleMetadataValue, isMetadataVisible } from "./visibility.js";
+import { isClaimEligible, normalizeWorkReviewContracts } from "./review.js";
 
 const RELATIONSHIP_TYPES = new Set([
   "required_prerequisite",
@@ -7,7 +8,6 @@ const RELATIONSHIP_TYPES = new Set([
   "related_work",
   "derived_from",
 ]);
-import { isClaimEligible, normalizeWorkReviewContracts } from "./review.js";
 
 function requiredPrerequisiteIds(work) {
   if (Array.isArray(work?.relationships)) {
