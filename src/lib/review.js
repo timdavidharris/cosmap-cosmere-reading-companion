@@ -10,6 +10,8 @@ const SPOILER_STATUSES = new Set([
   "approved",
   "rejected",
 ]);
+const EVIDENCE_TYPES = new Set(["official", "corroborated_secondary", "editorial_guidance"]);
+
 export const VISIBILITY_REQUIREMENTS = new Set([
   "always",
   "after_required_prerequisites",
@@ -41,11 +43,14 @@ export function createDefaultReview() {
       status: "draft",
       evidence: [],
       reviewedValue: null,
+      reviewedEvidence: null,
     },
     spoilerReview: {
       status: "not_reviewed",
       visibilityRequirement: null,
       reviewedValue: null,
+      reviewedContext: null,
+      reviewedVisibilityRequirement: null,
     },
   };
 }
@@ -62,18 +67,26 @@ export function validateReviewEnvelope(claim) {
   if (factualVerification.evidence.some((item) => (
     !isRecord(item)
     || typeof item.id !== "string" || !item.id.trim()
-    || typeof item.sourceType !== "string" || !item.sourceType.trim()
+    || !EVIDENCE_TYPES.has(item.sourceType)
   ))) return false;
   if (!isRecord(spoilerReview) || !SPOILER_STATUSES.has(spoilerReview.status)) return false;
 
   if (factualVerification.status === "verified") {
     if (factualVerification.evidence.length === 0) return false;
     if (!sameReviewedContent(factualVerification.reviewedValue, claim.value)) return false;
+    if (!sameReviewedContent(factualVerification.reviewedEvidence, factualVerification.evidence)) return false;
   }
   if (spoilerReview.status === "approved") {
-    if (!isRecord(spoilerReview.visibilityRequirement)
-      || !VISIBILITY_REQUIREMENTS.has(spoilerReview.visibilityRequirement.type)
-      || !sameReviewedContent(spoilerReview.reviewedValue, claim.value)) return false;
+    const requirement = spoilerReview.visibilityRequirement;
+    if (!isRecord(requirement) || !VISIBILITY_REQUIREMENTS.has(requirement.type)
+      || !sameReviewedContent(spoilerReview.reviewedValue, claim.value)
+      || !sameReviewedContent(spoilerReview.reviewedContext, claim.context)
+      || !sameReviewedContent(spoilerReview.reviewedVisibilityRequirement, requirement)) return false;
+    if (requirement.type === "after_completion"
+      && (typeof requirement.workId !== "string" || !requirement.workId.trim())) return false;
+    if (requirement.type === "after_all_works_completed"
+      && (!Array.isArray(requirement.requiredWorkIds) || requirement.requiredWorkIds.length === 0
+        || requirement.requiredWorkIds.some((id) => typeof id !== "string" || !id.trim()))) return false;
   }
   return true;
 }
@@ -118,6 +131,8 @@ export function invalidateReview(claim, change = "content") {
       status: "needs_review",
       visibilityRequirement: null,
       reviewedValue: null,
+      reviewedContext: null,
+      reviewedVisibilityRequirement: null,
     };
   } else {
     return invalidateReview(claim, "unknown");
