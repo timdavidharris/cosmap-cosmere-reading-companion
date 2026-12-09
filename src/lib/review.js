@@ -151,3 +151,54 @@ export function invalidateReview(claim, change = "content") {
   return { ...claim, review };
 }
 
+
+const SAFE_RAW_WORK_FIELDS = new Set([
+  "id",
+  "title",
+  "legacyWorld",
+  "worlds",
+  "workType",
+  "relationships",
+  "prereqs",
+]);
+
+function isClaimEnvelope(value) {
+  return value !== null && typeof value === "object"
+    && Object.hasOwn(value, "value")
+    && Object.hasOwn(value, "context")
+    && value.review !== null && typeof value.review === "object";
+}
+
+/**
+ * Add default, ineligible review envelopes at the runtime boundary without
+ * rewriting legacy source data. Content migration can later persist this shape.
+ */
+export function normalizeWorkReviewContracts(work) {
+  if (!isRecord(work)) return work;
+  const normalized = { ...work };
+  for (const [field, value] of Object.entries(work)) {
+    if (SAFE_RAW_WORK_FIELDS.has(field)) continue;
+    if (field === "measurements") {
+      if (isRecord(value)) {
+        normalized[field] = { ...value };
+        for (const type of ["pages", "audio"]) {
+          if (Array.isArray(normalized[field][type])) {
+            normalized[field][type] = normalized[field][type].map((item) => (
+              isClaimEnvelope(item) ? item : createClaim(item)
+            ));
+          }
+        }
+      }
+    } else if (!isClaimEnvelope(value)) {
+      normalized[field] = createClaim(value);
+    }
+  }
+  normalized.relationships = Array.isArray(work.relationships)
+    ? work.relationships.map((edge) => ({
+      ...edge,
+      context: edge.context ?? null,
+      review: edge.review ?? createDefaultReview(),
+    }))
+    : work.relationships;
+  return normalized;
+}
