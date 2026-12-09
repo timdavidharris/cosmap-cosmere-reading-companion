@@ -112,7 +112,10 @@ describe("shared metadata visibility across reader surfaces", () => {
     const completed = ["warbreaker"];
     expect(getWorkMetadataValue(work, "keyCharacters", completed)).toEqual([SENTINEL]);
     expect(getWorkMetadataValue(work, "crossovers", completed)).toBe(SENTINEL);
-    expect(getVisibleWorkRelationships(work, completed)).toEqual(work.relationships);
+    expect(getVisibleWorkRelationships(work, completed)).toEqual([{
+      targetId: "final-empire",
+      type: "required_prerequisite",
+    }]);
     expect(getBookSearchText(work, completed)).toContain(SENTINEL.toLowerCase());
     expect(renderListTieInsCell(work, "completed", completed)).toContain(SENTINEL);
     expect(renderCardLoreSection(work, "completed", [], completed)).toContain(SENTINEL);
