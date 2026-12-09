@@ -11,8 +11,8 @@ describe("book data integrity", () => {
 
   it("defines the seven-work starting path in the curated order", () => {
     const path = BOOKS
-      .filter((b) => b.recommendationGroup === "starting-path")
-      .sort((a, b) => a.startingPathOrder - b.startingPathOrder);
+      .filter((b) => b.recommendationGroup?.value === "starting-path")
+      .sort((a, b) => a.startingPathOrder.value - b.startingPathOrder.value);
     expect(path.map((b) => b.id)).toEqual([
       "warbreaker",
       "final-empire",
@@ -22,11 +22,11 @@ describe("book data integrity", () => {
       "secret-history",
       "way-of-kings",
     ]);
-    expect(path.map((b) => b.startingPathOrder)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(path.map((b) => b.startingPathOrder.value)).toEqual([1, 2, 3, 4, 5, 6, 7]);
   });
 
   it("keeps works outside the starting path in the explore group", () => {
-    for (const book of BOOKS.filter((b) => b.startingPathOrder === null)) {
+    for (const book of BOOKS.filter((b) => b.startingPathOrder?.value === null)) {
       expect(book.recommendationGroup).toBe("explore");
     }
   });
@@ -92,8 +92,8 @@ describe("getStatus / getMissingPrereqs", () => {
 describe("unlockHints (spoiler-safe 'Why wait?' notes)", () => {
   it("every book has a non-empty list of non-empty strings", () => {
     for (const b of BOOKS) {
-      expect(Array.isArray(b.unlockHints) && b.unlockHints.length > 0, `${b.id} needs unlockHints`).toBe(true);
-      for (const h of b.unlockHints) expect(typeof h === "string" && h.trim().length > 0, b.id).toBe(true);
+      expect(Array.isArray(b.unlockHints?.value) && b.unlockHints.value.length > 0, `${b.id} needs unlockHints`).toBe(true);
+      for (const h of b.unlockHints.value) expect(typeof h === "string" && h.trim().length > 0, b.id).toBe(true);
     }
   });
 });
