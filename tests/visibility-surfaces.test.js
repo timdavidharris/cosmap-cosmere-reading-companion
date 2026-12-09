@@ -173,6 +173,10 @@ describe("shared metadata visibility across reader surfaces", () => {
 
   it("fails closed for unclassified or malformed metadata", () => {
     expect(getWorkMetadataValue(work, "unclassifiedField", ["synthetic-work"])).toBeUndefined();
+    expect(getWorkMetadataValue({
+      ...work,
+      customMetadata: approvedClaim("SYNTHETIC_UNCLASSIFIED_SENTINEL"),
+    }, "customMetadata", ["synthetic-work"])).toBeUndefined();
     expect(getWorkMetadataValue({ ...work, moods: [SAFE_MOOD] }, "moods", ["synthetic-work"])).toBeUndefined();
     expect(getVisibleWorkRelationships({ ...work, relationships: [{ targetId: KNOWN_TARGET_ID, type: "required_prerequisite" }] }, [])).toEqual([]);
   });
@@ -189,6 +193,10 @@ describe("shared metadata visibility across reader surfaces", () => {
       },
     };
     expect(getWorkMetadataValue(measuredWork, "measurements")).toEqual({
+      pages: [{ value: 321, edition: "Synthetic edition" }],
+      audio: [],
+    });
+    expect(getWorkMetadataValue(measuredWork, "measurements", [KNOWN_TARGET_ID])).toEqual({
       pages: [{ value: 321, edition: "Synthetic edition" }],
       audio: [{ type: "standard_audiobook", hours: 12.5 }],
     });
