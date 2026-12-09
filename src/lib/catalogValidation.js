@@ -22,6 +22,12 @@ const VISIBILITY_TYPES = new Set([
 ]);
 const AUDIO_TYPES = new Set(["standard_audiobook", "dramatized_adaptation"]);
 const DATE_PRECISIONS = new Set(["year", "month", "day"]);
+const REVIEWED_WORK_FIELDS = new Set([
+  "series", "era", "format", "length", "hours", "publicationDate",
+  "publicationDatePrecision", "chronoOrder", "startingPathOrder", "browseOrder",
+  "recommendationGroup", "vibe", "moods", "unlockHints", "keyCharacters",
+  "crossovers", "description", "measurements",
+]);
 
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -254,6 +260,10 @@ export function validateReviewContracts(works, collections = []) {
 
     for (const [field, candidate] of Object.entries(work)) {
       if (SAFE_AS_IS_WORK_FIELDS.has(field)) continue;
+      if (!REVIEWED_WORK_FIELDS.has(field)) {
+        add("unclassified-work-field", id, field);
+        continue;
+      }
       if (field === "measurements") {
         if (!isRecord(candidate)) {
           add("missing-review-envelope", id, field);
@@ -296,6 +306,11 @@ export function validateReviewContracts(works, collections = []) {
   for (const collection of Array.isArray(collections) ? collections : []) {
     if (!isRecord(collection) || !Array.isArray(collection.workIds)) continue;
     const id = nonEmptyString(collection.id) ? collection.id : null;
+    for (const field of Object.keys(collection)) {
+      if (!["id", "title", "workIds"].includes(field)) {
+        add("unclassified-collection-field", id, field);
+      }
+    }
     collection.workIds.forEach((edge, index) => {
       const path = `workIds[${index}]`;
       if (!isRecord(edge)) {
