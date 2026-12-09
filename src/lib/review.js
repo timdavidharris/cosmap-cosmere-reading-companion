@@ -87,7 +87,7 @@ export function validateReviewEnvelope(claim) {
     if (!sameReviewedContent(factualVerification.reviewedValue, claim.value)) return false;
     if (!sameReviewedContent(factualVerification.reviewedEvidence, factualVerification.evidence)) return false;
     if (typeof factualVerification.reviewedAt !== "string"
-      || !/^\\d{4}-\\d{2}-\\d{2}$/.test(factualVerification.reviewedAt)) return false;
+      || !/^\d{4}-\d{2}-\d{2}$/.test(factualVerification.reviewedAt)) return false;
     const [year, month, day] = factualVerification.reviewedAt.split("-").map(Number);
     const reviewDate = new Date(Date.UTC(year, month - 1, day));
     if (reviewDate.getUTCFullYear() !== year || reviewDate.getUTCMonth() !== month - 1
@@ -151,6 +151,8 @@ export function invalidateReview(claim, change = "content") {
       status: "needs_verification",
       reviewedValue: null,
       reviewedEvidence: null,
+      reviewedAt: null,
+      reviewedUncertainty: null,
     };
   } else if (change === "visibility" || change === "context") {
     review.spoilerReview = {
