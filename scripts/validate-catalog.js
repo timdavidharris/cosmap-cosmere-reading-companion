@@ -1,6 +1,6 @@
 import WORKS from "../src/data/works.json" with { type: "json" };
 import { validateWorksCatalog } from "../src/lib/catalogValidation.js";
-import { normalizeWorkReviewContracts } from "../src/lib/catalog.js";
+import { normalizeWorkReviewContracts } from "../src/lib/review.js";
 
 const normalizedWorks = WORKS.map(normalizeWorkReviewContracts);
 const findings = validateWorksCatalog(normalizedWorks, [], { requireReviewContracts: true });
