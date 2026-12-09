@@ -15,12 +15,15 @@ const approvedClaim = () => ({
     factualVerification: {
       status: "verified",
       evidence: [{ id: "synthetic-evidence-1", sourceType: "official" }],
+      reviewedEvidence: [{ id: "synthetic-evidence-1", sourceType: "official" }],
       reviewedValue: structuredClone(value),
     },
     spoilerReview: {
       status: "approved",
       visibilityRequirement: { type: "after_completion", workId: "synthetic-work" },
       reviewedValue: structuredClone(value),
+      reviewedContext: undefined,
+      reviewedVisibilityRequirement: { type: "after_completion", workId: "synthetic-work" },
     },
   },
 });
