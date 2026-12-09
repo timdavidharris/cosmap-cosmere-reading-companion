@@ -60,7 +60,7 @@ const work = {
   vibe: approvedClaim(SAFE_DESCRIPTION),
   moods: approvedClaim([SAFE_MOOD]),
   unlockHints: approvedClaim([SAFE_HINT]),
-  keyCharacters: approvedClaim([SENTINEL], { type: "after_completion", workId: "final-empire" }),
+  keyCharacters: approvedClaim([SENTINEL], { type: "after_completion", workId: "warbreaker" }),
   crossovers: approvedClaim(SENTINEL, { type: "after_completion", workId: "warbreaker" }),
   relationships: [{
     targetId: KNOWN_TARGET_ID,
@@ -133,7 +133,7 @@ describe("shared metadata visibility across reader surfaces", () => {
         context: null,
         review: approvedReview(
           value,
-          { type: "after_completion", workId: "final-empire" },
+          { type: "after_completion", workId: "warbreaker" },
         ),
         ...extra,
       };
@@ -156,11 +156,11 @@ describe("shared metadata visibility across reader surfaces", () => {
     expect(getVisibleWorkRelationships({
       ...work,
       relationships: [approvedEdge("synthetic-unknown-target", "related_work")],
-    }, [work.id])).toEqual([]);
+    }, ["warbreaker"])).toEqual([]);
     expect(getVisibleWorkRelationships({
       ...work,
       relationships: [approvedEdge(knownTargetId, "synthetic-unsupported-type")],
-    }, [work.id])).toEqual([]);
+    }, ["warbreaker"])).toEqual([]);
   });
 
   it("renders approved untrusted text as inert text", () => {
