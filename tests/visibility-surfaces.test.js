@@ -60,7 +60,7 @@ const work = {
   vibe: approvedClaim(SAFE_DESCRIPTION),
   moods: approvedClaim([SAFE_MOOD]),
   unlockHints: approvedClaim([SAFE_HINT]),
-  keyCharacters: approvedClaim([SENTINEL], { type: "after_completion", workId: "warbreaker" }),
+  keyCharacters: approvedClaim([SENTINEL], { type: "after_completion", workId: "final-empire" }),
   crossovers: approvedClaim(SENTINEL, { type: "after_completion", workId: "warbreaker" }),
   relationships: [{
     targetId: KNOWN_TARGET_ID,
@@ -114,7 +114,7 @@ describe("shared metadata visibility across reader surfaces", () => {
     expect(getWorkMetadataValue(work, "keyCharacters", completed)).toEqual([SENTINEL]);
     expect(getWorkMetadataValue(work, "crossovers", completed)).toBe(SENTINEL);
     expect(getVisibleWorkRelationships(work, completed)).toEqual([{
-      targetId: "final-empire",
+      targetId: KNOWN_TARGET_ID,
       type: "required_prerequisite",
     }]);
     expect(getBookSearchText(work, completed)).toContain(SENTINEL.toLowerCase());
@@ -177,9 +177,30 @@ describe("shared metadata visibility across reader surfaces", () => {
   });
 
   it("fails closed for unclassified or malformed metadata", () => {
-    expect(getWorkMetadataValue(work, "unclassifiedField", ["warbreaker"])).toBeUndefined();
-    expect(getWorkMetadataValue({ ...work, moods: [SAFE_MOOD] }, "moods", ["warbreaker"])).toBeUndefined();
-    expect(getVisibleWorkRelationships({ ...work, relationships: [{ targetId: "final-empire", type: "required_prerequisite" }] }, ["warbreaker"])).toEqual([]);
+    expect(getWorkMetadataValue(work, "unclassifiedField", ["final-empire"])).toBeUndefined();
+    expect(getWorkMetadataValue({ ...work, moods: [SAFE_MOOD] }, "moods", ["final-empire"])).toBeUndefined();
+    expect(getVisibleWorkRelationships({ ...work, relationships: [{ targetId: KNOWN_TARGET_ID, type: "required_prerequisite" }] }, ["final-empire"])).toEqual([]);
+  });
+
+  it("returns only individually approved measurement entries", () => {
+    const measuredWork = {
+      ...work,
+      measurements: {
+        pages: [
+          approvedClaim({ value: 321, edition: "Synthetic edition" }),
+          { value: { value: 999 }, context: null, review: {} },
+        ],
+        audio: [approvedClaim({ type: "standard_audiobook", hours: 12.5 })],
+      },
+    };
+    expect(getWorkMetadataValue(measuredWork, "measurements")).toEqual({
+      pages: [{ value: 321, edition: "Synthetic edition" }],
+      audio: [{ type: "standard_audiobook", hours: 12.5 }],
+    });
+    expect(getWorkMetadataValue({
+      ...work,
+      measurements: { pages: [{ value: 999 }] },
+    }, "measurements")).toBeUndefined();
   });
 
   it("preserves only the explicit safe-as-is field exceptions", () => {
@@ -191,12 +212,17 @@ describe("shared metadata visibility across reader surfaces", () => {
       .toBe("Synthetic essay");
     expect(getCollectionMetadataValue({ id: "synthetic-collection", title: "Synthetic collection" }, "title"))
       .toBe("Synthetic collection");
-    expect(getCollectionMetadataValue({ id: "synthetic-collection", title: "Synthetic collection", workIds: ["warbreaker"] }, "workIds"))
+    expect(getCollectionMetadataValue({ id: "synthetic-collection", title: "Synthetic collection", workIds: ["synthetic-work"] }, "workIds"))
       .toBeUndefined();
+    expect(getCollectionMetadataValue({
+      id: "synthetic-collection",
+      title: "Synthetic collection",
+      world: "Synthetic world",
+    }, "world")).toBeUndefined();
   });
 
   it("keeps public catalog record and relationship helpers behind the access boundary", () => {
-    const safeWork = getWorkById("synthetic-work");
+    const safeWork = getWorkById("warbreaker");
     expect(safeWork.title).toBeDefined();
     expect(safeWork.world).toBeDefined();
     expect(safeWork.vibe).toBeUndefined();
