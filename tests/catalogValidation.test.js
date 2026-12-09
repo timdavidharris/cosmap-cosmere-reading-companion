@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   validateWorksCatalog,
 } from "../src/lib/catalogValidation.js";
-import { createClaim } from "../src/lib/review.js";
+import { createClaim, normalizeCollectionReviewContracts } from "../src/lib/review.js";
 
 const validWork = (id, overrides = {}) => ({
   id,
@@ -252,7 +252,12 @@ describe("target catalog validation", () => {
       }),
       validWork("work-b"),
     ];
-    expect(validateWorksCatalog(valid, [], { requireReviewContracts: true })).toEqual([]);
+    const collection = normalizeCollectionReviewContracts({
+      id: "synthetic-collection",
+      title: "Synthetic collection",
+      workIds: ["work-a"],
+    });
+    expect(validateWorksCatalog(valid, [collection], { requireReviewContracts: true })).toEqual([]);
 
     const incomplete = [
       validWork("work-a", {
