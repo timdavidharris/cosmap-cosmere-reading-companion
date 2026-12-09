@@ -18,6 +18,7 @@ const VISIBILITY_TYPES = new Set([
   "always",
   "after_required_prerequisites",
   "after_completion",
+  "after_all_works_completed",
 ]);
 const AUDIO_TYPES = new Set(["standard_audiobook", "dramatized_adaptation"]);
 const DATE_PRECISIONS = new Set(["year", "month", "day"]);
@@ -188,6 +189,17 @@ function validateVisibility(record, recordId, workIds, add) {
         add("missing-visibility-work-id", recordId, `${path}.workId`);
       } else if (!workIds.has(visibility.workId)) {
         add("missing-visibility-work-reference", recordId, `${path}.workId`);
+      }
+    }
+    if (visibility.type === "after_all_works_completed") {
+      if (!Array.isArray(visibility.requiredWorkIds) || visibility.requiredWorkIds.length === 0) {
+        add("missing-visibility-required-work-ids", recordId, `${path}.requiredWorkIds`);
+      } else {
+        for (const [index, requiredId] of visibility.requiredWorkIds.entries()) {
+          if (!nonEmptyString(requiredId) || !workIds.has(requiredId)) {
+            add("missing-visibility-work-reference", recordId, `${path}.requiredWorkIds[${index}]`);
+          }
+        }
       }
     }
   }
