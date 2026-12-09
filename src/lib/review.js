@@ -24,7 +24,7 @@ function isRecord(value) {
 }
 
 function validReviewDate(value) {
-  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const [year, month, day] = value.split("-").map(Number);
   const date = new Date(Date.UTC(year, month - 1, day));
   return date.getUTCFullYear() === year
@@ -96,12 +96,7 @@ export function validateReviewEnvelope(claim) {
     if (factualVerification.evidence.length === 0) return false;
     if (!sameReviewedContent(factualVerification.reviewedValue, claim.value)) return false;
     if (!sameReviewedContent(factualVerification.reviewedEvidence, factualVerification.evidence)) return false;
-    if (typeof factualVerification.reviewedAt !== "string"
-      || !/^\d{4}-\d{2}-\d{2}$/.test(factualVerification.reviewedAt)) return false;
-    const [year, month, day] = factualVerification.reviewedAt.split("-").map(Number);
-    const reviewDate = new Date(Date.UTC(year, month - 1, day));
-    if (reviewDate.getUTCFullYear() !== year || reviewDate.getUTCMonth() !== month - 1
-      || reviewDate.getUTCDate() !== day) return false;
+    if (!validReviewDate(factualVerification.reviewedAt)) return false;
     if (!Object.hasOwn(factualVerification, "reviewedUncertainty")
       || !sameReviewedContent(factualVerification.reviewedUncertainty, factualVerification.uncertainty)) return false;
   }
