@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import * as catalog from "../src/lib/catalog.js";
 import {
   BOOKS,
   BOOK_MAP,
@@ -8,7 +9,6 @@ import {
   getProgressSummary,
   getRequiredPrerequisiteIds,
   getStatus,
-  getVisibleMetadataValue,
   isMetadataVisible,
   validatePrerequisiteGraph,
 } from "../src/lib/catalog.js";
@@ -70,7 +70,7 @@ describe("catalog metadata visibility", () => {
   it("fails closed when visibility metadata is missing or malformed", () => {
     expect(isMetadataVisible({ value: protectedSentinel })).toBe(false);
     expect(isMetadataVisible(wrapped("unsupported"))).toBe(false);
-    expect(getVisibleMetadataValue({ value: protectedSentinel })).toBeUndefined();
+    expect(catalog.getVisibleMetadataValue).toBeUndefined();
   });
 
   it("evaluates prerequisite and completion thresholds independently", () => {
@@ -111,5 +111,11 @@ describe("catalog metadata visibility", () => {
     const result = isMetadataVisible(wrapped("after_completion", { workId: "work-gate" }));
     expect(typeof result).toBe("boolean");
     expect(JSON.stringify(result)).not.toContain(protectedSentinel);
+  });
+});
+
+describe("public catalog exports", () => {
+  it("does not expose the low-level value-returning visibility helper", () => {
+    expect(Object.hasOwn(catalog, "getVisibleMetadataValue")).toBe(false);
   });
 });
