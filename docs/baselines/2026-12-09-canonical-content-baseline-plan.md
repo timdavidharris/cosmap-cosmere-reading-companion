@@ -1,17 +1,17 @@
-# Canonical content baseline — inventory and proposal
+# Canonical content baseline — approved inventory and plan
 
 **Issue:** #59 — Define and establish a clean canonical content baseline  
-**Status:** Planning proposal for maintainer review  
-**Scope:** Structural inventory, proposed content dispositions, minimum baseline contract, and migration/approval sequence.  
-**Safety:** This document contains no catalog prose, record titles, lore claims, relationship targets, or spoiler-bearing examples.
+**Status:** Maintainer-approved; all seven decisions recorded 2026-12-09  
+**Scope:** Structural inventory, approved content dispositions, minimum baseline contract, and migration/approval sequence.  
+**Safety:** This document contains no catalog prose, lore claims, relationship targets, or spoiler-bearing examples.
 
 ## 1. Executive proposal
 
 Reset the **content baseline**, not the application foundation.
 
-Retain the normalized work catalog, stable work identifiers, typed relationship model, structural validation, central catalog-access boundary, and all existing reader progress. Treat current editorial and factual values as legacy candidates—not as approved content. Rebuild reader-facing content from individually reviewed claims and relationship edges, with factual verification and spoiler review tracked independently.
+Retain the normalized work catalog, stable work identifiers, typed relationship model, structural validation, central catalog-access boundary, and all existing reader progress. Treat all other current editorial and factual values as legacy candidates—not as approved content—subject to the narrow safe-as-is categories in section 2. Rebuild remaining reader-facing content from individually reviewed claims and relationship edges, with factual verification and spoiler review tracked independently.
 
-This issue remains planning-only. The dispositions below are proposed categories for maintainer review; they do not authorize data edits, deletion, reclassification, or runtime changes.
+This issue was planning-only. The dispositions below incorporate all seven maintainer decisions recorded in #59. They establish the approved baseline and implementation handoff; they do not authorize catalog edits, deletion, reclassification, or runtime changes.
 
 ## 2. Preservation boundary
 
@@ -23,6 +23,10 @@ The baseline plan should preserve:
 - The typed relationship architecture and the rule that only `required_prerequisite` edges affect readiness. Optional relationships must never become readiness gates by implication.
 - Structural validation and the central catalog-access boundary, evolving them to enforce the approved policy rather than replacing them with ad hoc UI checks.
 - The existing client-delivery threat-model decision: presentation gating is an accidental-disclosure safeguard, not a confidentiality boundary.
+
+The following existing reader-facing categories are explicitly grandfathered as safe to retain and display as-is: **book title; planetary systems; book collection** (for example, *Arcanum Unbounded*); the information currently shown in **“Requires Groundwork From”**; and **type of work** (for example, Novel or Essay). This is a narrow exception, not blanket approval of adjacent metadata or underlying relationship semantics.
+
+All other existing reader-facing values and relationship edges remain unapproved candidates until they meet their individual review requirements. In particular, retaining the current “Requires Groundwork From” display does not automatically approve each underlying edge as a readiness-gating prerequisite.
 
 A content migration must prove that every pre-existing progress ID still resolves to exactly one intended work. Any unknown, duplicate, or retired ID requires an explicit compatibility disposition; it must not be silently dropped or reassigned.
 
@@ -54,32 +58,32 @@ The current fields fall into these structural groups:
 
 The matrix also describes structured measurement entries and optional collections, but the current canonical catalog does not populate a structured measurement collection or an active collections dataset. The runtime additionally creates compatibility projections such as `world` and legacy prerequisite aliases; these are not independent canonical content.
 
-## 4. Proposed content dispositions
+## 4. Approved content dispositions
 
-The following is a conservative starting proposal. “Retain” means preserve the structural role; it does not mean the current value is factually verified or spoiler-approved.
+The following dispositions incorporate the maintainer-approved decisions in section 9. “Retain” means preserve the structural role; it does not mean every value outside the explicit safe-as-is exceptions is factually verified or spoiler-approved.
 
-| Content category | Proposed disposition | Baseline treatment |
+| Content category | Approved disposition | Baseline treatment |
 |---|---|---|
 | Stable work IDs | **Retain** | Keep IDs unchanged and use them to preserve progress and relationship references. Internal IDs remain non-reader-facing. |
-| Work titles | **Revise** | Keep as required identity content, but each exact title/context must pass factual verification and spoiler review before exposure. |
-| Series, format, publication dates and precision | **Revise** | Preserve current values as candidates; reconcile with existing source evidence and review each claim before exposure. Do not duplicate the publication-date audit. |
-| World and era classifications | **Defer** | Keep out of reader-facing filters, labels, and sorting until their meanings and individual values have explicit dispositions and review. |
+| Book titles | **Retain as safe baseline** | Existing book-title values are explicitly grandfathered for reader-facing display as-is. This exception does not extend to other metadata. |
+| Type of work | **Retain as safe baseline** | Existing work-type values (for example, Novel or Essay) are explicitly grandfathered for reader-facing display as-is. | 
+| Series, format, publication dates and precision | **Revise** | Preserve as candidates; reconcile with #25 evidence and review each claim before exposure. The separately approved type-of-work field is grandfathered. |
+| Planetary systems and other world/era metadata | **Retain / defer** | Existing planetary-system values are grandfathered for display as-is. Other world/era classifications remain out of reader-facing filters, labels, and sorting until their purpose and review disposition are explicit. |
 | Length and duration | **Revise** | Preserve distinctions between page counts, standard audiobook runtime, and dramatized adaptations. Review each measurement with its edition/context; do not treat legacy scalar values as approved measurements. |
-| Legacy `vibe`/description copy | **Remove from the reader-facing baseline** | Do not display, split, redact, paraphrase, or reuse legacy description text as a teaser. Any future teaser must be newly authored and reviewed as its own exact content entry. |
 | Mood tags | **Defer / replace** | Do not carry tags forward automatically. Rebuild only the individually reviewed reading-guidance entries that have a clear reader benefit. |
 | Unlock hints | **Revise** | Replace blanket legacy hint behavior with exact, generic, spoiler-neutral guidance. Each exact text entry needs its own factual and spoiler review; the prerequisite-title/link exception does not authorize target metadata. |
 | Character metadata | **Defer / rebuild** | No global directory or inherited approval. Any retained character entry is scoped to its owning work and must meet its own review and visibility requirement. |
-| Free-text crossover claims | **Defer / replace with reviewed edges** | Do not carry forward as unrestricted prose. Represent supported connections as typed, individually reviewed relationship edges. |
-| Existing prerequisite edges | **Revise** | Preserve the graph structure as a migration input, not as proof of correctness or disclosure approval. Assign a factual and spoiler disposition to each edge. Only approved `required_prerequisite` edges may gate readiness; the narrow title/link exception is edge-specific and reveals no target metadata. |
-| Chronology, browse order, recommendation groups, starting-path order | **Defer / replace** | Raw values must not drive reader-visible order, filters, groups, or counts by default. Any curated path or ordering shown to readers is separately authored/reviewed reading guidance, not an automatic projection of legacy numeric fields. |
-| Collections | **Defer** | No active collection dataset exists. Add one only when supported source records and a concrete product need justify it; collection identity must not create duplicate progress identities. |
+| Legacy `vibe` and `crossovers` description content | **Remove from the reader-facing baseline** | Do not reuse, split, redact, lightly paraphrase, or otherwise carry forward this legacy description content. Any future description or teaser must be newly authored and independently fact-verified and spoiler-reviewed. Preserve prior wording in Git history. |
+| Existing relationship edges | **Review individually** | Every edge is an unapproved candidate. Assign an individual disposition: genuine required prerequisite, optional recommendation, contextual connection that does not affect reading readiness, or unnecessary/removable. Do not grandfather `required_prerequisite` semantics. The existing “Requires Groundwork From” display remains under the narrow safe-display exception, independently of each edge’s readiness role. |
+| Chronology, eras, recommendation groups, starting-path order, character references, and other connection metadata | **Defer** | Exclude existing values from the reader-facing baseline until each field has a clear product purpose and explicit review disposition. Preserve internal metadata where appropriate for application behavior; do not treat it as approved reader-facing information. |
+| Book collection | **Retain as safe baseline** | Existing book-collection information is explicitly grandfathered for reader-facing display as-is. This does not authorize creating a new collections dataset or duplicate progress identities. |
 | Compatibility aliases/projections | **Remove after migration** | Retire legacy aliases only after every consumer has moved to the canonical, policy-aware contract. Do not treat aliases as separate facts or approvals. |
 
 ### Relationship-specific rule
 
-The 52 existing edges are all structurally represented as required prerequisites, but the existing shape records only a target ID and type. They are therefore **legacy candidates**, not individually verified or spoiler-approved edges. The baseline inventory must assign every edge one of the five dispositions and record its eventual readiness role separately from its disclosure permission.
+The 52 existing edges are all structurally represented as required prerequisites, but the existing shape records only a target ID and type. They are therefore **legacy candidates**, not individually verified or spoiler-approved edges. The baseline inventory must assign every edge one of the four relationship dispositions and record its eventual readiness role separately from its disclosure permission.
 
-The approved prerequisite exception is deliberately narrow: an individually reviewed prerequisite edge may expose the prerequisite work's title and card link. It does not authorize that work's other metadata. All other edge types and disclosures remain denied until their own review and visibility requirements are satisfied.
+The existing “Requires Groundwork From” display information is grandfathered for display as-is; this does not approve the underlying edges or their readiness-gating semantics. Beyond that narrow display exception, an individually reviewed prerequisite edge may expose the prerequisite work's title and card link under the approved policy. It does not authorize that work's other metadata. All other edge types and disclosures remain denied until their own review and visibility requirements are satisfied.
 
 ## 5. Smallest useful initial content baseline
 
@@ -88,7 +92,7 @@ Keep the initial baseline intentionally small. A work can exist structurally wit
 ### Required structural identity
 
 - Stable `id` that remains compatible with existing progress records.
-- A title claim associated with the work. The title is not reader-visible merely because it is required structurally; it must pass the review/visibility contract below.
+- A title claim associated with the work. Existing book-title values are grandfathered for reader-facing display as-is under the explicit exception in section 2; new or materially changed title claims must satisfy the review/visibility contract below.
 - A `relationships` collection, which may be empty. Every populated edge has a valid target and an explicitly supported type.
 
 ### Required review envelope for each reader-facing claim or entry
@@ -111,11 +115,11 @@ Each edge needs:
 - an explicit visibility requirement;
 - claim-level provenance and invalidation when the target, meaning, evidence, wording/context, or visibility requirement changes.
 
-Only `required_prerequisite` edges affect readiness. A relationship's visibility approval and its readiness role are separate decisions.
+Only individually approved `required_prerequisite` edges may affect readiness. A relationship's display/disclosure disposition and its readiness role are separate decisions. The grandfathered “Requires Groundwork From” display does not approve every underlying edge as a prerequisite.
 
 ### Optional content
 
-Bibliographic details, world/era classifications, measurements, reading guidance, character entries, and non-gating relationships are optional. Add them only when they have a clear product purpose, adequate evidence, and the complete review envelope. Descriptions and teasers are different content types; no legacy description is an implicit teaser.
+Bibliographic details, world/era classifications, measurements, reading guidance, character entries, and non-gating relationships are optional. Add them only when they have a clear product purpose, adequate evidence, and the complete review envelope. The unchanged values in the narrow safe-as-is categories listed in section 2 remain grandfathered; this does not extend to adjacent metadata. New or materially changed claims must meet the review contract. Descriptions and teasers are different content types; no legacy description is an implicit teaser.
 
 This proposal intentionally does not prescribe a new database, per-work files, or generic join/provenance platform. Keep the existing human-readable catalog and embedded typed-edge approach unless implementation design identifies a concrete requirement that the current model cannot satisfy.
 
@@ -158,17 +162,21 @@ The first three inventory and schema-planning criteria belong to #59. Runtime en
 
 The policy/matrix and audit package also retains coordinated implementation/release gates. Planning this baseline does not waive remaining #48 synthetic-verification, implementation-sequencing, or release-confidence requirements.
 
-## 9. Decisions requested from the maintainer
+## 9. Approved maintainer decisions
 
-Please review and approve or amend these planning decisions before implementation follow-ups are created:
+All seven decisions below were reviewed and approved by the maintainer in #59 on 2026-12-09. These decisions are authoritative over the proposal's original provisional recommendations.
 
-1. Preserve catalog architecture, stable IDs, and all reader progress; reset only content eligibility and the reader-facing content baseline.
-2. Treat all existing reader-facing values and relationship edges as unapproved candidates until their individual review requirements are met.
-3. Keep legacy description copy out of the new baseline; any future teaser must be newly authored and independently reviewed.
-4. Keep existing relationships as candidates for per-edge disposition; do not assume all current edges remain required prerequisites.
-5. Defer chronology/order, classification, character, and connection metadata until each has an explicit product purpose and review disposition.
-6. Reuse #25's existing evidence register and keep remaining factual research in #25.
-7. After approval, create focused follow-up issues for schema/access enforcement, content migration, and synthetic verification rather than combining them into one broad implementation PR.
+1. **Preserve the application and progress foundation.** Retain the normalized catalog architecture, stable work IDs, typed relationship architecture, structural validation, central catalog-access boundary, and all existing reader progress. Reset content eligibility and approval state only; do not reset the app or progress foundation.
+2. **Define the existing-content approval boundary.** Existing reader-facing values and relationship edges remain unapproved candidates until they satisfy the applicable factual-verification and spoiler-review requirements, except for these categories, which are explicitly safe to retain and display as-is: book title; planetary systems; book collection (for example, *Arcanum Unbounded*); the information currently shown in “Requires Groundwork From”; and type of work (for example, Novel or Essay). Retaining the “Requires Groundwork From” display does not automatically approve every underlying relationship as a readiness-gating prerequisite.
+3. **Remove legacy descriptions.** Remove existing `vibe` and `crossovers` description content from the new reader-facing baseline. Do not reuse, split, redact, or lightly paraphrase it. Any future description or teaser must be newly authored and independently fact-verified and spoiler-reviewed. Preserve prior wording in Git history.
+4. **Review relationship edges individually.** Treat every existing edge as an unapproved candidate. Assign each edge one disposition: genuine required prerequisite, optional recommendation, contextual connection that does not affect reading readiness, or unnecessary/removable. Do not grandfather existing `required_prerequisite` labels.
+5. **Defer chronology and classification metadata.** Exclude existing chronology, eras, recommendation groups, starting-path order, character references, and other connection metadata from the reader-facing baseline until each has a clear product purpose and explicit review disposition. Preserve internal metadata where appropriate for application behavior.
+6. **Reuse the factual evidence register.** Reuse #25's existing evidence register and keep remaining factual research in #25. Mapping evidence to the new catalog structure does not itself verify a claim under the new lifecycle.
+7. **Create focused implementation follow-ups.** After this plan is finalized, create separate issues for schema/access enforcement, content migration, and synthetic verification. Keep each independently reviewable with distinct acceptance criteria and respect the coordinated #48 integration and release gates.
+
+## 10. Implementation handoff
+
+The next work after this documentation is accepted is to derive the three focused implementation issues from the approved baseline. Do not begin broad or destructive catalog changes from this planning record alone.
 
 ---
 
