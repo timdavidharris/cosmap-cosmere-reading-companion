@@ -244,7 +244,11 @@ describe("target catalog validation", () => {
     };
     const valid = [
       validWork("work-a", {
-        relationships: [{ targetId: "work-b", type: "required_prerequisite" }],
+        relationships: [{
+          targetId: "work-b",
+          type: "required_prerequisite",
+          ...createClaim({ targetId: "work-b", type: "required_prerequisite" }),
+        }],
         series: claim,
       }),
       validWork("work-b"),
