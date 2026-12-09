@@ -71,7 +71,61 @@ No other visibility type is valid for new policy metadata. In particular, legacy
 
 A rule may add a stricter requirement at the individual-value level. The effective requirement is the strictest combination of all applicable rules.
 
-## 5. Field and information-category rules
+## 5. Independent content-review lifecycle
+
+Factual verification and spoiler review are separate, mandatory review dimensions for every individual claim or metadata entry. They answer different questions and must never be inferred from one another. Record both dimensions on the smallest practical claim/entry, not only on the containing work or record.
+
+### Factual verification status
+
+Use exactly one of these values:
+
+- `draft`: newly authored or not yet submitted for evidence review.
+- `needs_verification`: a claim exists but its evidence has not been adequately checked.
+- `verified`: the claim is supported by appropriate recorded evidence, with source type and any relevant uncertainty documented.
+- `disputed`: credible sources conflict or the claim's accuracy is challenged; it is not eligible for exposure.
+
+### Spoiler review status
+
+Use exactly one of these values:
+
+- `not_reviewed`: no spoiler-safety review has been completed.
+- `needs_review`: review is pending, incomplete, or must be repeated.
+- `approved`: the exact current content has been reviewed and an explicit visibility requirement has been approved.
+- `rejected`: the content is not approved for exposure under the current policy.
+
+A spoiler approval must identify the actual visibility threshold from the normative vocabulary in this policy and matrix. A generic “safe” flag, category-level assumption, factual verification, or approval of a containing record is insufficient.
+
+### Defaults, eligibility, and invalidation
+
+- New or changed content defaults to factual status `draft` (or `needs_verification` when an existing claim is awaiting evidence review) and spoiler status `not_reviewed` (or `needs_review` when an existing item is awaiting review). Neither default authorizes exposure.
+- Exposure requires all of: factual status `verified`, spoiler status `approved`, and an explicit, valid visibility requirement whose reader-progress conditions are satisfied. All applicable stricter requirements continue to apply.
+- Missing, unknown, malformed, disputed, rejected, stale, or otherwise incomplete status or visibility metadata fails closed. Do not infer a status from a neighboring field, source note, work-level flag, or previous approval.
+- A change to the claim/value or its meaning invalidates both factual verification and spoiler approval until re-reviewed. A change to supporting evidence invalidates factual verification; a change to wording, context, audience, reveal point, or visibility requirement invalidates spoiler approval. If the impact is uncertain, invalidate both.
+- Review approval is scoped to the exact claim/entry and reviewed content version. Editing one entry must not silently preserve approval for a sibling entry or the entire record.
+- Factual verification must never imply spoiler approval; spoiler approval must never imply factual verification. Confidence scores, source quality, and provenance do not override either status.
+- Validation must reject unsupported status values and incomplete status/visibility combinations. The central access evaluator must fail closed on any missing or invalid lifecycle metadata.
+
+Neutral synthetic example (illustrative only):
+
+```json
+{
+  "claim": "A neutral placeholder statement.",
+  "factualReview": {
+    "status": "verified",
+    "sources": ["https://example.invalid/source"],
+    "reviewedAt": "2026-01-01"
+  },
+  "spoilerReview": {
+    "status": "approved",
+    "visibility": { "type": "always" },
+    "reviewedAt": "2026-01-02"
+  }
+}
+```
+
+The example demonstrates separate records only; it does not authorize any real catalog entry or replace the full provenance schema.
+
+## 6. Field and information-category rules
 
 The authoritative field-level recommendations and required review flags are enumerated in the companion matrix. The following principles govern those entries:
 
@@ -83,7 +137,7 @@ The authoritative field-level recommendations and required review flags are enum
 - Measurement and bibliographic facts must be classified individually. Their apparent factual or numeric form does not make them spoiler-safe.
 - Provenance, verification status, and internal confidence information support review and must not be repurposed as reader-facing content.
 
-## 6. Character information and completed-work reference
+## 7. Character information and completed-work reference
 
 Character information is protected unless its own explicit requirement is met.
 
@@ -96,17 +150,17 @@ Character information is protected unless its own explicit requirement is met.
 - Unmarking the work as read revokes the list and any dependent visibility.
 - Do not reveal a name or a suggestive substitute such as “mysterious figure” or “unknown POV” before authorization.
 
-## 7. Relationships, prerequisites, and reading guidance
+## 8. Relationships, prerequisites, and reading guidance
 
 Treat every relationship type and every individual edge as potentially spoiler-bearing. The existence of an edge, its type, label, count, grouping, direction, link, jump target, and navigation affordance are all disclosures that require classification.
 
-### 7.1 Required prerequisites
+### 8.1 Required prerequisites
 
 CosMap may show the **name and link** of a required prerequisite before the reader completes it only when that specific prerequisite disclosure has been explicitly reviewed and approved as spoiler-safe. This is a deliberate, narrow product allowance; it is not a blanket rule that every relationship is visible.
 
 The approved link navigates to the prerequisite work's card. It does not authorize detailed metadata about that work.
 
-### 7.2 “Why wait?” and spoiler-safe guidance
+### 8.2 “Why wait?” and spoiler-safe guidance
 
 Preserve the useful “Why wait?” experience, including when the reader has completed no works, provided the exact content is reviewed and approved:
 
@@ -117,13 +171,13 @@ Preserve the useful “Why wait?” experience, including when the reader has co
 
 CosMap should actively support multiple valid reading paths where they exist. Recommendations and hints may describe broad themes, context, or the general value of preparation only when the exact wording and its existence have been reviewed for the reader's current progress. Do not imply one universally correct order when multiple paths are valid.
 
-### 7.3 Other relationship types
+### 8.3 Other relationship types
 
 Recommended-context, related-work, derived-from, chronology, series, publication-containment, and future relationship types do not inherit the prerequisite allowance. Each edge and each associated label or target must have an explicit review and visibility requirement. Hidden edges must be omitted from all derived outputs.
 
 A recommendation label does not make a relationship safe. A relationship must not be inferred from series membership, publication order, chronology, or recommendation grouping alone.
 
-## 8. Derived disclosures and complete surface coverage
+## 9. Derived disclosures and complete surface coverage
 
 A protected value remains protected when transformed, indexed, summarized, counted, sorted, grouped, linked, cached, or exposed through assistive technology.
 
@@ -137,7 +191,7 @@ Apply the same authorization decision to:
 
 Do not merely hide a visible snippet while leaving protected text searchable. Exclude unauthorized values before matching, filtering, sorting, aggregation, or rendering. Counts, ordering, grouping, empty-state differences, and control presence must be evaluated as possible indirect disclosures.
 
-## 9. Enforcement and fail-closed contract
+## 10. Enforcement and fail-closed contract
 
 The central policy-aware catalog access boundary is the sole authorization point for catalog values and relationships.
 
@@ -151,7 +205,7 @@ The central policy-aware catalog access boundary is the sole authorization point
 
 Any architecture change that removes protected metadata from the public client payload requires a separately scoped and approved decision.
 
-## 10. Testing and release requirements
+## 11. Testing and release requirements
 
 All tests and verification artifacts use synthetic, fictional sentinel values only. Do not use real plot-sensitive material in fixtures, test names, test output, diagnostics, screenshots, logs, commits, documentation, or GitHub artifacts.
 
@@ -161,7 +215,7 @@ Every confirmed leak fix requires a targeted synthetic regression test. Every ne
 
 Treat the protection system as one coordinated user-facing release, implemented through small independently reviewable phase PRs on the approved integration branch. Do not ship partial changes that imply comprehensive protection or expose a partially classified catalog.
 
-## 11. Review, confidence, and maintenance
+## 12. Review, confidence, and maintenance
 
 Use assistant-led first-pass review for content classification, following the project's data-verification guidance. Uncertain, disputed, or insufficiently supported content stays hidden. The maintainer approves policy, process, and risk tolerance; the maintainer is not expected to perform lore-level classification.
 
