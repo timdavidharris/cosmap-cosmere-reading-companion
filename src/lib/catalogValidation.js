@@ -125,6 +125,7 @@ function validateRelationshipGraph(records, idField, relationshipField, add) {
       if (Object.hasOwn(relationship, "review")) {
         const edgeClaim = {
           value: { targetId: relationship.targetId, type: relationship.type },
+          context: relationship.context,
           review: relationship.review,
         };
         if (!validateReviewEnvelope(edgeClaim)) add("invalid-review-envelope", recordId, `${path}.review`);
