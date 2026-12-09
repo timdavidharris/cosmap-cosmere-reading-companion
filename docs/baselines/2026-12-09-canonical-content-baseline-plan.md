@@ -58,9 +58,9 @@ The current fields fall into these structural groups:
 
 The matrix also describes structured measurement entries and optional collections, but the current canonical catalog does not populate a structured measurement collection or an active collections dataset. The runtime additionally creates compatibility projections such as `world` and legacy prerequisite aliases; these are not independent canonical content.
 
-## 4. Proposed content dispositions
+## 4. Approved content dispositions
 
-The following is a conservative starting proposal. “Retain” means preserve the structural role; it does not mean the current value is factually verified or spoiler-approved.
+The following dispositions incorporate the maintainer-approved decisions in section 9. “Retain” means preserve the structural role; it does not mean every value outside the explicit safe-as-is exceptions is factually verified or spoiler-approved.
 
 | Content category | Proposed disposition | Baseline treatment |
 |---|---|---|
