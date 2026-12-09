@@ -11,6 +11,7 @@ import { isMetadataVisible } from "../src/lib/visibility.js";
 const value = { text: "SYNTHETIC_CLAIM", rank: 2 };
 const approvedClaim = () => ({
   value,
+  context: null,
   review: {
     factualVerification: {
       status: "verified",
@@ -22,7 +23,7 @@ const approvedClaim = () => ({
       status: "approved",
       visibilityRequirement: { type: "after_completion", workId: "synthetic-work" },
       reviewedValue: structuredClone(value),
-      reviewedContext: undefined,
+      reviewedContext: null,
       reviewedVisibilityRequirement: { type: "after_completion", workId: "synthetic-work" },
     },
   },
