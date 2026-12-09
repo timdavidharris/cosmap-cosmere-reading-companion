@@ -251,8 +251,8 @@ export function validateReviewContracts(works, collections = []) {
           for (const [index, item] of (Array.isArray(candidate[type]) ? candidate[type] : []).entries()) {
             if (!isRecord(item) || !Object.hasOwn(item, "review")) {
               add("missing-review-envelope", id, `measurements.${type}[${index}].review`);
-            } else if (!validateReviewEnvelope(item)) {
-              add("invalid-review-envelope", id, `measurements.${type}[${index}].review`);
+            } else {
+              validateClaimReferences(item, id, `measurements.${type}[${index}].review`);
             }
           }
         }
@@ -407,8 +407,9 @@ export function validateWorksCatalog(works, collections = [], { requireReviewCon
         continue;
       }
       const seen = new Set();
-      for (const [index, workId] of collection.workIds.entries()) {
+      for (const [index, entry] of collection.workIds.entries()) {
         const path = `workIds[${index}]`;
+        const workId = isRecord(entry) && Object.hasOwn(entry, "value") ? entry.value : entry;
         if (!nonEmptyString(workId)) add("invalid-reference-id", id, path);
         else if (!workIds.has(workId)) add("missing-work-reference", id, path);
         if (seen.has(workId)) add("duplicate-work-reference", id, path);
