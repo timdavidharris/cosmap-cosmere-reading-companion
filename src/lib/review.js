@@ -51,12 +51,19 @@ export function createDefaultReview() {
       reviewedValue: null,
       reviewedContext: null,
       reviewedVisibilityRequirement: null,
+      reviewedContext: null,
+      reviewedVisibilityRequirement: null,
     },
   };
 }
 
+export function createClaim(value, context = null) {
+  return { value, context, review: createDefaultReview() };
+}
+
 export function validateReviewEnvelope(claim) {
-  if (!isRecord(claim) || !Object.hasOwn(claim, "value") || !isRecord(claim.review)) {
+  if (!isRecord(claim) || !Object.hasOwn(claim, "value") || claim.value === undefined
+    || !Object.hasOwn(claim, "context") || !isRecord(claim.review)) {
     return false;
   }
   const { factualVerification, spoilerReview } = claim.review;
@@ -80,6 +87,7 @@ export function validateReviewEnvelope(claim) {
     const requirement = spoilerReview.visibilityRequirement;
     if (!isRecord(requirement) || !VISIBILITY_REQUIREMENTS.has(requirement.type)
       || !sameReviewedContent(spoilerReview.reviewedValue, claim.value)
+      || !Object.hasOwn(spoilerReview, "reviewedContext")
       || !sameReviewedContent(spoilerReview.reviewedContext, claim.context)
       || !sameReviewedContent(spoilerReview.reviewedVisibilityRequirement, requirement)) return false;
     if (requirement.type === "after_completion"
@@ -112,6 +120,7 @@ export function invalidateReview(claim, change = "content") {
       ...review.factualVerification,
       status: "draft",
       reviewedValue: null,
+      reviewedEvidence: null,
     };
     review.spoilerReview = {
       ...review.spoilerReview,
@@ -124,6 +133,7 @@ export function invalidateReview(claim, change = "content") {
       ...review.factualVerification,
       status: "needs_verification",
       reviewedValue: null,
+      reviewedEvidence: null,
     };
   } else if (change === "visibility" || change === "context") {
     review.spoilerReview = {
