@@ -302,7 +302,7 @@ export function validateReviewContracts(works, collections = []) {
         add("missing-review-envelope", id, path);
         return;
       }
-      const claim = { value: edge.targetId, context: edge.context, review: edge.review };
+      const claim = { value: edge.value, context: edge.context, review: edge.review };
       if (!Object.hasOwn(edge, "review")) add("missing-review-envelope", id, `${path}.review`);
       else validateClaimReferences(claim, id, `${path}.review`);
     });
