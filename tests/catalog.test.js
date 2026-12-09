@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import * as catalog from "../src/lib/catalog.js";
 import {
   BOOKS,
   BOOK_MAP,
@@ -8,7 +9,6 @@ import {
   getProgressSummary,
   getRequiredPrerequisiteIds,
   getStatus,
-  getVisibleMetadataValue,
   isMetadataVisible,
   validatePrerequisiteGraph,
 } from "../src/lib/catalog.js";
@@ -70,7 +70,7 @@ describe("catalog metadata visibility", () => {
   it("fails closed when visibility metadata is missing or malformed", () => {
     expect(isMetadataVisible({ value: protectedSentinel })).toBe(false);
     expect(isMetadataVisible(wrapped("unsupported"))).toBe(false);
-    expect(getVisibleMetadataValue({ value: protectedSentinel })).toBeUndefined();
+    expect(catalog.getVisibleMetadataValue).toBeUndefined();
   });
 
   it("evaluates prerequisite and completion thresholds independently", () => {
@@ -78,36 +78,37 @@ describe("catalog metadata visibility", () => {
     expect(isMetadataVisible(metadata, {
       completedWorkIds: ["work-a"],
       requiredPrerequisiteIds: ["work-a", "work-b"],
+      knownWorkIds: ["work-a", "work-b", "work-gate"],
     })).toBe(false);
     expect(isMetadataVisible(metadata, {
       completedWorkIds: ["work-a", "work-b"],
       requiredPrerequisiteIds: ["work-a", "work-b"],
+      knownWorkIds: ["work-a", "work-b", "work-gate"],
     })).toBe(true);
     expect(isMetadataVisible(wrapped("after_completion", { workId: "work-gate" }), {
       completedWorkIds: ["work-a"],
+      knownWorkIds: ["work-a", "work-gate"],
     })).toBe(false);
     expect(isMetadataVisible(wrapped("after_completion", { workId: "work-gate" }), {
       completedWorkIds: ["work-gate"],
+      knownWorkIds: ["work-gate"],
     })).toBe(true);
-    const readyOrCompleted = wrapped("after_prerequisites_or_completion", { workId: "work-gate" });
-    expect(isMetadataVisible(readyOrCompleted, {
+    const legacyThreshold = wrapped("after_prerequisites_or_completion", { workId: "work-gate" });
+    expect(isMetadataVisible(legacyThreshold, {
       completedWorkIds: ["work-a", "work-b"],
       requiredPrerequisiteIds: ["work-a", "work-b"],
-    })).toBe(true);
-    expect(isMetadataVisible(readyOrCompleted, {
+    })).toBe(false);
+    expect(isMetadataVisible(legacyThreshold, {
       completedWorkIds: ["work-gate"],
-      requiredPrerequisiteIds: ["work-a", "work-b"],
-    })).toBe(true);
-    expect(isMetadataVisible(readyOrCompleted, {
-      completedWorkIds: ["work-a"],
       requiredPrerequisiteIds: ["work-a", "work-b"],
     })).toBe(false);
   });
 
-  it("permits explicit opt-in only for a valid policy", () => {
+  it("does not permit global opt-in to bypass an explicit threshold", () => {
     expect(isMetadataVisible(wrapped("after_completion", { workId: "work-gate" }), {
       spoilerOptIn: true,
-    })).toBe(true);
+      knownWorkIds: ["work-gate"],
+    })).toBe(false);
     expect(isMetadataVisible(wrapped("unsupported"), { spoilerOptIn: true })).toBe(false);
   });
 
@@ -115,5 +116,35 @@ describe("catalog metadata visibility", () => {
     const result = isMetadataVisible(wrapped("after_completion", { workId: "work-gate" }));
     expect(typeof result).toBe("boolean");
     expect(JSON.stringify(result)).not.toContain(protectedSentinel);
+  });
+});
+
+describe("public catalog exports", () => {
+  it("does not expose the low-level value-returning visibility helper", () => {
+    expect(Object.hasOwn(catalog, "getVisibleMetadataValue")).toBe(false);
+  });
+});
+
+describe("visibility reference validation", () => {
+  const gatedClaim = (type, extra = {}) => ({
+    value: protectedSentinel,
+    visibility: { type, ...extra },
+  });
+
+  it("fails closed when known work IDs are missing or malformed", () => {
+    const gated = gatedClaim("after_completion", { workId: "synthetic-work" });
+    expect(isMetadataVisible(gated, { completedWorkIds: ["synthetic-work"] })).toBe(false);
+    expect(isMetadataVisible(gated, {
+      completedWorkIds: ["synthetic-work"],
+      knownWorkIds: [],
+    })).toBe(false);
+    expect(isMetadataVisible(gated, {
+      completedWorkIds: ["synthetic-work"],
+      knownWorkIds: ["synthetic-work", ""],
+    })).toBe(false);
+    expect(isMetadataVisible(gated, {
+      completedWorkIds: ["synthetic-work"],
+      knownWorkIds: ["synthetic-work"],
+    })).toBe(true);
   });
 });

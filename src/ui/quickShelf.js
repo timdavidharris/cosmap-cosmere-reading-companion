@@ -1,4 +1,4 @@
-import { BOOKS, getStatus, getProgressSummary } from "../lib/catalog.js";
+import { BOOKS, getStatus, getProgressSummary, getWorkMetadataValue } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 
 
@@ -19,9 +19,7 @@ export function renderQuickShelf(state) {
     ...state.upNextIds.map((id) => unlocked.find((book) => book.id === id)).filter(Boolean),
   ];
   const prioritizedIds = new Set(prioritized.map((book) => book.id));
-  const suggestions = unlocked
-    .filter((book) => !prioritizedIds.has(book.id))
-    .sort((a, b) => a.browseOrder - b.browseOrder);
+  const suggestions = unlocked.filter((book) => !prioritizedIds.has(book.id));
   const picks = [...prioritized, ...suggestions].slice(0, 5);
 
   if (picks.length === 0) {
@@ -37,8 +35,8 @@ export function renderQuickShelf(state) {
     return `
       <button type="button" class="journey-pick ${statusClass}" data-jump="${book.id}">
         <span class="pick-status">${status}</span>
-        <strong>${escapeHtml(book.title)}</strong>
-        <span class="pick-series">${escapeHtml(book.series)}</span>
+        <strong>${escapeHtml(getWorkMetadataValue(book, "title", state.completed) ?? "")}</strong>
+        <span class="pick-series">${escapeHtml(getWorkMetadataValue(book, "series", state.completed) ?? "")}</span>
         <span class="pick-open">View book <span aria-hidden="true">→</span></span>
       </button>
     `;

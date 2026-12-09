@@ -1,3 +1,7 @@
+import { validateReviewEnvelope } from "./review.js";
+
+export { validateReviewEnvelope };
+
 const RELATIONSHIP_TYPES = new Set([
   "required_prerequisite",
   "recommended_context",
@@ -5,18 +9,25 @@ const RELATIONSHIP_TYPES = new Set([
   "derived_from",
 ]);
 const VERIFICATION_STATUSES = new Set([
-  "unverified",
+  "draft",
+  "needs_verification",
   "verified",
-  "cross_validated",
   "disputed",
 ]);
 const VISIBILITY_TYPES = new Set([
   "always",
   "after_required_prerequisites",
   "after_completion",
+  "after_all_works_completed",
 ]);
 const AUDIO_TYPES = new Set(["standard_audiobook", "dramatized_adaptation"]);
 const DATE_PRECISIONS = new Set(["year", "month", "day"]);
+const REVIEWED_WORK_FIELDS = new Set([
+  "series", "era", "format", "length", "hours", "publicationDate",
+  "publicationDatePrecision", "chronoOrder", "startingPathOrder", "browseOrder",
+  "recommendationGroup", "vibe", "moods", "unlockHints", "keyCharacters",
+  "crossovers", "description", "measurements",
+]);
 
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -45,6 +56,10 @@ function validateOptionalField(record, field, expectedType, recordId, add) {
   const path = isRecord(candidate) && Object.hasOwn(candidate, "value")
     ? `${field}.value`
     : field;
+  if (isRecord(candidate) && Object.hasOwn(candidate, "review")
+    && !validateReviewEnvelope(candidate)) {
+    add("invalid-review-envelope", recordId, `${field}.review`);
+  }
 
   const valid = expectedType === "string"
     ? nonEmptyString(value)
@@ -56,18 +71,24 @@ function validateOptionalField(record, field, expectedType, recordId, add) {
 }
 
 function validateDate(record, recordId, add) {
-  if (record.publicationDate !== undefined && !validCalendarDate(record.publicationDate)) {
+  const date = isRecord(record.publicationDate) && Object.hasOwn(record.publicationDate, "value")
+    ? record.publicationDate.value
+    : record.publicationDate;
+  if (date !== undefined && !validCalendarDate(date)) {
     add("invalid-date", recordId, "publicationDate");
   }
-  const precision = record.publicationDatePrecision;
+  const precisionRecord = record.publicationDatePrecision;
+  const precision = isRecord(precisionRecord) && Object.hasOwn(precisionRecord, "value")
+    ? precisionRecord.value
+    : precisionRecord;
   if (precision !== undefined) {
     if (!DATE_PRECISIONS.has(precision)) {
       add("invalid-date-precision", recordId, "publicationDatePrecision");
-    } else if (!validCalendarDate(record.publicationDate)) {
+    } else if (!validCalendarDate(date)) {
       add("precision-without-valid-date", recordId, "publicationDatePrecision");
-    } else if (precision === "year" && !record.publicationDate.endsWith("-01-01")) {
+    } else if (precision === "year" && !date.endsWith("-01-01")) {
       add("year-precision-requires-january-first", recordId, "publicationDate");
-    } else if (precision === "month" && !record.publicationDate.endsWith("-01")) {
+    } else if (precision === "month" && !date.endsWith("-01")) {
       add("month-precision-requires-first-day", recordId, "publicationDate");
     }
   }
@@ -114,6 +135,14 @@ function validateRelationshipGraph(records, idField, relationshipField, add) {
       const key = `${relationship.type}| ${relationship.targetId}`;
       if (seen.has(key)) add("duplicate-relationship", recordId, path);
       seen.add(key);
+      if (Object.hasOwn(relationship, "review")) {
+        const edgeClaim = {
+          value: { targetId: relationship.targetId, type: relationship.type },
+          context: relationship.context,
+          review: relationship.review,
+        };
+        if (!validateReviewEnvelope(edgeClaim)) add("invalid-review-envelope", recordId, `${path}.review`);
+      }
       if (relationship.type === "required_prerequisite" && nonEmptyString(relationship.targetId)) {
         edges.push([recordId, relationship.targetId]);
       }
@@ -168,14 +197,144 @@ function validateVisibility(record, recordId, workIds, add) {
         add("missing-visibility-work-reference", recordId, `${path}.workId`);
       }
     }
+    if (visibility.type === "after_all_works_completed") {
+      if (!Array.isArray(visibility.requiredWorkIds) || visibility.requiredWorkIds.length === 0) {
+        add("missing-visibility-required-work-ids", recordId, `${path}.requiredWorkIds`);
+      } else {
+        for (const [index, requiredId] of visibility.requiredWorkIds.entries()) {
+          if (!nonEmptyString(requiredId) || !workIds.has(requiredId)) {
+            add("missing-visibility-work-reference", recordId, `${path}.requiredWorkIds[${index}]`);
+          }
+        }
+      }
+    }
   }
+}
+
+const SAFE_AS_IS_WORK_FIELDS = new Set([
+  "id",
+  "title",
+  "legacyWorld",
+  "worlds",
+  "world",
+  "workType",
+  "relationships",
+  "prereqs",
+]);
+
+/**
+ * Strict claim/edge contract check for migration and authoring workflows.
+ * Existing catalog validation remains backward-compatible until #66 migrates
+ * the legacy values; policy-controlled raw values are never exposed meanwhile.
+ */
+export function validateReviewContracts(works, collections = []) {
+  const findings = [];
+  const add = (code, recordId, path) => findings.push({ code, recordId, path });
+
+  if (!Array.isArray(works)) {
+    add("invalid-array", null, "works");
+    return findings;
+  }
+
+  const workIds = new Set(works.filter(isRecord).map((work) => work.id).filter(nonEmptyString));
+  const validateClaimReferences = (claim, recordId, path) => {
+    if (!validateReviewEnvelope(claim)) {
+      add("invalid-review-envelope", recordId, path);
+      return;
+    }
+    const requirement = claim.review.spoilerReview.visibilityRequirement;
+    if (!requirement) return;
+    const requiredIds = requirement.type === "after_completion"
+      ? [requirement.workId]
+      : requirement.type === "after_all_works_completed"
+        ? requirement.requiredWorkIds
+        : [];
+    for (const requiredId of requiredIds) {
+      if (!workIds.has(requiredId)) add("missing-visibility-work-reference", recordId, path);
+    }
+  };
+
+  for (const work of works) {
+    if (!isRecord(work)) continue;
+    const id = nonEmptyString(work.id) ? work.id : null;
+
+    for (const [field, candidate] of Object.entries(work)) {
+      if (SAFE_AS_IS_WORK_FIELDS.has(field)) continue;
+      if (!REVIEWED_WORK_FIELDS.has(field)) {
+        add("unclassified-work-field", id, field);
+        continue;
+      }
+      if (field === "measurements") {
+        if (!isRecord(candidate)) {
+          add("missing-review-envelope", id, field);
+          continue;
+        }
+        for (const type of ["pages", "audio"]) {
+          for (const [index, item] of (Array.isArray(candidate[type]) ? candidate[type] : []).entries()) {
+            if (!isRecord(item) || !Object.hasOwn(item, "review")) {
+              add("missing-review-envelope", id, `measurements.${type}[${index}].review`);
+            } else {
+              validateClaimReferences(item, id, `measurements.${type}[${index}].review`);
+            }
+          }
+        }
+        continue;
+      }
+      if (!isRecord(candidate) || !Object.hasOwn(candidate, "value")
+        || !Object.hasOwn(candidate, "review")) {
+        add("missing-review-envelope", id, field);
+      } else {
+        validateClaimReferences(candidate, id, `${field}.review`);
+      }
+    }
+
+    if (Array.isArray(work.relationships)) {
+      work.relationships.forEach((edge, index) => {
+        const path = `relationships[${index}]`;
+        if (!isRecord(edge)) return;
+        const claim = {
+          value: { targetId: edge.targetId, type: edge.type },
+          context: edge.context,
+          review: edge.review,
+        };
+        if (!Object.hasOwn(edge, "review")) add("missing-review-envelope", id, `${path}.review`);
+        else validateClaimReferences(claim, id, `${path}.review`);
+      });
+    }
+  }
+
+  for (const collection of Array.isArray(collections) ? collections : []) {
+    if (!isRecord(collection)) continue;
+    const id = nonEmptyString(collection.id) ? collection.id : null;
+    for (const field of Object.keys(collection)) {
+      if (!["id", "title", "workIds"].includes(field)) {
+        add("unclassified-collection-field", id, field);
+      }
+    }
+    if (!Array.isArray(collection.workIds)) {
+      add("missing-review-envelope", id, "workIds");
+      continue;
+    }
+    collection.workIds.forEach((edge, index) => {
+      const path = `workIds[${index}]`;
+      if (!isRecord(edge)) {
+        add("missing-review-envelope", id, path);
+        return;
+      }
+      const claim = { value: edge.value, context: edge.context, review: edge.review };
+      if (!Object.hasOwn(edge, "review")) add("missing-review-envelope", id, `${path}.review`);
+      else validateClaimReferences(claim, id, `${path}.review`);
+    });
+  }
+
+  return findings;
 }
 
 /**
  * Validate the proposed works.json and optional collections.json structures.
  * Findings contain identifiers, field paths, and codes only—never catalog prose.
  */
-export function validateWorksCatalog(works, collections = []) {
+export function validateWorksCatalog(works, collections = [], { requireReviewContracts = false } = {}) {
   const findings = [];
   const add = (code, recordId = null, path = "") => findings.push({ code, recordId, path });
   if (!Array.isArray(works)) {
@@ -206,13 +365,16 @@ export function validateWorksCatalog(works, collections = []) {
     }
     validateDate(work, id, add);
     for (const field of ["chronoOrder", "browseOrder"]) {
-      if (work[field] !== undefined && !Number.isFinite(work[field])) {
-        add("invalid-number", id, field);
-      }
+      const candidate = work[field];
+      const value = isRecord(candidate) && Object.hasOwn(candidate, "value") ? candidate.value : candidate;
+      if (value !== undefined && !Number.isFinite(value)) add("invalid-number", id, field);
     }
-    if (work.startingPathOrder !== undefined
-      && work.startingPathOrder !== null
-      && !Number.isFinite(work.startingPathOrder)) {
+    const startingPathOrder = isRecord(work.startingPathOrder) && Object.hasOwn(work.startingPathOrder, "value")
+      ? work.startingPathOrder.value
+      : work.startingPathOrder;
+    if (startingPathOrder !== undefined
+      && startingPathOrder !== null
+      && !Number.isFinite(startingPathOrder)) {
       add("invalid-number-or-null", id, "startingPathOrder");
     }
     if (work.measurements !== undefined) {
@@ -223,27 +385,33 @@ export function validateWorksCatalog(works, collections = []) {
         if (pages !== undefined && !Array.isArray(pages)) add("invalid-array", id, "measurements.pages");
         for (const [index, page] of (Array.isArray(pages) ? pages : []).entries()) {
           const path = `measurements.pages[${index}]`;
-          if (!isRecord(page)) {
+          const measurement = isRecord(page) && Object.hasOwn(page, "value") && Object.hasOwn(page, "review")
+            ? page.value
+            : page;
+          if (!isRecord(measurement)) {
             add("invalid-object", id, path);
             continue;
           }
-          if (!Number.isInteger(page.value) || page.value <= 0) add("invalid-page-count", id, `${path}.value`);
-          if (page.edition !== undefined && !nonEmptyString(page.edition)) {
+          if (!Number.isInteger(measurement.value) || measurement.value <= 0) add("invalid-page-count", id, `${path}.value`);
+          if (measurement.edition !== undefined && !nonEmptyString(measurement.edition)) {
             add("invalid-edition-note", id, `${path}.edition`);
           }
-          validateProvenance(page, id, path, add);
+          validateProvenance(measurement, id, path, add);
         }
         const audio = work.measurements.audio;
         if (audio !== undefined && !Array.isArray(audio)) add("invalid-array", id, "measurements.audio");
         for (const [index, item] of (Array.isArray(audio) ? audio : []).entries()) {
           const path = `measurements.audio[${index}]`;
-          if (!isRecord(item)) {
+          const measurement = isRecord(item) && Object.hasOwn(item, "value") && Object.hasOwn(item, "review")
+            ? item.value
+            : item;
+          if (!isRecord(measurement)) {
             add("invalid-object", id, path);
             continue;
           }
-          if (!AUDIO_TYPES.has(item.type)) add("invalid-audio-type", id, `${path}.type`);
-          if (!Number.isFinite(item.hours) || item.hours <= 0) add("invalid-audio-hours", id, `${path}.hours`);
-          validateProvenance(item, id, path, add);
+          if (!AUDIO_TYPES.has(measurement.type)) add("invalid-audio-type", id, `${path}.type`);
+          if (!Number.isFinite(measurement.hours) || measurement.hours <= 0) add("invalid-audio-hours", id, `${path}.hours`);
+          validateProvenance(measurement, id, path, add);
         }
       }
     }
@@ -270,8 +438,9 @@ export function validateWorksCatalog(works, collections = []) {
         continue;
       }
       const seen = new Set();
-      for (const [index, workId] of collection.workIds.entries()) {
+      for (const [index, entry] of collection.workIds.entries()) {
         const path = `workIds[${index}]`;
+        const workId = isRecord(entry) && Object.hasOwn(entry, "value") ? entry.value : entry;
         if (!nonEmptyString(workId)) add("invalid-reference-id", id, path);
         else if (!workIds.has(workId)) add("missing-work-reference", id, path);
         if (seen.has(workId)) add("duplicate-work-reference", id, path);
@@ -279,6 +448,7 @@ export function validateWorksCatalog(works, collections = []) {
       }
     }
   }
+  if (requireReviewContracts) findings.push(...validateReviewContracts(works, collections));
   return findings;
 }
 

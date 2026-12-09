@@ -11,8 +11,8 @@ describe("book data integrity", () => {
 
   it("defines the seven-work starting path in the curated order", () => {
     const path = BOOKS
-      .filter((b) => b.recommendationGroup === "starting-path")
-      .sort((a, b) => a.startingPathOrder - b.startingPathOrder);
+      .filter((b) => b.recommendationGroup?.value === "starting-path")
+      .sort((a, b) => a.startingPathOrder.value - b.startingPathOrder.value);
     expect(path.map((b) => b.id)).toEqual([
       "warbreaker",
       "final-empire",
@@ -22,12 +22,12 @@ describe("book data integrity", () => {
       "secret-history",
       "way-of-kings",
     ]);
-    expect(path.map((b) => b.startingPathOrder)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(path.map((b) => b.startingPathOrder.value)).toEqual([1, 2, 3, 4, 5, 6, 7]);
   });
 
   it("keeps works outside the starting path in the explore group", () => {
-    for (const book of BOOKS.filter((b) => b.startingPathOrder === null)) {
-      expect(book.recommendationGroup).toBe("explore");
+    for (const book of BOOKS.filter((b) => b.startingPathOrder?.value === null)) {
+      expect(book.recommendationGroup.value).toBe("explore");
     }
   });
 
@@ -41,7 +41,7 @@ describe("book data integrity", () => {
 });
 
 
-describe("publication date sorting", () => {
+describe("unreviewed metadata behavior", () => {
   const state = {
     completed: [],
     readingIds: [],
@@ -52,55 +52,17 @@ describe("publication date sorting", () => {
     searchQuery: "",
   };
 
-  it("sorts all works from oldest to newest publication date", () => {
+  it("does not sort by unreviewed publication dates or editorial order", () => {
     const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "publication-oldest" });
-    expect(sorted.map((book) => book.publicationDate)).toEqual(
-      [...BOOKS].map((book) => book.publicationDate).sort()
-    );
+    expect(sorted.map((book) => book.id)).toEqual(BOOKS.map((book) => book.id));
+    const recommended = getFilteredAndSortedBooks({ ...state, sortBy: "recommended" });
+    expect(recommended.map((book) => book.id)).toEqual(BOOKS.map((book) => book.id));
   });
 
-  it("sorts all works from newest to oldest publication date", () => {
-    const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "publication-newest" });
-    expect(sorted.map((book) => book.publicationDate)).toEqual(
-      [...BOOKS].map((book) => book.publicationDate).sort().reverse()
-    );
-  });
-
-
-  it("puts the seven suggested starting-path works first in the curated order", () => {
-    const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "recommended" });
-    expect(sorted.slice(0, 7).map((book) => book.id)).toEqual([
-      "warbreaker",
-      "final-empire",
-      "well-of-ascension",
-      "hero-of-ages",
-      "eleventh-metal",
-      "secret-history",
-      "way-of-kings",
-    ]);
-  });
-
-  it("has a full ISO publication date for every work", () => {
+  it("does not expose unreviewed publication dates", () => {
     for (const book of BOOKS) {
-      expect(book.publicationDate, book.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(formatPublicationDate(book)).toBe("");
     }
-  });
-});
-
-
-describe("publication date display precision", () => {
-  it("shows month-only publication dates without implying a specific day", () => {
-    expect(formatPublicationDate({
-      publicationDate: "2023-01-01",
-      publicationDatePrecision: "month",
-    })).toBe("January 2023");
-  });
-
-  it("shows the day when the full publication date is known", () => {
-    expect(formatPublicationDate({
-      publicationDate: "2023-07-17",
-      publicationDatePrecision: "day",
-    })).toBe("July 17, 2023");
   });
 });
 
@@ -130,73 +92,52 @@ describe("getStatus / getMissingPrereqs", () => {
 describe("unlockHints (spoiler-safe 'Why wait?' notes)", () => {
   it("every book has a non-empty list of non-empty strings", () => {
     for (const b of BOOKS) {
-      expect(Array.isArray(b.unlockHints) && b.unlockHints.length > 0, `${b.id} needs unlockHints`).toBe(true);
-      for (const h of b.unlockHints) expect(typeof h === "string" && h.trim().length > 0, b.id).toBe(true);
+      expect(Array.isArray(b.unlockHints?.value) && b.unlockHints.value.length > 0, `${b.id} needs unlockHints`).toBe(true);
+      for (const h of b.unlockHints.value) expect(typeof h === "string" && h.trim().length > 0, b.id).toBe(true);
     }
   });
 });
 
 
-describe("locked-book spoiler-safe rendering", () => {
+describe("unreviewed catalog content remains hidden", () => {
   const book = {
     id: "example-book",
-    unlockHints: ["A spoiler-safe hint <script>alert('x')</script>"],
-    crossovers: "SENSITIVE CROSSOVER DETAILS",
-    keyCharacters: ["Sensitive Character"],
+    unlockHints: ["SYNTHETIC_UNREVIEWED_HINT"],
+    crossovers: "SYNTHETIC_UNREVIEWED_CONNECTION",
+    keyCharacters: ["SYNTHETIC_UNREVIEWED_ENTITY"],
   };
   const missing = [{ id: "prerequisite-book", title: "Prerequisite Book" }];
 
-  it("shows approved hints while keeping connection details hidden before completion", () => {
-    const html = renderListTieInsCell(book, "locked");
-    expect(html).toContain("Why wait?");
-    expect(html).toContain("A spoiler-safe hint");
-    expect(html).toContain("&lt;script&gt;");
-    expect(html).not.toContain("SENSITIVE CROSSOVER DETAILS");
-    expect(html).not.toContain("Sensitive Character");
-    expect(html).not.toContain("prerequisite-book");
+  it("hides unreviewed hints and connection content regardless of progress", () => {
+    for (const completed of [[], ["prerequisite-book"], ["example-book"]]) {
+      const html = renderListTieInsCell(book, "locked", completed);
+      expect(html).not.toContain("SYNTHETIC_UNREVIEWED_HINT");
+      expect(html).not.toContain("SYNTHETIC_UNREVIEWED_CONNECTION");
+      expect(html).not.toContain("SYNTHETIC_UNREVIEWED_ENTITY");
+    }
   });
 
-  it("shows safe prerequisites while keeping protected lore hidden before completion", () => {
+  it("preserves only the explicit prerequisite title/link display exception", () => {
     const html = renderCardLoreSection(book, "locked", missing);
-    expect(html).toContain("Why wait?");
-    expect(html).toContain("A spoiler-safe hint");
+    expect(html).toContain("Requires Groundwork From:");
     expect(html).toContain("Prerequisite Book");
     expect(html).toContain('data-jump="prerequisite-book"');
-    expect(html).not.toContain("SENSITIVE CROSSOVER DETAILS");
-    expect(html).not.toContain("Sensitive Character");
+    expect(html).not.toContain("SYNTHETIC_UNREVIEWED_HINT");
+    expect(html).not.toContain("SYNTHETIC_UNREVIEWED_CONNECTION");
   });
 
-  it("omits wait guidance from unlocked but unread works", () => {
-    expect(renderCardLoreSection(book, "unlocked", []))
-      .not.toContain("Why wait?");
-    expect(renderCardLoreSection(book, "unlocked", []))
-      .not.toContain("A spoiler-safe hint");
-    expect(renderListTieInsCell(book, "unlocked"))
-      .not.toContain("Why wait?");
-    expect(renderListTieInsCell(book, "unlocked"))
-      .not.toContain("A spoiler-safe hint");
+  it("does not treat completion or readiness as a substitute for review approval", () => {
+    const html = renderCardLoreSection(book, "completed", missing, ["example-book"]);
+    expect(html).not.toContain("SYNTHETIC_UNREVIEWED_CONNECTION");
+    expect(html).not.toContain("SYNTHETIC_UNREVIEWED_ENTITY");
+    expect(renderWhyWait(book, ["example-book"])).toContain("Details unlock when this book is ready.");
   });
 
-  it("shows completed metadata without pre-reading wait guidance", () => {
-    const completedBook = { ...book, id: "example-book" };
-    const html = renderCardLoreSection(completedBook, "completed", missing, ["example-book"]);
-    expect(html).toContain("SENSITIVE CROSSOVER DETAILS");
-    expect(html).toContain("Sensitive Character");
-    expect(html).not.toContain("Why wait?");
-    expect(html).not.toContain("A spoiler-safe hint");
-    expect(html).not.toContain("Prerequisite Book");
-    expect(renderListTieInsCell(completedBook, "completed", ["example-book"]))
-      .toContain("SENSITIVE CROSSOVER DETAILS");
-  });
-
-  it("does not fall back to protected values when editorial hints are absent", () => {
-    const bookWithoutHints = { ...book, id: "example-book", unlockHints: [] };
-    expect(renderWhyWait(bookWithoutHints)).toContain("Details unlock when this book is ready.");
-    expect(renderListTieInsCell(bookWithoutHints, "locked")).not.toContain("SENSITIVE CROSSOVER DETAILS");
-    expect(renderCardLoreSection(bookWithoutHints, "locked", missing)).not.toContain("SENSITIVE CROSSOVER DETAILS");
+  it("does not fall back to raw protected values when review metadata is absent", () => {
+    expect(renderWhyWait({ ...book, unlockHints: [] })).toContain("Details unlock when this book is ready.");
+    expect(renderListTieInsCell(book, "locked")).not.toContain("SYNTHETIC_UNREVIEWED_CONNECTION");
   });
 });
-
 
 describe("shared progress summary", () => {
   it("counts completed, unlocked, and locked works consistently", () => {

@@ -1,0 +1,242 @@
+const FACTUAL_STATUSES = new Set([
+  "draft",
+  "needs_verification",
+  "verified",
+  "disputed",
+]);
+const SPOILER_STATUSES = new Set([
+  "not_reviewed",
+  "needs_review",
+  "approved",
+  "rejected",
+]);
+const EVIDENCE_TYPES = new Set(["official", "corroborated_secondary", "editorial_guidance"]);
+
+export const VISIBILITY_REQUIREMENTS = new Set([
+  "always",
+  "after_required_prerequisites",
+  "after_completion",
+  "after_all_works_completed",
+]);
+
+function isRecord(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function canonicalize(value) {
+  if (Array.isArray(value)) return value.map(canonicalize);
+  if (isRecord(value)) {
+    return Object.fromEntries(
+      Object.keys(value).sort().map((key) => [key, canonicalize(value[key])]),
+    );
+  }
+  return value;
+}
+
+export function sameReviewedContent(left, right) {
+  return JSON.stringify(canonicalize(left)) === JSON.stringify(canonicalize(right));
+}
+
+export function createDefaultReview() {
+  return {
+    factualVerification: {
+      status: "draft",
+      evidence: [],
+      reviewedValue: null,
+      reviewedEvidence: null,
+      reviewedAt: null,
+      uncertainty: null,
+      reviewedUncertainty: null,
+    },
+    spoilerReview: {
+      status: "not_reviewed",
+      visibilityRequirement: null,
+      reviewedValue: null,
+      reviewedContext: null,
+      reviewedVisibilityRequirement: null,
+    },
+  };
+}
+
+export function createClaim(value, context = null) {
+  return { value, context, review: createDefaultReview() };
+}
+
+export function validateReviewEnvelope(claim) {
+  if (!isRecord(claim) || !Object.hasOwn(claim, "value") || claim.value === undefined
+    || !Object.hasOwn(claim, "context") || !isRecord(claim.review)) {
+    return false;
+  }
+  const { factualVerification, spoilerReview } = claim.review;
+  if (!isRecord(factualVerification) || !FACTUAL_STATUSES.has(factualVerification.status)) {
+    return false;
+  }
+  if (!Array.isArray(factualVerification.evidence)) return false;
+  if (factualVerification.evidence.some((item) => (
+    !isRecord(item)
+    || typeof item.id !== "string" || !item.id.trim()
+    || !EVIDENCE_TYPES.has(item.sourceType)
+  ))) return false;
+  if (new Set(factualVerification.evidence.map((item) => item.id)).size !== factualVerification.evidence.length) return false;
+  if (factualVerification.uncertainty !== null
+    && (typeof factualVerification.uncertainty !== "string" || !factualVerification.uncertainty.trim())) return false;
+  if (!isRecord(spoilerReview) || !SPOILER_STATUSES.has(spoilerReview.status)) return false;
+
+  if (factualVerification.status === "verified") {
+    if (factualVerification.evidence.length === 0) return false;
+    if (!sameReviewedContent(factualVerification.reviewedValue, claim.value)) return false;
+    if (!sameReviewedContent(factualVerification.reviewedEvidence, factualVerification.evidence)) return false;
+    if (typeof factualVerification.reviewedAt !== "string"
+      || !/^\d{4}-\d{2}-\d{2}$/.test(factualVerification.reviewedAt)) return false;
+    const [year, month, day] = factualVerification.reviewedAt.split("-").map(Number);
+    const reviewDate = new Date(Date.UTC(year, month - 1, day));
+    if (reviewDate.getUTCFullYear() !== year || reviewDate.getUTCMonth() !== month - 1
+      || reviewDate.getUTCDate() !== day) return false;
+    if (!Object.hasOwn(factualVerification, "reviewedUncertainty")
+      || !sameReviewedContent(factualVerification.reviewedUncertainty, factualVerification.uncertainty)) return false;
+  }
+  if (spoilerReview.status === "approved") {
+    const requirement = spoilerReview.visibilityRequirement;
+    if (!isRecord(requirement) || !VISIBILITY_REQUIREMENTS.has(requirement.type)
+      || !sameReviewedContent(spoilerReview.reviewedValue, claim.value)
+      || !Object.hasOwn(spoilerReview, "reviewedContext")
+      || !sameReviewedContent(spoilerReview.reviewedContext, claim.context)
+      || !sameReviewedContent(spoilerReview.reviewedVisibilityRequirement, requirement)) return false;
+    if (requirement.type === "after_completion"
+      && (typeof requirement.workId !== "string" || !requirement.workId.trim())) return false;
+    if (requirement.type === "after_all_works_completed"
+      && (!Array.isArray(requirement.requiredWorkIds) || requirement.requiredWorkIds.length === 0
+        || requirement.requiredWorkIds.some((id) => typeof id !== "string" || !id.trim()))) return false;
+  }
+  return true;
+}
+
+export function isClaimEligible(claim) {
+  if (!validateReviewEnvelope(claim)) return false;
+  const { factualVerification, spoilerReview } = claim.review;
+  return factualVerification.status === "verified"
+    && spoilerReview.status === "approved";
+}
+
+export function invalidateReview(claim, change = "content") {
+  if (!isRecord(claim) || !isRecord(claim.review)) {
+    return { ...claim, review: createDefaultReview() };
+  }
+  const review = {
+    factualVerification: { ...claim.review.factualVerification },
+    spoilerReview: { ...claim.review.spoilerReview },
+  };
+
+  if (change === "content" || change === "unknown") {
+    review.factualVerification = {
+      ...review.factualVerification,
+      status: "draft",
+      reviewedValue: null,
+      reviewedEvidence: null,
+      reviewedAt: null,
+      uncertainty: null,
+      reviewedUncertainty: null,
+    };
+    review.spoilerReview = {
+      ...review.spoilerReview,
+      status: "not_reviewed",
+      visibilityRequirement: null,
+      reviewedValue: null,
+      reviewedContext: null,
+      reviewedVisibilityRequirement: null,
+    };
+  } else if (change === "evidence") {
+    review.factualVerification = {
+      ...review.factualVerification,
+      status: "needs_verification",
+      reviewedValue: null,
+      reviewedEvidence: null,
+      reviewedAt: null,
+      reviewedUncertainty: null,
+    };
+  } else if (change === "visibility" || change === "context") {
+    review.spoilerReview = {
+      ...review.spoilerReview,
+      status: "needs_review",
+      visibilityRequirement: null,
+      reviewedValue: null,
+      reviewedContext: null,
+      reviewedVisibilityRequirement: null,
+    };
+  } else {
+    return invalidateReview(claim, "unknown");
+  }
+
+  return { ...claim, review };
+}
+
+
+const SAFE_RAW_WORK_FIELDS = new Set([
+  "id",
+  "title",
+  "legacyWorld",
+  "worlds",
+  "world",
+  "workType",
+  "relationships",
+  "prereqs",
+]);
+
+function isClaimEnvelope(value) {
+  return value !== null && typeof value === "object"
+    && Object.hasOwn(value, "value")
+    && Object.hasOwn(value, "context")
+    && value.review !== null && typeof value.review === "object";
+}
+
+/**
+ * Add default, ineligible review envelopes at the runtime boundary without
+ * rewriting legacy source data. Content migration can later persist this shape.
+ */
+export function normalizeWorkReviewContracts(work) {
+  if (!isRecord(work)) return work;
+  const normalized = { ...work };
+  for (const [field, value] of Object.entries(work)) {
+    if (SAFE_RAW_WORK_FIELDS.has(field)) continue;
+    if (field === "measurements") {
+      if (isRecord(value)) {
+        normalized[field] = { ...value };
+        for (const type of ["pages", "audio"]) {
+          if (Array.isArray(normalized[field][type])) {
+            normalized[field][type] = normalized[field][type].map((item) => (
+              isClaimEnvelope(item) ? item : createClaim(item)
+            ));
+          }
+        }
+      }
+    } else if (!isClaimEnvelope(value)) {
+      normalized[field] = createClaim(value);
+    }
+  }
+  normalized.relationships = Array.isArray(work.relationships)
+    ? work.relationships.map((edge) => ({
+      ...edge,
+      context: edge.context ?? null,
+      review: edge.review ?? createDefaultReview(),
+    }))
+    : work.relationships;
+  return normalized;
+}
+
+/** Normalize collection membership into independently reviewed edge claims. */
+export function normalizeCollectionReviewContracts(collection) {
+  if (!isRecord(collection)) return collection;
+  const normalized = { ...collection };
+  for (const [field, value] of Object.entries(collection)) {
+    if (field === "id" || field === "title" || field === "workIds") continue;
+    if (!isClaimEnvelope(value)) normalized[field] = createClaim(value);
+  }
+  if (Array.isArray(collection.workIds)) {
+    normalized.workIds = collection.workIds.map((entry) => {
+      if (isClaimEnvelope(entry)) return entry;
+      const value = isRecord(entry) ? entry.value ?? entry.targetId : entry;
+      return createClaim(value, isRecord(entry) ? entry.context ?? null : null);
+    });
+  }
+  return normalized;
+}

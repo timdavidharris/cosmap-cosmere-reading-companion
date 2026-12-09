@@ -1,5 +1,5 @@
 import { state } from "../state.js";
-import { BOOKS, getStatus } from "../lib/catalog.js";
+import { BOOKS, getStatus, getWorkMetadataValue } from "../lib/catalog.js";
 import { MOOD_GROUPS } from "../lib/moods.js";
 import { setCompleted, toggleReading, toggleUpNext, clearProgress } from "../lib/actions.js";
 import { saveProgress } from "../lib/storage.js";
@@ -18,7 +18,7 @@ export function populateFilterOptions() {
     moodSelect.appendChild(opt);
   });
 
-  const worlds = Array.from(new Set(BOOKS.map((book) => book.world))).sort();
+  const worlds = Array.from(new Set(BOOKS.map((book) => getWorkMetadataValue(book, "world", state.completed)).filter(Boolean))).sort();
   worlds.forEach((world) => {
     const opt = document.createElement("option");
     opt.value = world;

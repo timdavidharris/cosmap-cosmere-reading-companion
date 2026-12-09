@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   validateWorksCatalog,
 } from "../src/lib/catalogValidation.js";
+import { createClaim, normalizeCollectionReviewContracts } from "../src/lib/review.js";
 
 const validWork = (id, overrides = {}) => ({
   id,
@@ -21,7 +22,7 @@ describe("target catalog validation", () => {
         browseOrder: 1,
         startingPathOrder: 1,
         measurements: {
-          pages: [{ value: 384, edition: "Synthetic edition", source: "Synthetic source", verificationStatus: "cross_validated" }],
+          pages: [{ value: 384, edition: "Synthetic edition", source: "Synthetic source", verificationStatus: "verified" }],
           audio: [
             { type: "standard_audiobook", hours: 12.5, verificationStatus: "verified" },
             { type: "dramatized_adaptation", hours: 13.25, source: "Synthetic source" },
@@ -236,4 +237,64 @@ describe("target catalog validation", () => {
       "missing-visibility-work-reference",
     ]));
   });
+  it("supports strict claim and edge review-contract validation", () => {
+    const edgeValue = { targetId: "work-b", type: "required_prerequisite" };
+    const edgeClaim = createClaim(edgeValue);
+    const valid = [
+      validWork("work-a", {
+        legacyWorld: "Synthetic World",
+        series: createClaim("Synthetic claim"),
+        relationships: [{
+          ...edgeValue,
+          context: edgeClaim.context,
+          review: edgeClaim.review,
+        }],
+      }),
+      validWork("work-b"),
+    ];
+    const collection = normalizeCollectionReviewContracts({
+      id: "synthetic-collection",
+      title: "Synthetic collection",
+      workIds: ["work-a"],
+    });
+    expect(validateWorksCatalog(valid, [collection], { requireReviewContracts: true })).toEqual([]);
+
+    const unclassifiedWork = [
+      validWork("work-a", { customMetadata: createClaim("Synthetic approved but unclassified") }),
+    ];
+    const unclassifiedCollection = normalizeCollectionReviewContracts({
+      id: "synthetic-collection",
+      title: "Synthetic collection",
+      workIds: [{ value: "work-a", context: null, review: createClaim("work-a").review }],
+      customMetadata: createClaim("Synthetic collection metadata"),
+    });
+    const classificationFindings = validateWorksCatalog(
+      unclassifiedWork,
+      [unclassifiedCollection],
+      { requireReviewContracts: true },
+    );
+    expect(classificationFindings).toContainEqual({
+      code: "unclassified-work-field",
+      recordId: "work-a",
+      path: "customMetadata",
+    });
+    expect(classificationFindings).toContainEqual({
+      code: "unclassified-collection-field",
+      recordId: "synthetic-collection",
+      path: "customMetadata",
+    });
+
+    const incomplete = [
+      validWork("work-a", {
+        customMetadata: "Unreviewed value",
+        relationships: [{ targetId: "work-b", type: "required_prerequisite" }],
+      }),
+      validWork("work-b"),
+    ];
+    const findings = validateWorksCatalog(incomplete, [], { requireReviewContracts: true });
+    expect(findings.map((finding) => finding.code)).toEqual(expect.arrayContaining([
+      "missing-review-envelope",
+    ]));
+  });
+
 });

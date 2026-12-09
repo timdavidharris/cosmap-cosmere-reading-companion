@@ -1,5 +1,20 @@
 import RAW_WORKS from "../data/works.json";
 import { getVisibleMetadataValue, isMetadataVisible } from "./visibility.js";
+import { isClaimEligible, normalizeWorkReviewContracts } from "./review.js";
+
+const REVIEWED_WORK_FIELDS = new Set([
+  "series", "era", "format", "length", "hours", "publicationDate",
+  "publicationDatePrecision", "chronoOrder", "startingPathOrder", "browseOrder",
+  "recommendationGroup", "vibe", "moods", "unlockHints", "keyCharacters",
+  "crossovers", "description", "measurements",
+]);
+
+const RELATIONSHIP_TYPES = new Set([
+  "required_prerequisite",
+  "recommended_context",
+  "related_work",
+  "derived_from",
+]);
 
 function requiredPrerequisiteIds(work) {
   if (Array.isArray(work?.relationships)) {
@@ -11,14 +26,16 @@ function requiredPrerequisiteIds(work) {
   return Array.isArray(work?.prereqs) ? [...work.prereqs] : [];
 }
 
-// Preserve the migrated source records while exposing the legacy read-model
-// aliases needed by the current UI. Only required-prerequisite edges affect
-// readiness; other relationship types remain available to callers.
-export const WORKS = RAW_WORKS.map((work) => Object.freeze({
-  ...work,
-  world: work.legacyWorld,
-  prereqs: requiredPrerequisiteIds(work),
-}));
+// Preserve stable source records while exposing the legacy read-model aliases.
+// Every policy-controlled field and edge receives a default-deny review envelope.
+export const WORKS = RAW_WORKS.map((rawWork) => {
+  const work = normalizeWorkReviewContracts(rawWork);
+  return Object.freeze({
+    ...work,
+    world: rawWork.legacyWorld,
+    prereqs: requiredPrerequisiteIds(rawWork),
+  });
+});
 
 export const WORK_MAP = Object.freeze(
   Object.fromEntries(WORKS.map((work) => [work.id, work])),
@@ -28,14 +45,32 @@ export const WORK_MAP = Object.freeze(
 export const BOOKS = WORKS;
 export const BOOK_MAP = WORK_MAP;
 
-export function getWorkById(id) {
-  return WORK_MAP[id];
+export function getWorkById(id, completedWorkIds = []) {
+  const work = WORK_MAP[id];
+  if (!work) return undefined;
+  const safeWork = { id: work.id };
+  for (const field of ["title", "world", "worlds", "workType"]) {
+    const value = getWorkMetadataValue(work, field, completedWorkIds);
+    if (value !== undefined) safeWork[field] = value;
+  }
+  for (const field of [
+    ...REVIEWED_WORK_FIELDS,
+  ]) {
+    const value = getWorkMetadataValue(work, field, completedWorkIds);
+    if (value !== undefined) safeWork[field] = value;
+  }
+  safeWork.relationships = getVisibleWorkRelationships(work, completedWorkIds);
+  safeWork.prerequisites = getVisibleWorkPrerequisites(work).map(({ id: targetId, title }) => ({
+    id: targetId,
+    title,
+  }));
+  return safeWork;
 }
 
-export function getWorkRelationships(work, type) {
-  const relationships = Array.isArray(work?.relationships) ? work.relationships : [];
+export function getWorkRelationships(work, type, completedWorkIds = []) {
+  const relationships = getVisibleWorkRelationships(work, completedWorkIds);
   return type === undefined
-    ? [...relationships]
+    ? relationships
     : relationships.filter((relationship) => relationship?.type === type);
 }
 
@@ -57,7 +92,12 @@ export function getMissingPrereqs(work, completed = []) {
   return getRequiredPrerequisiteIds(work)
     .filter((id) => !completedIds.has(id))
     .map((id) => WORK_MAP[id])
-    .filter(Boolean);
+    .filter(Boolean)
+    .map((target) => ({
+      id: target.id,
+      title: getWorkMetadataValue(target, "title"),
+      world: getWorkMetadataValue(target, "world"),
+    }));
 }
 
 export function getProgressSummary(completed = []) {
@@ -133,69 +173,120 @@ export function validatePrerequisiteGraph(works = WORKS) {
 }
 
 
-const METADATA_VISIBILITY = Object.freeze({
-  title: "always",
-  series: "always",
-  world: "always",
-  length: "always",
-  publicationDate: "always",
-  publicationDatePrecision: "always",
-  hours: "always",
-  chronoOrder: "always",
-  startingPathOrder: "always",
-  browseOrder: "always",
-  // Preserve the legacy presentation thresholds while resolving values through this boundary.
-  vibe: "always",
-  moods: "always",
-  // Approved high-level reading guidance remains available to locked-work details.
-  unlockHints: "always",
-  keyCharacters: "after_prerequisites_or_completion",
-  crossovers: "after_prerequisites_or_completion",
-});
-
 /**
- * Resolve a field through the shared visibility policy. Unknown fields fail
- * closed. The policy is deliberately independent of readiness status.
+ * Only the explicit #59 safe-as-is exceptions are grandfathered here.
+ * All other fields require a claim-level review envelope; raw catalog values
+ * are candidates, not approvals.
  */
+const SAFE_AS_IS_FIELDS = new Set(["title", "world", "worlds", "workType"]);
+
 export function getWorkMetadataValue(work, field, completedWorkIds = []) {
-  const threshold = METADATA_VISIBILITY[field];
-  if (!work || !threshold) return undefined;
-  const visibility = threshold === "after_completion" || threshold === "after_prerequisites_or_completion"
-    ? { type: threshold, workId: work.id }
-    : { type: threshold };
+  if (!work || typeof field !== "string") return undefined;
+  const candidate = work[field];
+  if (SAFE_AS_IS_FIELDS.has(field)) {
+    if (typeof candidate === "string" && candidate.trim()) return candidate;
+    if (field === "worlds" && Array.isArray(candidate)
+      && candidate.length > 0
+      && candidate.every((value) => typeof value === "string" && value.trim())) return candidate;
+    return undefined;
+  }
+  if (!REVIEWED_WORK_FIELDS.has(field)) return undefined;
+  if (field === "measurements") {
+    if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) return undefined;
+    const visibleEntries = (entries) => Array.isArray(entries)
+      ? entries.flatMap((entry) => {
+        if (!isClaimEligible(entry)) return [];
+        const visible = getVisibleMetadataValue(
+          {
+            value: entry.value,
+            visibility: entry.review.spoilerReview.visibilityRequirement,
+          },
+          {
+            completedWorkIds,
+            requiredPrerequisiteIds: getRequiredPrerequisiteIds(work),
+            knownWorkIds: Object.keys(WORK_MAP),
+          },
+        );
+        return visible === undefined ? [] : [visible];
+      })
+      : [];
+    const pages = visibleEntries(candidate.pages);
+    const audio = visibleEntries(candidate.audio);
+    return pages.length || audio.length ? { pages, audio } : undefined;
+  }
+  if (!candidate || typeof candidate !== "object" || !Object.hasOwn(candidate, "value")) {
+    return undefined;
+  }
+  if (!isClaimEligible(candidate)) return undefined;
+  const visibility = candidate.review.spoilerReview.visibilityRequirement;
   return getVisibleMetadataValue(
-    { value: work[field], visibility },
+    { value: candidate.value, visibility },
     {
       completedWorkIds,
       requiredPrerequisiteIds: getRequiredPrerequisiteIds(work),
+      knownWorkIds: Object.keys(WORK_MAP),
     },
   );
 }
 
 /**
- * Relationship labels and jump targets are hidden until the owning work has
- * been completed. Returning an empty array keeps hidden edges out of the DOM.
+ * Relationship disclosures require an independently approved review on each
+ * edge. The separate prerequisite-title display exception is handled by
+ * getVisibleWorkPrerequisites and does not approve edge semantics.
  */
+/**
+ * Collection titles are a separate #59 safe-as-is exception. Membership and
+ * every other collection claim remain review-controlled.
+ */
+export function getCollectionMetadataValue(collection, field) {
+  if (!collection || typeof field !== "string") return undefined;
+  if (field === "title") {
+    return typeof collection.title === "string" && collection.title.trim()
+      ? collection.title
+      : undefined;
+  }
+  return undefined;
+}
+
 export function getVisibleWorkRelationships(work, completedWorkIds = []) {
-  if (!work) return [];
-  return getVisibleMetadataValue(
-    {
-      value: getWorkRelationships(work),
-      visibility: { type: "after_completion", workId: work.id },
-    },
-    {
-      completedWorkIds,
-      requiredPrerequisiteIds: getRequiredPrerequisiteIds(work),
-    },
-  ) ?? [];
+  if (!work || !Array.isArray(work.relationships)) return [];
+  return work.relationships.filter((relationship) => {
+    if (!relationship || typeof relationship !== "object"
+      || !RELATIONSHIP_TYPES.has(relationship.type)
+      || typeof relationship.targetId !== "string"
+      || !Object.hasOwn(WORK_MAP, relationship.targetId)) return false;
+    const claim = {
+      value: { targetId: relationship.targetId, type: relationship.type },
+      context: relationship.context,
+      review: relationship.review,
+    };
+    if (!isClaimEligible(claim)) return false;
+    return isMetadataVisible(
+      {
+        value: true,
+        visibility: relationship.review.spoilerReview.visibilityRequirement,
+      },
+      {
+        completedWorkIds,
+        requiredPrerequisiteIds: getRequiredPrerequisiteIds(work),
+        knownWorkIds: Object.keys(WORK_MAP),
+      },
+    );
+  }).map(({ targetId, type }) => ({ targetId, type }));
 }
 
 export function getVisibleWorkPrerequisites(work) {
-  // Prerequisite titles are approved reading-order context, not gated lore.
+  // The narrow #59 display exception preserves the existing prerequisite
+  // title/link presentation without approving an edge's readiness semantics.
   return getRequiredPrerequisiteIds(work)
     .map((id) => WORK_MAP[id])
-    .filter(Boolean);
+    .filter(Boolean)
+    .map((target) => ({
+      id: target.id,
+      title: getWorkMetadataValue(target, "title"),
+      world: getWorkMetadataValue(target, "world"),
+    }));
 }
 
-export { getVisibleMetadataValue, isMetadataVisible };
+export { isMetadataVisible };
 
