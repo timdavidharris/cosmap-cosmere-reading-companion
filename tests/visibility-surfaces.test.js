@@ -33,13 +33,13 @@ function approvedReview(value, visibilityRequirement = { type: "always" }) {
       visibilityRequirement,
       reviewedVisibilityRequirement: structuredClone(visibilityRequirement),
       reviewedValue: structuredClone(value),
-      reviewedContext: undefined,
+      reviewedContext: null,
     },
   };
 }
 
 function approvedClaim(value, visibilityRequirement) {
-  return { value, review: approvedReview(value, visibilityRequirement) };
+  return { value, context: null, review: approvedReview(value, visibilityRequirement) };
 }
 
 const work = {
@@ -58,6 +58,7 @@ const work = {
   relationships: [{
     targetId: "final-empire",
     type: "required_prerequisite",
+    context: null,
     review: approvedReview(
       { targetId: "final-empire", type: "required_prerequisite" },
       { type: "after_completion", workId: "warbreaker" },
