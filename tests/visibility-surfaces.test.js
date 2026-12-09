@@ -56,7 +56,7 @@ const work = {
   world: "Synthetic world",
   length: approvedClaim("Synthetic length"),
   publicationDate: approvedClaim("2000-01-01"),
-  chronoOrder: approvedClaim(4, { type: "after_completion", workId: "final-empire" }),
+  chronoOrder: approvedClaim(4, { type: "after_completion", workId: "warbreaker" }),
   vibe: approvedClaim(SAFE_DESCRIPTION),
   moods: approvedClaim([SAFE_MOOD]),
   unlockHints: approvedClaim([SAFE_HINT]),
@@ -103,14 +103,14 @@ describe("shared metadata visibility across reader surfaces", () => {
   });
 
   it("does not confuse prerequisite readiness with spoiler authorization", () => {
-    const prerequisiteOnly = ["final-empire"];
+    const prerequisiteOnly = ["synthetic-prerequisite"];
     expect(getWorkMetadataValue(work, "keyCharacters", prerequisiteOnly)).toBeUndefined();
     expect(getWorkMetadataValue(work, "crossovers", prerequisiteOnly)).toBeUndefined();
     expect(getVisibleWorkRelationships(work, prerequisiteOnly)).toEqual([]);
   });
 
   it("reveals approved connection metadata only after the explicitly required completion", () => {
-    const completed = ["final-empire"];
+    const completed = ["warbreaker"];
     expect(getWorkMetadataValue(work, "keyCharacters", completed)).toEqual([SENTINEL]);
     expect(getWorkMetadataValue(work, "crossovers", completed)).toBe(SENTINEL);
     expect(getVisibleWorkRelationships(work, completed)).toEqual([{
@@ -145,7 +145,7 @@ describe("shared metadata visibility across reader surfaces", () => {
         internalMarker: "SYNTHETIC_INTERNAL_SENTINEL",
         evidence: ["SYNTHETIC_EVIDENCE_SENTINEL"],
       })],
-    }, [work.id]);
+    }, ["warbreaker"]);
     expect(safeRelationships).toEqual([{
       targetId: knownTargetId,
       type: "related_work",
@@ -170,16 +170,16 @@ describe("shared metadata visibility across reader surfaces", () => {
       crossovers: approvedClaim(injectedText),
     };
 
-    const html = renderListTieInsCell(injectionWork, "completed", ["final-empire"]);
+    const html = renderListTieInsCell(injectionWork, "completed", ["warbreaker"]);
     expect(html).toBe("&lt;img src=x onerror=&quot;SYNTHETIC_EXECUTION_SENTINEL&quot;&gt;");
     expect(html).not.toContain("<img");
     expect(html).not.toContain('onerror="');
   });
 
   it("fails closed for unclassified or malformed metadata", () => {
-    expect(getWorkMetadataValue(work, "unclassifiedField", ["final-empire"])).toBeUndefined();
-    expect(getWorkMetadataValue({ ...work, moods: [SAFE_MOOD] }, "moods", ["final-empire"])).toBeUndefined();
-    expect(getVisibleWorkRelationships({ ...work, relationships: [{ targetId: KNOWN_TARGET_ID, type: "required_prerequisite" }] }, ["final-empire"])).toEqual([]);
+    expect(getWorkMetadataValue(work, "unclassifiedField", ["warbreaker"])).toBeUndefined();
+    expect(getWorkMetadataValue({ ...work, moods: [SAFE_MOOD] }, "moods", ["warbreaker"])).toBeUndefined();
+    expect(getVisibleWorkRelationships({ ...work, relationships: [{ targetId: KNOWN_TARGET_ID, type: "required_prerequisite" }] }, ["warbreaker"])).toEqual([]);
   });
 
   it("returns only individually approved measurement entries", () => {
@@ -238,7 +238,7 @@ describe("shared metadata visibility across reader surfaces", () => {
 
   it("does not consult unreviewed chronology for derived ordering", () => {
     expect(getWorkMetadataValue(work, "chronoOrder", [])).toBeUndefined();
-    expect(getWorkMetadataValue(work, "chronoOrder", ["final-empire"])).toBe(4);
+    expect(getWorkMetadataValue(work, "chronoOrder", ["warbreaker"])).toBe(4);
     const state = {
       completed: [],
       readingIds: [],
