@@ -243,7 +243,7 @@ describe("target catalog validation", () => {
     const valid = [
       validWork("work-a", {
         legacyWorld: "Synthetic World",
-        customMetadata: createClaim("Synthetic claim"),
+        series: createClaim("Synthetic claim"),
         relationships: [{
           ...edgeValue,
           context: edgeClaim.context,
@@ -258,6 +258,31 @@ describe("target catalog validation", () => {
       workIds: ["work-a"],
     });
     expect(validateWorksCatalog(valid, [collection], { requireReviewContracts: true })).toEqual([]);
+
+    const unclassifiedWork = [
+      validWork("work-a", { customMetadata: createClaim("Synthetic approved but unclassified") }),
+    ];
+    const unclassifiedCollection = normalizeCollectionReviewContracts({
+      id: "synthetic-collection",
+      title: "Synthetic collection",
+      workIds: [{ value: "work-a", context: null, review: createClaim("work-a").review }],
+      customMetadata: createClaim("Synthetic collection metadata"),
+    });
+    const classificationFindings = validateWorksCatalog(
+      unclassifiedWork,
+      [unclassifiedCollection],
+      { requireReviewContracts: true },
+    );
+    expect(classificationFindings).toContainEqual({
+      code: "unclassified-work-field",
+      recordId: "work-a",
+      path: "customMetadata",
+    });
+    expect(classificationFindings).toContainEqual({
+      code: "unclassified-collection-field",
+      recordId: "synthetic-collection",
+      path: "customMetadata",
+    });
 
     const incomplete = [
       validWork("work-a", {
