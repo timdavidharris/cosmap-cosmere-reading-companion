@@ -176,6 +176,7 @@ const SAFE_RAW_WORK_FIELDS = new Set([
   "title",
   "legacyWorld",
   "worlds",
+  "world",
   "workType",
   "relationships",
   "prereqs",
@@ -219,5 +220,23 @@ export function normalizeWorkReviewContracts(work) {
       review: edge.review ?? createDefaultReview(),
     }))
     : work.relationships;
+  return normalized;
+}
+
+/** Normalize collection membership into independently reviewed edge claims. */
+export function normalizeCollectionReviewContracts(collection) {
+  if (!isRecord(collection)) return collection;
+  const normalized = { ...collection };
+  for (const [field, value] of Object.entries(collection)) {
+    if (field === "id" || field === "title" || field === "workIds") continue;
+    if (!isClaimEnvelope(value)) normalized[field] = createClaim(value);
+  }
+  if (Array.isArray(collection.workIds)) {
+    normalized.workIds = collection.workIds.map((entry) => {
+      if (isClaimEnvelope(entry)) return entry;
+      const value = isRecord(entry) ? entry.value ?? entry.targetId : entry;
+      return createClaim(value, isRecord(entry) ? entry.context ?? null : null);
+    });
+  }
   return normalized;
 }
