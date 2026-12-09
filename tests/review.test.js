@@ -18,6 +18,9 @@ const approvedClaim = () => ({
       evidence: [{ id: "synthetic-evidence-1", sourceType: "official" }],
       reviewedEvidence: [{ id: "synthetic-evidence-1", sourceType: "official" }],
       reviewedValue: structuredClone(value),
+      reviewedAt: "2026-12-09",
+      uncertainty: null,
+      reviewedUncertainty: null,
     },
     spoilerReview: {
       status: "approved",
