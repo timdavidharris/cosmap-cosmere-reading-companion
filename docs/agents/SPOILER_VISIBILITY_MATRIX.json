@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "policyId": "cosmap-spoiler-protection",
   "policyStatus": "draft_for_maintainer_approval",
   "policyDocument": "SPOILER_POLICY.md",
@@ -13,7 +13,11 @@
     "malformedPolicy": "deny",
     "malformedProgress": "treat_as_no_completed_works",
     "evaluationError": "deny",
-    "rawValueFallback": false
+    "rawValueFallback": false,
+    "factualVerificationStatus": "draft",
+    "spoilerReviewStatus": "not_reviewed",
+    "missingReviewStatus": "deny",
+    "staleReviewStatus": "deny"
   },
   "progress": {
     "completionSource": "explicit_reader_completion_or_validated_imported_completion",
@@ -263,6 +267,42 @@
       "defaultVisibility": "deny",
       "safeReviewRequired": true,
       "note": "Hide existing descriptions by default until the exact content has been vetted and assigned an explicit visibility rule. Do not reuse, redact, or paraphrase spoiler-bearing descriptions as teasers; use only the separately defined newly authored teaser exception."
+    },
+    "provenance.factualVerificationStatus": {
+      "category": "provenance_and_review_metadata",
+      "readerFacing": false,
+      "allowedValues": [
+        "draft",
+        "needs_verification",
+        "verified",
+        "disputed"
+      ],
+      "defaultValue": "draft",
+      "defaultDecision": "deny"
+    },
+    "provenance.spoilerReviewStatus": {
+      "category": "provenance_and_review_metadata",
+      "readerFacing": false,
+      "allowedValues": [
+        "not_reviewed",
+        "needs_review",
+        "approved",
+        "rejected"
+      ],
+      "defaultValue": "not_reviewed",
+      "defaultDecision": "deny"
+    },
+    "provenance.visibilityRequirement": {
+      "category": "provenance_and_review_metadata",
+      "readerFacing": false,
+      "requiredWhen": "spoilerReview.status_is_approved",
+      "allowedValues": [
+        "always",
+        "after_required_prerequisites",
+        "after_completion",
+        "after_all_works_completed"
+      ],
+      "defaultDecision": "deny"
     }
   },
   "relationshipRules": {
@@ -378,7 +418,12 @@
     "excludeBeforeSearchAndAggregation": true,
     "noRawFallback": true,
     "readinessIndependentFromSpoilerAuthorization": true,
-    "clientCatalogIsConfidential": false
+    "clientCatalogIsConfidential": false,
+    "requiresFactualVerificationStatus": "verified",
+    "requiresSpoilerReviewStatus": "approved",
+    "requiresExplicitVisibilityRequirement": true,
+    "reviewGranularity": "individual_claim_or_metadata_entry",
+    "invalidReviewState": "deny"
   },
   "testRequirements": {
     "fixtures": "synthetic_fictional_sentinels_only",
@@ -406,7 +451,17 @@
       "navigation_targets_do_not_leak",
       "errors_logs_and_metadata_do_not_leak",
       "empty_prerequisite_set_does_not_authorize_disclosure",
-      "empty_all_works_required_list_does_not_authorize_disclosure"
+      "empty_all_works_required_list_does_not_authorize_disclosure",
+      "factual_verification_and_spoiler_review_are_independent",
+      "new_content_defaults_unverified_and_not_reviewed",
+      "exposure_requires_verified_and_approved_and_explicit_visibility",
+      "disputed_factual_claim_denied",
+      "rejected_spoiler_review_denied",
+      "missing_or_unknown_review_status_denied",
+      "content_change_invalidates_both_reviews",
+      "evidence_change_invalidates_factual_review",
+      "visibility_or_context_change_invalidates_spoiler_review",
+      "review_approval_is_claim_entry_scoped"
     ],
     "ciMustFailOnUnauthorizedSentinel": true
   },
@@ -421,5 +476,58 @@
   "decisionOutcomes": {
     "deny": "Do not expose this field, relationship, or derived disclosure. This is a default decision, not a visibility threshold.",
     "allow": "Expose only when the configured visibility requirement and all safe-review requirements are satisfied."
+  },
+  "reviewLifecycle": {
+    "factualVerification": {
+      "statusVocabulary": [
+        "draft",
+        "needs_verification",
+        "verified",
+        "disputed"
+      ],
+      "defaultStatus": "draft",
+      "exposureStatus": "verified",
+      "meaning": "The claim is supported by appropriate evidence; disputed or incomplete claims are not eligible."
+    },
+    "spoilerReview": {
+      "statusVocabulary": [
+        "not_reviewed",
+        "needs_review",
+        "approved",
+        "rejected"
+      ],
+      "defaultStatus": "not_reviewed",
+      "exposureStatus": "approved",
+      "meaning": "The exact current content has been reviewed for spoiler safety and approved at an explicit visibility threshold."
+    },
+    "granularity": "individual_claim_or_metadata_entry",
+    "independence": {
+      "factualVerificationImpliesSpoilerApproval": false,
+      "spoilerApprovalImpliesFactualVerification": false
+    },
+    "invalidation": {
+      "claimOrValueMeaningChanged": [
+        "factualVerification",
+        "spoilerReview"
+      ],
+      "supportingEvidenceChanged": [
+        "factualVerification"
+      ],
+      "wordingContextAudienceRevealPointOrVisibilityChanged": [
+        "spoilerReview"
+      ],
+      "uncertainImpact": [
+        "factualVerification",
+        "spoilerReview"
+      ]
+    },
+    "eligibility": {
+      "requiresFactualStatus": "verified",
+      "requiresSpoilerStatus": "approved",
+      "requiresExplicitValidVisibility": true,
+      "requiresVisibilityProgressSatisfied": true,
+      "genericSafeFlagAuthorizesDisclosure": false
+    },
+    "invalidOrMissingState": "deny"
   }
 }

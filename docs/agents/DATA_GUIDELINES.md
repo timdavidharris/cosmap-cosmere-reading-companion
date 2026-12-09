@@ -20,6 +20,28 @@ A source's presence in this hierarchy does not make every claim authoritative fo
 - If sources conflict or evidence is incomplete, preserve uncertainty and ask for review rather than silently choosing an answer.
 - Do not broaden a correction beyond the verified issue. Larger data audits belong in separate issues.
 
+## Independent review records
+
+Record factual verification and spoiler review as two separate dimensions for each individual claim or metadata entry. Do not place a single record-level “verified” or “safe” flag on a work and treat it as approval for all of its values.
+
+### Factual verification
+
+Use only `draft`, `needs_verification`, `verified`, or `disputed`. Record the evidence supporting the narrow claim, source type (official, corroborated secondary, or editorial guidance), the review date, and any uncertainty. A claim with conflicting or insufficient evidence remains unverified or disputed.
+
+### Spoiler review
+
+Use only `not_reviewed`, `needs_review`, `approved`, or `rejected`. Review the exact content and context, then record the explicit visibility threshold from [SPOILER_POLICY.md](SPOILER_POLICY.md). “Safe” without a threshold is not an approval.
+
+### Lifecycle and change handling
+
+- New entries start as factual `draft` and spoiler `not_reviewed`; existing entries awaiting work use `needs_verification` and/or `needs_review` as appropriate.
+- Reader exposure requires factual `verified`, spoiler `approved`, and a valid explicit visibility requirement whose progress conditions are met.
+- Changing a claim or its meaning invalidates both reviews. Changing supporting evidence invalidates factual verification. Changing wording, context, audience, reveal point, or visibility invalidates spoiler review. If uncertain, invalidate both.
+- Missing, unknown, malformed, disputed, rejected, stale, or incomplete states remain hidden. Never carry approval forward implicitly from a containing work, neighboring entry, or previous content version.
+- Keep source evidence and internal review metadata out of reader-facing fields. Verification and spoiler approval are independent; neither implies the other.
+
+Use neutral or synthetic placeholders in examples and review notes. Never include real spoiler-bearing source excerpts or explanations in repository artifacts.
+
 ## Recording changes
 
 Where practical, record:
