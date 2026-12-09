@@ -2,9 +2,13 @@ import { getStatus, getMissingPrereqs, getWorkMetadataValue, BOOKS } from "../li
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 
-export function formatPublicationDate(book) {
-  const date = new Date(`${book.publicationDate}T00:00:00Z`);
-  const options = book.publicationDatePrecision === "month"
+export function formatPublicationDate(book, completedWorkIds = []) {
+  const publicationDate = getWorkMetadataValue(book, "publicationDate", completedWorkIds);
+  if (typeof publicationDate !== "string") return "";
+  const precision = getWorkMetadataValue(book, "publicationDatePrecision", completedWorkIds);
+  const date = new Date(`${publicationDate}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return "";
+  const options = precision === "month"
     ? { month: "long", year: "numeric", timeZone: "UTC" }
     : { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" };
   return new Intl.DateTimeFormat("en", options).format(date);
@@ -110,7 +114,7 @@ export function renderContent(state) {
       return `
         <tr id="book-${book.id}" class="${status === "completed" ? "row-completed" : ""}">
           <td><input type="checkbox" data-toggle="${book.id}" ${status === "completed" ? "checked" : ""} aria-label="${escapeHtml(getBookAccessibleLabel(book, state.completed))}" /></td>
-          <td><strong>${escapeHtml(book.title)}</strong><div class="table-series">${escapeHtml(book.series)}</div></td>
+          <td><strong>${escapeHtml(getWorkMetadataValue(book, "title", state.completed) ?? "")}</strong><div class="table-series">${escapeHtml(getWorkMetadataValue(book, "series", state.completed) ?? "")}</div></td>
           <td>${statusLabel(book, status, state)}${shelfActions(book, status, state)}</td>
           <td>${escapeHtml(book.world)}</td>
           <td>${escapeHtml(book.length)}</td>
@@ -145,16 +149,16 @@ export function renderContent(state) {
         <div class="book-card-main">
           <div class="card-top">
             <div class="book-heading">
-              <div class="badges">${statusLabel(book, status, state)}<span class="badge badge-world">${escapeHtml(book.world)}</span></div>
-              <h3 class="book-title">${escapeHtml(book.title)}</h3>
-              <div class="book-series">${escapeHtml(book.series)}</div>
+              <div class="badges">${statusLabel(book, status, state)}<span class="badge badge-world">${escapeHtml(getWorkMetadataValue(book, "world", state.completed) ?? "")}</span></div>
+              <h3 class="book-title">${escapeHtml(getWorkMetadataValue(book, "title", state.completed) ?? "")}</h3>
+              <div class="book-series">${escapeHtml(getWorkMetadataValue(book, "series", state.completed) ?? "")}</div>
             </div>
             <label class="check-label">
               <input type="checkbox" data-toggle="${book.id}" ${status === "completed" ? "checked" : ""} aria-label="${escapeHtml(getBookAccessibleLabel(book, state.completed))}" />
               <span>Read</span>
             </label>
           </div>
-          <div class="meta-line"><span>${escapeHtml(book.length)}</span><span>Published ${formatPublicationDate(book)}</span></div>
+          <div class="meta-line"><span>${escapeHtml(getWorkMetadataValue(book, "length", state.completed) ?? "")}</span><span>${formatPublicationDate(book, state.completed)}</span></div>
           ${shelfActions(book, status, state)}
         </div>
         <details class="book-details">
