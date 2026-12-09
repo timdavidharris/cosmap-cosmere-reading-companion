@@ -1,6 +1,6 @@
 # CosMap spoiler-protection policy
 
-**Status: Phase 2 specification — draft for maintainer approval.**  
+**Status: Approved by the maintainer on 2026-12-08; canonical policy for coordinated implementation and release.**  
 **Scope:** Canonical product, data, and engineering policy for accidental-spoiler protection.  
 **Machine-readable companion:** [SPOILER_VISIBILITY_MATRIX.json](SPOILER_VISIBILITY_MATRIX.json)  
 **Decision authority:** Maintainer approval is required for changes to this policy, its visibility vocabulary, and its exceptions.
@@ -156,9 +156,11 @@ Treat every relationship type and every individual edge as potentially spoiler-b
 
 ### 8.1 Required prerequisites
 
-CosMap may show the **name and link** of a required prerequisite before the reader completes it only when that specific prerequisite disclosure has been explicitly reviewed and approved as spoiler-safe. This is a deliberate, narrow product allowance; it is not a blanket rule that every relationship is visible.
+**Grandfathered existing display:** The exact prerequisite-title and card-link information already shown in CosMap's **“Requires Groundwork From”** display is explicitly approved as safe to retain and display as-is. This is the narrow exception approved in the canonical-baseline decisions recorded under #59 and integrated in PR #64. Continued display of those existing values does not require a new per-edge spoiler review.
 
-The approved link navigates to the prerequisite work's card. It does not authorize detailed metadata about that work.
+The exception is limited to the existing information already displayed in that surface. It does not approve new or changed prerequisite edges or additional relationship disclosures; those require individual factual verification, spoiler review, and an explicit visibility requirement. It also does not determine whether an edge should continue to affect reading readiness. The displayed title/link allowance and the edge's readiness semantics are separate decisions: every edge's readiness role remains subject to the relationship review and migration work coordinated under #32/#33.
+
+The approved link navigates only to the prerequisite work's card. It does not authorize detailed metadata about that work, nor does it authorize other relationship labels, counts, groupings, or derived disclosures.
 
 ### 8.2 “Why wait?” and spoiler-safe guidance
 
@@ -219,13 +221,13 @@ Treat the protection system as one coordinated user-facing release, implemented 
 
 Use assistant-led first-pass review for content classification, following the project's data-verification guidance. Uncertain, disputed, or insufficiently supported content stays hidden. The maintainer approves policy, process, and risk tolerance; the maintainer is not expected to perform lore-level classification.
 
-The policy is ready to authorize implementation only after:
-1. The maintainer approves this prose policy and its companion matrix together.
-2. Every current catalog field and relationship type has a documented classification rule or remains hidden by default.
-3. The structural catalog/access-path audit is complete and confirmed gaps have focused follow-up work.
-4. The central access boundary and its fail-closed behavior are specified without unresolved ambiguity.
-5. The synthetic cross-surface test plan and objective release gate are accepted.
-6. Existing approved behavior, including “Why wait?” and the scoped completed-work character list, is accounted for.
+The maintainer approved this prose policy and its companion matrix together on 2026-12-08, as recorded in umbrella issue #48. That approval authorized the coordinated implementation phases; it did not authorize a partial release. The remaining coordinated release gates are:
+1. Every current catalog field and relationship type has a documented classification rule or remains hidden by default.
+2. The structural catalog/access-path audit is complete, with confirmed gaps assigned focused follow-up work (the read-only audit was integrated in PR #61).
+3. The central access boundary and its fail-closed behavior are implemented and verified through the focused phase work.
+4. The synthetic cross-surface test matrix passes, with no known unresolved unauthorized disclosures.
+5. Existing approved behavior, including the grandfathered “Requires Groundwork From” display, “Why wait?” guidance, and the scoped completed-work character list, is accounted for.
+6. The maintainer explicitly approves the final integration PR from the coordinated feature branch into `main`.
 
 Describe the result as spoiler-safe, not perfectly spoiler-proof. A passing test suite is evidence against tested leak classes, not proof that all editorial classification is infallible.
 
