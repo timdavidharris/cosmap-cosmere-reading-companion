@@ -27,6 +27,7 @@ const approvedClaim = () => ({
     spoilerReview: {
       status: "approved",
       visibilityRequirement: { type: "after_completion", workId: "synthetic-work" },
+      reviewedAt: "2026-12-09",
       reviewedValue: structuredClone(value),
       reviewedContext: null,
       reviewedVisibilityRequirement: { type: "after_completion", workId: "synthetic-work" },
@@ -82,6 +83,12 @@ describe("claim review envelope", () => {
     const unknown = approvedClaim();
     unknown.review.spoilerReview.status = "safe";
     expect(validateReviewEnvelope(unknown)).toBe(false);
+    const missingSpoilerDate = approvedClaim();
+    delete missingSpoilerDate.review.spoilerReview.reviewedAt;
+    expect(validateReviewEnvelope(missingSpoilerDate)).toBe(false);
+    const invalidSpoilerDate = approvedClaim();
+    invalidSpoilerDate.review.spoilerReview.reviewedAt = "2026-02-30";
+    expect(validateReviewEnvelope(invalidSpoilerDate)).toBe(false);
   });
 
   it("invalidates only the review dimension affected by a scoped change", () => {
@@ -92,6 +99,7 @@ describe("claim review envelope", () => {
     const contextChanged = invalidateReview(approvedClaim(), "context");
     expect(contextChanged.review.factualVerification.status).toBe("verified");
     expect(contextChanged.review.spoilerReview.status).toBe("needs_review");
+    expect(contextChanged.review.spoilerReview.reviewedAt).toBeNull();
 
     const contentChanged = invalidateReview(approvedClaim(), "content");
     expect(contentChanged.review.factualVerification.status).toBe("draft");
