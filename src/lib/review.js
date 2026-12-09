@@ -141,11 +141,3 @@ export function invalidateReview(claim, change = "content") {
   return { ...claim, review };
 }
 
-export function getReviewedClaimValue(claim, context) {
-  if (!isClaimEligible(claim)) return undefined;
-  const { isMetadataVisible } = context;
-  return typeof isMetadataVisible === "function"
-    && isMetadataVisible(claim.value, claim.review.spoilerReview.visibilityRequirement)
-    ? claim.value
-    : undefined;
-}
