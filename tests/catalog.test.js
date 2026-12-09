@@ -78,6 +78,7 @@ describe("catalog metadata visibility", () => {
     expect(isMetadataVisible(metadata, {
       completedWorkIds: ["work-a"],
       requiredPrerequisiteIds: ["work-a", "work-b"],
+      knownWorkIds: ["work-a", "work-b", "work-gate"],
     })).toBe(false);
     expect(isMetadataVisible(metadata, {
       completedWorkIds: ["work-a", "work-b"],
@@ -85,9 +86,11 @@ describe("catalog metadata visibility", () => {
     })).toBe(true);
     expect(isMetadataVisible(wrapped("after_completion", { workId: "work-gate" }), {
       completedWorkIds: ["work-a"],
+      knownWorkIds: ["work-a", "work-gate"],
     })).toBe(false);
     expect(isMetadataVisible(wrapped("after_completion", { workId: "work-gate" }), {
       completedWorkIds: ["work-gate"],
+      knownWorkIds: ["work-gate"],
     })).toBe(true);
     const legacyThreshold = wrapped("after_prerequisites_or_completion", { workId: "work-gate" });
     expect(isMetadataVisible(legacyThreshold, {
@@ -103,6 +106,7 @@ describe("catalog metadata visibility", () => {
   it("does not permit global opt-in to bypass an explicit threshold", () => {
     expect(isMetadataVisible(wrapped("after_completion", { workId: "work-gate" }), {
       spoilerOptIn: true,
+      knownWorkIds: ["work-gate"],
     })).toBe(false);
     expect(isMetadataVisible(wrapped("unsupported"), { spoilerOptIn: true })).toBe(false);
   });
@@ -117,5 +121,24 @@ describe("catalog metadata visibility", () => {
 describe("public catalog exports", () => {
   it("does not expose the low-level value-returning visibility helper", () => {
     expect(Object.hasOwn(catalog, "getVisibleMetadataValue")).toBe(false);
+  });
+});
+
+describe("visibility reference validation", () => {
+  it("fails closed when known work IDs are missing or malformed", () => {
+    const gated = wrapped("after_completion", { workId: "synthetic-work" });
+    expect(isMetadataVisible(gated, { completedWorkIds: ["synthetic-work"] })).toBe(false);
+    expect(isMetadataVisible(gated, {
+      completedWorkIds: ["synthetic-work"],
+      knownWorkIds: [],
+    })).toBe(false);
+    expect(isMetadataVisible(gated, {
+      completedWorkIds: ["synthetic-work"],
+      knownWorkIds: ["synthetic-work", ""],
+    })).toBe(false);
+    expect(isMetadataVisible(gated, {
+      completedWorkIds: ["synthetic-work"],
+      knownWorkIds: ["synthetic-work"],
+    })).toBe(true);
   });
 });
