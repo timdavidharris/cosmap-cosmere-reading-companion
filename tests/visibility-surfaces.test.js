@@ -38,6 +38,7 @@ function approvedReview(value, visibilityRequirement = { type: "always" }) {
     spoilerReview: {
       status: "approved",
       visibilityRequirement,
+      reviewedAt: "2026-12-09",
       reviewedVisibilityRequirement: structuredClone(visibilityRequirement),
       reviewedValue: structuredClone(value),
       reviewedContext: null,
