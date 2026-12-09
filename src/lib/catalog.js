@@ -175,6 +175,7 @@ export function getVisibleWorkRelationships(work, completedWorkIds = []) {
     if (!relationship || typeof relationship !== "object") return false;
     const claim = {
       value: { targetId: relationship.targetId, type: relationship.type },
+      context: relationship.context,
       review: relationship.review,
     };
     if (!isClaimEligible(claim)) return false;
