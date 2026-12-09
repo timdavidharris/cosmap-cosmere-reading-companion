@@ -45,7 +45,7 @@ describe("book view rendering", () => {
     expect(resultsSummary.textContent).toBe(`${BOOKS.length} of ${BOOKS.length} books`);
   });
 
-  it("keeps safe details visible while withholding protected lore before completion", () => {
+  it("renders only safe-as-is fields while unreviewed catalog metadata stays hidden", () => {
     stubDocument();
 
     expect(() => renderContent(createState("cards"))).not.toThrow();
@@ -55,25 +55,20 @@ describe("book view rendering", () => {
 
     expect(unlockedBook).toBeDefined();
     expect(lockedBook).toBeDefined();
-    expect(getWorkMetadataValue(unlockedBook, "vibe", [])).toBe(unlockedBook.vibe);
-    expect(getWorkMetadataValue(unlockedBook, "moods", [])).toEqual(unlockedBook.moods);
-    expect(getWorkMetadataValue(lockedBook, "vibe", [])).toBe(lockedBook.vibe);
-    expect(getWorkMetadataValue(lockedBook, "moods", [])).toEqual(lockedBook.moods);
+    for (const book of BOOKS) {
+      expect(getWorkMetadataValue(book, "vibe", [])).toBeUndefined();
+      expect(getWorkMetadataValue(book, "moods", [])).toBeUndefined();
+      expect(getWorkMetadataValue(book, "unlockHints", [])).toBeUndefined();
+      expect(getWorkMetadataValue(book, "crossovers", [])).toBeUndefined();
+      expect(getWorkMetadataValue(book, "keyCharacters", [])).toBeUndefined();
+    }
 
     expect(contentArea.innerHTML).not.toContain('class="vibe-text"');
-    const expectedMoodTags = BOOKS.reduce((total, book) => total + book.moods.length, 0);
-    expect(contentArea.innerHTML.match(/class="mood-tag"/g)).toHaveLength(expectedMoodTags);
-    expect(contentArea.innerHTML.match(/class="lore-box"/g)).toHaveLength(BOOKS.length);
-    expect(contentArea.innerHTML).toContain("Why wait?");
+    expect(contentArea.innerHTML).not.toContain('class="mood-tag"');
+    expect(contentArea.innerHTML).not.toContain("Why wait?");
     expect(contentArea.innerHTML).toContain("Requires Groundwork From:");
-
-    for (const book of BOOKS) {
-      const locked = getStatus(book, []) === "locked";
-      expect(getWorkMetadataValue(book, "crossovers", []) === undefined).toBe(locked);
-      expect(getWorkMetadataValue(book, "keyCharacters", []) === undefined).toBe(locked);
-    }
+    expect(contentArea.innerHTML).not.toContain("Cosmere connections");
   });
-
 
   it("hides the why-wait section for completed works", () => {
     stubDocument();
