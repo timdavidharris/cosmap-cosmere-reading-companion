@@ -2,10 +2,15 @@
 
 This roadmap summarizes agreed priorities and a small number of exploratory directions. It is intentionally high-level: GitHub issues remain the source of truth for scope, acceptance criteria, status, and implementation handoff. No delivery dates or release commitments are implied.
 
-## Now — finish the spoiler-policy specification
+## Now — establish the canonical content baseline
 
-- [#48 — Define and approve CosMap's canonical spoiler-protection policy](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/48): Phase 1 is approved. Complete Phase 2's canonical policy and machine-readable visibility matrix, reconcile duplicated agent guidance, and obtain explicit maintainer approval of both artifacts before implementation or catalog reclassification.
-- [#41 — Update agent reference tools and clarify spoiler-data review policy](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/41): align agent/reference guidance with the approved policy and the project's spoiler-safe handling requirements. Coordinate shared guidance changes with #48.
+- [#59 — Define and establish a clean canonical content baseline](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/59): inventory existing content and agree on the retain/revise/replace/remove/defer boundary and rebuild strategy. Preserve the normalized catalog, stable work identifiers, and all reader progress; this issue is planning-only and does not authorize bulk edits or reclassification.
+
+## Next — implement the approved spoiler-safety model
+
+- [#48 — Define and approve CosMap's canonical spoiler-protection policy](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/48): the canonical policy, visibility matrix, and independent review lifecycle are approved; the read-only structural catalog/access-path audit is complete in merged PR #61. Use the audit findings and the #59 baseline decision to scope focused implementation issues. No catalog reclassification or broad content rewrite is implied by the audit.
+- [#57 — Define independent factual verification and spoiler-review lifecycle](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/57): completed and closed; its review lifecycle is part of the approved specification baseline.
+- [#41 — Update agent reference tools and clarify spoiler-data review policy](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/41): remaining reference-resource and agent-guidance work; keep any policy wording aligned with the approved #48 source of truth.
 
 ## Next — continue the normalized-catalog work
 
