@@ -86,8 +86,8 @@ describe("book view rendering", () => {
     expect(article).not.toBeNull();
     expect(article[1]).not.toContain("Why wait?");
     expect(article[1]).not.toContain("why-list");
-    expect(article[1]).toContain('class="lore-box"');
-    expect(article[1]).toContain("Cosmere connections");
+    expect(article[1]).not.toContain('class="lore-box"');
+    expect(article[1]).not.toContain("Cosmere connections");
   });
 
   it("renders all catalog works in the table without runtime errors", () => {
