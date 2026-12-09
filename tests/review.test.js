@@ -1,0 +1,91 @@
+import { describe, expect, it } from "vitest";
+import {
+  createDefaultReview,
+  invalidateReview,
+  isClaimEligible,
+  sameReviewedContent,
+  validateReviewEnvelope,
+} from "../src/lib/review.js";
+import { isMetadataVisible } from "../src/lib/visibility.js";
+
+const value = { text: "SYNTHETIC_CLAIM", rank: 2 };
+const approvedClaim = () => ({
+  value,
+  review: {
+    factualVerification: {
+      status: "verified",
+      evidence: [{ id: "synthetic-evidence-1", sourceType: "official" }],
+      reviewedValue: structuredClone(value),
+    },
+    spoilerReview: {
+      status: "approved",
+      visibilityRequirement: { type: "after_completion", workId: "synthetic-work" },
+      reviewedValue: structuredClone(value),
+    },
+  },
+});
+
+describe("claim review envelope", () => {
+  it("defaults new claims to independent unapproved states", () => {
+    const review = createDefaultReview();
+    expect(review.factualVerification.status).toBe("draft");
+    expect(review.spoilerReview.status).toBe("not_reviewed");
+    expect(isClaimEligible({ value, review })).toBe(false);
+  });
+
+  it("requires valid independent factual and spoiler approvals", () => {
+    const claim = approvedClaim();
+    expect(validateReviewEnvelope(claim)).toBe(true);
+    expect(isClaimEligible(claim)).toBe(true);
+    claim.review.factualVerification.status = "disputed";
+    expect(isClaimEligible(claim)).toBe(false);
+    claim.review.factualVerification.status = "verified";
+    claim.review.spoilerReview.status = "rejected";
+    expect(isClaimEligible(claim)).toBe(false);
+  });
+
+  it("rejects stale snapshots, missing evidence, and unknown states", () => {
+    const claim = approvedClaim();
+    claim.value.text = "SYNTHETIC_CHANGED_CLAIM";
+    expect(validateReviewEnvelope(claim)).toBe(false);
+    const missingEvidence = approvedClaim();
+    missingEvidence.review.factualVerification.evidence = [];
+    expect(validateReviewEnvelope(missingEvidence)).toBe(false);
+    const unknown = approvedClaim();
+    unknown.review.spoilerReview.status = "safe";
+    expect(validateReviewEnvelope(unknown)).toBe(false);
+  });
+
+  it("invalidates only the review dimension affected by a scoped change", () => {
+    const evidenceChanged = invalidateReview(approvedClaim(), "evidence");
+    expect(evidenceChanged.review.factualVerification.status).toBe("needs_verification");
+    expect(evidenceChanged.review.spoilerReview.status).toBe("approved");
+
+    const contextChanged = invalidateReview(approvedClaim(), "context");
+    expect(contextChanged.review.factualVerification.status).toBe("verified");
+    expect(contextChanged.review.spoilerReview.status).toBe("needs_review");
+
+    const contentChanged = invalidateReview(approvedClaim(), "content");
+    expect(contentChanged.review.factualVerification.status).toBe("draft");
+    expect(contentChanged.review.spoilerReview.status).toBe("not_reviewed");
+  });
+
+  it("compares reviewed values without depending on object key order", () => {
+    expect(sameReviewedContent({ a: 1, b: 2 }, { b: 2, a: 1 })).toBe(true);
+  });
+
+  it("requires non-empty explicit completion lists and ignores bypass-like inputs", () => {
+    expect(isMetadataVisible({
+      value: "SYNTHETIC",
+      visibility: { type: "after_all_works_completed", requiredWorkIds: [] },
+    }, { completedWorkIds: ["synthetic-work"], spoilerOptIn: true })).toBe(false);
+    expect(isMetadataVisible({
+      value: "SYNTHETIC",
+      visibility: { type: "after_all_works_completed", requiredWorkIds: ["synthetic-work"] },
+    }, { completedWorkIds: ["synthetic-work"], spoilerOptIn: true })).toBe(true);
+    expect(isMetadataVisible({
+      value: "SYNTHETIC",
+      visibility: { type: "after_prerequisites_or_completion", workId: "synthetic-work" },
+    }, { completedWorkIds: ["synthetic-work"], spoilerOptIn: true })).toBe(false);
+  });
+});
