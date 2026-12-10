@@ -1,33 +1,12 @@
 export { populateFilterOptions } from "./filterOptions.js";
 
 import { state } from "../state.js";
-import { BOOKS, getStatus, getWorkMetadataValue } from "../lib/catalog.js";
-import { MOOD_GROUPS } from "../lib/moods.js";
+import { BOOKS, getStatus } from "../lib/catalog.js";
 import { setCompleted, toggleReading, toggleUpNext, clearProgress } from "../lib/actions.js";
 import { saveProgress } from "../lib/storage.js";
 import { refreshAll, renderContent } from "./render.js";
 import { jumpToBook } from "./jump.js";
 import { bindFeedbackForm } from "./feedback.js";
-
-export function populateFilterOptions() {
-  const moodSelect = document.getElementById("mood-select");
-  const worldSelect = document.getElementById("world-select");
-
-  Object.keys(MOOD_GROUPS).forEach((group) => {
-    const opt = document.createElement("option");
-    opt.value = group;
-    opt.textContent = group;
-    moodSelect.appendChild(opt);
-  });
-
-  const worlds = Array.from(new Set(BOOKS.map((book) => getWorkMetadataValue(book, "world", state.completed)).filter(Boolean))).sort();
-  worlds.forEach((world) => {
-    const opt = document.createElement("option");
-    opt.value = world;
-    opt.textContent = world;
-    worldSelect.appendChild(opt);
-  });
-}
 
 function setActiveControl(buttons, activeButton) {
   buttons.forEach((button) => {
