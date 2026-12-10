@@ -4,7 +4,7 @@ import { state } from "./state.js";
 import { loadProgress, syncProgressForUser } from "./lib/storage.js";
 import { initializeAuth } from "./lib/auth.js";
 import { normalize } from "./lib/actions.js";
-import { populateFilterOptions, bindControls } from "./ui/controls.js";
+import { bindControls } from "./ui/controls.js";
 import { refreshAll } from "./ui/render.js";
 
 const saved = loadProgress();
@@ -17,7 +17,6 @@ if (saved) {
 
 document.getElementById("app-version").textContent = `v${packageJson.version}`;
 
-populateFilterOptions();
 refreshAll();
 bindControls();
 

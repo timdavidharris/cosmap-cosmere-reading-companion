@@ -99,18 +99,12 @@
     <div class="library-search-row">
       <label class="search-field" for="search-input">
         <span aria-hidden="true">⌕</span>
-        <input type="text" id="search-input" placeholder="Search books, series, worlds, or characters…" autocomplete="off" />
+        <input type="text" id="search-input" placeholder="Search books…" autocomplete="off" />
       </label>
       <div class="filter-group sort-group">
         <label for="sort-select">Sort by</label>
         <select id="sort-select">
           <option value="readiness">Reading Status</option>
-          <option value="recommended">Suggested Starting Path</option>
-          <option value="chronological">In-World Chronological Order</option>
-          <option value="publication-oldest">Publication Date (Oldest First)</option>
-          <option value="publication-newest">Publication Date (Newest First)</option>
-          <option value="shortest">Length (Shortest First)</option>
-          <option value="longest">Length (Longest First)</option>
         </select>
       </div>
     </div>
@@ -136,16 +130,16 @@
     <details class="more-filters">
       <summary>More ways to browse <span aria-hidden="true">＋</span></summary>
       <div class="more-filters-content">
-        <div class="filter-group">
+        <div class="filter-group" hidden>
           <label for="mood-select">Mood / vibe</label>
           <select id="mood-select">
-            <option value="ALL">All vibes &amp; moods</option>
+            <option value="ALL">All approved moods</option>
           </select>
         </div>
         <div class="filter-group">
           <label for="world-select">Planet / system</label>
           <select id="world-select">
-            <option value="ALL">All worlds</option>
+            <option value="ALL">All approved systems</option>
           </select>
         </div>
         <div class="view-control">
