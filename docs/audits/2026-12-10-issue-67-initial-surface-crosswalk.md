@@ -1,6 +1,6 @@
 # Issue 67 synthetic surface verification — final crosswalk candidate
 
-**Status:** Milestones 1–3 are complete. This document records the milestone 4 crosswalk candidate and outstanding release blockers; it is not final sign-off until the required follow-ups and full CI evidence are complete.
+**Status:** Milestones 1–3 are complete. This is the integrated milestone 4 crosswalk candidate after the #65 per-character enforcement prerequisite merged. Final sign-off remains pending end-to-end verification, full CI evidence, and maintainer review.
 
 All fixtures and sentinels are fictional and neutral. No catalog prose, real work-specific claims, or relationship explanations may appear in tests, diagnostics, screenshots, or GitHub artifacts.
 
@@ -37,7 +37,7 @@ All fixtures and sentinels are fictional and neutral. No catalog prose, real wor
 | Existing prerequisite title/link exception only | `tests/visibility-surfaces.test.js`; `tests/issue-67-navigation-targets.test.js` |
 | Content/evidence/context/visibility invalidation | `tests/issue-67-review-lifecycle.test.js`; `tests/review.test.js` |
 | Review dimensions independent; disputed/rejected/missing states deny | `tests/issue-67-review-lifecycle.test.js` (all 16 factual/spoiler status combinations) |
-| Review approval scoped to exact claim/entry | `tests/issue-67-review-lifecycle.test.js`; `tests/review.test.js` |
+| Review approval scoped to exact claim/entry, including nested character entries | `tests/issue-67-review-lifecycle.test.js`; `tests/review.test.js`; `tests/issue-65-character-entry-visibility.test.js`; `tests/issue-65-character-entry-validation.test.js` |
 | Empty prerequisite/all-works requirements deny | `tests/issue-67-review-lifecycle.test.js`; `tests/catalogValidation.test.js` |
 | Errors/logs/metadata do not echo protected catalog values | Static consumer audit: no catalog-derived diagnostics, analytics, or error-reporting surface is implemented. Storage diagnostics log external error messages only. Revisit if telemetry or export surfaces are introduced. |
 
@@ -83,11 +83,17 @@ All fixtures and sentinels are fictional and neutral. No catalog prose, real wor
 | F9 — tests encoded legacy behavior and lacked matrix coverage | Replaced/extended by lifecycle, relationship, deferred-class, filter-control, navigation, and surface-contract suites; full CI remains required. |
 | F10 — policy/matrix approval metadata consistency | Documentation status was checked against the recorded #48 approval; no policy threshold or classification was changed in this milestone. |
 
-## Outstanding matrix blocker
+## Per-character claim enforcement verification
 
-The approved policy requires an individual character entry to be able to impose a stricter visibility requirement than its containing work's character list. The current catalog accessor treats `keyCharacters` as one field-level claim and returns the whole array after that outer claim is eligible; it does not independently evaluate per-character claim envelopes. The active catalog has no approved character entries and the #66 candidate remains isolated, so this does not activate or expose real content. However, the per-entry contract is not currently representable/verified end to end.
+The per-character enforcement prerequisite identified by this crosswalk is implemented in #65 PR [#90](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/pull/90), merged into `feature/48-spoiler-policy`. The catalog access boundary requires both the containing list claim and each nested entry claim to pass independent factual/spoiler review and visibility checks. The effective visibility requirement is the combination of both gates; raw entries normalize to default-deny envelopes.
 
-This is an access/schema follow-up for #65, not a reason to weaken the policy or infer entry eligibility. Do not mark the matrix crosswalk complete or authorize release until the access contract can enforce and test the stricter per-character requirement. The #67 sign-off must include a synthetic regression proving that an individually stricter entry remains hidden after the containing work is completed and becomes visible only after its own requirement is met.
+Synthetic coverage now includes:
+- `tests/issue-65-character-entry-visibility.test.js`: raw-entry default denial, outer approval not authorizing an unreviewed entry, stricter per-entry requirements, independent completion revocation, sibling-review independence, stale content, and disputed state.
+- `tests/issue-65-character-entry-validation.test.js`: strict nested-envelope validation, allowed independent requirements, malformed review state, and unknown completion-work references.
+
+The outer list snapshot tracks entry values rather than nested review bookkeeping. This preserves a valid list approval when nested review state changes, while content changes still invalidate the list snapshot. No real character data was migrated or reclassified. The #66 candidate remains isolated.
+
+Milestone 4 must still demonstrate this contract end to end through the rendered and derived surfaces and reconcile all remaining #48 audit findings. PR #90's implementation and targeted tests clear the schema/access prerequisite; they do not by themselves constitute #67's final surface sign-off.
 
 ## Explicit boundaries
 
