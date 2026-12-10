@@ -7,7 +7,6 @@ Record durable product and technical decisions here. Keep entries concise, spoil
 - **Decision:** Treat *Mistborn: Secret History* as a hard required prerequisite for *The Lost Metal*. Keep the existing prerequisite chain from *Secret History* through *The Hero of Ages*, *The Well of Ascension*, and *The Final Empire*, so completion of the original Era 1 trilogy remains required before *Secret History* becomes available.
 - **Rationale:** This is an explicit maintainer-approved reading-readiness gate recorded during the #25 review. It is an editorial product decision; publication chronology alone is not being treated as proof of prerequisite necessity. The separate disputed *The Bands of Mourning* → *Secret History* case remains unresolved pending its own maintainer disposition. No spoiler-review approval is implied.
 
-
 ## 2026-12-10 — Protect the web-app experience, not repository secrecy
 
 - **Decision:** Spoiler protection is enforced in the web app's reader-facing behavior. Canonical code and structured data may contain the spoiler-bearing values, relationships, classifications, and source mappings required by the product; they do not need obfuscation or a separate restricted evidence system solely to conceal repository contents.
@@ -40,7 +39,6 @@ Record durable product and technical decisions here. Keep entries concise, spoil
 - **Decision:** Accept `src/data/works.json` as the sole canonical catalog source after migration equivalence, target validation, and application compatibility were reviewed and accepted in PR #47.
 - **Decision:** Retire `src/data/books.json`, the reversible migration transform/comparator, migration-only commands, and legacy-shape validation from the active repository. Keep the target structural validator and spoiler-neutral tests.
 - **Rationale:** The frozen baseline and migration implementation remain available in Git history and the provenance record; retaining a second active copy and its maintenance machinery no longer provides value.
-
 
 ## 2026-12-07 — Right-sized catalog model and migration contract
 
