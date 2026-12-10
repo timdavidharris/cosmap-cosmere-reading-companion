@@ -912,17 +912,40 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-026",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-027",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-028",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-029",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "Direct character continuity is supported, but the author's recommendation to read one unnamed collection story before the later novel is deliberately non-specific; the source does not conclusively establish this exact edge as a required prerequisite.",
+        "conclusion": "The later novel includes the central character from this earlier novella. An author Q&A recommends an unnamed collection story before the later novel but does not identify it, so the semantic disposition of this specific edge remains unresolved.",
+        "reviewedAt": "2026-12-10"
       },
       "semanticDisposition": "unresolved",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "needs_review",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-030",
@@ -931,17 +954,32 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-026",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-021",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The source supports a shared Sel/Elantrian context, not a reading prerequisite.",
+        "conclusion": "The later novel includes a character using an Elantrian identity, and the corroborating setting reference places the target novel on Sel; this supports a related-work association only.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-031",
@@ -1287,17 +1325,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-030",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source confirms shared character continuity but does not establish that the earlier volume is required reading.",
+        "conclusion": "A character appearing in the earlier Stormlight volume also leads the later standalone novel; this supports a related-work association, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-048",
@@ -1610,6 +1659,46 @@
       "url": "https://wob.coppermind.net/adv_search/?query=warbreaker",
       "accessedAt": "2026-12-10",
       "supports": "The archived author Q&A confirms that characters and an object from the standalone novel are part of Stormlight continuity, and places the standalone novel before the series."
+    },
+    {
+      "id": "evidence-026",
+      "sourceType": "corroborated_secondary",
+      "title": "Summary: The Lost Metal — The Coppermind",
+      "url": "https://coppermind.net/wiki/Summary:The_Lost_Metal",
+      "accessedAt": "2026-12-10",
+      "supports": "The summary documents the recurring off-world character in this novel and the character's later use of an Elantrian identity."
+    },
+    {
+      "id": "evidence-027",
+      "sourceType": "corroborated_secondary",
+      "title": "Prasanva — The Coppermind",
+      "url": "https://coppermind.net/wiki/Prasanva",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference identifies the character known as Moonlight in the later novel with Shai/Wan ShaiLu."
+    },
+    {
+      "id": "evidence-028",
+      "sourceType": "corroborated_secondary",
+      "title": "The Emperor's Soul — The Coppermind",
+      "url": "https://coppermind.net/wiki/The_Emperor%27s_Soul",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference identifies Shai as the central character of the target novella."
+    },
+    {
+      "id": "evidence-029",
+      "sourceType": "corroborated_secondary",
+      "title": "Arcanum search — The Emperor's Soul and The Lost Metal reading guidance",
+      "url": "https://wob.coppermind.net/adv_search/?tags=the+emperor%27s+soul",
+      "accessedAt": "2026-12-10",
+      "supports": "The archived author Q&A says an unnamed non-Mistborn story from the collection is recommended before the later novel, but the answer deliberately does not identify the story; this cannot be mapped conclusively to this edge."
+    },
+    {
+      "id": "evidence-030",
+      "sourceType": "corroborated_secondary",
+      "title": "Sigzil — The Coppermind",
+      "url": "https://coppermind.net/wiki/Nomad",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference documents the character's appearances in both the Stormlight Archive and the standalone novel, with citations to chapters in the fourth Stormlight volume and the later novel."
     }
   ]
 }
