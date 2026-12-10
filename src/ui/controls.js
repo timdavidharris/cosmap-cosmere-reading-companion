@@ -1,3 +1,5 @@
+export { populateFilterOptions } from "./filterOptions.js";
+
 import { state } from "../state.js";
 import { BOOKS, getStatus, getWorkMetadataValue } from "../lib/catalog.js";
 import { MOOD_GROUPS } from "../lib/moods.js";
