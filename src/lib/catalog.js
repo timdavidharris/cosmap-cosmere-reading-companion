@@ -75,7 +75,7 @@ export function getWorkById(id, completedWorkIds = []) {
     if (value !== undefined) safeWork[field] = value;
   }
   safeWork.relationships = getVisibleWorkRelationships(work, completedWorkIds);
-  safeWork.prerequisites = getVisibleWorkPrerequisites(work).map(({ id: targetId, title }) => ({
+  safeWork.prerequisites = getVisibleWorkPrerequisites(work, completedWorkIds).map(({ id: targetId, title }) => ({
     id: targetId,
     title,
   }));
@@ -104,18 +104,9 @@ export function getStatus(work, completed = []) {
 }
 
 export function getMissingPrereqs(work, completed = []) {
-  const record = resolveWork(work);
-  if (!record) return [];
   const completedIds = new Set(Array.isArray(completed) ? completed : []);
-  return requiredPrerequisiteIds(record)
-    .filter((id) => !completedIds.has(id))
-    .map((id) => WORK_MAP[id])
-    .filter(Boolean)
-    .map((target) => ({
-      id: target.id,
-      title: getWorkMetadataValue(target, "title"),
-      world: getWorkMetadataValue(target, "world"),
-    }));
+  return getVisibleWorkPrerequisites(work, completed)
+    .filter((prerequisite) => !completedIds.has(prerequisite.id));
 }
 
 export function getProgressSummary(completed = []) {
@@ -245,6 +236,44 @@ function fingerprint(value) {
   return hash.toString(16).padStart(16, "0");
 }
 
+const SAFE_PREREQUISITE_EDGE_FINGERPRINTS = [
+  [],
+  [],
+  ["68b08e47ce438eb2", "aac87d78737ca55e"],
+  [],
+  ["e06060b7e039a458"],
+  ["8ab69b3582548ffc"],
+  ["ae97a84333077c21"],
+  ["0712c4c25f799b31"],
+  ["97150ee0e9cf0cb1"],
+  [],
+  [],
+  [],
+  ["24b479b86c86fb20"],
+  ["54c213aa8efe651d"],
+  [],
+  [],
+  [],
+  ["b32cd423b3621d52"],
+  ["2921ff0ac673eb1d"],
+  ["db535b72add37486"],
+  ["a6443775844af6ef", "8eded5aa11178688", "39073253b80772fc"],
+  ["254d629d14d1a3f6"],
+  ["92cafe105536927f", "a29c3583904b9284", "392d9ad9de1fea67", "28fbf792d378bc90", "38895b65a264f429"],
+  ["5e71e86907b365b6"],
+  ["2f9fd9d75f33c5fa"],
+  ["47e31dd6d5d7b088"],
+  ["4f634d1612104775"],
+  ["d6a183a8a327bf47", "4af17a45221d13c6"],
+  ["16f7c5800901012b", "df359832e0e54326", "eaeaff5a168e806f", "16a3265017887ca1"],
+  ["f279b3c0a964c4ce", "05d40c82ca5e6409", "58b8fb770b3061cc", "ce609cd36c840406", "556a9f0dd1a83a03", "b223c0f8f2cf8200"],
+  ["57568311e38a1d2e", "91f98c437ded779c", "f691c53e8a534611", "c303d63c14260b78"],
+  ["b191e3a9b21f7468", "e5ddae5a6d118ddd", "e5e62443d40d816e"],
+  ["225b03d9f24b3bb3", "75c96109af9bca1f", "781d4b44f6ec626e", "b55e2cd07ab98f06"],
+  [],
+  ["3ae53a4bd7d1bac1", "23e1d0b588249367", "592d23ad05c56ec1", "2ca67f1ce0187ac9"],
+];
+
 const SAFE_AS_IS_FIELDS = new Set(["title", "world", "worlds", "workType"]);
 
 export function getWorkMetadataValue(work, field, completedWorkIds = []) {
@@ -350,17 +379,46 @@ export function getVisibleWorkRelationships(work, completedWorkIds = []) {
   }).map(({ targetId, type }) => ({ targetId, type }));
 }
 
-export function getVisibleWorkPrerequisites(work) {
-  // The narrow #59 display exception preserves the existing prerequisite
-  // title/link presentation without approving an edge's readiness semantics.
-  return requiredPrerequisiteIds(resolveWork(work))
-    .map((id) => WORK_MAP[id])
+function isPrerequisiteDisplayAuthorized(work, edge, edgeIndex, completedWorkIds) {
+  const workIndex = INTERNAL_WORKS.indexOf(work);
+  const expected = SAFE_PREREQUISITE_EDGE_FINGERPRINTS[workIndex]?.[edgeIndex];
+  const edgeValue = { targetId: edge.targetId, type: edge.type };
+  const actual = fingerprint(
+    `${work.id}\\u0000relationship\\u0000${JSON.stringify(edgeValue)}`,
+  );
+  if (expected && actual === expected) return true;
+
+  const claim = { value: edgeValue, context: edge.context, review: edge.review };
+  if (!isClaimEligible(claim)) return false;
+  return isMetadataVisible(
+    { value: true, visibility: edge.review.spoilerReview.visibilityRequirement },
+    {
+      completedWorkIds,
+      requiredPrerequisiteIds: requiredPrerequisiteIds(work),
+      knownWorkIds: Object.keys(WORK_MAP),
+    },
+  );
+}
+
+export function getVisibleWorkPrerequisites(work, completedWorkIds = []) {
+  // The narrow #59 exception is fingerprinted to the exact existing edge
+  // values. New or changed edges need their own current review approval.
+  const record = resolveWork(work);
+  if (!record || !Array.isArray(record.relationships)) return [];
+  const prerequisiteEdges = record.relationships
+    .filter((edge) => edge?.type === "required_prerequisite");
+  return prerequisiteEdges
+    .filter((edge, index) => isPrerequisiteDisplayAuthorized(
+      record, edge, index, completedWorkIds,
+    ))
+    .map((edge) => WORK_MAP[edge.targetId])
     .filter(Boolean)
     .map((target) => ({
       id: target.id,
       title: getWorkMetadataValue(target, "title"),
       world: getWorkMetadataValue(target, "world"),
-    }));
+    }))
+    .filter((target) => typeof target.title === "string");
 }
 
 // Low-level visibility decisions remain private; consumers use this module's accessors.
