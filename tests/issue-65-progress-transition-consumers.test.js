@@ -89,6 +89,7 @@ function installDocument() {
     return elements.get(id);
   };
   const viewToggle = element();
+  const themeIcon = element();
   const body = {
     addEventListener(type, callback) { fixture.bodyHandlers[type] = callback; },
   };
@@ -96,7 +97,8 @@ function installDocument() {
     getElementById,
     body,
     documentElement: { dataset: { theme: "light" } },
-    querySelector: (selector) => selector === ".view-toggle" ? viewToggle : null,
+    querySelector: (selector) => selector === ".view-toggle" ? viewToggle
+      : selector === ".theme-toggle-icon" ? themeIcon : null,
     querySelectorAll: () => [],
   });
 }
