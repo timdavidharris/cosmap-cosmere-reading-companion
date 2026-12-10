@@ -39,8 +39,9 @@ Use only `not_reviewed`, `needs_review`, `approved`, or `rejected`. Review the e
 - Changing a claim or its meaning invalidates both reviews. Changing supporting evidence invalidates factual verification. Changing wording, context, audience, reveal point, or visibility invalidates spoiler review. If uncertain, invalidate both.
 - Missing, unknown, malformed, disputed, rejected, stale, or incomplete states remain hidden. Never carry approval forward implicitly from a containing work, neighboring entry, or previous content version.
 - Keep source evidence and internal review metadata out of reader-facing fields. Verification and spoiler approval are independent; neither implies the other.
+- Structured catalog/code/JSON files may contain the spoiler-bearing values and source mappings required by the application and evidence workflow. Do not obfuscate those values or create a separate restricted evidence system solely to conceal repository contents; the application’s policy-aware access boundary is what protects readers.
 
-Use neutral or synthetic placeholders in examples and review notes. Never include real spoiler-bearing source excerpts or explanations in repository artifacts.
+Use neutral or synthetic placeholders in examples and review notes. Keep narrative spoiler explanations and source excerpts out of issues, PR descriptions/comments, commit messages, tests, documentation prose, and ordinary development conversation. Structured data may retain the actual values and source references needed for implementation and review; do not copy plot explanations into prose artifacts.
 
 ## Recording changes
 
