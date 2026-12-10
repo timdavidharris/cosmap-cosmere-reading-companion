@@ -191,10 +191,59 @@ export function validatePrerequisiteGraph(works = INTERNAL_WORKS) {
 
 
 /**
- * Only the explicit #59 safe-as-is exceptions are grandfathered here.
- * All other fields require a claim-level review envelope; raw catalog values
- * are candidates, not approvals.
+ * Exact fingerprints for the existing #59 grandfathered title and planetary-
+ * system values. Entries are aligned to the original catalog order and include
+ * the stable ID in the fingerprint input. New, changed, or reordered values
+ * fail closed until explicitly reviewed. These are integrity checks, not a
+ * confidentiality or security boundary.
  */
+const SAFE_BASELINE_FINGERPRINTS = [
+  { title: "efc2b4b02d086fa5", legacyWorld: "472cf8e4f659496b" },
+  { title: "0f58503006e3fb3c", legacyWorld: "00db0a3846d156db" },
+  { title: "9a1b9a7e9f4dccb5", legacyWorld: "d22ec4c4a742c984" },
+  { title: "85cfb6a375886dcb", legacyWorld: "75b758bd6f17b3c8" },
+  { title: "5b2ca8e57ffd3536", legacyWorld: "4408b99670d7415b" },
+  { title: "36dd457df0a6bd2c", legacyWorld: "db359cc0913e2ade" },
+  { title: "124b68615672a252", legacyWorld: "198421c14187112a" },
+  { title: "9bccfb18b8f79325", legacyWorld: "94e2572e5f3b8aa8" },
+  { title: "487f51921870e3d0", legacyWorld: "de0352afc0963aba" },
+  { title: "927e4fbc69b0bb9a", legacyWorld: "d6cf3ab98600b23e" },
+  { title: "d62f2dee55af6fa8", legacyWorld: "d3e27ee4351068a9" },
+  { title: "c9b9cd7119165315", legacyWorld: "afe530197fddfb28" },
+  { title: "06adf2a778a266d0", legacyWorld: "cdef5e12afcaef37" },
+  { title: "3799a1e222718ab2", legacyWorld: "08c4280321c6f0fa" },
+  { title: "2ab43f2253805b0a", legacyWorld: "14f80f24ebf791cd" },
+  { title: "b7450f33998fcc26", legacyWorld: "40a725a0fed245c3" },
+  { title: "030236aea352d85b", legacyWorld: "0b43f3ab44716cfe" },
+  { title: "df89e2756c23b296", legacyWorld: "07741f015ef5c89f" },
+  { title: "ed8447f7ce8b2d0d", legacyWorld: "2d6b78fb251e7918" },
+  { title: "c02bea81d1cc7515", legacyWorld: "bedfb0fb8c71b913" },
+  { title: "11402b04a594d157", legacyWorld: "0bc13f0f3bec42d6" },
+  { title: "993f65400b9b7e55", legacyWorld: "575850a477ed9319" },
+  { title: "4c4a1ecf07220bd5", legacyWorld: "be6c96d6d294675c" },
+  { title: "9996221799b12cc1", legacyWorld: "ba886e5d2b83fecf" },
+  { title: "d58cad7f837acf24", legacyWorld: "b0ee56ba7e9dc4eb" },
+  { title: "9a04ff8ae873c64f", legacyWorld: "a178233b231060da" },
+  { title: "0022460db8098ca3", legacyWorld: "424d27956fa409a1" },
+  { title: "feb478c9e0a8fd6a", legacyWorld: "365e967087a13547" },
+  { title: "16b84b39740a9259", legacyWorld: "5b939253c8744895" },
+  { title: "8bb41b113639139a", legacyWorld: "248baafe9d829d12" },
+  { title: "510bba933f23160d", legacyWorld: "cca122d2f1421f3e" },
+  { title: "471d32f9b6addb6d", legacyWorld: "d25f4a2851aa4585" },
+  { title: "a72ce268dc062e69", legacyWorld: "214dfd92da94da15" },
+  { title: "afd06a3d057e77e2", legacyWorld: "eec9e3eec3319440" },
+  { title: "a654d9c9780a68f2", legacyWorld: "ea27a2ba0834124e" },
+];
+
+function fingerprint(value) {
+  let hash = 0xcbf29ce484222325n;
+  for (let index = 0; index < value.length; index += 1) {
+    hash ^= BigInt(value.charCodeAt(index));
+    hash = BigInt.asUintN(64, hash * 0x100000001b3n);
+  }
+  return hash.toString(16).padStart(16, "0");
+}
+
 const SAFE_AS_IS_FIELDS = new Set(["title", "world", "worlds", "workType"]);
 
 export function getWorkMetadataValue(work, field, completedWorkIds = []) {
@@ -202,6 +251,13 @@ export function getWorkMetadataValue(work, field, completedWorkIds = []) {
   if (!record || typeof field !== "string") return undefined;
   const candidate = record[field];
   if (SAFE_AS_IS_FIELDS.has(field)) {
+    const sourceField = field === "world" ? "legacyWorld" : field;
+    const workIndex = INTERNAL_WORKS.indexOf(record);
+    const expected = SAFE_BASELINE_FINGERPRINTS[workIndex]?.[sourceField];
+    const actual = fingerprint(
+      `${record.id}\\u0000${sourceField}\\u0000${JSON.stringify(record[sourceField])}`,
+    );
+    if (!expected || actual !== expected) return undefined;
     if (typeof candidate === "string" && candidate.trim()) return candidate;
     if (field === "worlds" && Array.isArray(candidate)
       && candidate.length > 0
@@ -256,14 +312,13 @@ export function getWorkMetadataValue(work, field, completedWorkIds = []) {
  * Collection titles are a separate #59 safe-as-is exception. Membership and
  * every other collection claim remain review-controlled.
  */
-export function getCollectionMetadataValue(collection, field) {
-  if (!collection || typeof field !== "string") return undefined;
-  if (field === "title") {
-    return typeof collection.title === "string" && collection.title.trim()
-      ? collection.title
-      : undefined;
-  }
-  return undefined;
+export function getCollectionMetadataValue(collection, field, completedWorkIds = []) {
+  if (!collection || field !== "title" || !isClaimEligible(collection.title)) return undefined;
+  const visibility = collection.title.review.spoilerReview.visibilityRequirement;
+  return getVisibleMetadataValue(
+    { value: collection.title.value, visibility },
+    { completedWorkIds, knownWorkIds: Object.keys(WORK_MAP) },
+  );
 }
 
 export function getVisibleWorkRelationships(work, completedWorkIds = []) {
@@ -307,5 +362,5 @@ export function getVisibleWorkPrerequisites(work) {
     }));
 }
 
-export { isMetadataVisible };
+// Low-level visibility decisions remain private; consumers use this module's accessors.
 
