@@ -255,7 +255,7 @@ export function getWorkMetadataValue(work, field, completedWorkIds = []) {
     const workIndex = INTERNAL_WORKS.indexOf(record);
     const expected = SAFE_BASELINE_FINGERPRINTS[workIndex]?.[sourceField];
     const actual = fingerprint(
-      `${record.id}\\u0000${sourceField}\\u0000${JSON.stringify(record[sourceField])}`,
+      `${record.id}\u0000${sourceField}\u0000${JSON.stringify(record[sourceField])}`,
     );
     if (!expected || actual !== expected) return undefined;
     if (typeof candidate === "string" && candidate.trim()) return candidate;
