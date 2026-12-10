@@ -29,12 +29,13 @@ vi.mock("../src/lib/catalog.js", () => ({
 import { populateFilterOptions } from "../src/ui/filterOptions.js";
 
 function makeSelect(value = "ALL") {
+  const group = { hidden: false };
   return {
     value,
     options: [],
     replaceChildren() { this.options = []; },
     appendChild(item) { this.options.push(item); },
-    closest: () => ({ hidden: false }),
+    closest: () => group,
   };
 }
 
