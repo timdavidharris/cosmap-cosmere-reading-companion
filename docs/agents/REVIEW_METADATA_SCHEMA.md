@@ -125,7 +125,25 @@ The visibility evaluator then applies the approved policy. It does not infer com
 
 New claims receive `draft` factual status and `not_reviewed` spoiler status, with no visibility requirement or approval snapshots. Legacy raw values normalized at the runtime boundary receive the same ineligible defaults. Missing, malformed, unknown, stale, disputed, rejected, or incomplete state denies exposure.
 
-## 4. Relationship and measurement claims
+## 4. Central catalog access boundary
+
+`src/lib/catalog.js` is the sole runtime authority for reader-facing catalog values and relationship disclosures.
+
+- Public `WORKS`, `BOOKS`, `WORK_MAP`, and `BOOK_MAP` exports expose stable identity only; they do not expose the source records or protected candidate fields.
+- Consumers request individual values through `getWorkMetadataValue`, complete safe projections through `getWorkById`, approved edges through `getWorkRelationships` / `getVisibleWorkRelationships`, and prerequisite title/link disclosures through `getVisibleWorkPrerequisites`.
+- Collection titles are returned only when represented by a structurally valid, current claim envelope whose factual and spoiler reviews are both eligible.
+- Search, filter, sort, mood grouping, controls, cards, list rows, and quick-shelf rendering must consume these accessors. No consumer may fall back to raw catalog fields when an accessor returns no value.
+- Readiness helpers (`getStatus`, `getRequiredPrerequisiteIds`, and progress summaries) remain separate from spoiler authorization. They must not be used as evidence that a protected claim is visible.
+
+### Grandfathered baseline exceptions
+
+The #59 safe-as-is exception applies only to the exact existing title and planetary-system values, the existing work-type values if present, collection titles already in the approved baseline, and the existing prerequisite title/card-link display. It is not a category-wide approval for future content.
+
+The runtime keeps opaque fingerprints for the exact existing work title and legacy planetary-system values and for the exact existing prerequisite edges. The fingerprints are bound to the current catalog order and stable work IDs; a changed, inserted, or reordered value does not match and is denied. These fingerprints are integrity checks for the accidental-disclosure policy, not cryptographic protection or a confidentiality boundary. New or changed values must use the normal claim review lifecycle.
+
+The prerequisite display exception returns only the target's approved title and card-link identity. It does not disclose target world/system metadata, other relationship labels, or readiness semantics. A new or changed prerequisite edge is shown only after its own current claim review and visibility requirement authorize it.
+
+## 5. Relationship and measurement claims
 
 A relationship edge's claim value is the pair `{ "targetId": "...", "type": "..." }`; its `context` and `review` are stored on that edge. Changing either endpoint or its type changes the reviewed value and invalidates both dimensions. Each edge is independently reviewed.
 
@@ -133,7 +151,7 @@ Each page-count or audio-measurement entry is also a claim envelope. The measure
 
 Collection membership is represented as individually reviewed work-reference claims. Collection title handling remains governed by the separately approved baseline exception and does not authorize membership disclosure.
 
-## 5. Invalidation rules
+## 6. Invalidation rules
 
 Use `invalidateReview(claim, change)` when a known change is made:
 
@@ -145,7 +163,7 @@ Use `invalidateReview(claim, change)` when a known change is made:
 
 If the impact of a change is uncertain, use the content/unknown path so both dimensions are invalidated. Re-review must record new snapshots and dates before exposure can resume.
 
-## 6. Non-goals
+## 7. Non-goals
 
 This schema does not:
 
