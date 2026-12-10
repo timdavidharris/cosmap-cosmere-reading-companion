@@ -384,7 +384,7 @@ function isPrerequisiteDisplayAuthorized(work, edge, edgeIndex, completedWorkIds
   const expected = SAFE_PREREQUISITE_EDGE_FINGERPRINTS[workIndex]?.[edgeIndex];
   const edgeValue = { targetId: edge.targetId, type: edge.type };
   const actual = fingerprint(
-    `${work.id}\\u0000relationship\\u0000${JSON.stringify(edgeValue)}`,
+    `${work.id}\u0000relationship\u0000${JSON.stringify(edgeValue)}`,
   );
   if (expected && actual === expected) return true;
 
