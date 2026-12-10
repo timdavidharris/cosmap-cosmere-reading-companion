@@ -416,7 +416,6 @@ export function getVisibleWorkPrerequisites(work, completedWorkIds = []) {
     .map((target) => ({
       id: target.id,
       title: getWorkMetadataValue(target, "title"),
-      world: getWorkMetadataValue(target, "world"),
     }))
     .filter((target) => typeof target.title === "string");
 }
