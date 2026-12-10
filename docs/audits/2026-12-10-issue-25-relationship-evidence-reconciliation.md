@@ -21,14 +21,22 @@ The register's snapshot is tied to the current `src/data/works.json` blob. A foc
 
 This is an auditable starting point, not a semantic classification or approval. No catalog data or reader-facing behavior changed.
 
+## Batch 1 — official series-sequence evidence (2026-12-10)
+
+The structured register now contains five edge-specific source mappings drawn from official author material. Four narrow conclusions are factually verified and recorded as **proposed** semantic dispositions for maintainer review: three are recommended-context candidates and one is a required-prerequisite candidate. A fifth edge has a relevant official source attached but remains factually unverified because the source describes separate component works while the catalog record is composite.
+
+These are audit proposals, not approved catalog classifications. The source records retain URLs, access dates, source types, and narrow spoiler-safe conclusions. The corresponding factual evidence references follow the #65 `id`/`sourceType` contract. The four proposed dispositions are not approved for runtime use; no spoiler review or visibility approval has been performed. All 52 edges remain spoiler-unreviewed.
+
+The focused test suite now checks source-reference resolution, official-source attribution, the initial proposal set, unresolved composite-record handling, and the continued independence of spoiler review. The canonical catalog and reader-facing behavior remain unchanged.
+
 ## Current evidence status
 
 | Dimension | Current status | Interpretation |
 |---|---|---|
 | Structural inventory | Complete | #66 accounts for all 52 edges with neutral references. |
-| Factual verification | Not established per edge | No retained claim-level source mapping supports promotion of an individual edge to `verified`. |
-| Semantic classification | Unresolved per edge | No edge is approved as required prerequisite, recommended context, related work, or removable. |
-| Spoiler review | Not established per edge | Factual support does not authorize reader exposure; #65 review and visibility requirements remain independent. |
+| Factual verification | Partial | Five edges have attributable official source references; four narrow claims are verified and one remains in need of verification. The other 47 have no edge-specific evidence yet. |
+| Semantic classification | Partial proposals only | Four evidence-backed dispositions are proposed for maintainer review; none is approved for catalog/runtime use. The remaining edges are unresolved. |
+| Spoiler review | Not started | All 52 edges remain `not_reviewed`; no visibility requirement is approved. |
 | Canonical migration | Not authorized | No catalog relationship type, target, or value may change from this checkpoint. |
 
 This checkpoint does not assert that earlier private research was necessarily incorrect. It records that the evidence trail retained in the repository is insufficient to reproduce and review those per-edge conclusions under the current #65 contract.
