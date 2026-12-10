@@ -25,6 +25,16 @@ describe("issue 66 migration and progress compatibility", () => {
     );
 
     expect(activeEdgeCount).toBe(53);
+    expect(works.flatMap((work) => work.relationships.map((edge) => ({
+      sourceWorkId: work.id,
+      targetWorkId: edge.targetId,
+      type: edge.type,
+    })))).toContainEqual({
+      sourceWorkId: "lost-metal",
+      targetWorkId: "secret-history",
+      type: "required_prerequisite",
+    });
+    expect(candidate.relationshipDispositions).toHaveLength(52);
     expect(refs).toEqual(expectedRefs);
     expect(new Set(refs).size).toBe(52);
     expect(candidate.relationshipDispositions.every(
