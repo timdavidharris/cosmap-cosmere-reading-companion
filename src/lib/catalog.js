@@ -1,6 +1,10 @@
 import RAW_WORKS from "../data/works.json";
-import { getVisibleMetadataValue, isMetadataVisible } from "./visibility.js";
+import { isMetadataVisible } from "./visibility.js";
 import { isClaimEligible, normalizeWorkReviewContracts } from "./review.js";
+
+function getVisibleMetadataValue(metadata, context) {
+  return isMetadataVisible(metadata, context) ? metadata.value : undefined;
+}
 
 const REVIEWED_WORK_FIELDS = new Set([
   "series", "era", "format", "length", "hours", "publicationDate",
