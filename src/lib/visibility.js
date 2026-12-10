@@ -56,7 +56,3 @@ export function isMetadataVisible(metadata, {
   return isKnown(visibility.workId) && completed.has(visibility.workId);
 }
 
-/** Return only the approved value. Undefined means the field is not visible. */
-export function getVisibleMetadataValue(metadata, context) {
-  return isMetadataVisible(metadata, context) ? metadata.value : undefined;
-}
