@@ -53,6 +53,26 @@ describe("issue 65 independent character-entry visibility", () => {
       .toBeUndefined();
   });
 
+  it("preserves a current list approval while default-denying newly wrapped raw entries", () => {
+    const approvedList = approvedClaim(
+      [SENTINEL],
+      { type: "after_completion", workId: LIST_GATE },
+    );
+    const normalized = normalizeWorkReviewContracts({
+      id: "synthetic-owner",
+      title: "Synthetic title",
+      keyCharacters: approvedList,
+    });
+
+    expect(isClaimEligible(normalized.keyCharacters)).toBe(true);
+    expect(isClaimEligible(normalized.keyCharacters.value[0])).toBe(false);
+    expect(getWorkMetadataValue(
+      normalized,
+      "keyCharacters",
+      [LIST_GATE, ENTRY_GATE],
+    )).toEqual([]);
+  });
+
   it("does not let an approved containing list authorize raw or unreviewed entries", () => {
     const list = approvedClaim(
       [SENTINEL],
@@ -87,23 +107,27 @@ describe("issue 65 independent character-entry visibility", () => {
     expect(getWorkMetadataValue(work, "keyCharacters", [ENTRY_GATE])).toBeUndefined();
   });
 
-  it("keeps list approval independent when only an entry review status changes", () => {
-    const entry = approvedClaim(
-      SENTINEL,
+  it("keeps sibling entries independently eligible when one entry review changes", () => {
+    const disputedEntry = approvedClaim(
+      "SYNTHETIC_DISPUTED_ENTRY",
+      { type: "after_completion", workId: ENTRY_GATE },
+    );
+    const approvedEntry = approvedClaim(
+      "SYNTHETIC_APPROVED_SIBLING",
       { type: "after_completion", workId: ENTRY_GATE },
     );
     const list = approvedClaim(
-      [entry],
+      [disputedEntry, approvedEntry],
       { type: "after_completion", workId: LIST_GATE },
     );
 
-    entry.review.factualVerification.status = "disputed";
+    disputedEntry.review.factualVerification.status = "disputed";
     expect(isClaimEligible(list)).toBe(true);
     expect(getWorkMetadataValue(
       syntheticWork(list),
       "keyCharacters",
       [LIST_GATE, ENTRY_GATE],
-    )).toEqual([]);
+    )).toEqual(["SYNTHETIC_APPROVED_SIBLING"]);
   });
 
   it("fails closed when an individual entry approval becomes stale or disputed", () => {
