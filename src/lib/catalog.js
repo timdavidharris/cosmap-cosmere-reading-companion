@@ -221,7 +221,7 @@ const SAFE_BASELINE_FINGERPRINTS = [
   { title: "16b84b39740a9259", legacyWorld: "5b939253c8744895" },
   { title: "8bb41b113639139a", legacyWorld: "248baafe9d829d12" },
   { title: "510bba933f23160d", legacyWorld: "cca122d2f1421f3e" },
-  { title: "471d32f9b6addb6d", legacyWorld: "d25f4a2851aa4585" },
+  { title: "471d32f9b6addb6d" },
   { title: "a72ce268dc062e69", legacyWorld: "214dfd92da94da15" },
   { title: "afd06a3d057e77e2", legacyWorld: "eec9e3eec3319440" },
   { title: "a654d9c9780a68f2", legacyWorld: "ea27a2ba0834124e" },
