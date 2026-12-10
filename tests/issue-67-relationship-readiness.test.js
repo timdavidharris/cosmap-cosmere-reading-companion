@@ -30,7 +30,7 @@ function edge(targetId, type, review = true) {
   return {
     targetId,
     type,
-    ...(review ? approvedClaim(value, { type: "always" }, { surface: "synthetic-relationship" }) : {}),
+    ...(review ? approvedClaim(value, { type: "after_completion", workId: "synthetic-owner" }, { surface: "synthetic-relationship" }) : {}),
   };
 }
 
@@ -89,7 +89,7 @@ describe("issue 67 relationship disclosure and readiness separation", () => {
 
   it("keeps relationship disclosure independently gated by each edge review", () => {
     const owner = fixture.works[0];
-    const visible = catalog.getVisibleWorkRelationships(owner, []);
+    const visible = catalog.getVisibleWorkRelationships(owner, ["synthetic-owner"]);
     expect(visible).toEqual([
       { targetId: "synthetic-prerequisite-a", type: "required_prerequisite" },
       { targetId: "synthetic-recommendation", type: "recommended_context" },
@@ -102,7 +102,7 @@ describe("issue 67 relationship disclosure and readiness separation", () => {
 
   it("does not let a visible relationship authorize target-work metadata", () => {
     const owner = fixture.works[0];
-    const visibleRecommendation = catalog.getWorkRelationships(owner, "recommended_context", []);
+    const visibleRecommendation = catalog.getWorkRelationships(owner, "recommended_context", ["synthetic-owner"]);
     expect(visibleRecommendation).toEqual([
       { targetId: "synthetic-recommendation", type: "recommended_context" },
     ]);
@@ -122,6 +122,7 @@ describe("issue 67 relationship disclosure and readiness separation", () => {
   it("does not broaden the prerequisite title/card-link exception to synthetic edges", () => {
     const owner = fixture.works[0];
     expect(catalog.getVisibleWorkPrerequisites(owner, [
+      "synthetic-owner",
       "synthetic-prerequisite-a",
       "synthetic-prerequisite-b",
     ])).toEqual([]);
