@@ -92,6 +92,16 @@ export function createClaim(value, context = null) {
   return { value, context, review: createDefaultReview() };
 }
 
+function reviewedValueForClaim(value) {
+  // For a containing list of independently reviewed entries, snapshot the
+  // entry values rather than nested review bookkeeping. Entry review changes
+  // must not invalidate sibling/list approval; entry content changes still do.
+  if (Array.isArray(value) && value.every(isClaimEnvelope)) {
+    return value.map((entry) => entry.value);
+  }
+  return value;
+}
+
 export function validateReviewEnvelope(claim) {
   if (!hasOnlyKeys(claim, new Set(["value", "context", "review"]))
     || !Object.hasOwn(claim, "value") || claim.value === undefined
@@ -127,7 +137,7 @@ export function validateReviewEnvelope(claim) {
 
   if (factualVerification.status === "verified") {
     if (factualVerification.evidence.length === 0
-      || !sameReviewedContent(factualVerification.reviewedValue, claim.value)
+      || !sameReviewedContent(factualVerification.reviewedValue, reviewedValueForClaim(claim.value))
       || !sameReviewedContent(factualVerification.reviewedEvidence, factualVerification.evidence)
       || !validReviewDate(factualVerification.reviewedAt)
       || !sameReviewedContent(factualVerification.reviewedUncertainty, factualVerification.uncertainty)) return false;
@@ -142,7 +152,7 @@ export function validateReviewEnvelope(claim) {
   if (requirement !== null && !validVisibilityRequirement(requirement)) return false;
   if (spoilerReview.status === "approved") {
     if (!validVisibilityRequirement(requirement)
-      || !sameReviewedContent(spoilerReview.reviewedValue, claim.value)
+      || !sameReviewedContent(spoilerReview.reviewedValue, reviewedValueForClaim(claim.value))
       || !sameReviewedContent(spoilerReview.reviewedContext, claim.context)
       || !sameReviewedContent(spoilerReview.reviewedVisibilityRequirement, requirement)
       || !validReviewDate(spoilerReview.reviewedAt)) return false;
@@ -259,6 +269,17 @@ export function normalizeWorkReviewContracts(work) {
     } else if (!isClaimEnvelope(value)) {
       normalized[field] = createClaim(value);
     }
+  }
+  // Character entries are independently reviewed claims nested inside the
+  // containing list claim. Raw entries receive default-deny envelopes.
+  const characterList = normalized.keyCharacters;
+  if (isClaimEnvelope(characterList) && Array.isArray(characterList.value)) {
+    normalized.keyCharacters = {
+      ...characterList,
+      value: characterList.value.map((entry) => (
+        isClaimEnvelope(entry) ? entry : createClaim(entry)
+      )),
+    };
   }
   normalized.relationships = Array.isArray(work.relationships)
     ? work.relationships.map((edge) => ({

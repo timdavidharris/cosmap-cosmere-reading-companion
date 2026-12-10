@@ -63,7 +63,10 @@ function validateOptionalField(record, field, expectedType, recordId, add) {
 
   const valid = expectedType === "string"
     ? nonEmptyString(value)
-    : Array.isArray(value) && value.every(nonEmptyString);
+    : Array.isArray(value) && value.every((entry) => (
+      nonEmptyString(entry)
+      || (field === "keyCharacters" && isRecord(entry) && nonEmptyString(entry.value))
+    ));
 
   if (!valid) {
     add("invalid-field-type", recordId, path);
@@ -273,6 +276,30 @@ export function validateReviewContracts(works, collections = []) {
       if (SAFE_AS_IS_WORK_FIELDS.has(field)) continue;
       if (!REVIEWED_WORK_FIELDS.has(field)) {
         add("unclassified-work-field", id, field);
+        continue;
+      }
+      if (field === "keyCharacters") {
+        if (!isRecord(candidate) || !Object.hasOwn(candidate, "value")
+          || !Object.hasOwn(candidate, "review")) {
+          add("missing-review-envelope", id, field);
+          continue;
+        }
+        validateClaimReferences(candidate, id, `${field}.review`, work);
+        if (!Array.isArray(candidate.value)) {
+          add("invalid-field-type", id, `${field}.value`);
+          continue;
+        }
+        candidate.value.forEach((entry, index) => {
+          const path = `${field}.value[${index}]`;
+          if (!isRecord(entry) || !Object.hasOwn(entry, "review")) {
+            add("missing-review-envelope", id, `${path}.review`);
+          } else {
+            validateClaimReferences(entry, id, `${path}.review`, work);
+          }
+          if (!isRecord(entry) || !nonEmptyString(entry.value)) {
+            add("invalid-field-type", id, path);
+          }
+        });
         continue;
       }
       if (field === "measurements") {

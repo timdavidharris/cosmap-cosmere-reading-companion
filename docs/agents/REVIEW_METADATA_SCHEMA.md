@@ -13,12 +13,15 @@ A review envelope belongs to the smallest practical independently reviewable val
 
 - a reader-facing work metadata claim;
 - an individual measurement entry;
+- an individual character-list entry (nested inside the containing list claim);
 - an individual relationship edge; or
 - an individual collection-membership edge.
 
 A work-level or collection-level approval does not approve sibling claims. A relationship edge is reviewed as the complete typed edge value, not merely as a relationship category.
 
 Each claim has a value, an explicit context (or `null`), and two independent review dimensions. Factual verification never implies spoiler approval, and spoiler approval never implies factual verification.
+
+The character-list field has two authorization layers: the containing list claim and each individual entry claim. Both must be eligible and both visibility requirements must be satisfied. This combines requirements with AND semantics; an entry-level requirement can only narrow disclosure, never broaden it. Legacy raw entries are normalized into default-deny claims and are not exposed until individually reviewed.
 
 ## 2. Runtime shape
 
@@ -144,7 +147,15 @@ The runtime keeps opaque fingerprints for the exact existing work title and only
 
 The prerequisite display exception returns only the target's approved title and card-link identity. It does not disclose target world/system metadata, other relationship labels, or readiness semantics. A new or changed prerequisite edge is shown only after its own current claim review and visibility requirement authorize it.
 
-## 5. Relationship and measurement claims
+## 5. Character-entry claims
+
+The `keyCharacters` field is a claim whose value is an array of individual claim envelopes. Each entry uses the standard claim shape documented above, with a string value and its own context, factual evidence/status, spoiler status, visibility requirement, and exact review snapshots.
+
+The containing list claim and each entry claim are independently validated. The catalog access boundary first requires the containing list claim to be eligible and visible, then filters entries through their own claim eligibility and visibility checks. Both conditions must pass. For example, an entry with `after_completion` for a second work remains hidden even when the containing list's `after_completion` requirement is met; it becomes visible only after both requirements are met. Unmarking either required completion revokes the corresponding disclosure immediately.
+
+Raw legacy strings and malformed entries are wrapped in default-deny claims at the runtime boundary. The containing list's snapshot is compared against the ordered entry values, not nested review bookkeeping: adding the envelopes therefore preserves a still-current list-content approval, while every newly wrapped entry remains independently ineligible until its own approvals and visibility requirement are satisfied. A changed entry value invalidates the containing list snapshot as well as that entry's own snapshots. Strict catalog validation requires an envelope for every entry and validates each entry's referenced work IDs against the catalog.
+
+## 6. Relationship and measurement claims
 
 A relationship edge's claim value is the pair `{ "targetId": "...", "type": "..." }`; its `context` and `review` are stored on that edge. Changing either endpoint or its type changes the reviewed value and invalidates both dimensions. Each edge is independently reviewed.
 
@@ -152,7 +163,7 @@ Each page-count or audio-measurement entry is also a claim envelope. The measure
 
 Collection membership is represented as individually reviewed work-reference claims. Collection title handling remains governed by the separately approved baseline exception and does not authorize membership disclosure.
 
-## 6. Invalidation rules
+## 7. Invalidation rules
 
 Use `invalidateReview(claim, change)` when a known change is made:
 
@@ -164,7 +175,7 @@ Use `invalidateReview(claim, change)` when a known change is made:
 
 If the impact of a change is uncertain, use the content/unknown path so both dimensions are invalidated. Re-review must record new snapshots and dates before exposure can resume.
 
-## 7. Non-goals
+## 8. Non-goals
 
 This schema does not:
 

@@ -327,14 +327,34 @@ export function getWorkMetadataValue(work, field, completedWorkIds = []) {
   }
   if (!isClaimEligible(candidate)) return undefined;
   const visibility = candidate.review.spoilerReview.visibilityRequirement;
-  return getVisibleMetadataValue(
+  const context = {
+    completedWorkIds,
+    requiredPrerequisiteIds: requiredPrerequisiteIds(record),
+    knownWorkIds: Object.keys(WORK_MAP),
+  };
+  const visibleValue = getVisibleMetadataValue(
     { value: candidate.value, visibility },
-    {
-      completedWorkIds,
-      requiredPrerequisiteIds: requiredPrerequisiteIds(record),
-      knownWorkIds: Object.keys(WORK_MAP),
-    },
+    context,
   );
+  if (visibleValue === undefined) return undefined;
+
+  if (field === "keyCharacters") {
+    if (!Array.isArray(visibleValue)) return undefined;
+    // The outer list approval is necessary but never sufficient for an entry.
+    // Each entry must carry its own current factual/spoiler approval and pass
+    // its own visibility requirement; the two thresholds are combined (AND).
+    return visibleValue.flatMap((entry) => {
+      if (!isClaimEligible(entry) || typeof entry.value !== "string"
+        || !entry.value.trim()) return [];
+      const entryVisibility = entry.review.spoilerReview.visibilityRequirement;
+      return getVisibleMetadataValue(
+        { value: entry.value, visibility: entryVisibility },
+        context,
+      ) === undefined ? [] : [entry.value];
+    });
+  }
+
+  return visibleValue;
 }
 
 /**
