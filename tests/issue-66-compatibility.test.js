@@ -24,7 +24,7 @@ describe("issue 66 migration and progress compatibility", () => {
       `edge-${String(index + 1).padStart(3, "0")}`,
     );
 
-    expect(activeEdgeCount).toBe(52);
+    expect(activeEdgeCount).toBe(53);
     expect(refs).toEqual(expectedRefs);
     expect(new Set(refs).size).toBe(52);
     expect(candidate.relationshipDispositions.every(

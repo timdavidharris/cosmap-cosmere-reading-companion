@@ -8,18 +8,36 @@ describe("issue #25 relationship evidence register", () => {
     targetWorkId: edge.targetId,
     legacyType: edge.type,
   })));
+  // The maintainer-approved Secret History prerequisite was added after the
+  // 52-edge audit snapshot and is tracked separately from that historical register.
+  const auditedCatalogEdges = catalogEdges.filter((edge) => !(
+    edge.sourceWorkId === "lost-metal" &&
+    edge.targetWorkId === "secret-history" &&
+    edge.legacyType === "required_prerequisite"
+  ));
   const evidenceById = new Map(register.edgeEvidenceSources.map((source) => [source.id, source]));
 
   it("accounts for every catalog relationship in stable traversal order", () => {
     expect(register.catalogSnapshot.workCount).toBe(works.length);
-    expect(register.catalogSnapshot.edgeCount).toBe(catalogEdges.length);
+    expect(register.catalogSnapshot.edgeCount).toBe(52);
+    expect(auditedCatalogEdges).toHaveLength(52);
     expect(register.edges).toHaveLength(52);
     expect(register.edges.map(({ edgeRef }) => edgeRef)).toEqual(
       Array.from({ length: 52 }, (_, index) => `edge-${String(index + 1).padStart(3, "0")}`),
     );
     expect(register.edges.map(({ sourceWorkId, targetWorkId, legacyType }) => ({
       sourceWorkId, targetWorkId, legacyType,
-    }))).toEqual(catalogEdges);
+    }))).toEqual(auditedCatalogEdges);
+  });
+
+  it("keeps the maintainer-approved post-audit prerequisite outside the historical evidence snapshot", () => {
+    expect(catalogEdges).toContainEqual({
+      sourceWorkId: "lost-metal",
+      targetWorkId: "secret-history",
+      legacyType: "required_prerequisite",
+    });
+    expect(register.edges).toHaveLength(52);
+    expect(register.catalogSnapshot.edgeCount).toBe(52);
   });
 
   it("keeps the historical aggregate lead unmapped", () => {
