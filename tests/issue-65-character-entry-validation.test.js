@@ -4,12 +4,19 @@ import { createClaim } from "../src/lib/review.js";
 
 const SENTINEL = "SYNTHETIC_CHARACTER_VALIDATION_SENTINEL";
 
+function snapshotValue(value) {
+  return Array.isArray(value) && value.every((entry) => (
+    entry !== null && typeof entry === "object"
+    && Object.hasOwn(entry, "value") && Object.hasOwn(entry, "review")
+  )) ? value.map((entry) => entry.value) : value;
+}
+
 function approvedClaim(value, visibilityRequirement) {
   const claim = createClaim(value, { surface: "synthetic-validation" });
   const factual = claim.review.factualVerification;
   factual.status = "verified";
   factual.evidence = [{ id: "synthetic-evidence", sourceType: "official" }];
-  factual.reviewedValue = structuredClone(value);
+  factual.reviewedValue = structuredClone(snapshotValue(value));
   factual.reviewedEvidence = structuredClone(factual.evidence);
   factual.reviewedAt = "2026-12-10";
   factual.uncertainty = null;
@@ -18,7 +25,7 @@ function approvedClaim(value, visibilityRequirement) {
   spoiler.status = "approved";
   spoiler.visibilityRequirement = structuredClone(visibilityRequirement);
   spoiler.reviewedAt = "2026-12-10";
-  spoiler.reviewedValue = structuredClone(value);
+  spoiler.reviewedValue = structuredClone(snapshotValue(value));
   spoiler.reviewedContext = structuredClone(claim.context);
   spoiler.reviewedVisibilityRequirement = structuredClone(visibilityRequirement);
   return claim;
