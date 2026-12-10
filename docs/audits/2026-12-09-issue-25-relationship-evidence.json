@@ -936,7 +936,7 @@
         ],
         "confidence": "moderate",
         "uncertainty": "Direct character continuity is supported by secondary references. The author Q&A is retained as shared context because it deliberately leaves the recommended collection story unidentified; it cannot establish this exact edge as a required prerequisite.",
-        "conclusion": "The later novel includes the central character from this earlier novella. An author Q&A recommends an unnamed collection story before the later novel but does not identify it, so the semantic disposition of this specific edge remains unresolved.",
+        "conclusion": "The later novel includes the central character from this earlier novella. The author Q&A is non-specific and cannot establish a prerequisite relationship with this particular novella; semantic disposition remains unresolved.",
         "reviewedAt": "2026-12-10"
       },
       "semanticDisposition": "unresolved",
@@ -1847,7 +1847,7 @@
       "title": "Nomad — The Coppermind",
       "url": "https://coppermind.net/wiki/Nomad",
       "accessedAt": "2026-12-10",
-      "supports": "The reference documents the character's appearances in both the Stormlight Archive and the standalone novel, with citations to chapters in the fourth Stormlight volume and the later novel."
+      "supports": "The reference documents the character's appearances in Rhythm of War and The Sunlit Man, with citations to chapters in both works."
     },
     {
       "id": "evidence-032",
@@ -1871,7 +1871,7 @@
       "title": "Design — The Coppermind",
       "url": "https://coppermind.net/wiki/Design",
       "accessedAt": "2026-12-10",
-      "supports": "The reference identifies the character's introduction in the third Stormlight volume and documents appearances in the fourth and fifth volumes and the standalone novel."
+      "supports": "The reference documents the character's introduction in Oathbringer and appearances in Rhythm of War, Wind and Truth, and Yumi and the Nightmare Painter; it is not used as evidence for the separate standalone-work edge."
     },
     {
       "id": "evidence-035",
@@ -1879,7 +1879,7 @@
       "title": "Threnody — The Coppermind",
       "url": "https://coppermind.net/wiki/Threnody",
       "accessedAt": "2026-12-10",
-      "supports": "The reference identifies the setting of the target short story and documents a Threnody reference in the later standalone novel."
+      "supports": "The reference identifies the setting of Shadows for Silence in the Forests of Hell and documents a Threnody reference in Yumi and the Nightmare Painter."
     },
     {
       "id": "evidence-036",
@@ -1895,7 +1895,7 @@
       "title": "Worldhopper — The Coppermind",
       "url": "https://coppermind.net/wiki/Worldhopper",
       "accessedAt": "2026-12-10",
-      "supports": "The reference maps First of the Sun to the Drominad system and identifies the later novel as set on that world."
+      "supports": "The reference maps First of the Sun to the Drominad system and identifies Isles of the Emberdark as set on that world."
     },
     {
       "id": "evidence-038",
