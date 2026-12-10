@@ -95,17 +95,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-025",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes a crossover/continuity relationship but does not say the standalone novel must be read first.",
+        "conclusion": "Archived author Q&A confirms direct continuity between this Stormlight installment and the standalone novel; this supports a related-work association, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-003",
@@ -488,17 +499,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-025",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes a crossover/continuity relationship but does not say the standalone novel must be read first.",
+        "conclusion": "Archived author Q&A places the standalone novel before Stormlight and confirms character continuity; this supports a related-work association, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-016",
@@ -597,17 +619,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-024",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source confirms the connection but does not establish that the earlier companion story is required to understand the Stormlight volume.",
+        "conclusion": "Archived author Q&A confirms a direct character-identity connection between the later Stormlight volume and the earlier Mistborn companion story; this supports related work, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-020",
@@ -616,17 +649,32 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-023",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-021",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "Shared-world and character context do not establish a required reading order.",
+        "conclusion": "The later Stormlight volume includes a Sel-origin seon, and a corroborating setting reference identifies the target novel as a Sel work; this supports a related-work association only.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-021",
@@ -1538,6 +1586,30 @@
       "url": "https://coppermind.net/wiki/Category:Roshar",
       "accessedAt": "2026-12-10",
       "supports": "The reference identifies Roshar as the setting of The Stormlight Archive, including Words of Radiance."
+    },
+    {
+      "id": "evidence-023",
+      "sourceType": "corroborated_secondary",
+      "title": "Ala — The Coppermind",
+      "url": "https://coppermind.net/wiki/Ala",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference identifies the character as a Sel-origin seon introduced in the later Stormlight volume."
+    },
+    {
+      "id": "evidence-024",
+      "sourceType": "corroborated_secondary",
+      "title": "Arcanum search — Kelsier and Thaidakar",
+      "url": "https://wob.coppermind.net/adv_search/?query=Kelsier",
+      "accessedAt": "2026-12-10",
+      "supports": "The archived author Q&A explicitly confirms the identity connection between the Rosharan organization leader and the Mistborn character."
+    },
+    {
+      "id": "evidence-025",
+      "sourceType": "corroborated_secondary",
+      "title": "Arcanum search — Warbreaker and Stormlight connections",
+      "url": "https://wob.coppermind.net/adv_search/?query=warbreaker",
+      "accessedAt": "2026-12-10",
+      "supports": "The archived author Q&A confirms that characters and an object from the standalone novel are part of Stormlight continuity, and places the standalone novel before the series."
     }
   ]
 }
