@@ -42,12 +42,12 @@ describe("unified catalog access", () => {
     expect(getMissingPrereqs(item, [])).toEqual([]);
   });
 
-
   it("requires Secret History before The Lost Metal", () => {
     const lostMetal = BOOK_MAP["lost-metal"];
     expect(getRequiredPrerequisiteIds(lostMetal)).toContain("secret-history");
     expect(getStatus(lostMetal, [])).toBe("locked");
   });
+
   it("does not use legacy prereqs values when typed relationships are absent", () => {
     const item = { id: "work-c", prereqs: ["work-a"] };
     expect(getRequiredPrerequisiteIds(item)).toEqual([]);
