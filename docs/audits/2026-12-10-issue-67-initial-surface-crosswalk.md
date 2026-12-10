@@ -30,7 +30,8 @@ All fixtures and sentinels are fictional and neutral. No catalog prose, real wor
 | Search/filter exclude hidden values | `tests/issue-67-surface-contract.test.js`; `tests/issue-65-consumer-enforcement.test.js` |
 | Filter options and sort choices reflect approved values | `tests/issue-67-filter-controls.test.js` |
 | Sorting/grouping/counts do not leak | `tests/visibility-surfaces.test.js`; `tests/issue-65-consumer-enforcement.test.js`; `tests/issue-67-surface-contract.test.js`; `tests/issue-67-filter-controls.test.js` |
-| Cards, tables, details, quick shelves, empty states | `tests/issue-67-surface-contract.test.js`; `tests/bookViews-render.test.js` |\n| Nested character entries render only after both list and entry requirements; unmarking revokes rendered entries | `tests/issue-67-character-entry-surface.test.js`; `tests/issue-65-character-entry-visibility.test.js` |
+| Cards, tables, details, quick shelves, empty states | `tests/issue-67-surface-contract.test.js`; `tests/bookViews-render.test.js` |
+| Nested character entries render only after both list and entry requirements; unmarking revokes rendered entries | `tests/issue-67-character-entry-surface.test.js`; `tests/issue-65-character-entry-visibility.test.js` |
 | Accessibility names and progress attributes | `tests/issue-67-surface-contract.test.js`; `tests/issue-65-progress-transition-consumers.test.js` |
 | Prerequisite links and navigation targets | `tests/issue-67-navigation-targets.test.js`; `tests/visibility-surfaces.test.js`; `tests/issue-67-relationship-readiness.test.js` |
 | Per-edge disclosure separate from readiness | `tests/issue-67-relationship-readiness.test.js`; `tests/issue-67-deferred-relationship-deny.test.js` |
