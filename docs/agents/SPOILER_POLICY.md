@@ -13,6 +13,8 @@ CosMap helps readers navigate the Cosmere, understand safe reading prerequisites
 
 Use **spoiler-safe**, not **spoiler-free**. The policy is not a guarantee against deliberate inspection. The complete catalog is delivered to the browser, so this is a presentation and accidental-disclosure safeguard, not a confidentiality or security boundary. Never claim that hidden catalog values are secret from a technically determined user.
 
+**Repository representation is not the protection boundary.** The canonical catalog and supporting code/JSON may contain spoiler-bearing values, relationships, classifications, and structured source mappings where the application needs them. They do not need to be obfuscated or concealed from repository readers. The requirement is that the web app withhold unauthorized values across its reader-facing surfaces until the policy permits disclosure. Keep narrative spoiler explanations and source excerpts out of routine development communication and review artifacts; do not add complexity solely to make public repository data appear secret.
+
 Suggested low-prominence reader-facing wording:
 
 > CosMap is designed to be spoiler-safe. If you encounter a spoiler, please report it through User Settings → Feedback.
