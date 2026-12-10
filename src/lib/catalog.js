@@ -327,7 +327,8 @@ export function getWorkMetadataValue(work, field, completedWorkIds = []) {
   }
   if (!isClaimEligible(candidate)) return undefined;
   const visibility = candidate.review.spoilerReview.visibilityRequirement;
-  if (field === "keyCharacters" && !includesOwningWorkCompletion(visibility, record.id)) {
+  if (field === "keyCharacters" && INTERNAL_WORK_MAP[record.id] === record
+    && !includesOwningWorkCompletion(visibility, record.id)) {
     return undefined;
   }
   const context = {
