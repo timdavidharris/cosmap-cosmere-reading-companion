@@ -100,17 +100,31 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-001",
+            "sourceType": "official"
+          },
+          {
+            "id": "evidence-002",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "Official guidance supports sequential reading within the series, but does not establish that the earlier installment is a strict prerequisite for understanding the later work.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-004",
@@ -119,17 +133,31 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-001",
+            "sourceType": "official"
+          },
+          {
+            "id": "evidence-002",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "Official guidance supports sequential reading within the series, but does not establish that the earlier installment is a strict prerequisite for understanding the later work.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-005",
@@ -195,17 +223,27 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-003",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": null,
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "required_prerequisite",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-009",
@@ -253,16 +291,26 @@
       "historicalDispositionLead": null,
       "factualVerification": {
         "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "evidence": [
+          {
+            "id": "evidence-005",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "low",
+        "uncertainty": "The official page positions two distinct Story Deck entries separately, while the catalog represents them as one combined record. The source does not verify the composite relationship claim as currently represented.",
+        "reviewedAt": "2026-12-10"
       },
       "semanticDisposition": "unresolved",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "needs_review",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-012",
@@ -271,17 +319,27 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-004",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The author confirms the recommended position between two main installments but does not state that the earlier installment is a strict prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-013",
@@ -1042,6 +1100,48 @@
         "visibilityRequirement": null
       },
       "reviewedAt": null
+    }
+  ],
+  "edgeEvidenceSources": [
+    {
+      "id": "evidence-001",
+      "sourceType": "official",
+      "title": "What Order Should I Read Them In?",
+      "url": "https://faq.brandonsanderson.com/knowledge-base/what-order-should-i-read-them-in/",
+      "accessedAt": "2026-12-10",
+      "supports": "The author recommends reading books in sequential order within a series; the guidance is a recommendation, not a claim that every earlier work is a strict prerequisite."
+    },
+    {
+      "id": "evidence-002",
+      "sourceType": "official",
+      "title": "The Mistborn Saga — The Original Trilogy",
+      "url": "https://www.brandonsanderson.com/pages/the-mistborn-saga-the-original-trilogy",
+      "accessedAt": "2026-12-10",
+      "supports": "The author identifies the original trilogy's numbered installment sequence and describes the later installments as sequels."
+    },
+    {
+      "id": "evidence-003",
+      "sourceType": "official",
+      "title": "The Hope of Elantris",
+      "url": "https://www.brandonsanderson.com/blogs/blog/the-hope-of-elantris",
+      "accessedAt": "2026-12-10",
+      "supports": "The author explicitly instructs readers to finish the associated novel before reading this short story and states that the story does not work without that prior reading."
+    },
+    {
+      "id": "evidence-004",
+      "sourceType": "official",
+      "title": "Edgedancer Is Out!",
+      "url": "https://www.brandonsanderson.com/blogs/blog/edgedancer-is-out",
+      "accessedAt": "2026-12-10",
+      "supports": "The author places this novella between the second and third main installments and identifies it as the intermediate series entry; this supports sequence/context, not a strict prerequisite claim."
+    },
+    {
+      "id": "evidence-005",
+      "sourceType": "official",
+      "title": "The Stormlight Archive Series",
+      "url": "https://www.brandonsanderson.com/pages/the-stormlight-archive-series",
+      "accessedAt": "2026-12-10",
+      "supports": "The official series page positions two Story Deck entries as separate numbered entries after the second main installment; it does not establish that the catalog's combined record is a single work or a required prerequisite."
     }
   ]
 }
