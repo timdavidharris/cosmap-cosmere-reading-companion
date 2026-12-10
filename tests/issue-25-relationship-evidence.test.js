@@ -28,7 +28,11 @@ describe("issue #25 relationship evidence register", () => {
   });
 
   it("resolves every edge evidence reference to an attributable source record", () => {
-    expect(register.edgeEvidenceSources.length).toBeGreaterThan(0);
+    expect(register.edgeEvidenceSources).toHaveLength(42);
+    expect(new Set(register.edgeEvidenceSources.map((source) => source.id)).size)
+      .toBe(register.edgeEvidenceSources.length);
+    const referencedIds = new Set(register.edges.flatMap((edge) => edge.factualVerification.evidence.map((item) => item.id)));
+    expect(referencedIds.size).toBe(register.edgeEvidenceSources.length);
     for (const edge of register.edges) {
       for (const evidence of edge.factualVerification.evidence) {
         const source = evidenceById.get(evidence.id);
@@ -97,6 +101,10 @@ describe("issue #25 relationship evidence register", () => {
       .toBe("needs_review");
     expect(register.edges.find((edge) => edge.edgeRef === "edge-045").semanticReview.status)
       .toBe("needs_review");
+    expect(register.edges.find((edge) => edge.edgeRef === "edge-011").factualVerification.status)
+      .toBe("needs_verification");
+    expect(register.edges.find((edge) => edge.edgeRef === "edge-029").factualVerification.status)
+      .toBe("verified");
     expect(register.edges.find((edge) => edge.edgeRef === "edge-029").semanticReview.status)
       .toBe("needs_review");
     expect(register.edges.find((edge) => edge.edgeRef === "edge-011").semanticReview.status)
@@ -111,7 +119,11 @@ describe("issue #25 relationship evidence register", () => {
     expect(register.edges.filter((edge) => edge.factualVerification.status === "verified")).toHaveLength(43);
     expect(register.edges.filter((edge) => edge.factualVerification.status === "needs_verification")).toHaveLength(7);
     expect(register.edges.filter((edge) => edge.factualVerification.status === "disputed")).toHaveLength(2);
-    for (const edge of register.edges.filter((item) => item.factualVerification.evidence.length === 0)) {
+    const noEvidence = register.edges.filter((item) => item.factualVerification.evidence.length === 0);
+    expect(noEvidence.map((edge) => edge.edgeRef)).toEqual([
+      "edge-021", "edge-033", "edge-036", "edge-037", "edge-042", "edge-051",
+    ]);
+    for (const edge of noEvidence) {
       expect(edge.factualVerification.status).toBe("needs_verification");
       expect(edge.semanticDisposition).toBe("unresolved");
     }
