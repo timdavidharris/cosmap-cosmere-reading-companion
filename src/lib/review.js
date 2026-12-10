@@ -32,6 +32,26 @@ function validReviewDate(value) {
     && date.getUTCDate() === day;
 }
 
+function hasOnlyKeys(value, allowedKeys) {
+  return isRecord(value) && Object.keys(value).every((key) => allowedKeys.has(key));
+}
+
+function validVisibilityRequirement(requirement) {
+  if (!isRecord(requirement) || !VISIBILITY_REQUIREMENTS.has(requirement.type)) return false;
+  if (requirement.type === "always" || requirement.type === "after_required_prerequisites") {
+    return hasOnlyKeys(requirement, new Set(["type"]));
+  }
+  if (requirement.type === "after_completion") {
+    return hasOnlyKeys(requirement, new Set(["type", "workId"]))
+      && typeof requirement.workId === "string" && requirement.workId.trim().length > 0;
+  }
+  return hasOnlyKeys(requirement, new Set(["type", "requiredWorkIds"]))
+    && Array.isArray(requirement.requiredWorkIds)
+    && requirement.requiredWorkIds.length > 0
+    && requirement.requiredWorkIds.every((id) => typeof id === "string" && id.trim().length > 0)
+    && new Set(requirement.requiredWorkIds).size === requirement.requiredWorkIds.length;
+}
+
 function canonicalize(value) {
   if (Array.isArray(value)) return value.map(canonicalize);
   if (isRecord(value)) {
@@ -73,47 +93,66 @@ export function createClaim(value, context = null) {
 }
 
 export function validateReviewEnvelope(claim) {
-  if (!isRecord(claim) || !Object.hasOwn(claim, "value") || claim.value === undefined
-    || !Object.hasOwn(claim, "context") || !isRecord(claim.review)) {
+  if (!hasOnlyKeys(claim, new Set(["value", "context", "review"]))
+    || !Object.hasOwn(claim, "value") || claim.value === undefined
+    || !Object.hasOwn(claim, "context")
+    || (claim.context !== null && !isRecord(claim.context))
+    || !hasOnlyKeys(claim.review, new Set(["factualVerification", "spoilerReview"]))) {
     return false;
   }
+
   const { factualVerification, spoilerReview } = claim.review;
-  if (!isRecord(factualVerification) || !FACTUAL_STATUSES.has(factualVerification.status)) {
-    return false;
-  }
+  const factualKeys = new Set([
+    "status", "evidence", "reviewedValue", "reviewedEvidence",
+    "reviewedAt", "uncertainty", "reviewedUncertainty",
+  ]);
+  const spoilerKeys = new Set([
+    "status", "visibilityRequirement", "reviewedAt", "reviewedValue",
+    "reviewedContext", "reviewedVisibilityRequirement",
+  ]);
+  if (!hasOnlyKeys(factualVerification, factualKeys)
+    || !FACTUAL_STATUSES.has(factualVerification.status)
+    || !hasOnlyKeys(spoilerReview, spoilerKeys)
+    || !SPOILER_STATUSES.has(spoilerReview.status)) return false;
+
   if (!Array.isArray(factualVerification.evidence)) return false;
   if (factualVerification.evidence.some((item) => (
-    !isRecord(item)
+    !hasOnlyKeys(item, new Set(["id", "sourceType"]))
     || typeof item.id !== "string" || !item.id.trim()
     || !EVIDENCE_TYPES.has(item.sourceType)
   ))) return false;
   if (new Set(factualVerification.evidence.map((item) => item.id)).size !== factualVerification.evidence.length) return false;
   if (factualVerification.uncertainty !== null
     && (typeof factualVerification.uncertainty !== "string" || !factualVerification.uncertainty.trim())) return false;
-  if (!isRecord(spoilerReview) || !SPOILER_STATUSES.has(spoilerReview.status)) return false;
 
   if (factualVerification.status === "verified") {
-    if (factualVerification.evidence.length === 0) return false;
-    if (!sameReviewedContent(factualVerification.reviewedValue, claim.value)) return false;
-    if (!sameReviewedContent(factualVerification.reviewedEvidence, factualVerification.evidence)) return false;
-    if (!validReviewDate(factualVerification.reviewedAt)) return false;
-    if (!Object.hasOwn(factualVerification, "reviewedUncertainty")
+    if (factualVerification.evidence.length === 0
+      || !sameReviewedContent(factualVerification.reviewedValue, claim.value)
+      || !sameReviewedContent(factualVerification.reviewedEvidence, factualVerification.evidence)
+      || !validReviewDate(factualVerification.reviewedAt)
       || !sameReviewedContent(factualVerification.reviewedUncertainty, factualVerification.uncertainty)) return false;
+  } else if (factualVerification.reviewedValue !== null
+    || factualVerification.reviewedEvidence !== null
+    || factualVerification.reviewedAt !== null
+    || factualVerification.reviewedUncertainty !== null) {
+    return false;
   }
+
+  const requirement = spoilerReview.visibilityRequirement;
+  if (requirement !== null && !validVisibilityRequirement(requirement)) return false;
   if (spoilerReview.status === "approved") {
-    const requirement = spoilerReview.visibilityRequirement;
-    if (!isRecord(requirement) || !VISIBILITY_REQUIREMENTS.has(requirement.type)
+    if (!validVisibilityRequirement(requirement)
       || !sameReviewedContent(spoilerReview.reviewedValue, claim.value)
-      || !Object.hasOwn(spoilerReview, "reviewedContext")
       || !sameReviewedContent(spoilerReview.reviewedContext, claim.context)
       || !sameReviewedContent(spoilerReview.reviewedVisibilityRequirement, requirement)
       || !validReviewDate(spoilerReview.reviewedAt)) return false;
-    if (requirement.type === "after_completion"
-      && (typeof requirement.workId !== "string" || !requirement.workId.trim())) return false;
-    if (requirement.type === "after_all_works_completed"
-      && (!Array.isArray(requirement.requiredWorkIds) || requirement.requiredWorkIds.length === 0
-        || requirement.requiredWorkIds.some((id) => typeof id !== "string" || !id.trim()))) return false;
+  } else if (spoilerReview.reviewedAt !== null
+    || spoilerReview.reviewedValue !== null
+    || spoilerReview.reviewedContext !== null
+    || spoilerReview.reviewedVisibilityRequirement !== null) {
+    return false;
   }
+
   return true;
 }
 

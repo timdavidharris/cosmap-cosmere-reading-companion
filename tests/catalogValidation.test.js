@@ -237,6 +237,52 @@ describe("target catalog validation", () => {
       "missing-visibility-work-reference",
     ]));
   });
+  it("requires prerequisite-based visibility to have an owning non-empty prerequisite set", () => {
+    const claim = createClaim("SYNTHETIC");
+    claim.review.spoilerReview.visibilityRequirement = {
+      type: "after_required_prerequisites",
+    };
+    const valid = [
+      validWork("work-a", {
+        relationships: [{
+          targetId: "work-b",
+          type: "required_prerequisite",
+          context: null,
+          review: createClaim({ targetId: "work-b", type: "required_prerequisite" }).review,
+        }],
+        series: claim,
+      }),
+      validWork("work-b"),
+    ];
+    expect(validateWorksCatalog(valid, [], { requireReviewContracts: true })).toEqual([]);
+
+    const missingPrerequisites = [
+      validWork("work-a", { series: claim }),
+      validWork("work-b"),
+    ];
+    expect(validateWorksCatalog(missingPrerequisites, [], { requireReviewContracts: true }))
+      .toContainEqual({
+        code: "missing-required-prerequisites",
+        recordId: "work-a",
+        path: "series.review",
+      });
+
+    const collection = normalizeCollectionReviewContracts({
+      id: "synthetic-collection",
+      title: "Synthetic collection",
+      workIds: ["work-a"],
+    });
+    collection.workIds[0].review.spoilerReview.visibilityRequirement = {
+      type: "after_required_prerequisites",
+    };
+    expect(validateWorksCatalog([validWork("work-a")], [collection], { requireReviewContracts: true }))
+      .toContainEqual({
+        code: "missing-required-prerequisites",
+        recordId: "synthetic-collection",
+        path: "workIds[0].review",
+      });
+  });
+
   it("supports strict claim and edge review-contract validation", () => {
     const edgeValue = { targetId: "work-b", type: "required_prerequisite" };
     const edgeClaim = createClaim(edgeValue);
