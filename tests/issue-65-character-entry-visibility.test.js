@@ -5,12 +5,19 @@ import { isClaimEligible, createClaim, normalizeWorkReviewContracts } from "../s
 const SENTINEL = "SYNTHETIC_CHARACTER_ENTRY_SENTINEL";
 const [LIST_GATE, ENTRY_GATE] = WORKS.slice(0, 2).map(({ id }) => id);
 
+function snapshotValue(value) {
+  return Array.isArray(value) && value.every((entry) => (
+    entry !== null && typeof entry === "object"
+    && Object.hasOwn(entry, "value") && Object.hasOwn(entry, "review")
+  )) ? value.map((entry) => entry.value) : value;
+}
+
 function approvedClaim(value, visibilityRequirement) {
   const claim = createClaim(value, { surface: "synthetic-character-entry-test" });
   const factual = claim.review.factualVerification;
   factual.status = "verified";
   factual.evidence = [{ id: "synthetic-evidence", sourceType: "official" }];
-  factual.reviewedValue = structuredClone(value);
+  factual.reviewedValue = structuredClone(snapshotValue(value));
   factual.reviewedEvidence = structuredClone(factual.evidence);
   factual.reviewedAt = "2026-12-10";
   factual.uncertainty = null;
@@ -20,7 +27,7 @@ function approvedClaim(value, visibilityRequirement) {
   spoiler.status = "approved";
   spoiler.visibilityRequirement = structuredClone(visibilityRequirement);
   spoiler.reviewedAt = "2026-12-10";
-  spoiler.reviewedValue = structuredClone(value);
+  spoiler.reviewedValue = structuredClone(snapshotValue(value));
   spoiler.reviewedContext = structuredClone(claim.context);
   spoiler.reviewedVisibilityRequirement = structuredClone(visibilityRequirement);
   return claim;
@@ -78,6 +85,25 @@ describe("issue 65 independent character-entry visibility", () => {
     // Removing either completion immediately revokes the dependent entry.
     expect(getWorkMetadataValue(work, "keyCharacters", [LIST_GATE])).toEqual([]);
     expect(getWorkMetadataValue(work, "keyCharacters", [ENTRY_GATE])).toBeUndefined();
+  });
+
+  it("keeps list approval independent when only an entry review status changes", () => {
+    const entry = approvedClaim(
+      SENTINEL,
+      { type: "after_completion", workId: ENTRY_GATE },
+    );
+    const list = approvedClaim(
+      [entry],
+      { type: "after_completion", workId: LIST_GATE },
+    );
+
+    entry.review.factualVerification.status = "disputed";
+    expect(isClaimEligible(list)).toBe(true);
+    expect(getWorkMetadataValue(
+      syntheticWork(list),
+      "keyCharacters",
+      [LIST_GATE, ENTRY_GATE],
+    )).toEqual([]);
   });
 
   it("fails closed when an individual entry approval becomes stale or disputed", () => {
