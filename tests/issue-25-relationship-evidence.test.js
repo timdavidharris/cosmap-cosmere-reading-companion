@@ -59,6 +59,7 @@ describe("issue #25 relationship evidence register", () => {
       ["edge-024", "recommended_context"],
       ["edge-025", "recommended_context"],
       ["edge-026", "recommended_context"],
+      ["edge-028", "recommended_context"],
     ]);
     expect(register.edges.find((edge) => edge.edgeRef === "edge-006").semanticReview.status)
       .toBe("needs_review");
