@@ -14,6 +14,14 @@ For every development request:
 
 Do not begin implementation of a new feature/fix until the plan is agreed and an issue exists. When the maintainer explicitly asks to implement an existing issue, that issue is the handoff and planning agreement.
 
+## Issue hierarchy and native sub-issues
+
+- When related work would benefit from a parent/child hierarchy, propose the exact parent and child issues to the maintainer before changing relationships.
+- Keep hierarchy maintenance focused on active/open work. Do not spend time retroactively linking closed issues unless the maintainer explicitly requests it.
+- Distinguish native GitHub sub-issue relationships from ordinary issue references, mentions, or links in an issue description; references do not create a parent/child relationship.
+- If the available GitHub integration cannot create native sub-issue relationships, give the maintainer the exact parent and child issue numbers and ask them to create the links in GitHub.
+- After the maintainer reports creating the links, verify the actual parent/child relationship metadata in GitHub before confirming completion. Never infer that a native relationship exists from issue text alone.
+
 ## Roadmap maintenance
 
 - Use the root [ROADMAP.md](../../ROADMAP.md) as a concise, forward-looking summary of agreed priorities and clearly exploratory possibilities.

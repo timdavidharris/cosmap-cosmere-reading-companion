@@ -1113,6 +1113,10 @@
       {
         "targetId": "wind-and-truth",
         "type": "required_prerequisite"
+      },
+      {
+        "targetId": "secret-history",
+        "type": "required_prerequisite"
       }
     ]
   },

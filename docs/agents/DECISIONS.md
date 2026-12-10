@@ -2,12 +2,38 @@
 
 Record durable product and technical decisions here. Keep entries concise, spoiler-safe, and focused on the decision and its rationale. Add new decisions at the top.
 
+## 2026-12-10 — Require Mistborn: Secret History before The Lost Metal (#25)
+
+- **Decision:** Treat *Mistborn: Secret History* as a hard required prerequisite for *The Lost Metal*. Keep the existing prerequisite chain from *Secret History* through *The Hero of Ages*, *The Well of Ascension*, and *The Final Empire*, so completion of the original Era 1 trilogy remains required before *Secret History* becomes available.
+- **Rationale:** This is an explicit maintainer-approved reading-readiness gate recorded during the #25 review. It is an editorial product decision; publication chronology alone is not being treated as proof of prerequisite necessity. The separate disputed *The Bands of Mourning* → *Secret History* case remains unresolved pending its own maintainer disposition. No spoiler-review approval is implied.
+
+
 ## 2026-12-10 — Protect the web-app experience, not repository secrecy
 
 - **Decision:** Spoiler protection is enforced in the web app's reader-facing behavior. Canonical code and structured data may contain the spoiler-bearing values, relationships, classifications, and source mappings required by the product; they do not need obfuscation or a separate restricted evidence system solely to conceal repository contents.
 - **Decision:** Keep narrative spoiler explanations and source excerpts out of issues, PRs, commit messages, tests, documentation prose, and ordinary development conversation. Structured code/JSON may retain the underlying values and source references needed for implementation and evidence review.
 - **Rationale:** The full catalog is delivered to the browser, so repository secrecy is not a meaningful security boundary. A straightforward data model plus comprehensive policy-aware disclosure enforcement provides the intended accidental-spoiler protection without unnecessary infrastructure.
 
+## 2026-12-09 — Catalog audit measurement conventions (#25)
+
+- **Publication date:** Define a work's `publicationDate` as the earliest date it became available to the general public. Exclude private advance copies, backer-only access, and other non-public early access. Do not replace the initial public-release date with a later edition, format, or territory date. If the earliest public date or its precision cannot be established, retain an explicit unresolved status rather than guessing.
+- **Print length:** Select the maximum verified page count among credible, complete English-language print or graphic editions of the work. Include legitimate anniversary, revised, expanded, and other complete editions; do not select an unverified outlier. Keep page count independent of audio duration, and preserve edition identifiers and competing evidence where available.
+- **Standard audiobook runtime:** Select the longest verified runtime among credible, complete English-language standard audiobook editions. Exclude abridged recordings and do not assign an anthology's full runtime to an individual contained work. Include the associated postscript when the recording provides one; exclude separately listed front matter, system introductions, and unrelated tracks. Preserve story-only and postscript durations separately in the evidence record while comparing the combined runtime with the catalog measurement.
+- **Dramatized audio adaptations:** Keep complete dramatized audio-adaptation runtimes distinct from standard audiobook runtimes in both evidence and catalog semantics. Do not represent a dramatized adaptation as a standard audiobook or write it into an untyped duration field. Treat a candidate adaptation runtime as unresolved until the edition/production identity and complete-work duration are adequately supported.
+
+**Rationale:** Apply consistent, auditable measurement rules without conflating work-level public release, print editions, standard audiobooks, and dramatized adaptations. These conventions guide #25's research only; they do not approve existing catalog values or authorize catalog changes. Any proposed correction remains subject to separate review and approval.
+
+## 2026-12-09 — Canonical content baseline decisions (#59)
+
+- **Decision 1 — Preserve the application and progress foundation:** Retain the normalized catalog architecture, stable work IDs, typed relationship architecture, structural validation, central catalog-access boundary, and all existing reader progress. Reset content eligibility and approval state only; do not reset the app or progress foundation.
+- **Decision 2 — Existing-content approval boundary:** Existing reader-facing values and relationship edges remain unapproved candidates until they meet the applicable factual-verification and spoiler-review requirements, except for these categories, which are safe to retain and display as-is: book title; planetary systems; book collection (for example, *Arcanum Unbounded*); the information currently shown in “Requires Groundwork From”; and type of work (for example, Novel or Essay). Retaining that display does not automatically approve each underlying relationship as a readiness-gating prerequisite.
+- **Decision 3 — Legacy descriptions:** Remove existing `vibe` and `crossovers` description content from the new reader-facing baseline. Do not reuse, split, redact, or lightly paraphrase it. Any future description or teaser must be newly authored and independently fact-verified and spoiler-reviewed. Preserve prior wording in Git history.
+- **Decision 4 — Relationship edges:** Treat every existing edge as an unapproved candidate and review it individually as a genuine required prerequisite, optional recommendation, contextual connection that does not affect reading readiness, or unnecessary/removable. Do not grandfather existing `required_prerequisite` labels.
+- **Decision 5 — Chronology and classification metadata:** Exclude existing chronology, eras, recommendation groups, starting-path order, character references, and other connection metadata from the reader-facing baseline until each has a clear product purpose and explicit review disposition. Preserve internal metadata where appropriate for application behavior.
+- **Decision 6 — Factual evidence:** Reuse #25's existing evidence register and keep remaining factual research in #25. Mapping evidence to the new catalog structure does not itself verify a claim under the new lifecycle.
+- **Decision 7 — Implementation follow-ups:** After the baseline plan is finalized, create separate, independently reviewable issues for schema/access enforcement, content migration, and synthetic verification, each with distinct acceptance criteria and coordinated with the #48 integration and release gates.
+
+**Rationale:** Establish an intentionally conservative reader-facing baseline without discarding the application/progress foundation, duplicating factual research, or combining distinct implementation risks. The maintainer approved all seven decisions in #59 on 2026-12-09.
 
 ## 2026-12-08 — Accept canonical catalog and retire migration baseline
 
