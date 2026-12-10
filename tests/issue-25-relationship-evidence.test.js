@@ -81,6 +81,8 @@ describe("issue #25 relationship evidence register", () => {
       ["edge-044", "related_work"],
       ["edge-047", "related_work"],
       ["edge-048", "related_work"],
+      ["edge-049", "related_work"],
+      ["edge-052", "related_work"],
     ]);
     expect(register.edges.find((edge) => edge.edgeRef === "edge-045").factualVerification.status)
       .toBe("disputed");
