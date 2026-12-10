@@ -260,6 +260,17 @@ export function normalizeWorkReviewContracts(work) {
       normalized[field] = createClaim(value);
     }
   }
+  // Character entries are independently reviewed claims nested inside the
+  // containing list claim. Raw entries receive default-deny envelopes.
+  const characterList = normalized.keyCharacters;
+  if (isClaimEnvelope(characterList) && Array.isArray(characterList.value)) {
+    normalized.keyCharacters = {
+      ...characterList,
+      value: characterList.value.map((entry) => (
+        isClaimEnvelope(entry) ? entry : createClaim(entry)
+      )),
+    };
+  }
   normalized.relationships = Array.isArray(work.relationships)
     ? work.relationships.map((edge) => ({
       ...edge,
