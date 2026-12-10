@@ -43,11 +43,15 @@ describe("issue #25 relationship evidence register", () => {
   it("keeps semantic proposals separate from spoiler approval", () => {
     const proposed = register.edges.filter((edge) => edge.semanticReview?.status === "proposed");
     expect(proposed.map((edge) => [edge.edgeRef, edge.semanticDisposition])).toEqual([
+      ["edge-001", "recommended_context"],
       ["edge-003", "recommended_context"],
       ["edge-004", "recommended_context"],
+      ["edge-005", "required_prerequisite"],
       ["edge-008", "required_prerequisite"],
       ["edge-012", "recommended_context"],
     ]);
+    expect(register.edges.find((edge) => edge.edgeRef === "edge-006").semanticReview.status)
+      .toBe("needs_review");
     expect(register.edges.find((edge) => edge.edgeRef === "edge-011").semanticReview.status)
       .toBe("needs_review");
     for (const edge of register.edges) {
