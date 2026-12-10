@@ -1,0 +1,1074 @@
+{
+  "schemaVersion": 1,
+  "candidateId": "issue-66-policy-aware-catalog-baseline",
+  "issue": 66,
+  "status": "isolated_candidate_not_active",
+  "sourceCatalog": {
+    "path": "src/data/works.json",
+    "gitBlobSha": "f6d6f0d6c9ab7717bbc201b8541dda19ca202075",
+    "workCount": 35
+  },
+  "policyBasis": {
+    "approvedBaselineIssue": 59,
+    "reviewAndAccessContractIssue": 65,
+    "sourceReconciliation": "docs/audits/2026-12-09-issue-66-structural-evidence-reconciliation.md"
+  },
+  "eligibility": {
+    "default": "deny",
+    "unlistedClaims": "deny",
+    "unlistedRelationships": "deny",
+    "readinessSemantics": "not_authorized",
+    "runtimeExposure": false
+  },
+  "carriedForwardCategories": [
+    "book titles",
+    "existing planetary-system values approved as-is",
+    "existing Requires Groundwork From prerequisite-title/card-link display only"
+  ],
+  "absentApprovedCategories": [
+    "book collection information (no collection records in source catalog)",
+    "type of work (no distinct source field; do not infer from another field)"
+  ],
+  "deferredFieldCategories": [
+    "series",
+    "era",
+    "chronoOrder",
+    "hours",
+    "format",
+    "length",
+    "moods",
+    "unlockHints",
+    "keyCharacters",
+    "publicationDate",
+    "publicationDatePrecision",
+    "startingPathOrder",
+    "recommendationGroup",
+    "browseOrder",
+    "non-planetary legacyWorld classifications",
+    "description",
+    "vibe",
+    "crossovers"
+  ],
+  "relationshipPolicy": {
+    "existingPrerequisiteDisplay": "grandfathered_existing_display_only",
+    "allOtherRelationshipDisclosure": "deny",
+    "readinessSemantics": "deferred"
+  },
+  "works": [
+    {
+      "id": "warbreaker",
+      "claims": {
+        "title": {
+          "value": "Warbreaker",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Nalthis",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "way-of-kings",
+      "claims": {
+        "title": {
+          "value": "The Way of Kings",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Roshar",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "words-of-radiance",
+      "claims": {
+        "title": {
+          "value": "Words of Radiance",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Roshar",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "way-of-kings",
+          "targetTitle": "The Way of Kings",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "warbreaker",
+          "targetTitle": "Warbreaker",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "final-empire",
+      "claims": {
+        "title": {
+          "value": "Mistborn: The Final Empire",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Scadrial",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "well-of-ascension",
+      "claims": {
+        "title": {
+          "value": "The Well of Ascension",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Scadrial",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "final-empire",
+          "targetTitle": "Mistborn: The Final Empire",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "hero-of-ages",
+      "claims": {
+        "title": {
+          "value": "The Hero of Ages",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Scadrial",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "well-of-ascension",
+          "targetTitle": "The Well of Ascension",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "secret-history",
+      "claims": {
+        "title": {
+          "value": "Mistborn: Secret History",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Scadrial",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "hero-of-ages",
+          "targetTitle": "The Hero of Ages",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "eleventh-metal",
+      "claims": {
+        "title": {
+          "value": "The Eleventh Metal",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Scadrial",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "final-empire",
+          "targetTitle": "Mistborn: The Final Empire",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "scadrial-essay",
+      "claims": {
+        "title": {
+          "value": "The Scadrian System Essay",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Scadrial",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "hero-of-ages",
+          "targetTitle": "The Hero of Ages",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "taldain-essay",
+      "claims": {
+        "title": {
+          "value": "The Taldain System Essay",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Taldain",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "white-sand",
+      "claims": {
+        "title": {
+          "value": "White Sand (Vols. 1–3 / Omnibus)",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Taldain",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "elantris",
+      "claims": {
+        "title": {
+          "value": "Elantris",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Sel",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "hope-of-elantris",
+      "claims": {
+        "title": {
+          "value": "The Hope of Elantris",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Sel",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "elantris",
+          "targetTitle": "Elantris",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "selish-essay",
+      "claims": {
+        "title": {
+          "value": "The Selish System Essay",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Sel",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "elantris",
+          "targetTitle": "Elantris",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "emperors-soul",
+      "claims": {
+        "title": {
+          "value": "The Emperor's Soul",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Sel",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "threnodite-essay",
+      "claims": {
+        "title": {
+          "value": "The Threnodite System Essay",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Threnody",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "shadows-for-silence",
+      "claims": {
+        "title": {
+          "value": "Shadows for Silence in the Forests of Hell",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Threnody",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "rosharan-essay",
+      "claims": {
+        "title": {
+          "value": "The Rosharan System Essay",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Roshar",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "words-of-radiance",
+          "targetTitle": "Words of Radiance",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "elsecaller-lopen",
+      "claims": {
+        "title": {
+          "value": "Elsecaller & King Lopen the First of Alethkar",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Roshar",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "words-of-radiance",
+          "targetTitle": "Words of Radiance",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "edgedancer",
+      "claims": {
+        "title": {
+          "value": "Edgedancer",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Roshar",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "words-of-radiance",
+          "targetTitle": "Words of Radiance",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "oathbringer",
+      "claims": {
+        "title": {
+          "value": "Oathbringer",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Roshar",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "words-of-radiance",
+          "targetTitle": "Words of Radiance",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "edgedancer",
+          "targetTitle": "Edgedancer",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "warbreaker",
+          "targetTitle": "Warbreaker",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "dawnshard",
+      "claims": {
+        "title": {
+          "value": "Dawnshard",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Roshar",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "oathbringer",
+          "targetTitle": "Oathbringer",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "rhythm-of-war",
+      "claims": {
+        "title": {
+          "value": "Rhythm of War",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Roshar",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "oathbringer",
+          "targetTitle": "Oathbringer",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "dawnshard",
+          "targetTitle": "Dawnshard",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "secret-history",
+          "targetTitle": "Mistborn: Secret History",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "elantris",
+          "targetTitle": "Elantris",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "shadows-for-silence",
+          "targetTitle": "Shadows for Silence in the Forests of Hell",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "wind-and-truth",
+      "claims": {
+        "title": {
+          "value": "Wind and Truth",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Roshar",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "rhythm-of-war",
+          "targetTitle": "Rhythm of War",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "alloy-of-law",
+      "claims": {
+        "title": {
+          "value": "The Alloy of Law",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Scadrial",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "hero-of-ages",
+          "targetTitle": "The Hero of Ages",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "allomancer-jak",
+      "claims": {
+        "title": {
+          "value": "Allomancer Jak and the Pits of Eltania",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Scadrial",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "alloy-of-law",
+          "targetTitle": "The Alloy of Law",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "shadows-of-self",
+      "claims": {
+        "title": {
+          "value": "Shadows of Self",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Scadrial",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "alloy-of-law",
+          "targetTitle": "The Alloy of Law",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "bands-of-mourning",
+      "claims": {
+        "title": {
+          "value": "The Bands of Mourning",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Scadrial",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "shadows-of-self",
+          "targetTitle": "Shadows of Self",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "secret-history",
+          "targetTitle": "Mistborn: Secret History",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "lost-metal",
+      "claims": {
+        "title": {
+          "value": "The Lost Metal",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Scadrial",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "bands-of-mourning",
+          "targetTitle": "The Bands of Mourning",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "emperors-soul",
+          "targetTitle": "The Emperor's Soul",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "elantris",
+          "targetTitle": "Elantris",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "wind-and-truth",
+          "targetTitle": "Wind and Truth",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "tress",
+      "claims": {
+        "title": {
+          "value": "Tress of the Emerald Sea",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Lumar",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "elantris",
+          "targetTitle": "Elantris",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "secret-history",
+          "targetTitle": "Mistborn: Secret History",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "bands-of-mourning",
+          "targetTitle": "The Bands of Mourning",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "lost-metal",
+          "targetTitle": "The Lost Metal",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "rhythm-of-war",
+          "targetTitle": "Rhythm of War",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "wind-and-truth",
+          "targetTitle": "Wind and Truth",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "yumi",
+      "claims": {
+        "title": {
+          "value": "Yumi and the Nightmare Painter",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Komashi",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "oathbringer",
+          "targetTitle": "Oathbringer",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "rhythm-of-war",
+          "targetTitle": "Rhythm of War",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "wind-and-truth",
+          "targetTitle": "Wind and Truth",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "shadows-for-silence",
+          "targetTitle": "Shadows for Silence in the Forests of Hell",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "fires-of-december",
+      "claims": {
+        "title": {
+          "value": "Fires of December",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "wind-and-truth",
+          "targetTitle": "Wind and Truth",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "tress",
+          "targetTitle": "Tress of the Emerald Sea",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "yumi",
+          "targetTitle": "Yumi and the Nightmare Painter",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "sunlit-man",
+      "claims": {
+        "title": {
+          "value": "The Sunlit Man",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "Canticle",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "wind-and-truth",
+          "targetTitle": "Wind and Truth",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "dawnshard",
+          "targetTitle": "Dawnshard",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "rhythm-of-war",
+          "targetTitle": "Rhythm of War",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "shadows-for-silence",
+          "targetTitle": "Shadows for Silence in the Forests of Hell",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "drominad-essay",
+      "claims": {
+        "title": {
+          "value": "The Drominad System Essay",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "First of the Sun",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    },
+    {
+      "id": "isles-of-emberdark",
+      "claims": {
+        "title": {
+          "value": "Isles of the Emberdark",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_value"
+        },
+        "planetarySystem": {
+          "value": "First of the Sun",
+          "disposition": "grandfathered_safe_as_is",
+          "authorization": "exact_existing_planetary_system_value"
+        }
+      },
+      "prerequisiteDisplay": [
+        {
+          "targetWorkId": "wind-and-truth",
+          "targetTitle": "Wind and Truth",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "lost-metal",
+          "targetTitle": "The Lost Metal",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "sunlit-man",
+          "targetTitle": "The Sunlit Man",
+          "disposition": "grandfathered_existing_display_only"
+        },
+        {
+          "targetWorkId": "drominad-essay",
+          "targetTitle": "The Drominad System Essay",
+          "disposition": "grandfathered_existing_display_only"
+        }
+      ],
+      "eligibility": {
+        "unlistedClaims": "deny",
+        "unlistedRelationships": "deny",
+        "readinessSemantics": "deferred"
+      }
+    }
+  ]
+}
