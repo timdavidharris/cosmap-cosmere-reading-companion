@@ -30,7 +30,7 @@ All fixtures and sentinels are fictional and neutral. No catalog prose, real wor
 | Search/filter exclude hidden values | `tests/issue-67-surface-contract.test.js`; `tests/issue-65-consumer-enforcement.test.js` |
 | Filter options and sort choices reflect approved values | `tests/issue-67-filter-controls.test.js` |
 | Sorting/grouping/counts do not leak | `tests/visibility-surfaces.test.js`; `tests/issue-65-consumer-enforcement.test.js`; `tests/issue-67-surface-contract.test.js`; `tests/issue-67-filter-controls.test.js` |
-| Cards, tables, details, quick shelves, empty states | `tests/issue-67-surface-contract.test.js`; `tests/bookViews-render.test.js` |
+| Cards, tables, details, quick shelves, empty states | `tests/issue-67-surface-contract.test.js`; `tests/bookViews-render.test.js` |\n| Nested character entries render only after both list and entry requirements; unmarking revokes rendered entries | `tests/issue-67-character-entry-surface.test.js`; `tests/issue-65-character-entry-visibility.test.js` |
 | Accessibility names and progress attributes | `tests/issue-67-surface-contract.test.js`; `tests/issue-65-progress-transition-consumers.test.js` |
 | Prerequisite links and navigation targets | `tests/issue-67-navigation-targets.test.js`; `tests/visibility-surfaces.test.js`; `tests/issue-67-relationship-readiness.test.js` |
 | Per-edge disclosure separate from readiness | `tests/issue-67-relationship-readiness.test.js`; `tests/issue-67-deferred-relationship-deny.test.js` |
@@ -89,7 +89,7 @@ The per-character enforcement prerequisite identified by this crosswalk is imple
 
 Synthetic coverage now includes:
 - `tests/issue-65-character-entry-visibility.test.js`: raw-entry default denial, outer approval not authorizing an unreviewed entry, stricter per-entry requirements, independent completion revocation, sibling-review independence, stale content, and disputed state.
-- `tests/issue-65-character-entry-validation.test.js`: strict nested-envelope validation, allowed independent requirements, malformed review state, and unknown completion-work references.
+- `tests/issue-65-character-entry-validation.test.js`: strict nested-envelope validation, allowed independent requirements, malformed review state, and unknown completion-work references.\n- `tests/issue-67-character-entry-surface.test.js`: actual card rendering exposes only the independently approved entry after both list and entry requirements are complete, omits unreviewed sibling entries, and revokes the rendered entry immediately when the stricter completion is removed.
 
 The outer list snapshot tracks entry values rather than nested review bookkeeping. This preserves a valid list approval when nested review state changes, while content changes still invalidate the list snapshot. No real character data was migrated or reclassified. The #66 candidate remains isolated.
 
