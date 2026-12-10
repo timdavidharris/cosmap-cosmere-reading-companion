@@ -34,6 +34,7 @@ describe("issue #25 relationship evidence register", () => {
         const source = evidenceById.get(evidence.id);
         expect(source, `missing source for ${edge.edgeRef}: ${evidence.id}`).toBeDefined();
         expect(source.sourceType).toBe(evidence.sourceType);
+        expect(["official", "corroborated_secondary", "editorial_guidance"]).toContain(evidence.sourceType);
         expect(source.url).toMatch(/^https:\/\//);
         expect(source.accessedAt).toMatch(/^\\d{4}-\\d{2}-\\d{2}$/);
       }
@@ -47,7 +48,11 @@ describe("issue #25 relationship evidence register", () => {
       ["edge-003", "recommended_context"],
       ["edge-004", "recommended_context"],
       ["edge-005", "required_prerequisite"],
+      ["edge-006", "related_work"],
+      ["edge-007", "related_work"],
       ["edge-008", "required_prerequisite"],
+      ["edge-009", "related_work"],
+      ["edge-010", "related_work"],
       ["edge-012", "recommended_context"],
       ["edge-013", "recommended_context"],
       ["edge-014", "recommended_context"],
@@ -64,8 +69,6 @@ describe("issue #25 relationship evidence register", () => {
       ["edge-044", "related_work"],
       ["edge-048", "related_work"],
     ]);
-    expect(register.edges.find((edge) => edge.edgeRef === "edge-006").semanticReview.status)
-      .toBe("needs_review");
     expect(register.edges.find((edge) => edge.edgeRef === "edge-045").factualVerification.status)
       .toBe("disputed");
     expect(register.edges.find((edge) => edge.edgeRef === "edge-027").factualVerification.status)
