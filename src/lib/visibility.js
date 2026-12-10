@@ -56,3 +56,20 @@ export function isMetadataVisible(metadata, {
   return isKnown(visibility.workId) && completed.has(visibility.workId);
 }
 
+
+
+/**
+ * Character lists must retain the containing work's own completion gate.
+ * An all-of requirement may add stricter gates, but it must include the owner.
+ */
+export function includesOwningWorkCompletion(visibility, owningWorkId) {
+  if (!isRecord(visibility)
+    || typeof owningWorkId !== "string"
+    || !owningWorkId.trim()) return false;
+  if (visibility.type === "after_completion") {
+    return visibility.workId === owningWorkId;
+  }
+  return visibility.type === "after_all_works_completed"
+    && validIds(visibility.requiredWorkIds)
+    && visibility.requiredWorkIds.includes(owningWorkId);
+}
