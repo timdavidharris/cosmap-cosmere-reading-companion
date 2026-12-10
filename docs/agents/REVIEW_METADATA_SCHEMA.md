@@ -153,7 +153,7 @@ The `keyCharacters` field is a claim whose value is an array of individual claim
 
 The containing list claim and each entry claim are independently validated. The catalog access boundary first requires the containing list claim to be eligible and visible, then filters entries through their own claim eligibility and visibility checks. Both conditions must pass. For example, an entry with `after_completion` for a second work remains hidden even when the containing list's `after_completion` requirement is met; it becomes visible only after both requirements are met. Unmarking either required completion revokes the corresponding disclosure immediately.
 
-Raw legacy strings and malformed entries are wrapped in default-deny claims at the runtime boundary. Existing approvals are not carried across this structural normalization: changed snapshots fail closed and require explicit re-review. Strict catalog validation requires an envelope for every entry and validates each entry's referenced work IDs against the catalog.
+Raw legacy strings and malformed entries are wrapped in default-deny claims at the runtime boundary. The containing list's snapshot is compared against the ordered entry values, not nested review bookkeeping: adding the envelopes therefore preserves a still-current list-content approval, while every newly wrapped entry remains independently ineligible until its own approvals and visibility requirement are satisfied. A changed entry value invalidates the containing list snapshot as well as that entry's own snapshots. Strict catalog validation requires an envelope for every entry and validates each entry's referenced work IDs against the catalog.
 
 ## 6. Relationship and measurement claims
 
