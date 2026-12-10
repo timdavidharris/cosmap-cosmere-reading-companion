@@ -14,7 +14,7 @@ describe("issue 66 migration and progress compatibility", () => {
     expect(new Set(candidateIds).size).toBe(35);
   });
 
-  it("accounts for every existing relationship reference without promoting deferred edges", () => {
+  it("keeps the approved post-audit edge active outside the 52-edge candidate baseline", () => {
     const activeEdgeCount = works.reduce(
       (total, work) => total + work.relationships.length,
       0,
