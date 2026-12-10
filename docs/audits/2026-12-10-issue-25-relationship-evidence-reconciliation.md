@@ -23,9 +23,9 @@ This is an auditable starting point, not a semantic classification or approval. 
 
 ## Batch 1 — official series-sequence evidence (2026-12-10)
 
-The structured register now contains forty-three edge-specific source mappings, using official and corroborated secondary sources. Forty narrow conclusions are factually verified; thirty-nine are recorded as **proposed** semantic dispositions for maintainer review (fifteen recommended-context, two required-prerequisite, and twenty-two related-work candidates), while one verified relationship remains semantically unresolved. One further edge remains in need of verification, and two are disputed because their source evidence conflicts with the current prerequisite direction.
+The structured register now contains forty-six edge-specific source mappings, using official and corroborated secondary sources. Forty-three narrow conclusions are factually verified; forty-two are recorded as **proposed** semantic dispositions for maintainer review (fifteen recommended-context, two required-prerequisite, and twenty-five related-work candidates), while one verified relationship remains semantically unresolved. One further edge remains in need of verification, and two are disputed because their source evidence conflicts with the current prerequisite direction.
 
-These are audit proposals, not approved catalog classifications. The source records retain URLs, access dates, source types, and narrow spoiler-safe conclusions. The corresponding factual evidence references follow the #65 `id`/`sourceType` contract. The thirty-nine proposed dispositions are not approved for runtime use; no spoiler review or visibility approval has been performed. All 52 edges remain spoiler-unreviewed.
+These are audit proposals, not approved catalog classifications. The source records retain URLs, access dates, source types, and narrow spoiler-safe conclusions. The corresponding factual evidence references follow the #65 `id`/`sourceType` contract. The forty-two proposed dispositions are not approved for runtime use; no spoiler review or visibility approval has been performed. All 52 edges remain spoiler-unreviewed.
 
 The focused test suite now checks source-reference resolution, official-source attribution, the initial proposal set, unresolved composite-record handling, and the continued independence of spoiler review. The canonical catalog and reader-facing behavior remain unchanged.
 
@@ -95,13 +95,19 @@ Two additional edges now have corroborated secondary evidence. One is a related-
 
 The remaining candidate links involving this late-timeline work are not inferred from broad franchise chronology or the mere presence of off-world characters; they remain unresolved pending more specific evidence.
 
+## Batch 13 — faction, setting, and shared-concept context (2026-12-10)
+
+Three more edges now have corroborated secondary support for related-work proposals. One links two works through the Ghostbloods' cross-series continuity; one links a standalone novel and a novella through the Dawnshard concept, while explicitly avoiding an inference that they concern the same bearer; and one links a later work's Scadrian presence to an earlier Scadrial-set novel. These are contextual associations, not prerequisites.
+
+The evidence is intentionally scoped narrowly: shared factions, settings, or concepts do not imply that one work must be read before another. All three dispositions remain proposals and spoiler-unreviewed.
+
 ## Current evidence status
 
 | Dimension | Current status | Interpretation |
 |---|---|---|
 | Structural inventory | Complete | #66 accounts for all 52 edges with neutral references. |
-| Factual verification | Partial | Forty-three edges have attributable source references: forty narrow claims are verified, one remains in need of verification, and two are disputed. The other nine have no edge-specific evidence yet. |
-| Semantic classification | Partial proposals only | Thirty-nine evidence-backed dispositions are proposed for maintainer review (fifteen recommended-context, two required-prerequisite, and twenty-two related-work candidates); none is approved for catalog/runtime use. The remaining edges are unresolved, including two disputed claims requiring directional review and one verified relationship whose semantic disposition needs review. |
+| Factual verification | Partial | Forty-six edges have attributable source references: forty-three narrow claims are verified, one remains in need of verification, and two are disputed. The other six have no edge-specific evidence yet. |
+| Semantic classification | Partial proposals only | Forty-two evidence-backed dispositions are proposed for maintainer review (fifteen recommended-context, two required-prerequisite, and twenty-five related-work candidates); none is approved for catalog/runtime use. The remaining edges are unresolved, including two disputed claims requiring directional review and one verified relationship whose semantic disposition needs review. |
 | Spoiler review | Not started | All 52 edges remain `not_reviewed`; no visibility requirement is approved. |
 | Canonical migration | Not authorized | No catalog relationship type, target, or value may change from this checkpoint. |
 
