@@ -1,5 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { BOOKS, BOOK_MAP, getStatus, getMissingPrereqs, getProgressSummary } from "../src/lib/progress.js";
+import {
+  BOOKS, BOOK_MAP, getStatus, getMissingPrereqs, getProgressSummary,
+  getRequiredPrerequisiteIds, getWorkMetadataValue,
+} from "../src/lib/catalog.js";
 import { getFilteredAndSortedBooks } from "../src/lib/filters.js";
 import { formatPublicationDate, renderWhyWait, renderListTieInsCell, renderCardLoreSection, renderPrerequisitePills } from "../src/ui/bookViews.js";
 
@@ -9,34 +12,26 @@ describe("book data integrity", () => {
   });
 
 
-  it("defines the seven-work starting path in the curated order", () => {
-    const path = BOOKS
-      .filter((b) => b.recommendationGroup?.value === "starting-path")
-      .sort((a, b) => a.startingPathOrder.value - b.startingPathOrder.value);
-    expect(path.map((b) => b.id)).toEqual([
-      "warbreaker",
-      "final-empire",
-      "well-of-ascension",
-      "hero-of-ages",
-      "eleventh-metal",
-      "secret-history",
-      "way-of-kings",
-    ]);
-    expect(path.map((b) => b.startingPathOrder.value)).toEqual([1, 2, 3, 4, 5, 6, 7]);
-  });
-
-  it("keeps works outside the starting path in the explore group", () => {
-    for (const book of BOOKS.filter((b) => b.startingPathOrder?.value === null)) {
-      expect(book.recommendationGroup.value).toBe("explore");
+  it("does not publish unapproved editorial grouping or ordering metadata", () => {
+    for (const work of BOOKS) {
+      expect(work.recommendationGroup).toBeUndefined();
+      expect(work.startingPathOrder).toBeUndefined();
+      expect(getWorkMetadataValue(work, "recommendationGroup")).toBeUndefined();
+      expect(getWorkMetadataValue(work, "startingPathOrder")).toBeUndefined();
     }
   });
 
+  it("exposes only work identity from public catalog collections", () => {
+    for (const work of BOOKS) expect(Object.keys(work)).toEqual(["id"]);
+    for (const work of Object.values(BOOK_MAP)) expect(Object.keys(work)).toEqual(["id"]);
+  });
+
   it("every prerequisite refers to a real book", () => {
-    for (const b of BOOKS) for (const pid of b.prereqs) expect(BOOK_MAP[pid], `${b.id} -> ${pid}`).toBeDefined();
+    for (const b of BOOKS) for (const pid of getRequiredPrerequisiteIds(b)) expect(BOOK_MAP[pid], `${b.id} -> ${pid}`).toBeDefined();
   });
 
   it("no book requires itself", () => {
-    for (const b of BOOKS) expect(b.prereqs).not.toContain(b.id);
+    for (const b of BOOKS) expect(getRequiredPrerequisiteIds(b)).not.toContain(b.id);
   });
 });
 
@@ -78,7 +73,7 @@ describe("getStatus / getMissingPrereqs", () => {
 
   it("unlocks Alloy of Law after Mistborn Era 1 without requiring later Cosmere books", () => {
     const alloy = BOOK_MAP["alloy-of-law"];
-    expect(alloy.prereqs).toEqual(["hero-of-ages"]);
+    expect(getRequiredPrerequisiteIds(alloy)).toEqual(["hero-of-ages"]);
     expect(getStatus(alloy, ["final-empire", "well-of-ascension"])).toBe("locked");
     expect(getMissingPrereqs(alloy, ["final-empire", "well-of-ascension"]).map((b) => b.id)).toEqual(["hero-of-ages"]);
     expect(getStatus(alloy, ["final-empire", "well-of-ascension", "hero-of-ages"])).toBe("unlocked");
@@ -89,11 +84,11 @@ describe("getStatus / getMissingPrereqs", () => {
   });
 });
 
-describe("unlockHints (spoiler-safe 'Why wait?' notes)", () => {
-  it("every book has a non-empty list of non-empty strings", () => {
-    for (const b of BOOKS) {
-      expect(Array.isArray(b.unlockHints?.value) && b.unlockHints.value.length > 0, `${b.id} needs unlockHints`).toBe(true);
-      for (const h of b.unlockHints.value) expect(typeof h === "string" && h.trim().length > 0, b.id).toBe(true);
+describe("unreviewed guidance remains behind the catalog boundary", () => {
+  it("does not expose raw guidance values from public work references", () => {
+    for (const work of BOOKS) {
+      expect(work.unlockHints).toBeUndefined();
+      expect(getWorkMetadataValue(work, "unlockHints")).toBeUndefined();
     }
   });
 });
