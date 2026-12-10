@@ -93,6 +93,10 @@ describe("issue #25 relationship evidence register", () => {
       .toBe("disputed");
     expect(register.edges.find((edge) => edge.edgeRef === "edge-027").semanticDisposition)
       .toBe("unresolved");
+    expect(register.edges.find((edge) => edge.edgeRef === "edge-027").semanticReview.status)
+      .toBe("needs_review");
+    expect(register.edges.find((edge) => edge.edgeRef === "edge-045").semanticReview.status)
+      .toBe("needs_review");
     expect(register.edges.find((edge) => edge.edgeRef === "edge-029").semanticReview.status)
       .toBe("needs_review");
     expect(register.edges.find((edge) => edge.edgeRef === "edge-011").semanticReview.status)
@@ -101,6 +105,17 @@ describe("issue #25 relationship evidence register", () => {
       expect(edge.spoilerReview.status).toBe("not_reviewed");
       expect(edge.spoilerReview.visibilityRequirement).toBeNull();
     }
+  });
+
+  it("keeps factual status totals and evidence gaps explicit", () => {
+    expect(register.edges.filter((edge) => edge.factualVerification.status === "verified")).toHaveLength(43);
+    expect(register.edges.filter((edge) => edge.factualVerification.status === "needs_verification")).toHaveLength(7);
+    expect(register.edges.filter((edge) => edge.factualVerification.status === "disputed")).toHaveLength(2);
+    for (const edge of register.edges.filter((item) => item.factualVerification.evidence.length === 0)) {
+      expect(edge.factualVerification.status).toBe("needs_verification");
+      expect(edge.semanticDisposition).toBe("unresolved");
+    }
+    expect(register.edges.filter((edge) => edge.semanticReview?.status === "needs_review")).toHaveLength(4);
   });
 
   it("does not treat shared general guidance as edge-specific evidence", () => {
