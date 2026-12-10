@@ -2,6 +2,13 @@
 
 Record durable product and technical decisions here. Keep entries concise, spoiler-safe, and focused on the decision and its rationale. Add new decisions at the top.
 
+## 2026-12-10 — Protect the web-app experience, not repository secrecy
+
+- **Decision:** Spoiler protection is enforced in the web app's reader-facing behavior. Canonical code and structured data may contain the spoiler-bearing values, relationships, classifications, and source mappings required by the product; they do not need obfuscation or a separate restricted evidence system solely to conceal repository contents.
+- **Decision:** Keep narrative spoiler explanations and source excerpts out of issues, PRs, commit messages, tests, documentation prose, and ordinary development conversation. Structured code/JSON may retain the underlying values and source references needed for implementation and evidence review.
+- **Rationale:** The full catalog is delivered to the browser, so repository secrecy is not a meaningful security boundary. A straightforward data model plus comprehensive policy-aware disclosure enforcement provides the intended accidental-spoiler protection without unnecessary infrastructure.
+
+
 ## 2026-12-08 — Accept canonical catalog and retire migration baseline
 
 - **Decision:** Accept `src/data/works.json` as the sole canonical catalog source after migration equivalence, target validation, and application compatibility were reviewed and accepted in PR #47.
