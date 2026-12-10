@@ -84,7 +84,7 @@ vi.mock("../src/lib/catalog.js", () => {
       return safe;
     },
     getWorkRelationships: (work, type, completed = []) => {
-      const edges = getVisibleWorkRelationships(work, completed);
+      const edges = relationshipsFor(work, completed);
       return type === undefined ? edges : edges.filter((edge) => edge.type === type);
     },
     getVisibleWorkRelationships: relationshipsFor,
