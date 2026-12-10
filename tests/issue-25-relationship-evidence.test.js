@@ -70,6 +70,7 @@ describe("issue #25 relationship evidence register", () => {
       ["edge-026", "recommended_context"],
       ["edge-028", "recommended_context"],
       ["edge-030", "related_work"],
+      ["edge-031", "related_work"],
       ["edge-032", "related_work"],
       ["edge-034", "related_work"],
       ["edge-035", "related_work"],
@@ -79,9 +80,11 @@ describe("issue #25 relationship evidence register", () => {
       ["edge-041", "related_work"],
       ["edge-043", "related_work"],
       ["edge-044", "related_work"],
+      ["edge-046", "related_work"],
       ["edge-047", "related_work"],
       ["edge-048", "related_work"],
       ["edge-049", "related_work"],
+      ["edge-050", "related_work"],
       ["edge-052", "related_work"],
     ]);
     expect(register.edges.find((edge) => edge.edgeRef === "edge-045").factualVerification.status)
