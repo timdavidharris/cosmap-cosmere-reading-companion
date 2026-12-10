@@ -788,17 +788,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-015",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes continuation and series order, not strict prerequisite necessity.",
+        "conclusion": "The official series page identifies the later volume as the final installment of the second saga and describes it as continuing the preceding volume's story.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-029",
@@ -1369,6 +1380,14 @@
       "url": "https://www.brandonsanderson.com/pages/the-mistborn-saga-the-original-trilogy",
       "accessedAt": "2026-12-10",
       "supports": "The author explicitly notes that the companion novella contains minor spoilers for a later-series volume, which conflicts with treating the novella as a prerequisite to that later volume."
+    },
+    {
+      "id": "evidence-015",
+      "sourceType": "official",
+      "title": "The Mistborn Saga — The Wax & Wayne Series",
+      "url": "https://www.brandonsanderson.com/pages/the-mistborn-saga-the-wax-wayne-series",
+      "accessedAt": "2026-12-10",
+      "supports": "The author identifies the final volume of the second saga as continuing the preceding volume's series story."
     }
   ]
 }
