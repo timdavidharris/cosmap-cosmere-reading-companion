@@ -52,6 +52,13 @@
       "sourceClass": "official",
       "accessedAt": "2026-12-06",
       "scope": "General partial chronology guidance only; not evidence for any individual edge."
+    },
+    {
+      "id": "evidence-029",
+      "url": "https://wob.coppermind.net/events/486-general-reddit-2022/",
+      "sourceClass": "corroborated_secondary",
+      "accessedAt": "2026-12-10",
+      "scope": "General author guidance recommends an unidentified non-Mistborn story in the collection before The Lost Metal; the author explicitly declines to identify it. Context only; it cannot be mapped to any specific edge."
     }
   ],
   "edges": [
@@ -925,15 +932,11 @@
           {
             "id": "evidence-028",
             "sourceType": "corroborated_secondary"
-          },
-          {
-            "id": "evidence-029",
-            "sourceType": "corroborated_secondary"
           }
         ],
         "confidence": "moderate",
-        "uncertainty": "Direct character continuity is supported, but the author's recommendation to read one unnamed collection story before the later novel is deliberately non-specific; the source does not conclusively establish this exact edge as a required prerequisite.",
-        "conclusion": "The later novel includes the central character from this earlier novella. An author Q&A recommends an unnamed collection story before the later novel but does not identify it, so the semantic disposition of this specific edge remains unresolved.",
+        "uncertainty": "Direct character continuity is supported by secondary references. The author Q&A is retained as shared context because it deliberately leaves the recommended collection story unidentified; it cannot establish this exact edge as a required prerequisite.",
+        "conclusion": "The later novel includes the central character from this earlier novella. The author Q&A is non-specific and cannot establish a prerequisite relationship with this particular novella; semantic disposition remains unresolved.",
         "reviewedAt": "2026-12-10"
       },
       "semanticDisposition": "unresolved",
@@ -996,6 +999,10 @@
           },
           {
             "id": "evidence-024",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-044",
             "sourceType": "corroborated_secondary"
           }
         ],
@@ -1500,26 +1507,20 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "verified",
-        "evidence": [
-          {
-            "id": "evidence-034",
-            "sourceType": "corroborated_secondary"
-          }
-        ],
-        "confidence": "moderate",
-        "uncertainty": "The sources establish a shared character or system-context association, not a required reading order.",
-        "conclusion": "The same recurring character appears in both this later standalone novel and the fifth Stormlight volume; this supports related-work continuity, not a prerequisite.",
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "The cited source mapping does not establish this edge's source/target pairing. A bounded follow-up search did not locate attributable edge-specific evidence; preserve the relationship as unresolved pending further review.",
         "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "related_work",
+      "semanticDisposition": "unresolved",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
       "reviewedAt": null,
       "semanticReview": {
-        "status": "proposed",
+        "status": "needs_review",
         "reviewedAt": "2026-12-10"
       }
     },
@@ -1803,18 +1804,18 @@
     {
       "id": "evidence-024",
       "sourceType": "corroborated_secondary",
-      "title": "Arcanum search — Kelsier and Thaidakar",
-      "url": "https://wob.coppermind.net/adv_search/?query=Kelsier",
+      "title": "FanX 2021 — Arcanum (author Q&A)",
+      "url": "https://wob.coppermind.net/events/475-fanx-2021/",
       "accessedAt": "2026-12-10",
-      "supports": "The archived author Q&A explicitly confirms the identity connection between the Rosharan organization leader and the Mistborn character."
+      "supports": "The archived author Q&A confirms the identity connection between the Rosharan organization leader and the Mistborn character."
     },
     {
       "id": "evidence-025",
       "sourceType": "corroborated_secondary",
-      "title": "Arcanum search — Warbreaker and Stormlight connections",
-      "url": "https://wob.coppermind.net/adv_search/?query=warbreaker",
+      "title": "Oathbringer Houston signing — Arcanum (author Q&A)",
+      "url": "https://wob.coppermind.net/events/175-oathbringer-houston-signing/",
       "accessedAt": "2026-12-10",
-      "supports": "The archived author Q&A confirms that characters and an object from the standalone novel are part of Stormlight continuity, and places the standalone novel before the series."
+      "supports": "The archived author Q&A identifies the standalone work as a prequel to the Stormlight Archive and confirms that the works are interconnected."
     },
     {
       "id": "evidence-026",
@@ -1841,20 +1842,12 @@
       "supports": "The reference identifies Shai as the central character of the target novella."
     },
     {
-      "id": "evidence-029",
-      "sourceType": "corroborated_secondary",
-      "title": "Arcanum search — The Emperor's Soul and The Lost Metal reading guidance",
-      "url": "https://wob.coppermind.net/adv_search/?tags=the+emperor%27s+soul",
-      "accessedAt": "2026-12-10",
-      "supports": "The archived author Q&A says an unnamed non-Mistborn story from the collection is recommended before the later novel, but the answer deliberately does not identify the story; this cannot be mapped conclusively to this edge."
-    },
-    {
       "id": "evidence-030",
       "sourceType": "corroborated_secondary",
-      "title": "Sigzil — The Coppermind",
+      "title": "Nomad — The Coppermind",
       "url": "https://coppermind.net/wiki/Nomad",
       "accessedAt": "2026-12-10",
-      "supports": "The reference documents the character's appearances in both the Stormlight Archive and the standalone novel, with citations to chapters in the fourth Stormlight volume and the later novel."
+      "supports": "The reference documents the character's appearances in Rhythm of War and The Sunlit Man, with citations to chapters in both works."
     },
     {
       "id": "evidence-032",
@@ -1878,7 +1871,7 @@
       "title": "Design — The Coppermind",
       "url": "https://coppermind.net/wiki/Design",
       "accessedAt": "2026-12-10",
-      "supports": "The reference identifies the character's introduction in the third Stormlight volume and documents appearances in the fourth and fifth volumes and the standalone novel."
+      "supports": "The reference documents the character's introduction in Oathbringer and appearances in Rhythm of War, Wind and Truth, and Yumi and the Nightmare Painter; it is not used as evidence for the separate standalone-work edge."
     },
     {
       "id": "evidence-035",
@@ -1886,7 +1879,7 @@
       "title": "Threnody — The Coppermind",
       "url": "https://coppermind.net/wiki/Threnody",
       "accessedAt": "2026-12-10",
-      "supports": "The reference identifies the setting of the target short story and documents a Threnody reference in the later standalone novel."
+      "supports": "The reference identifies the setting of Shadows for Silence in the Forests of Hell and documents a Threnody reference in Yumi and the Nightmare Painter."
     },
     {
       "id": "evidence-036",
@@ -1902,7 +1895,7 @@
       "title": "Worldhopper — The Coppermind",
       "url": "https://coppermind.net/wiki/Worldhopper",
       "accessedAt": "2026-12-10",
-      "supports": "The reference maps First of the Sun to the Drominad system and identifies the later novel as set on that world."
+      "supports": "The reference maps First of the Sun to the Drominad system and identifies Isles of the Emberdark as set on that world."
     },
     {
       "id": "evidence-038",
@@ -1951,6 +1944,14 @@
       "url": "https://coppermind.net/wiki/Dawnshard",
       "accessedAt": "2026-12-10",
       "supports": "The reference documents the Dawnshard concept and the novella's place in the series; it distinguishes multiple bearers and separate Dawnshards."
+    },
+    {
+      "id": "evidence-044",
+      "sourceType": "corroborated_secondary",
+      "title": "Summary: Wind and Truth — The Coppermind",
+      "url": "https://coppermind.net/wiki/Summary:Wind_and_Truth",
+      "accessedAt": "2026-12-10",
+      "supports": "The chapter-summary reference lists the relevant organization leader among the work's characters; paired with the author Q&A identity confirmation and source-work summary, this establishes the target-side continuity."
     }
   ]
 }
