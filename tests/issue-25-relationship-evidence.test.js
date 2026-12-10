@@ -29,6 +29,8 @@ describe("issue #25 relationship evidence register", () => {
 
   it("resolves every edge evidence reference to an attributable source record", () => {
     expect(register.edgeEvidenceSources).toHaveLength(42);
+    expect(register.sharedContextSources).toHaveLength(3);
+    expect(register.edgeEvidenceSources.filter((source) => source.sourceType === "corroborated_secondary")).toHaveLength(23);
     expect(new Set(register.edgeEvidenceSources.map((source) => source.id)).size)
       .toBe(register.edgeEvidenceSources.length);
     const referencedIds = new Set(register.edges.flatMap((edge) => edge.factualVerification.evidence.map((item) => item.id)));
@@ -87,7 +89,6 @@ describe("issue #25 relationship evidence register", () => {
       ["edge-046", "related_work"],
       ["edge-047", "related_work"],
       ["edge-048", "related_work"],
-      ["edge-049", "related_work"],
       ["edge-050", "related_work"],
       ["edge-052", "related_work"],
     ]);
@@ -107,6 +108,16 @@ describe("issue #25 relationship evidence register", () => {
       .toBe("verified");
     expect(register.edges.find((edge) => edge.edgeRef === "edge-029").semanticReview.status)
       .toBe("needs_review");
+    expect(register.edges.find((edge) => edge.edgeRef === "edge-029").factualVerification.evidence)
+      .not.toContainEqual({ id: "evidence-029", sourceType: "corroborated_secondary" });
+    expect(register.edges.find((edge) => edge.edgeRef === "edge-049").factualVerification.status)
+      .toBe("needs_verification");
+    expect(register.edges.find((edge) => edge.edgeRef === "edge-049").semanticDisposition)
+      .toBe("unresolved");
+    expect(register.edges.find((edge) => edge.edgeRef === "edge-049").semanticReview.status)
+      .toBe("needs_review");
+    expect(register.edges.find((edge) => edge.edgeRef === "edge-031").factualVerification.evidence)
+      .toContainEqual({ id: "evidence-044", sourceType: "corroborated_secondary" });
     expect(register.edges.find((edge) => edge.edgeRef === "edge-011").semanticReview.status)
       .toBe("needs_review");
     for (const edge of register.edges) {
@@ -116,22 +127,28 @@ describe("issue #25 relationship evidence register", () => {
   });
 
   it("keeps factual status totals and evidence gaps explicit", () => {
-    expect(register.edges.filter((edge) => edge.factualVerification.status === "verified")).toHaveLength(43);
-    expect(register.edges.filter((edge) => edge.factualVerification.status === "needs_verification")).toHaveLength(7);
+    expect(register.edges.filter((edge) => edge.factualVerification.status === "verified")).toHaveLength(42);
+    expect(register.edges.filter((edge) => edge.factualVerification.status === "needs_verification")).toHaveLength(8);
     expect(register.edges.filter((edge) => edge.factualVerification.status === "disputed")).toHaveLength(2);
     const noEvidence = register.edges.filter((item) => item.factualVerification.evidence.length === 0);
     expect(noEvidence.map((edge) => edge.edgeRef)).toEqual([
-      "edge-021", "edge-033", "edge-036", "edge-037", "edge-042", "edge-051",
+      "edge-021", "edge-033", "edge-036", "edge-037", "edge-042", "edge-049", "edge-051",
     ]);
     for (const edge of noEvidence) {
       expect(edge.factualVerification.status).toBe("needs_verification");
       expect(edge.semanticDisposition).toBe("unresolved");
     }
-    expect(register.edges.filter((edge) => edge.semanticReview?.status === "needs_review")).toHaveLength(4);
+    expect(register.edges.filter((edge) => edge.semanticReview?.status === "needs_review")).toHaveLength(5);
   });
 
   it("does not treat shared general guidance as edge-specific evidence", () => {
     const sharedIds = new Set(register.sharedContextSources.map((source) => source.id));
+    expect(sharedIds.has("evidence-029")).toBe(true);
+    expect(evidenceById.has("evidence-029")).toBe(false);
+    expect(register.edgeEvidenceSources.find((source) => source.id === "evidence-024").url)
+      .toBe("https://wob.coppermind.net/events/475-fanx-2021/");
+    expect(register.edgeEvidenceSources.find((source) => source.id === "evidence-025").url)
+      .toBe("https://wob.coppermind.net/events/175-oathbringer-houston-signing/");
     for (const edge of register.edges) {
       expect(edge.factualVerification.evidence.every((item) => !sharedIds.has(item.id))).toBe(true);
     }
