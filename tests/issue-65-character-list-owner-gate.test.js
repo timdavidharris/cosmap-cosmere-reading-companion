@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { getWorkMetadataValue, WORKS } from "../src/lib/catalog.js";
 import { validateReviewContracts } from "../src/lib/catalogValidation.js";
 import { createClaim } from "../src/lib/review.js";
 import { includesOwningWorkCompletion } from "../src/lib/visibility.js";
@@ -77,23 +76,13 @@ describe("issue 65 containing character-list owner gate", () => {
     }))).toEqual([]);
   });
 
-  it("does not expose a list when only an unrelated completion gate is satisfied", () => {
-    const [unrelatedGate] = WORKS.map(({ id }) => id);
-    const work = {
-      id: "synthetic-owner",
-      relationships: [],
-      keyCharacters: approvedClaim(
-        [approvedClaim(SENTINEL, { type: "always" })],
-        { type: "after_completion", workId: unrelatedGate },
-      ),
-    };
-
-    expect(getWorkMetadataValue(work, "keyCharacters", [unrelatedGate])).toBeUndefined();
-  });
-
   it("requires the owner in any all-of requirement and rejects weaker visibility types", () => {
     expect(includesOwningWorkCompletion(
       { type: "after_all_works_completed", requiredWorkIds: ["synthetic-other"] },
+      "synthetic-owner",
+    )).toBe(false);
+    expect(includesOwningWorkCompletion(
+      { type: "after_completion", workId: "synthetic-other" },
       "synthetic-owner",
     )).toBe(false);
     expect(includesOwningWorkCompletion(
