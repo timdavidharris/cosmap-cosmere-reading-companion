@@ -988,17 +988,32 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-039",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-024",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish shared character, faction, setting, or concept context, not a required reading order.",
+        "conclusion": "The later Mistborn volume features Kelsier and the Ghostbloods, while author Q&A confirms Kelsier's identity as Thaidakar, who appears in the fifth Stormlight volume; this supports related-work continuity, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-032",
@@ -1387,17 +1402,32 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-042",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-043",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a shared concept, not that the target novella explains the source character's specific history or is required reading.",
+        "conclusion": "The standalone novel follows a former Dawnshard bearer, while the target novella establishes the Dawnshard concept and another bearer; this is related conceptual context, not a required prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-047",
@@ -1500,17 +1530,32 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-040",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-041",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a shared people/world context, not a direct character or plot dependency.",
+        "conclusion": "The later novel features an off-world Scadrian group, while the target novel is set on Scadrial; this supports a broad shared-civilization association only, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-051",
@@ -1866,6 +1911,46 @@
       "url": "https://coppermind.net/wiki/Sample_material",
       "accessedAt": "2026-12-10",
       "supports": "The reference lists the Drominad System Essay among the planetary-system essay materials in the Arcanum Unbounded collection."
+    },
+    {
+      "id": "evidence-039",
+      "sourceType": "corroborated_secondary",
+      "title": "Summary: The Lost Metal — The Coppermind",
+      "url": "https://coppermind.net/wiki/Summary:The_Lost_Metal",
+      "accessedAt": "2026-12-10",
+      "supports": "The summary documents Kelsier's appearance and his leadership role in the Ghostbloods during this work."
+    },
+    {
+      "id": "evidence-040",
+      "sourceType": "corroborated_secondary",
+      "title": "Summary: Isles of the Emberdark — The Coppermind",
+      "url": "https://coppermind.net/wiki/Summary:Isles_of_the_Emberdark",
+      "accessedAt": "2026-12-10",
+      "supports": "The summary documents an off-world Scadrian group as a significant part of the novel's setting and conflict."
+    },
+    {
+      "id": "evidence-041",
+      "sourceType": "corroborated_secondary",
+      "title": "Scadrial — The Coppermind",
+      "url": "https://coppermind.net/wiki/Scadrial",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference identifies The Lost Metal as a story set on Scadrial."
+    },
+    {
+      "id": "evidence-042",
+      "sourceType": "corroborated_secondary",
+      "title": "Sigzil — The Coppermind",
+      "url": "https://coppermind.net/wiki/Sigzil",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference documents Sigzil's history as a Dawnshard bearer and his role as the protagonist of the later standalone novel."
+    },
+    {
+      "id": "evidence-043",
+      "sourceType": "corroborated_secondary",
+      "title": "Dawnshard — The Coppermind",
+      "url": "https://coppermind.net/wiki/Dawnshard",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference documents the Dawnshard concept and the novella's place in the series; it distinguishes multiple bearers and separate Dawnshards."
     }
   ]
 }
