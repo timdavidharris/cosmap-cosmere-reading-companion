@@ -87,4 +87,4 @@ export function buildIssue66Candidate() {
 }
 
 await mkdir(dirname(OUTPUT), { recursive: true });
-await writeFile(OUTPUT, `${JSON.stringify(buildIssue66Candidate(), null, 2)}\\n`);
+await writeFile(OUTPUT, `${JSON.stringify(buildIssue66Candidate(), null, 2)}\n`);
