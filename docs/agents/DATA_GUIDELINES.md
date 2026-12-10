@@ -53,6 +53,23 @@ Where practical, record:
 
 Keep source notes out of public-facing fields unless those fields are explicitly designed for citations.
 
+## Efficient source-to-claim research workflow
+
+For audits involving relationships, prerequisites, chronology, or cross-work connections, use this sequence before changing catalog data:
+
+1. **Define the claim precisely.** Record the exact source work, target work, relationship direction/type, and what must be established. Separate factual existence (for example, a character or setting connection) from editorial meaning (for example, whether one work is useful or required groundwork). Evidence for the former does not automatically prove the latter.
+2. **Inspect the existing register first.** Reuse its stable edge IDs, evidence IDs, source hierarchy, uncertainty notes, and prior dispositions. Check the current catalog and the exact branch/commit being audited; do not rely on stale issue counts or prior summaries.
+3. **Follow the strongest lead to a claim-level source.** Prefer an official page or a direct author Q&A permalink over a search-results page, tag index, broad category page, or general series landing page. Search pages are discovery tools, not durable evidence citations. Record the exact page/event and the date accessed.
+4. **Write the support statement narrowly.** Each source record's support field should say what that source establishes and, where useful, what it does not establish. Do not use a source about a character identity, shared setting, or publication sequence as proof of a prerequisite direction unless it explicitly supports that separate claim.
+5. **Keep edge evidence distinct from shared context.** Attach a source to an edge only when it supports that edge's specific claim. General author advice, broad worldbuilding context, and intentionally unidentified recommendations belong in shared context and must not be used to verify a particular edge. A source may support multiple edges, but each edge-to-source mapping must be explicit and justified.
+6. **Track gaps and conflicts explicitly.** For each unresolved edge, record the search avenues checked and the stopping point in spoiler-safe terms. A bounded search with no attributable result is a valid finding; do not fill the gap with a nearby source or inference. Preserve contradictory official guidance as disputed and request maintainer review rather than silently reversing a relationship.
+7. **Reconcile before declaring completion.** Check that every edge-specific evidence reference resolves to a source record, source types agree, URLs and access dates are present, source records are actually referenced (or intentionally classified as shared context), and the register's edge/status totals match the catalog. Distinguish the number of source records from the number of edge-to-source mappings: neither count alone measures evidence coverage.
+8. **Validate separately from research.** Run focused integrity checks and the relevant automated tests/build. Report exactly what ran and what did not. A manually checked register is not a substitute for CI, and a test that validates metadata shape does not establish that a source substantively supports a claim.
+
+For a multi-edge pass, maintain a compact research ledger with: edge ID; narrow claim; sources checked; what each source supports; outcome (supported, conflicting, insufficient, or no result); remaining uncertainty; and next action. Keep it spoiler-safe: do not copy plot explanations or source excerpts into the ledger, tests, PR prose, or agent documentation.
+
+**Stop condition:** stop researching an edge when the best available sources have been checked and the remaining uncertainty is about editorial interpretation, not discoverable factual support. Preserve that uncertainty for maintainer disposition instead of repeatedly searching or widening the claim.
+
 ## Spoiler-safe research procedure
 
 1. First determine whether the task can be completed by inspecting schema, identifiers, counts, prerequisite references, or rendering logic without reading lore text.

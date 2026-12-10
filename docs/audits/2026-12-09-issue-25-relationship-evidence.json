@@ -52,6 +52,13 @@
       "sourceClass": "official",
       "accessedAt": "2026-12-06",
       "scope": "General partial chronology guidance only; not evidence for any individual edge."
+    },
+    {
+      "id": "evidence-029",
+      "url": "https://wob.coppermind.net/events/486-general-reddit-2022/",
+      "sourceClass": "corroborated_secondary",
+      "accessedAt": "2026-12-10",
+      "scope": "General author guidance recommends an unidentified non-Mistborn story in the collection before The Lost Metal; the author explicitly declines to identify it. Context only; it cannot be mapped to any specific edge."
     }
   ],
   "edges": [
@@ -62,17 +69,31 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-001",
+            "sourceType": "official"
+          },
+          {
+            "id": "evidence-006",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The author recommends sequential reading and identifies the later installment as a sequel; this supports recommended context, not a strict prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-002",
@@ -81,17 +102,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-025",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes a crossover/continuity relationship but does not say the standalone novel must be read first.",
+        "conclusion": "Archived author Q&A confirms direct continuity between this Stormlight installment and the standalone novel; this supports a related-work association, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-003",
@@ -100,17 +132,31 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-001",
+            "sourceType": "official"
+          },
+          {
+            "id": "evidence-002",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "Official guidance supports sequential reading within the series, but does not establish that the earlier installment is a strict prerequisite for understanding the later work.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-004",
@@ -119,17 +165,31 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-001",
+            "sourceType": "official"
+          },
+          {
+            "id": "evidence-002",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "Official guidance supports sequential reading within the series, but does not establish that the earlier installment is a strict prerequisite for understanding the later work.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-005",
@@ -138,17 +198,27 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-007",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The official guidance recommends completing the full original trilogy; this individual edge records only one member of that required background set.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "required_prerequisite",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-006",
@@ -157,17 +227,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-008",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The official source identifies this as a prequel/companion story but does not require reading the main novel first.",
+        "reviewedAt": "2026-12-10",
+        "conclusion": "The author identifies this as a prequel story in the same series; that supports a related-work association rather than a required-prerequisite relationship."
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-007",
@@ -176,17 +257,32 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-019",
+            "sourceType": "official"
+          },
+          {
+            "id": "evidence-020",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The source pairing supports a supplementary system-context relationship only; it does not establish a reading prerequisite.",
+        "conclusion": "The collection identifies planetary-system essays as supplementary system material, and a corroborating reference places the target novel on the matching system; this is related context, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-008",
@@ -195,17 +291,27 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-003",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": null,
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "required_prerequisite",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-009",
@@ -214,17 +320,32 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-019",
+            "sourceType": "official"
+          },
+          {
+            "id": "evidence-021",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The source pairing supports a supplementary system-context relationship only; it does not establish a reading prerequisite.",
+        "conclusion": "The collection identifies planetary-system essays as supplementary system material, and a corroborating reference places the target novel on the matching system; this is related context, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-010",
@@ -233,17 +354,32 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-019",
+            "sourceType": "official"
+          },
+          {
+            "id": "evidence-022",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The source pairing supports a supplementary system-context relationship only; it does not establish a reading prerequisite.",
+        "conclusion": "The collection identifies planetary-system essays as supplementary system material, and a corroborating reference places the target novel on the matching system; this is related context, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-011",
@@ -253,16 +389,26 @@
       "historicalDispositionLead": null,
       "factualVerification": {
         "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "evidence": [
+          {
+            "id": "evidence-005",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "low",
+        "uncertainty": "The official page positions two distinct Story Deck entries separately, while the catalog represents them as one combined record. The source does not verify the composite relationship claim as currently represented.",
+        "reviewedAt": "2026-12-10"
       },
       "semanticDisposition": "unresolved",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "needs_review",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-012",
@@ -271,17 +417,27 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-004",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The author confirms the recommended position between two main installments but does not state that the earlier installment is a strict prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-013",
@@ -290,17 +446,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-009",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes author-confirmed sequence or placement, but does not make the earlier work a strict prerequisite for understanding the later work.",
+        "conclusion": "The official series page identifies the preceding main installment as Book 2 and this work as Book 3; author guidance recommends sequential reading within a series.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-014",
@@ -309,17 +476,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-009",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes author-confirmed sequence or placement, but does not make the earlier work a strict prerequisite for understanding the later work.",
+        "conclusion": "The official series page positions the intermediate novella after Book 2 and before Book 3; this supports sequence/context, not a strict prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-015",
@@ -328,17 +506,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-025",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes a crossover/continuity relationship but does not say the standalone novel must be read first.",
+        "conclusion": "Archived author Q&A places the standalone novel before Stormlight and confirms character continuity; this supports a related-work association, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-016",
@@ -347,17 +536,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-009",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes author-confirmed sequence or placement, but does not make the earlier work a strict prerequisite for understanding the later work.",
+        "conclusion": "The official series page places the novella after the preceding main installment and before the following main installment.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-017",
@@ -366,17 +566,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-009",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes author-confirmed sequence or placement, but does not make the earlier work a strict prerequisite for understanding the later work.",
+        "conclusion": "The official series page identifies the later main installment as a sequel to its predecessor.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-018",
@@ -385,17 +596,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-009",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes author-confirmed sequence or placement, but does not make the earlier work a strict prerequisite for understanding the later work.",
+        "conclusion": "The official series page places the intermediate novella between the predecessor and this main installment.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-019",
@@ -404,17 +626,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-024",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source confirms the connection but does not establish that the earlier companion story is required to understand the Stormlight volume.",
+        "conclusion": "Archived author Q&A confirms a direct character-identity connection between the later Stormlight volume and the earlier Mistborn companion story; this supports related work, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-020",
@@ -423,17 +656,32 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-023",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-021",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "Shared-world and character context do not establish a required reading order.",
+        "conclusion": "The later Stormlight volume includes a Sel-origin seon, and a corroborating setting reference identifies the target novel as a Sel work; this supports a related-work association only.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-021",
@@ -461,17 +709,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-010",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes installment order but not strict prerequisite necessity.",
+        "conclusion": "The official series page identifies this as the fifth main installment after the fourth; this supports recommended series sequence.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-023",
@@ -480,17 +739,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-012",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": null,
+        "conclusion": "The author permits this later-era novel as an entry point while warning that it contains spoilers for the earlier trilogy; prior context is recommended, not mandatory.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-024",
@@ -499,17 +769,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-013",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes a follow-on placement, not a strict prerequisite.",
+        "conclusion": "The author states that the short-fiction episodes follow the character's earlier appearance in the associated novel.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-025",
@@ -518,17 +799,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-011",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes sequential series context but does not state that the earlier volume is a strict prerequisite.",
+        "conclusion": "The official series page identifies this as the second installment following the first and says it directly connects to the earlier volume.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-026",
@@ -537,17 +829,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-011",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes sequential series context but does not state that the earlier volume is a strict prerequisite.",
+        "conclusion": "The official series page identifies this as the third installment and describes it as continuing the preceding volume's story.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-027",
@@ -556,17 +859,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "disputed",
+        "evidence": [
+          {
+            "id": "evidence-014",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "This is evidence against the current prerequisite direction; determine whether the edge should be removed or reversed during maintainer review.",
+        "conclusion": "The author identifies the companion novella as containing minor spoilers for this later volume, which conflicts with the current direction of a prerequisite relationship.",
+        "reviewedAt": "2026-12-10"
       },
       "semanticDisposition": "unresolved",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "needs_review",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-028",
@@ -575,17 +889,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-015",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes continuation and series order, not strict prerequisite necessity.",
+        "conclusion": "The official series page identifies the later volume as the final installment of the second saga and describes it as continuing the preceding volume's story.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-029",
@@ -594,17 +919,36 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-026",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-027",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-028",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "Direct character continuity is supported by secondary references. The author Q&A is retained as shared context because it deliberately leaves the recommended collection story unidentified; it cannot establish this exact edge as a required prerequisite.",
+        "conclusion": "The later novel includes the central character from this earlier novella. The author Q&A is non-specific and cannot establish a prerequisite relationship with this particular novella; semantic disposition remains unresolved.",
+        "reviewedAt": "2026-12-10"
       },
       "semanticDisposition": "unresolved",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "needs_review",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-030",
@@ -613,17 +957,32 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-026",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-021",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The source supports a shared Sel/Elantrian context, not a reading prerequisite.",
+        "conclusion": "The later novel includes a character using an Elantrian identity, and the corroborating setting reference places the target novel on Sel; this supports a related-work association only.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-031",
@@ -632,17 +991,36 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-039",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-024",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-044",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish shared character, faction, setting, or concept context, not a required reading order.",
+        "conclusion": "The later Mistborn volume features Kelsier and the Ghostbloods, while author Q&A confirms Kelsier's identity as Thaidakar, who appears in the fifth Stormlight volume; this supports related-work continuity, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-032",
@@ -651,17 +1029,32 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-032",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-036",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a direct character or setting association, not a required reading order.",
+        "conclusion": "The standalone novel uses the Elantrian/AonDor tradition associated with the target work; this supports a related-work association only.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-033",
@@ -689,17 +1082,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-033",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a direct character or setting association, not a required reading order.",
+        "conclusion": "A recurring kandra character appears in both the earlier Mistborn volume and the later standalone novel; this supports related-work continuity, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-035",
@@ -708,17 +1112,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-033",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a direct character or setting association, not a required reading order.",
+        "conclusion": "The same kandra character is introduced in the later Mistborn volume and appears in the standalone novel; this supports related-work continuity, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-036",
@@ -765,17 +1180,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-034",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a direct character or setting association, not a required reading order.",
+        "conclusion": "A character introduced in the third Stormlight volume appears in the later standalone novel; this supports a related-work association, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-039",
@@ -784,17 +1210,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-034",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a direct character or setting association, not a required reading order.",
+        "conclusion": "The same character appears in both the fourth Stormlight volume and the later standalone novel; this supports a related-work association, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-040",
@@ -803,17 +1240,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-034",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a direct character or setting association, not a required reading order.",
+        "conclusion": "The same character appears in both the fifth Stormlight volume and the later standalone novel; this supports a related-work association, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-041",
@@ -822,17 +1270,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-035",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a direct character or setting association, not a required reading order.",
+        "conclusion": "The later standalone novel references Threnody, the setting of the target short story; this supports shared-world related context, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-042",
@@ -860,17 +1319,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-016",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": null,
+        "conclusion": "The author groups the two works within Hoid's Travails and explicitly permits reading them in any order; their association is not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-044",
@@ -879,17 +1349,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-016",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": null,
+        "conclusion": "The author groups the two works within Hoid's Travails and explicitly permits reading them in any order; their association is not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-045",
@@ -898,17 +1379,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "disputed",
+        "evidence": [
+          {
+            "id": "evidence-017",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The official author guidance explicitly intends the source work to be read before the target work, which conflicts with the current prerequisite direction.",
+        "conclusion": "The author explicitly intends this work to be read before the fifth main Stormlight volume; the current edge encodes the opposite prerequisite direction.",
+        "reviewedAt": "2026-12-10"
       },
       "semanticDisposition": "unresolved",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "needs_review",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-046",
@@ -917,17 +1409,32 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-042",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-043",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a shared concept, not that the target novella explains the source character's specific history or is required reading.",
+        "conclusion": "The standalone novel follows a former Dawnshard bearer, while the target novella establishes the Dawnshard concept and another bearer; this is related conceptual context, not a required prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-047",
@@ -936,17 +1443,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-030",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source confirms shared character continuity but does not establish that the earlier volume is required reading.",
+        "conclusion": "A character appearing in the earlier Stormlight volume also leads the later standalone novel; this supports a related-work association, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-048",
@@ -955,17 +1473,32 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-017",
+            "sourceType": "official"
+          },
+          {
+            "id": "evidence-018",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The sources establish shared-world context but do not establish a prerequisite or ordered reading requirement.",
+        "conclusion": "Official author material connects this work with Threnodite material, and the linked short fiction is explicitly identified as set on Threnody; this supports a related-work association only.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-049",
@@ -977,14 +1510,19 @@
         "status": "needs_verification",
         "evidence": [],
         "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "uncertainty": "The cited source mapping does not establish this edge's source/target pairing. A bounded follow-up search did not locate attributable edge-specific evidence; preserve the relationship as unresolved pending further review.",
+        "reviewedAt": "2026-12-10"
       },
       "semanticDisposition": "unresolved",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "needs_review",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-050",
@@ -993,17 +1531,32 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-040",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-041",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a shared people/world context, not a direct character or plot dependency.",
+        "conclusion": "The later novel features an off-world Scadrian group, while the target novel is set on Scadrial; this supports a broad shared-civilization association only, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-051",
@@ -1031,17 +1584,374 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-019",
+            "sourceType": "official"
+          },
+          {
+            "id": "evidence-037",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-038",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a shared character or system-context association, not a required reading order.",
+        "conclusion": "The target is a planetary-system essay for Drominad, and the later novel is set on First of the Sun within that system; this supports a related reference resource, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
+    }
+  ],
+  "edgeEvidenceSources": [
+    {
+      "id": "evidence-001",
+      "sourceType": "official",
+      "title": "What Order Should I Read Them In?",
+      "url": "https://faq.brandonsanderson.com/knowledge-base/what-order-should-i-read-them-in/",
+      "accessedAt": "2026-12-10",
+      "supports": "The author recommends reading books in sequential order within a series; the guidance is a recommendation, not a claim that every earlier work is a strict prerequisite."
+    },
+    {
+      "id": "evidence-002",
+      "sourceType": "official",
+      "title": "The Mistborn Saga — The Original Trilogy",
+      "url": "https://www.brandonsanderson.com/pages/the-mistborn-saga-the-original-trilogy",
+      "accessedAt": "2026-12-10",
+      "supports": "The author identifies the original trilogy's numbered installment sequence and describes the later installments as sequels."
+    },
+    {
+      "id": "evidence-003",
+      "sourceType": "official",
+      "title": "The Hope of Elantris",
+      "url": "https://www.brandonsanderson.com/blogs/blog/the-hope-of-elantris",
+      "accessedAt": "2026-12-10",
+      "supports": "The author explicitly instructs readers to finish the associated novel before reading this short story and states that the story does not work without that prior reading."
+    },
+    {
+      "id": "evidence-004",
+      "sourceType": "official",
+      "title": "Edgedancer Is Out!",
+      "url": "https://www.brandonsanderson.com/blogs/blog/edgedancer-is-out",
+      "accessedAt": "2026-12-10",
+      "supports": "The author places this novella between the second and third main installments and identifies it as the intermediate series entry; this supports sequence/context, not a strict prerequisite claim."
+    },
+    {
+      "id": "evidence-005",
+      "sourceType": "official",
+      "title": "The Stormlight Archive Series",
+      "url": "https://www.brandonsanderson.com/pages/the-stormlight-archive-series",
+      "accessedAt": "2026-12-10",
+      "supports": "The official series page positions two Story Deck entries as separate numbered entries after the second main installment; it does not establish that the catalog's combined record is a single work or a required prerequisite."
+    },
+    {
+      "id": "evidence-006",
+      "sourceType": "official",
+      "title": "The Stormlight Archive Series",
+      "url": "https://www.brandonsanderson.com/pages/the-stormlight-archive-series",
+      "accessedAt": "2026-12-10",
+      "supports": "The author labels the earlier novel as Book 1 and the later novel as Book 2 and describes the latter as its sequel."
+    },
+    {
+      "id": "evidence-007",
+      "sourceType": "official",
+      "title": "The Mistborn Saga — The Original Trilogy",
+      "url": "https://www.brandonsanderson.com/pages/the-mistborn-saga-the-original-trilogy",
+      "accessedAt": "2026-12-10",
+      "supports": "The author describes the companion novella as building on the original trilogy and says reading it without that background will be confusing; the page explicitly recommends completing the trilogy first."
+    },
+    {
+      "id": "evidence-008",
+      "sourceType": "official",
+      "title": "Mistborn — The Eleventh Metal",
+      "url": "https://www.brandonsanderson.com/blogs/blog/mistborn-the-eleventh-metal",
+      "accessedAt": "2026-12-10",
+      "supports": "The author identifies this short story as a prequel; the source does not state that the later novel is required reading before it."
+    },
+    {
+      "id": "evidence-009",
+      "sourceType": "official",
+      "title": "The Stormlight Archive Series",
+      "url": "https://www.brandonsanderson.com/pages/the-stormlight-archive-series",
+      "accessedAt": "2026-12-10",
+      "supports": "The author's official series page identifies the main-volume sequence, positions the intermediate novellas, and gives the placement of the relevant novella between the adjacent main installments."
+    },
+    {
+      "id": "evidence-010",
+      "sourceType": "official",
+      "title": "The Stormlight Archive Series",
+      "url": "https://www.brandonsanderson.com/pages/the-stormlight-archive-series",
+      "accessedAt": "2026-12-10",
+      "supports": "The author identifies the fourth and fifth main installments in sequence; this supports recommended series order, not a strict prerequisite determination."
+    },
+    {
+      "id": "evidence-011",
+      "sourceType": "official",
+      "title": "The Mistborn Saga — The Wax & Wayne Series",
+      "url": "https://www.brandonsanderson.com/pages/the-mistborn-saga-the-wax-wayne-series",
+      "accessedAt": "2026-12-10",
+      "supports": "The author presents the relevant works as successive numbered installments and describes the later volumes as continuing the same series story."
+    },
+    {
+      "id": "evidence-012",
+      "sourceType": "official",
+      "title": "What Order Should I Read Them In?",
+      "url": "https://faq.brandonsanderson.com/knowledge-base/what-order-should-i-read-them-in/",
+      "accessedAt": "2026-12-10",
+      "supports": "The author says one later-era novel can serve as an entry point but warns that it contains spoilers for the original trilogy; this supports prior-series context as a recommendation, not a hard access requirement."
+    },
+    {
+      "id": "evidence-013",
+      "sourceType": "official",
+      "title": "Mistborn Adventure Game Alloy of Law Supplement, New Allomancer Jak Story",
+      "url": "https://www.brandonsanderson.com/blogs/blog/mistborn-adventure-game-alloy-of-law-supplement-new-allomancer-jak-story-giveaway",
+      "accessedAt": "2026-12-10",
+      "supports": "The author states that the short-fiction episodes follow the character's appearance in the earlier-era novel."
+    },
+    {
+      "id": "evidence-014",
+      "sourceType": "official",
+      "title": "The Mistborn Saga — The Original Trilogy",
+      "url": "https://www.brandonsanderson.com/pages/the-mistborn-saga-the-original-trilogy",
+      "accessedAt": "2026-12-10",
+      "supports": "The author explicitly notes that the companion novella contains minor spoilers for a later-series volume, which conflicts with treating the novella as a prerequisite to that later volume."
+    },
+    {
+      "id": "evidence-015",
+      "sourceType": "official",
+      "title": "The Mistborn Saga — The Wax & Wayne Series",
+      "url": "https://www.brandonsanderson.com/pages/the-mistborn-saga-the-wax-wayne-series",
+      "accessedAt": "2026-12-10",
+      "supports": "The author identifies the final volume of the second saga as continuing the preceding volume's series story."
+    },
+    {
+      "id": "evidence-016",
+      "sourceType": "official",
+      "title": "State of the Sanderson 2025",
+      "url": "https://www.brandonsanderson.com/blogs/blog/state-of-the-sanderson-2025",
+      "accessedAt": "2026-12-10",
+      "supports": "The author groups these works within Hoid's Travails and explicitly says they can be read in any order; chronological placement is stated separately from reading requirements."
+    },
+    {
+      "id": "evidence-017",
+      "sourceType": "official",
+      "title": "First Look at Secret Project Four (Hint: it's Stormlight Adjacent)",
+      "url": "https://www.brandonsanderson.com/blogs/blog/first-look-at-secret-project-four-hint-its-stormlight-adjacent",
+      "accessedAt": "2026-12-10",
+      "supports": "The author explicitly intends this standalone novel to be read before the fifth main Stormlight volume and identifies its relation to the wider series; the source does not state that every earlier Stormlight volume is a prerequisite."
+    },
+    {
+      "id": "evidence-018",
+      "sourceType": "official",
+      "title": "Collections — Arcanum Unbounded",
+      "url": "https://www.brandonsanderson.com/pages/collections-cosmere",
+      "accessedAt": "2026-12-10",
+      "supports": "The official collection page identifies the linked short fiction as a story set on Threnody."
+    },
+    {
+      "id": "evidence-019",
+      "sourceType": "official",
+      "title": "Collections — Arcanum Unbounded",
+      "url": "https://www.brandonsanderson.com/pages/collections-cosmere",
+      "accessedAt": "2026-12-10",
+      "supports": "The author describes the collection as including essays and illustrations for the planetary systems in which its stories are set."
+    },
+    {
+      "id": "evidence-020",
+      "sourceType": "corroborated_secondary",
+      "title": "The Hero of Ages — The Coppermind",
+      "url": "https://coppermind.net/wiki/The_Hero_of_Ages",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference identifies the novel's setting as Scadrial."
+    },
+    {
+      "id": "evidence-021",
+      "sourceType": "corroborated_secondary",
+      "title": "Sel — The Coppermind",
+      "url": "https://coppermind.net/wiki/Selish",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference identifies Sel as the setting of Elantris and related Selish fiction."
+    },
+    {
+      "id": "evidence-022",
+      "sourceType": "corroborated_secondary",
+      "title": "Category: Roshar — The Coppermind",
+      "url": "https://coppermind.net/wiki/Category:Roshar",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference identifies Roshar as the setting of The Stormlight Archive, including Words of Radiance."
+    },
+    {
+      "id": "evidence-023",
+      "sourceType": "corroborated_secondary",
+      "title": "Ala — The Coppermind",
+      "url": "https://coppermind.net/wiki/Ala",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference identifies the character as a Sel-origin seon introduced in the later Stormlight volume."
+    },
+    {
+      "id": "evidence-024",
+      "sourceType": "corroborated_secondary",
+      "title": "FanX 2021 — Arcanum (author Q&A)",
+      "url": "https://wob.coppermind.net/events/475-fanx-2021/",
+      "accessedAt": "2026-12-10",
+      "supports": "The archived author Q&A confirms the identity connection between the Rosharan organization leader and the Mistborn character."
+    },
+    {
+      "id": "evidence-025",
+      "sourceType": "corroborated_secondary",
+      "title": "Oathbringer Houston signing — Arcanum (author Q&A)",
+      "url": "https://wob.coppermind.net/events/175-oathbringer-houston-signing/",
+      "accessedAt": "2026-12-10",
+      "supports": "The archived author Q&A identifies the standalone work as a prequel to the Stormlight Archive and confirms that the works are interconnected."
+    },
+    {
+      "id": "evidence-026",
+      "sourceType": "corroborated_secondary",
+      "title": "Summary: The Lost Metal — The Coppermind",
+      "url": "https://coppermind.net/wiki/Summary:The_Lost_Metal",
+      "accessedAt": "2026-12-10",
+      "supports": "The summary documents the recurring off-world character in this novel and the character's later use of an Elantrian identity."
+    },
+    {
+      "id": "evidence-027",
+      "sourceType": "corroborated_secondary",
+      "title": "Prasanva — The Coppermind",
+      "url": "https://coppermind.net/wiki/Prasanva",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference identifies the character known as Moonlight in the later novel with Shai/Wan ShaiLu."
+    },
+    {
+      "id": "evidence-028",
+      "sourceType": "corroborated_secondary",
+      "title": "The Emperor's Soul — The Coppermind",
+      "url": "https://coppermind.net/wiki/The_Emperor%27s_Soul",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference identifies Shai as the central character of the target novella."
+    },
+    {
+      "id": "evidence-030",
+      "sourceType": "corroborated_secondary",
+      "title": "Nomad — The Coppermind",
+      "url": "https://coppermind.net/wiki/Nomad",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference documents the character's appearances in Rhythm of War and The Sunlit Man, with citations to chapters in both works."
+    },
+    {
+      "id": "evidence-032",
+      "sourceType": "corroborated_secondary",
+      "title": "Summary: Tress of the Emerald Sea — The Coppermind",
+      "url": "https://coppermind.net/wiki/Summary:Tress_of_the_Emerald_Sea",
+      "accessedAt": "2026-12-10",
+      "supports": "The summary documents the work's direct links to established Cosmere characters and the Elantrian/AonDor tradition."
+    },
+    {
+      "id": "evidence-033",
+      "sourceType": "corroborated_secondary",
+      "title": "Ulaam — The Coppermind",
+      "url": "https://coppermind.net/wiki/Ulaam",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference identifies Ulaam as introduced in the later Mistborn-era novel and documents appearances in the earlier Mistborn installment and the standalone novel."
+    },
+    {
+      "id": "evidence-034",
+      "sourceType": "corroborated_secondary",
+      "title": "Design — The Coppermind",
+      "url": "https://coppermind.net/wiki/Design",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference documents the character's introduction in Oathbringer and appearances in Rhythm of War, Wind and Truth, and Yumi and the Nightmare Painter; it is not used as evidence for the separate standalone-work edge."
+    },
+    {
+      "id": "evidence-035",
+      "sourceType": "corroborated_secondary",
+      "title": "Threnody — The Coppermind",
+      "url": "https://coppermind.net/wiki/Threnody",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference identifies the setting of Shadows for Silence in the Forests of Hell and documents a Threnody reference in Yumi and the Nightmare Painter."
+    },
+    {
+      "id": "evidence-036",
+      "sourceType": "corroborated_secondary",
+      "title": "Hoid — The Coppermind",
+      "url": "https://coppermind.net/wiki/Hoid",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference documents the Elantrian/AonDor connection in the standalone novel, providing shared-world context with the target Elantris work."
+    },
+    {
+      "id": "evidence-037",
+      "sourceType": "corroborated_secondary",
+      "title": "Worldhopper — The Coppermind",
+      "url": "https://coppermind.net/wiki/Worldhopper",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference maps First of the Sun to the Drominad system and identifies Isles of the Emberdark as set on that world."
+    },
+    {
+      "id": "evidence-038",
+      "sourceType": "corroborated_secondary",
+      "title": "Sample Material — The Coppermind",
+      "url": "https://coppermind.net/wiki/Sample_material",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference lists the Drominad System Essay among the planetary-system essay materials in the Arcanum Unbounded collection."
+    },
+    {
+      "id": "evidence-039",
+      "sourceType": "corroborated_secondary",
+      "title": "Summary: The Lost Metal — The Coppermind",
+      "url": "https://coppermind.net/wiki/Summary:The_Lost_Metal",
+      "accessedAt": "2026-12-10",
+      "supports": "The summary documents Kelsier's appearance and his leadership role in the Ghostbloods during this work."
+    },
+    {
+      "id": "evidence-040",
+      "sourceType": "corroborated_secondary",
+      "title": "Summary: Isles of the Emberdark — The Coppermind",
+      "url": "https://coppermind.net/wiki/Summary:Isles_of_the_Emberdark",
+      "accessedAt": "2026-12-10",
+      "supports": "The summary documents an off-world Scadrian group as a significant part of the novel's setting and conflict."
+    },
+    {
+      "id": "evidence-041",
+      "sourceType": "corroborated_secondary",
+      "title": "Scadrial — The Coppermind",
+      "url": "https://coppermind.net/wiki/Scadrial",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference identifies The Lost Metal as a story set on Scadrial."
+    },
+    {
+      "id": "evidence-042",
+      "sourceType": "corroborated_secondary",
+      "title": "Sigzil — The Coppermind",
+      "url": "https://coppermind.net/wiki/Sigzil",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference documents Sigzil's history as a Dawnshard bearer and his role as the protagonist of the later standalone novel."
+    },
+    {
+      "id": "evidence-043",
+      "sourceType": "corroborated_secondary",
+      "title": "Dawnshard — The Coppermind",
+      "url": "https://coppermind.net/wiki/Dawnshard",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference documents the Dawnshard concept and the novella's place in the series; it distinguishes multiple bearers and separate Dawnshards."
+    },
+    {
+      "id": "evidence-044",
+      "sourceType": "corroborated_secondary",
+      "title": "Summary: Wind and Truth — The Coppermind",
+      "url": "https://coppermind.net/wiki/Summary:Wind_and_Truth",
+      "accessedAt": "2026-12-10",
+      "supports": "The chapter-summary reference lists the relevant organization leader among the work's characters; paired with the author Q&A identity confirmation and source-work summary, this establishes the target-side continuity."
     }
   ]
 }
