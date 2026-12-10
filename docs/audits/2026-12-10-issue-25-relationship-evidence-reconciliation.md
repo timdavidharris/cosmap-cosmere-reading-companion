@@ -23,15 +23,13 @@ This is an auditable starting point, not a semantic classification or approval. 
 
 ## Batch 1 — official series-sequence evidence (2026-12-10)
 
-The structured register now contains 46 edges with attributable source records, using official and corroborated secondary sources. Factual status is 43 `verified`, seven `needs_verification`, and two `disputed`; six of the seven unverified edges have no edge-specific source, while one has a relevant source but insufficient claim-level support. Forty-two edges have **proposed** semantic dispositions for maintainer review (fifteen recommended-context, two required-prerequisite, and twenty-five related-work candidates). Ten remain semantically unresolved, with four explicitly flagged for maintainer review.
+The first five edge-level reviews added official author sources. Four narrow conclusions were factually verified and recorded as proposed semantic dispositions for maintainer review: three recommended-context candidates and one required-prerequisite candidate. A fifth edge has a relevant official source attached but remains factually unverified because the source describes separate component works while the catalog record is composite.
 
-These are audit proposals, not approved catalog classifications. The source records retain URLs, access dates, source types, and narrow spoiler-safe conclusions. The corresponding factual evidence references follow the #65 `id`/`sourceType` contract. The forty-two proposed dispositions are not approved for runtime use; no spoiler review or visibility approval has been performed. All 52 edges remain spoiler-unreviewed.
-
-The focused test suite now checks source-reference resolution, official-source attribution, the initial proposal set, unresolved composite-record handling, and the continued independence of spoiler review. The canonical catalog and reader-facing behavior remain unchanged.
+These are audit proposals, not approved catalog classifications. The source records retain URLs, access dates, source types, and narrow spoiler-safe conclusions. The corresponding factual evidence references follow the #65 `id`/`sourceType` contract. No spoiler review or visibility approval was performed; all 52 edges remained spoiler-unreviewed. The canonical catalog and reader-facing behavior remained unchanged.
 
 ## Batch 2 — additional series and companion-work evidence (2026-12-10)
 
-Three more edges received source-level review. Two have official evidence supporting proposed semantic dispositions: one recommended-context candidate based on author-confirmed series sequence, and one required-prerequisite candidate based on explicit author guidance that prior series reading is needed for the companion work. A third source confirms prequel status but does not establish that the associated later novel is required or recommended beforehand, so that edge remains unresolved and needs further review.
+Three more edges received source-level review. Two have official evidence supporting proposed semantic dispositions: one recommended-context candidate based on author-confirmed series sequence, and one required-prerequisite candidate based on explicit author guidance that prior series reading is needed for the companion work. A third source confirms prequel status but does not establish that the associated later novel is required or recommended beforehand; after review, that edge is proposed as related work rather than a prerequisite.
 
 No disposition in this batch is approved for catalog/runtime use. Factual verification and semantic proposal status remain independent from spoiler review; all 52 edges are still spoiler-unreviewed. The catalog and reader-facing behavior remain unchanged.
 
@@ -111,7 +109,7 @@ The evidence is intentionally scoped narrowly: shared factions, settings, or con
 | Spoiler review | Not started | All 52 edges remain `not_reviewed`; no visibility requirement is approved. |
 | Canonical migration | Not authorized | No catalog relationship type, target, or value may change from this checkpoint. |
 
-This checkpoint does not assert that earlier private research was necessarily incorrect. It records that the evidence trail retained in the repository is insufficient to reproduce and review those per-edge conclusions under the current #65 contract.
+The historical 9/28/15 aggregate remains an unassigned research lead and is not used as per-edge evidence. Every proposed disposition in the register is supported by its own source mapping; any earlier unretained notes remain unverified.
 
 ## Required per-edge evidence record
 
@@ -140,4 +138,4 @@ If an edge cannot be safely verified or classified, preserve it as unresolved an
 
 ## Next action
 
-Continue edge-by-edge source reconciliation in the structured register. For each edge, add an attributable source and narrow supported conclusion before changing its factual status or semantic disposition; review spoiler status and visibility independently. Keep unresolved cases unresolved. The mapping may retain actual source references and relationship data; no restricted repository location, obfuscation layer, or separate evidence-management infrastructure is required. Keep narrative spoiler explanations and source excerpts out of issues, PRs, commit messages, documentation prose, and ordinary development conversation.
+Complete source review for the six edges that still have no edge-specific evidence, adding attributable sources only where they establish a narrow claim; otherwise preserve those edges as unresolved. Then perform the independent spoiler/visibility review for all 52 edges and obtain maintainer approval before any canonical catalog migration. The mapping may retain actual source references and relationship data; no restricted repository location, obfuscation layer, or separate evidence-management infrastructure is required. Keep narrative spoiler explanations and source excerpts out of issues, PRs, commit messages, documentation prose, and ordinary development conversation.
