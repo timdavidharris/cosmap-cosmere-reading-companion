@@ -6,6 +6,21 @@ import { WORKS, getWorkMetadataValue, getVisibleWorkPrerequisites } from "../src
 const candidateUrl = new URL("../src/data/candidates/issue-66-candidate.json", import.meta.url);
 
 describe("issue 66 isolated candidate baseline", () => {
+  it("records all field categories and all 52 relationship edges with explicit dispositions", async () => {
+    const candidate = JSON.parse(await readFile(fileURLToPath(candidateUrl), "utf8"));
+    expect(candidate.fieldDispositions).toHaveLength(20);
+    expect(new Set(candidate.fieldDispositions.map(({ field }) => field)).size).toBe(20);
+    expect(candidate.relationshipDispositions).toHaveLength(52);
+    expect(candidate.relationshipDispositions.map(({ ref }) => ref)).toEqual(
+      Array.from({ length: 52 }, (_, index) => `edge-${String(index + 1).padStart(3, "0")}`),
+    );
+    expect(candidate.relationshipDispositions.every(({ disposition }) => disposition === "defer")).toBe(true);
+    expect(candidate.fieldDispositions.find(({ field }) => field === "vibe").disposition).toBe("remove");
+    expect(candidate.fieldDispositions.find(({ field }) => field === "crossovers").disposition).toBe("remove");
+    expect(candidate.fieldDispositions.find(({ field }) => field === "title").disposition).toBe("retain");
+    expect(candidate.fieldDispositions.find(({ field }) => field === "legacyWorld").disposition).toBe("revise");
+  });
+
   it("preserves every stable work identity exactly once without activating the candidate", async () => {
     const candidate = JSON.parse(await readFile(fileURLToPath(candidateUrl), "utf8"));
     expect(candidate.status).toBe("isolated_candidate_not_active");
