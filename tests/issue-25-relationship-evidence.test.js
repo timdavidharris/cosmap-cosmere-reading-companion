@@ -54,9 +54,18 @@ describe("issue #25 relationship evidence register", () => {
       ["edge-016", "recommended_context"],
       ["edge-017", "recommended_context"],
       ["edge-018", "recommended_context"],
+      ["edge-022", "recommended_context"],
+      ["edge-023", "recommended_context"],
+      ["edge-024", "recommended_context"],
+      ["edge-025", "recommended_context"],
+      ["edge-026", "recommended_context"],
     ]);
     expect(register.edges.find((edge) => edge.edgeRef === "edge-006").semanticReview.status)
       .toBe("needs_review");
+    expect(register.edges.find((edge) => edge.edgeRef === "edge-027").factualVerification.status)
+      .toBe("disputed");
+    expect(register.edges.find((edge) => edge.edgeRef === "edge-027").semanticDisposition)
+      .toBe("unresolved");
     expect(register.edges.find((edge) => edge.edgeRef === "edge-011").semanticReview.status)
       .toBe("needs_review");
     for (const edge of register.edges) {
