@@ -13,6 +13,14 @@ The later #66 disposition ledger provides a complete neutral inventory of 52 edg
 
 Accordingly, the historical 9/28/15 grouping is retained as an audit lead only. It must not be used as an approved migration map, and the aggregate counts must not be assigned to individual neutral edge references by inference.
 
+## Structured register created — 2026-12-09
+
+The first edge-level register is now stored at [`2026-12-09-issue-25-relationship-evidence.json`](2026-12-09-issue-25-relationship-evidence.json). It snapshots all 52 current catalog edges in the same traversal order as the #66 neutral references and records the source/target/type needed to reconcile each edge. Each entry starts factual verification at `needs_verification`, with no edge-specific evidence, semantic disposition `unresolved`, and spoiler review `not_reviewed` with no visibility threshold. The two official author-guidance references are retained as shared context only; they are deliberately not attached as evidence for individual edges.
+
+The register's snapshot is tied to the current `src/data/works.json` blob. A focused Vitest suite verifies that the register covers every catalog edge exactly once, preserves traversal order, and does not silently assign the historical aggregate counts or treat general guidance as edge-specific evidence.
+
+This is an auditable starting point, not a semantic classification or approval. No catalog data or reader-facing behavior changed.
+
 ## Current evidence status
 
 | Dimension | Current status | Interpretation |
@@ -52,4 +60,4 @@ If an edge cannot be safely verified or classified, preserve it as unresolved an
 
 ## Next action
 
-Continue the edge-by-edge evidence reconciliation using a straightforward structured code/data file. The mapping may retain the actual source references and relationship data needed for implementation; it does not need a restricted repository location or an obfuscation layer. Keep narrative spoiler explanations and source excerpts out of issues, PRs, commit messages, documentation prose, and ordinary development conversation. No separate evidence-management infrastructure is required.
+Continue edge-by-edge source reconciliation in the structured register. For each edge, add an attributable source and narrow supported conclusion before changing its factual status or semantic disposition; review spoiler status and visibility independently. Keep unresolved cases unresolved. The mapping may retain actual source references and relationship data; no restricted repository location, obfuscation layer, or separate evidence-management infrastructure is required. Keep narrative spoiler explanations and source excerpts out of issues, PRs, commit messages, documentation prose, and ordinary development conversation.
