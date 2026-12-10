@@ -26,8 +26,9 @@ function requiredPrerequisiteIds(work) {
       .filter((relationship) => relationship?.type === "required_prerequisite")
       .map((relationship) => relationship.targetId);
   }
-  // Accept the legacy shape only for compatibility validation and older callers.
-  return Array.isArray(work?.prereqs) ? [...work.prereqs] : [];
+  // Readiness is defined exclusively by typed required-prerequisite edges.
+  // Legacy prereqs values are intentionally ignored; migration is a separate milestone.
+  return [];
 }
 
 // Preserve stable source records while exposing the legacy read-model aliases.

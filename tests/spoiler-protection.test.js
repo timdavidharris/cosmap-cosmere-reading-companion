@@ -77,8 +77,15 @@ describe("locked search metadata", () => {
 describe("prerequisite graph validation", () => {
   it("detects missing, self, duplicate, and cyclic references", () => {
     const findings = validatePrerequisiteGraph([
-      { id: "a", prereqs: ["missing", "a", "b", "b"] },
-      { id: "b", prereqs: ["a"] },
+      { id: "a", relationships: [
+        { targetId: "missing", type: "required_prerequisite" },
+        { targetId: "a", type: "required_prerequisite" },
+        { targetId: "b", type: "required_prerequisite" },
+        { targetId: "b", type: "required_prerequisite" },
+      ] },
+      { id: "b", relationships: [
+        { targetId: "a", type: "required_prerequisite" },
+      ] },
     ]);
     expect(findings.map((finding) => finding.type)).toEqual(expect.arrayContaining([
       "missing-reference",
@@ -90,9 +97,14 @@ describe("prerequisite graph validation", () => {
 
   it("returns no findings for a valid acyclic graph", () => {
     expect(validatePrerequisiteGraph([
-      { id: "a", prereqs: [] },
-      { id: "b", prereqs: ["a"] },
-      { id: "c", prereqs: ["a", "b"] },
+      { id: "a", relationships: [] },
+      { id: "b", relationships: [
+        { targetId: "a", type: "required_prerequisite" },
+      ] },
+      { id: "c", relationships: [
+        { targetId: "a", type: "required_prerequisite" },
+        { targetId: "b", type: "required_prerequisite" },
+      ] },
     ])).toEqual([]);
   });
 

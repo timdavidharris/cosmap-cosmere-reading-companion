@@ -42,6 +42,57 @@ describe("unified catalog access", () => {
     expect(getMissingPrereqs(item, [])).toEqual([]);
   });
 
+  it("does not use legacy prereqs values when typed relationships are absent", () => {
+    const item = { id: "work-c", prereqs: ["work-a"] };
+    expect(getRequiredPrerequisiteIds(item)).toEqual([]);
+    expect(getStatus(item, [])).toBe("unlocked");
+    expect(getMissingPrereqs(item, [])).toEqual([]);
+  });
+
+  it("uses typed required edges instead of conflicting legacy prereqs values", () => {
+    const item = {
+      id: "work-c",
+      prereqs: ["work-b"],
+      relationships: [{ targetId: "work-a", type: "required_prerequisite" }],
+    };
+    expect(getRequiredPrerequisiteIds(item)).toEqual(["work-a"]);
+    expect(getStatus(item, ["work-b"])).toBe("locked");
+    expect(getStatus(item, ["work-a"])).toBe("unlocked");
+  });
+
+  it("excludes legacy and non-gating edges from prerequisite graph cycle checks", () => {
+    const works = [
+      { id: "work-a", prereqs: ["work-b"], relationships: [
+        { targetId: "work-b", type: "related_work" },
+      ] },
+      { id: "work-b", prereqs: ["work-a"], relationships: [
+        { targetId: "work-a", type: "recommended_context" },
+      ] },
+    ];
+    expect(validatePrerequisiteGraph(works)).toEqual([]);
+  });
+
+  it("validates missing, duplicate, self, and cyclic required edges", () => {
+    const works = [
+      { id: "work-a", relationships: [
+        { targetId: "missing-work", type: "required_prerequisite" },
+        { targetId: "work-a", type: "required_prerequisite" },
+        { targetId: "work-b", type: "required_prerequisite" },
+        { targetId: "work-b", type: "required_prerequisite" },
+      ] },
+      { id: "work-b", relationships: [
+        { targetId: "work-a", type: "required_prerequisite" },
+      ] },
+    ];
+    const types = validatePrerequisiteGraph(works).map((finding) => finding.type);
+    expect(types).toEqual(expect.arrayContaining([
+      "missing-reference",
+      "self-reference",
+      "duplicate-reference",
+      "cycle",
+    ]));
+  });
+
   it("preserves prerequisite-based status and missing-work resolution", () => {
     const item = BOOK_MAP["words-of-radiance"];
     expect(getStatus(item, [])).toBe("locked");
