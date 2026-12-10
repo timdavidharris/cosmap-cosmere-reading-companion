@@ -1,5 +1,5 @@
 import RAW_WORKS from "../data/works.json";
-import { isMetadataVisible } from "./visibility.js";
+import { includesOwningWorkCompletion, isMetadataVisible } from "./visibility.js";
 import { isClaimEligible, normalizeWorkReviewContracts } from "./review.js";
 
 function getVisibleMetadataValue(metadata, context) {
@@ -327,6 +327,9 @@ export function getWorkMetadataValue(work, field, completedWorkIds = []) {
   }
   if (!isClaimEligible(candidate)) return undefined;
   const visibility = candidate.review.spoilerReview.visibilityRequirement;
+  if (field === "keyCharacters" && !includesOwningWorkCompletion(visibility, record.id)) {
+    return undefined;
+  }
   const context = {
     completedWorkIds,
     requiredPrerequisiteIds: requiredPrerequisiteIds(record),
