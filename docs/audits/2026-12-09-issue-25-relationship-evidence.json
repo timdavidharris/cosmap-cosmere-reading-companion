@@ -1,0 +1,1047 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Issue #25 edge-by-edge evidence and disposition register. This is audit data, not active catalog data.",
+  "createdAt": "2026-12-09",
+  "catalogSnapshot": {
+    "path": "src/data/works.json",
+    "blobSha": "f6d6f0d6c9ab7717bbc201b8541dda19ca202075",
+    "workCount": 35,
+    "edgeCount": 52,
+    "edgeOrdering": "Source catalog traversal order: work array order, then each work's relationships array order."
+  },
+  "dispositionVocabulary": [
+    "required_prerequisite",
+    "recommended_context",
+    "related_work",
+    "remove",
+    "unresolved"
+  ],
+  "factualStatusVocabulary": [
+    "draft",
+    "needs_verification",
+    "verified",
+    "disputed"
+  ],
+  "spoilerStatusVocabulary": [
+    "not_reviewed",
+    "needs_review",
+    "approved",
+    "rejected"
+  ],
+  "historicalAggregateLead": {
+    "counts": {
+      "requiredPrerequisite": 9,
+      "recommendedContext": 28,
+      "relatedWork": 15
+    },
+    "source": "docs/audits/2026-12-07-issue-25-catalog-source-audit.md",
+    "status": "unmapped_historical_lead",
+    "note": "The historical report provides aggregate counts but no retained reproducible mapping from those counts to neutral edge references. Do not assign these dispositions to individual edges by inference."
+  },
+  "sharedContextSources": [
+    {
+      "id": "source-context-001",
+      "url": "https://www.brandonsanderson.com/pages/where-do-i-start",
+      "sourceClass": "official",
+      "accessedAt": "2026-12-06",
+      "scope": "General author reading guidance only; not evidence for any individual edge."
+    },
+    {
+      "id": "source-context-002",
+      "url": "https://faq.brandonsanderson.com/knowledge-base/can-you-put-the-cosmere-books-in-chronologcal-order/",
+      "sourceClass": "official",
+      "accessedAt": "2026-12-06",
+      "scope": "General partial chronology guidance only; not evidence for any individual edge."
+    }
+  ],
+  "edges": [
+    {
+      "edgeRef": "edge-001",
+      "sourceWorkId": "words-of-radiance",
+      "targetWorkId": "way-of-kings",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-002",
+      "sourceWorkId": "words-of-radiance",
+      "targetWorkId": "warbreaker",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-003",
+      "sourceWorkId": "well-of-ascension",
+      "targetWorkId": "final-empire",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-004",
+      "sourceWorkId": "hero-of-ages",
+      "targetWorkId": "well-of-ascension",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-005",
+      "sourceWorkId": "secret-history",
+      "targetWorkId": "hero-of-ages",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-006",
+      "sourceWorkId": "eleventh-metal",
+      "targetWorkId": "final-empire",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-007",
+      "sourceWorkId": "scadrial-essay",
+      "targetWorkId": "hero-of-ages",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-008",
+      "sourceWorkId": "hope-of-elantris",
+      "targetWorkId": "elantris",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-009",
+      "sourceWorkId": "selish-essay",
+      "targetWorkId": "elantris",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-010",
+      "sourceWorkId": "rosharan-essay",
+      "targetWorkId": "words-of-radiance",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-011",
+      "sourceWorkId": "elsecaller-lopen",
+      "targetWorkId": "words-of-radiance",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-012",
+      "sourceWorkId": "edgedancer",
+      "targetWorkId": "words-of-radiance",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-013",
+      "sourceWorkId": "oathbringer",
+      "targetWorkId": "words-of-radiance",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-014",
+      "sourceWorkId": "oathbringer",
+      "targetWorkId": "edgedancer",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-015",
+      "sourceWorkId": "oathbringer",
+      "targetWorkId": "warbreaker",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-016",
+      "sourceWorkId": "dawnshard",
+      "targetWorkId": "oathbringer",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-017",
+      "sourceWorkId": "rhythm-of-war",
+      "targetWorkId": "oathbringer",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-018",
+      "sourceWorkId": "rhythm-of-war",
+      "targetWorkId": "dawnshard",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-019",
+      "sourceWorkId": "rhythm-of-war",
+      "targetWorkId": "secret-history",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-020",
+      "sourceWorkId": "rhythm-of-war",
+      "targetWorkId": "elantris",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-021",
+      "sourceWorkId": "rhythm-of-war",
+      "targetWorkId": "shadows-for-silence",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-022",
+      "sourceWorkId": "wind-and-truth",
+      "targetWorkId": "rhythm-of-war",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-023",
+      "sourceWorkId": "alloy-of-law",
+      "targetWorkId": "hero-of-ages",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-024",
+      "sourceWorkId": "allomancer-jak",
+      "targetWorkId": "alloy-of-law",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-025",
+      "sourceWorkId": "shadows-of-self",
+      "targetWorkId": "alloy-of-law",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-026",
+      "sourceWorkId": "bands-of-mourning",
+      "targetWorkId": "shadows-of-self",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-027",
+      "sourceWorkId": "bands-of-mourning",
+      "targetWorkId": "secret-history",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-028",
+      "sourceWorkId": "lost-metal",
+      "targetWorkId": "bands-of-mourning",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-029",
+      "sourceWorkId": "lost-metal",
+      "targetWorkId": "emperors-soul",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-030",
+      "sourceWorkId": "lost-metal",
+      "targetWorkId": "elantris",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-031",
+      "sourceWorkId": "lost-metal",
+      "targetWorkId": "wind-and-truth",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-032",
+      "sourceWorkId": "tress",
+      "targetWorkId": "elantris",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-033",
+      "sourceWorkId": "tress",
+      "targetWorkId": "secret-history",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-034",
+      "sourceWorkId": "tress",
+      "targetWorkId": "bands-of-mourning",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-035",
+      "sourceWorkId": "tress",
+      "targetWorkId": "lost-metal",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-036",
+      "sourceWorkId": "tress",
+      "targetWorkId": "rhythm-of-war",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-037",
+      "sourceWorkId": "tress",
+      "targetWorkId": "wind-and-truth",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-038",
+      "sourceWorkId": "yumi",
+      "targetWorkId": "oathbringer",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-039",
+      "sourceWorkId": "yumi",
+      "targetWorkId": "rhythm-of-war",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-040",
+      "sourceWorkId": "yumi",
+      "targetWorkId": "wind-and-truth",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-041",
+      "sourceWorkId": "yumi",
+      "targetWorkId": "shadows-for-silence",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-042",
+      "sourceWorkId": "fires-of-december",
+      "targetWorkId": "wind-and-truth",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-043",
+      "sourceWorkId": "fires-of-december",
+      "targetWorkId": "tress",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-044",
+      "sourceWorkId": "fires-of-december",
+      "targetWorkId": "yumi",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-045",
+      "sourceWorkId": "sunlit-man",
+      "targetWorkId": "wind-and-truth",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-046",
+      "sourceWorkId": "sunlit-man",
+      "targetWorkId": "dawnshard",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-047",
+      "sourceWorkId": "sunlit-man",
+      "targetWorkId": "rhythm-of-war",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-048",
+      "sourceWorkId": "sunlit-man",
+      "targetWorkId": "shadows-for-silence",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-049",
+      "sourceWorkId": "isles-of-emberdark",
+      "targetWorkId": "wind-and-truth",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-050",
+      "sourceWorkId": "isles-of-emberdark",
+      "targetWorkId": "lost-metal",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-051",
+      "sourceWorkId": "isles-of-emberdark",
+      "targetWorkId": "sunlit-man",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    },
+    {
+      "edgeRef": "edge-052",
+      "sourceWorkId": "isles-of-emberdark",
+      "targetWorkId": "drominad-essay",
+      "legacyType": "required_prerequisite",
+      "historicalDispositionLead": null,
+      "factualVerification": {
+        "status": "needs_verification",
+        "evidence": [],
+        "confidence": "unassessed",
+        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+      },
+      "semanticDisposition": "unresolved",
+      "spoilerReview": {
+        "status": "not_reviewed",
+        "visibilityRequirement": null
+      },
+      "reviewedAt": null
+    }
+  ]
+}
