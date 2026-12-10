@@ -17,8 +17,9 @@ describe("issue #25 relationship evidence register", () => {
   ));
   const evidenceById = new Map(register.edgeEvidenceSources.map((source) => [source.id, source]));
 
-  it("accounts for every catalog relationship in stable traversal order", () => {
+  it("matches the 52-edge historical catalog snapshot in stable traversal order", () => {
     expect(register.catalogSnapshot.workCount).toBe(works.length);
+    expect(catalogEdges).toHaveLength(53);
     expect(register.catalogSnapshot.edgeCount).toBe(52);
     expect(auditedCatalogEdges).toHaveLength(52);
     expect(register.edges).toHaveLength(52);
@@ -36,6 +37,8 @@ describe("issue #25 relationship evidence register", () => {
       targetWorkId: "secret-history",
       legacyType: "required_prerequisite",
     });
+    expect(catalogEdges).toHaveLength(53);
+    expect(auditedCatalogEdges).toHaveLength(52);
     expect(register.edges).toHaveLength(52);
     expect(register.catalogSnapshot.edgeCount).toBe(52);
   });
