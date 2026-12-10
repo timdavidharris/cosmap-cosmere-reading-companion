@@ -4,6 +4,8 @@ import {
   getWorkById,
   getWorkRelationships,
   getVisibleWorkRelationships,
+  getVisibleWorkPrerequisites,
+  getMissingPrereqs,
   getWorkMetadataValue,
 } from "../src/lib/catalog.js";
 import { isMetadataVisible } from "../src/lib/visibility.js";
@@ -118,6 +120,34 @@ describe("shared metadata visibility across reader surfaces", () => {
     expect(getBookSearchText(work, completed)).not.toContain(SENTINEL.toLowerCase());
     expect(renderListTieInsCell(work, "completed", completed)).not.toContain(SENTINEL);
     expect(renderCardLoreSection(work, "completed", [], completed)).not.toContain(SENTINEL);
+  });
+
+  it("limits prerequisite-title disclosure to grandfathered or individually approved edges", () => {
+    const baseline = WORKS.find((candidate) => getVisibleWorkPrerequisites(candidate).length > 0);
+    expect(baseline).toBeDefined();
+    expect(getVisibleWorkPrerequisites(baseline).every((item) => typeof item.title === "string")).toBe(true);
+
+    const newEdge = {
+      targetId: KNOWN_TARGET_ID,
+      type: "required_prerequisite",
+      context: null,
+      review: {},
+    };
+    const candidateWork = { id: "synthetic-work", relationships: [newEdge] };
+    expect(getVisibleWorkPrerequisites(candidateWork)).toEqual([]);
+    expect(getMissingPrereqs(candidateWork)).toEqual([]);
+
+    const edgeValue = { targetId: KNOWN_TARGET_ID, type: "required_prerequisite" };
+    const reviewedWork = {
+      id: "synthetic-work",
+      relationships: [{
+        ...edgeValue,
+        context: null,
+        review: approvedReview(edgeValue, { type: "always" }),
+      }],
+    };
+    expect(getVisibleWorkPrerequisites(reviewedWork)).toHaveLength(1);
+    expect(getMissingPrereqs(reviewedWork)).toHaveLength(1);
   });
 
   it("returns only approved relationship fields and rejects malformed references", () => {
