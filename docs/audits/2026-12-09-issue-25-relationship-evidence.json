@@ -382,17 +382,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-009",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes author-confirmed sequence or placement, but does not make the earlier work a strict prerequisite for understanding the later work.",
+        "conclusion": "The official series page identifies the preceding main installment as Book 2 and this work as Book 3; author guidance recommends sequential reading within a series.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-014",
@@ -401,17 +412,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-009",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes author-confirmed sequence or placement, but does not make the earlier work a strict prerequisite for understanding the later work.",
+        "conclusion": "The official series page positions the intermediate novella after Book 2 and before Book 3; this supports sequence/context, not a strict prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-015",
@@ -439,17 +461,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-009",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes author-confirmed sequence or placement, but does not make the earlier work a strict prerequisite for understanding the later work.",
+        "conclusion": "The official series page places the novella after the preceding main installment and before the following main installment.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-017",
@@ -458,17 +491,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-009",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes author-confirmed sequence or placement, but does not make the earlier work a strict prerequisite for understanding the later work.",
+        "conclusion": "The official series page identifies the later main installment as a sequel to its predecessor.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-018",
@@ -477,17 +521,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-009",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes author-confirmed sequence or placement, but does not make the earlier work a strict prerequisite for understanding the later work.",
+        "conclusion": "The official series page places the intermediate novella between the predecessor and this main installment.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-019",
@@ -1200,6 +1255,14 @@
       "url": "https://www.brandonsanderson.com/blogs/blog/mistborn-the-eleventh-metal",
       "accessedAt": "2026-12-10",
       "supports": "The author identifies this short story as a prequel; the source does not state that the later novel is required reading before it."
+    },
+    {
+      "id": "evidence-009",
+      "sourceType": "official",
+      "title": "The Stormlight Archive Series",
+      "url": "https://www.brandonsanderson.com/pages/the-stormlight-archive-series",
+      "accessedAt": "2026-12-10",
+      "supports": "The author's official series page identifies the main-volume sequence, positions the intermediate novellas, and gives the placement of the relevant novella between the adjacent main installments."
     }
   ]
 }
