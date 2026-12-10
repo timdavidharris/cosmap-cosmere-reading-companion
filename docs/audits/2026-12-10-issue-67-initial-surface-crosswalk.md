@@ -94,7 +94,8 @@ The per-character enforcement prerequisite identified by this crosswalk is imple
 
 Synthetic coverage now includes:
 - `tests/issue-65-character-entry-visibility.test.js`: raw-entry default denial, outer approval not authorizing an unreviewed entry, stricter per-entry requirements, independent completion revocation, sibling-review independence, stale content, and disputed state.
-- `tests/issue-65-character-entry-validation.test.js`: strict nested-envelope validation, allowed independent requirements, malformed review state, and unknown completion-work references.\n- `tests/issue-67-character-entry-surface.test.js`: actual card rendering exposes only the independently approved entry after both list and entry requirements are complete, omits unreviewed sibling entries, and revokes the rendered entry immediately when the stricter completion is removed.
+- `tests/issue-65-character-entry-validation.test.js`: strict nested-envelope validation, allowed independent requirements, malformed review state, and unknown completion-work references.
+- `tests/issue-67-character-entry-surface.test.js`: actual card rendering exposes only the independently approved entry after both list and entry requirements are complete, omits unreviewed sibling entries, and revokes the rendered entry immediately when the stricter completion is removed.
 
 The outer list snapshot tracks entry values rather than nested review bookkeeping. This preserves a valid list approval when nested review state changes, while content changes still invalidate the list snapshot. No real character data was migrated or reclassified. The #66 candidate remains isolated.
 
