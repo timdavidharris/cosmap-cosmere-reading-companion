@@ -23,9 +23,9 @@ This is an auditable starting point, not a semantic classification or approval. 
 
 ## Batch 1 — official series-sequence evidence (2026-12-10)
 
-The structured register now contains nineteen edge-specific source mappings drawn from official author material. Sixteen narrow conclusions are factually verified and recorded as **proposed** semantic dispositions for maintainer review: fourteen are recommended-context candidates and two are required-prerequisite candidates. Two further edges remain in need of verification, and one is disputed because its source evidence conflicts with the current prerequisite direction.
+The structured register now contains twenty edge-specific source mappings drawn from official author material. Seventeen narrow conclusions are factually verified and recorded as **proposed** semantic dispositions for maintainer review: fifteen are recommended-context candidates and two are required-prerequisite candidates. Two further edges remain in need of verification, and one is disputed because its source evidence conflicts with the current prerequisite direction.
 
-These are audit proposals, not approved catalog classifications. The source records retain URLs, access dates, source types, and narrow spoiler-safe conclusions. The corresponding factual evidence references follow the #65 `id`/`sourceType` contract. The sixteen proposed dispositions are not approved for runtime use; no spoiler review or visibility approval has been performed. All 52 edges remain spoiler-unreviewed.
+These are audit proposals, not approved catalog classifications. The source records retain URLs, access dates, source types, and narrow spoiler-safe conclusions. The corresponding factual evidence references follow the #65 `id`/`sourceType` contract. The seventeen proposed dispositions are not approved for runtime use; no spoiler review or visibility approval has been performed. All 52 edges remain spoiler-unreviewed.
 
 The focused test suite now checks source-reference resolution, official-source attribution, the initial proposal set, unresolved composite-record handling, and the continued independence of spoiler review. The canonical catalog and reader-facing behavior remain unchanged.
 
@@ -47,13 +47,19 @@ Six more edges received official source review. Five have verified sequence or f
 
 This batch reinforces the distinction between series sequence, optional reading context, and a strict prerequisite. The five proposed dispositions are not approved for catalog/runtime use. The disputed edge remains unresolved; no catalog changes or spoiler approvals were made.
 
+## Batch 5 — final Mistborn-era sequence evidence (2026-12-10)
+
+One additional edge now has official evidence confirming the author-described continuation between successive installments. It is recorded as a proposed recommended-context disposition, not a strict prerequisite. The official page also discusses broader cross-series elements, but those references do not independently substantiate the remaining candidate edges; those remain unresolved rather than being inferred from general franchise connections.
+
+No catalog values or reader-facing behavior changed. The new proposal remains unapproved, and spoiler review remains outstanding for every edge.
+
 ## Current evidence status
 
 | Dimension | Current status | Interpretation |
 |---|---|---|
 | Structural inventory | Complete | #66 accounts for all 52 edges with neutral references. |
-| Factual verification | Partial | Nineteen edges have attributable official source references: sixteen narrow claims are verified, two remain in need of verification, and one is disputed. The other 33 have no edge-specific evidence yet. |
-| Semantic classification | Partial proposals only | Sixteen evidence-backed dispositions are proposed for maintainer review (fourteen recommended-context and two required-prerequisite candidates); none is approved for catalog/runtime use. The remaining edges are unresolved, including one disputed claim requiring directional review. |
+| Factual verification | Partial | Twenty edges have attributable official source references: seventeen narrow claims are verified, two remain in need of verification, and one is disputed. The other 32 have no edge-specific evidence yet. |
+| Semantic classification | Partial proposals only | Seventeen evidence-backed dispositions are proposed for maintainer review (fifteen recommended-context and two required-prerequisite candidates); none is approved for catalog/runtime use. The remaining edges are unresolved, including one disputed claim requiring directional review. |
 | Spoiler review | Not started | All 52 edges remain `not_reviewed`; no visibility requirement is approved. |
 | Canonical migration | Not authorized | No catalog relationship type, target, or value may change from this checkpoint. |
 
