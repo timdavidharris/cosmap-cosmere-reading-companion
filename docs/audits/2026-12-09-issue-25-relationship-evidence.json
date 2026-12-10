@@ -1007,17 +1007,32 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-032",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-036",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a direct character or setting association, not a required reading order.",
+        "conclusion": "The standalone novel uses the Elantrian/AonDor tradition associated with the target work; this supports a related-work association only.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-033",
@@ -1045,17 +1060,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-033",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a direct character or setting association, not a required reading order.",
+        "conclusion": "A recurring kandra character appears in both the earlier Mistborn volume and the later standalone novel; this supports related-work continuity, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-035",
@@ -1064,17 +1090,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-033",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a direct character or setting association, not a required reading order.",
+        "conclusion": "The same kandra character is introduced in the later Mistborn volume and appears in the standalone novel; this supports related-work continuity, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-036",
@@ -1121,17 +1158,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-034",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a direct character or setting association, not a required reading order.",
+        "conclusion": "A character introduced in the third Stormlight volume appears in the later standalone novel; this supports a related-work association, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-039",
@@ -1140,17 +1188,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-034",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a direct character or setting association, not a required reading order.",
+        "conclusion": "The same character appears in both the fourth Stormlight volume and the later standalone novel; this supports a related-work association, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-040",
@@ -1159,17 +1218,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-034",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a direct character or setting association, not a required reading order.",
+        "conclusion": "The same character appears in both the fifth Stormlight volume and the later standalone novel; this supports a related-work association, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-041",
@@ -1178,17 +1248,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-035",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a direct character or setting association, not a required reading order.",
+        "conclusion": "The later standalone novel references Threnody, the setting of the target short story; this supports shared-world related context, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-042",
@@ -1699,6 +1780,46 @@
       "url": "https://coppermind.net/wiki/Nomad",
       "accessedAt": "2026-12-10",
       "supports": "The reference documents the character's appearances in both the Stormlight Archive and the standalone novel, with citations to chapters in the fourth Stormlight volume and the later novel."
+    },
+    {
+      "id": "evidence-032",
+      "sourceType": "corroborated_secondary",
+      "title": "Summary: Tress of the Emerald Sea — The Coppermind",
+      "url": "https://coppermind.net/wiki/Summary:Tress_of_the_Emerald_Sea",
+      "accessedAt": "2026-12-10",
+      "supports": "The summary documents the work's direct links to established Cosmere characters and the Elantrian/AonDor tradition."
+    },
+    {
+      "id": "evidence-033",
+      "sourceType": "corroborated_secondary",
+      "title": "Ulaam — The Coppermind",
+      "url": "https://coppermind.net/wiki/Ulaam",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference identifies Ulaam as introduced in the later Mistborn-era novel and documents appearances in the earlier Mistborn installment and the standalone novel."
+    },
+    {
+      "id": "evidence-034",
+      "sourceType": "corroborated_secondary",
+      "title": "Design — The Coppermind",
+      "url": "https://coppermind.net/wiki/Design",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference identifies the character's introduction in the third Stormlight volume and documents appearances in the fourth and fifth volumes and the standalone novel."
+    },
+    {
+      "id": "evidence-035",
+      "sourceType": "corroborated_secondary",
+      "title": "Threnody — The Coppermind",
+      "url": "https://coppermind.net/wiki/Threnody",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference identifies the setting of the target short story and documents a Threnody reference in the later standalone novel."
+    },
+    {
+      "id": "evidence-036",
+      "sourceType": "corroborated_secondary",
+      "title": "Hoid — The Coppermind",
+      "url": "https://coppermind.net/wiki/Hoid",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference documents the Elantrian/AonDor connection in the standalone novel, providing shared-world context with the target Elantris work."
     }
   ]
 }
