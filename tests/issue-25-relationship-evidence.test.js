@@ -45,6 +45,7 @@ describe("issue #25 relationship evidence register", () => {
     const proposed = register.edges.filter((edge) => edge.semanticReview?.status === "proposed");
     expect(proposed.map((edge) => [edge.edgeRef, edge.semanticDisposition])).toEqual([
       ["edge-001", "recommended_context"],
+      ["edge-002", "related_work"],
       ["edge-003", "recommended_context"],
       ["edge-004", "recommended_context"],
       ["edge-005", "required_prerequisite"],
@@ -58,7 +59,10 @@ describe("issue #25 relationship evidence register", () => {
       ["edge-014", "recommended_context"],
       ["edge-016", "recommended_context"],
       ["edge-017", "recommended_context"],
+      ["edge-015", "related_work"],
       ["edge-018", "recommended_context"],
+      ["edge-019", "related_work"],
+      ["edge-020", "related_work"],
       ["edge-022", "recommended_context"],
       ["edge-023", "recommended_context"],
       ["edge-024", "recommended_context"],
