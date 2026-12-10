@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import * as catalog from "../src/lib/catalog.js";
+import { isMetadataVisible } from "../src/lib/visibility.js";
 import {
   BOOKS,
   BOOK_MAP,
@@ -9,7 +10,6 @@ import {
   getProgressSummary,
   getRequiredPrerequisiteIds,
   getStatus,
-  isMetadataVisible,
   validatePrerequisiteGraph,
 } from "../src/lib/catalog.js";
 
@@ -122,6 +122,7 @@ describe("catalog metadata visibility", () => {
 describe("public catalog exports", () => {
   it("does not expose the low-level value-returning visibility helper", () => {
     expect(Object.hasOwn(catalog, "getVisibleMetadataValue")).toBe(false);
+    expect(Object.hasOwn(catalog, "isMetadataVisible")).toBe(false);
   });
 });
 
