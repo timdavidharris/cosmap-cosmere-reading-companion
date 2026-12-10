@@ -1144,17 +1144,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "disputed",
+        "evidence": [
+          {
+            "id": "evidence-017",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The official author guidance explicitly intends the source work to be read before the target work, which conflicts with the current prerequisite direction.",
+        "conclusion": "The author explicitly intends this work to be read before the fifth main Stormlight volume; the current edge encodes the opposite prerequisite direction.",
+        "reviewedAt": "2026-12-10"
       },
       "semanticDisposition": "unresolved",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "needs_review",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-046",
@@ -1201,17 +1212,32 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-017",
+            "sourceType": "official"
+          },
+          {
+            "id": "evidence-018",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The sources establish shared-world context but do not establish a prerequisite or ordered reading requirement.",
+        "conclusion": "Official author material connects this work with Threnodite material, and the linked short fiction is explicitly identified as set on Threnody; this supports a related-work association only.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-049",
@@ -1418,6 +1444,22 @@
       "url": "https://www.brandonsanderson.com/blogs/blog/state-of-the-sanderson-2025",
       "accessedAt": "2026-12-10",
       "supports": "The author groups these works within Hoid's Travails and explicitly says they can be read in any order; chronological placement is stated separately from reading requirements."
+    },
+    {
+      "id": "evidence-017",
+      "sourceType": "official",
+      "title": "First Look at Secret Project Four (Hint: it's Stormlight Adjacent)",
+      "url": "https://www.brandonsanderson.com/blogs/blog/first-look-at-secret-project-four-hint-its-stormlight-adjacent",
+      "accessedAt": "2026-12-10",
+      "supports": "The author explicitly intends this standalone novel to be read before the fifth main Stormlight volume and identifies its relation to the wider series; the source does not state that every earlier Stormlight volume is a prerequisite."
+    },
+    {
+      "id": "evidence-018",
+      "sourceType": "official",
+      "title": "Collections — Arcanum Unbounded",
+      "url": "https://www.brandonsanderson.com/pages/collections-cosmere",
+      "accessedAt": "2026-12-10",
+      "supports": "The official collection page identifies the linked short fiction as a story set on Threnody."
     }
   ]
 }
