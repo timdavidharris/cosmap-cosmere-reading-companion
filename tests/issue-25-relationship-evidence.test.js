@@ -36,7 +36,7 @@ describe("issue #25 relationship evidence register", () => {
         expect(source.sourceType).toBe(evidence.sourceType);
         expect(["official", "corroborated_secondary", "editorial_guidance"]).toContain(evidence.sourceType);
         expect(source.url).toMatch(/^https:\/\//);
-        expect(source.accessedAt).toMatch(/^\\d{4}-\\d{2}-\\d{2}$/);
+        expect(source.accessedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       }
     }
   });
