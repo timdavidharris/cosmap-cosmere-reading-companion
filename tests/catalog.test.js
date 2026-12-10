@@ -41,6 +41,15 @@ describe("unified catalog access", () => {
     expect(getMissingPrereqs(item, [])).toEqual([]);
   });
 
+  it("requires Secret History before The Lost Metal", () => {
+    const lostMetal = BOOK_MAP["lost-metal"];
+    expect(getRequiredPrerequisiteIds(lostMetal)).toContain("secret-history");
+    expect(getStatus(lostMetal, [])).toBe("locked");
+    expect(getMissingPrereqs(lostMetal, [])).toContainEqual(
+      expect.objectContaining({ id: "secret-history" }),
+    );
+  });
+
   it("preserves prerequisite-based status and missing-work resolution", () => {
     const item = BOOK_MAP["words-of-radiance"];
     expect(getStatus(item, [])).toBe("locked");
