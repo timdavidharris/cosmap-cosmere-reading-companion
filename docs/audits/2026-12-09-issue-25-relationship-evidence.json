@@ -1470,17 +1470,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-034",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a shared character or system-context association, not a required reading order.",
+        "conclusion": "The same recurring character appears in both this later standalone novel and the fifth Stormlight volume; this supports related-work continuity, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-050",
@@ -1527,17 +1538,36 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-019",
+            "sourceType": "official"
+          },
+          {
+            "id": "evidence-037",
+            "sourceType": "corroborated_secondary"
+          },
+          {
+            "id": "evidence-038",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The sources establish a shared character or system-context association, not a required reading order.",
+        "conclusion": "The target is a planetary-system essay for Drominad, and the later novel is set on First of the Sun within that system; this supports a related reference resource, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     }
   ],
   "edgeEvidenceSources": [
@@ -1820,6 +1850,22 @@
       "url": "https://coppermind.net/wiki/Hoid",
       "accessedAt": "2026-12-10",
       "supports": "The reference documents the Elantrian/AonDor connection in the standalone novel, providing shared-world context with the target Elantris work."
+    },
+    {
+      "id": "evidence-037",
+      "sourceType": "corroborated_secondary",
+      "title": "Worldhopper — The Coppermind",
+      "url": "https://coppermind.net/wiki/Worldhopper",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference maps First of the Sun to the Drominad system and identifies the later novel as set on that world."
+    },
+    {
+      "id": "evidence-038",
+      "sourceType": "corroborated_secondary",
+      "title": "Sample Material — The Coppermind",
+      "url": "https://coppermind.net/wiki/Sample_material",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference lists the Drominad System Essay among the planetary-system essay materials in the Arcanum Unbounded collection."
     }
   ]
 }
