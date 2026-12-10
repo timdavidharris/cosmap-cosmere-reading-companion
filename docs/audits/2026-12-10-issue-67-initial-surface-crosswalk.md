@@ -1,51 +1,99 @@
-# Issue 67 synthetic surface verification — initial crosswalk
+# Issue 67 synthetic surface verification — final crosswalk candidate
 
-**Status:** Initial consumer-surface regression slice; not final #67 sign-off.
+**Status:** Milestones 1–3 are complete. This document records the milestone 4 crosswalk candidate and outstanding release blockers; it is not final sign-off until the required follow-ups and full CI evidence are complete.
 
-This crosswalk maps the existing policy implementation and tests to the #67 acceptance surface. Fixtures and sentinels are fictional and neutral. The suite must not copy catalog prose or relationship explanations into test names, output, or documentation.
+All fixtures and sentinels are fictional and neutral. No catalog prose, real work-specific claims, or relationship explanations may appear in tests, diagnostics, screenshots, or GitHub artifacts.
 
-## Enforcement contract under test
+## Enforcement contract
 
 - `src/lib/review.js` validates independent factual and spoiler-review dimensions, exact snapshots, and supported visibility requirements.
 - `src/lib/visibility.js` evaluates completion requirements against known work IDs and fails closed for malformed completion inputs or requirements.
 - `src/lib/catalog.js` is the sole value-returning catalog access boundary; public work collections expose identity only.
-- Consumer modules must use the catalog accessors rather than raw protected fields. Readiness and prerequisite display remain distinct from spoiler authorization.
+- Consumer modules must use catalog accessors rather than raw protected fields. Readiness and prerequisite display remain distinct from spoiler authorization.
+- Filter and sort controls must be populated from currently authorized metadata, not merely from static catalog categories or raw values.
 
-## Existing coverage retained
+## Policy-matrix test crosswalk
 
-| Area | Existing tests |
+| Matrix requirement | Synthetic verification |
 |---|---|
-| Review envelope shape, independent statuses, stale snapshots, invalidation | `tests/review.test.js` |
-| Candidate isolation, default-deny candidate contract, stable identities and deferred edges | `tests/issue-66-candidate.test.js` |
-| Stable identity and progress compatibility | `tests/issue-66-compatibility.test.js` |
-| Shared accessors, relationship filtering, prerequisite exception, safe baseline and search/sort/mood helpers | `tests/visibility-surfaces.test.js` |
-| Current catalog card/table rendering | `tests/bookViews-render.test.js` |
-| Completion actions and legacy search bypass | `tests/spoiler-protection.test.js` |
+| Every visibility vocabulary value | `tests/issue-67-review-lifecycle.test.js`; `tests/visibility-surfaces.test.js` |
+| Unclassified and unknown fields default hidden | `tests/visibility-surfaces.test.js`; `tests/catalog.test.js` |
+| Unknown relationship type hidden | `tests/issue-67-relationship-readiness.test.js`; `tests/issue-67-deferred-relationship-deny.test.js` |
+| Missing/malformed policy and review state hidden | `tests/issue-67-review-lifecycle.test.js`; `tests/review.test.js`; `tests/catalogValidation.test.js` |
+| Malformed progress grants no gated visibility | `tests/issue-67-review-lifecycle.test.js`; `tests/issue-67-relationship-readiness.test.js` |
+| Explicit out-of-order completion counts | `tests/issue-67-review-lifecycle.test.js`; `tests/issue-65-progress-transition-consumers.test.js` |
+| Validated/unvalidated imported completion | Not applicable: no import feature or import adapter exists. No imported state is accepted as completion; any future import path must add explicit validation tests before it can affect visibility. |
+| All-of multi-work requirement | `tests/issue-67-review-lifecycle.test.js` |
+| Unmark/reset completion revokes immediately | `tests/issue-65-progress-transition-consumers.test.js`; `tests/issue-65-reset-progress-revocation.test.js`; `tests/issue-65-locked-completion-revocation.test.js`; `tests/issue-65-consumer-enforcement.test.js` |
+| “Why wait?” is safe with no completed works | `tests/visibility-surfaces.test.js`; `tests/bookViews-render.test.js` |
+| No global override | `tests/catalog.test.js`; `tests/visibility-surfaces.test.js` |
+| Search/filter exclude hidden values | `tests/issue-67-surface-contract.test.js`; `tests/issue-65-consumer-enforcement.test.js` |
+| Filter options and sort choices reflect approved values | `tests/issue-67-filter-controls.test.js` |
+| Sorting/grouping/counts do not leak | `tests/visibility-surfaces.test.js`; `tests/issue-65-consumer-enforcement.test.js`; `tests/issue-67-surface-contract.test.js`; `tests/issue-67-filter-controls.test.js` |
+| Cards, tables, details, quick shelves, empty states | `tests/issue-67-surface-contract.test.js`; `tests/bookViews-render.test.js` |
+| Accessibility names and progress attributes | `tests/issue-67-surface-contract.test.js`; `tests/issue-65-progress-transition-consumers.test.js` |
+| Prerequisite links and navigation targets | `tests/issue-67-navigation-targets.test.js`; `tests/visibility-surfaces.test.js`; `tests/issue-67-relationship-readiness.test.js` |
+| Per-edge disclosure separate from readiness | `tests/issue-67-relationship-readiness.test.js`; `tests/issue-67-deferred-relationship-deny.test.js` |
+| Existing prerequisite title/link exception only | `tests/visibility-surfaces.test.js`; `tests/issue-67-navigation-targets.test.js` |
+| Content/evidence/context/visibility invalidation | `tests/issue-67-review-lifecycle.test.js`; `tests/review.test.js` |
+| Review dimensions independent; disputed/rejected/missing states deny | `tests/issue-67-review-lifecycle.test.js` (all 16 factual/spoiler status combinations) |
+| Review approval scoped to exact claim/entry | `tests/issue-67-review-lifecycle.test.js`; `tests/review.test.js` |
+| Empty prerequisite/all-works requirements deny | `tests/issue-67-review-lifecycle.test.js`; `tests/catalogValidation.test.js` |
+| Errors/logs/metadata do not echo protected catalog values | Static consumer audit: no catalog-derived diagnostics, analytics, or error-reporting surface is implemented. Storage diagnostics log external error messages only. Revisit if telemetry or export surfaces are introduced. |
 
-## New initial surface regression
+## Disclosure-surface inventory
 
-`tests/issue-67-surface-contract.test.js` injects a neutral sentinel into the raw fields of a synthetic work while mocking the central access boundary to return only explicitly approved baseline values. It checks that the sentinel does not reach:
+| Matrix surface | Current application state | Evidence / disposition |
+|---|---|---|
+| Cards, tables, details, lists | Implemented | Accessor-only rendering; synthetic sentinel absence in `issue-67-surface-contract` and render regressions. |
+| Search index and results | Implemented | Search text is assembled from authorized accessors before matching; synthetic sentinel regression. |
+| Suggestions | Not implemented | No suggestion/autocomplete surface exists. |
+| Filters/facets and control presence | Implemented | World values derive from authorized metadata; mood groups and sort choices now appear only when their backing values are currently authorized. Controls refresh on progress changes. |
+| Sorting | Implemented | Sort keys use accessors; revoked/denied values fall back to the established neutral catalog order. Static sort options are now removed when no backing value is authorized. |
+| Counts and progress summaries | Implemented | Counts derive from explicit completion and prerequisite readiness, not protected metadata. Sentinel regression covers rendered text and ARIA progress attributes. |
+| Grouping | Implemented | Mood groups derive from approved mood values; hidden values cannot create a group or match a filter. |
+| Relationship labels/links/navigation | Narrowly implemented | Existing prerequisite title/card-link exception only; independently reviewed relationship projections are tested separately. No target-work metadata is inherited. |
+| Quick shelves | Implemented | Identity/status selects shelf entries; title/series labels use accessors. |
+| Empty states | Implemented | Query-driven empty state is neutral and does not echo the query. |
+| Tooltips/popovers | Not implemented | No catalog-derived tooltip/popover surface exists. |
+| Dialogs | Implemented, static | Completion/reset/feedback dialog copy is static and contains no catalog claim values. |
+| Accessibility names/descriptions | Implemented | Completion labels use authorized title accessors; progress ARIA values are aggregate progress counts. |
+| DOM text/attributes | Implemented | Rendered text is accessor-gated; neutral sentinels are absent from tested HTML and attributes. Opaque IDs remain only as internal event/navigation keys, not reader-facing labels. |
+| Page titles/metadata | Static | `index.html` metadata is constant; no per-work data is inserted into page metadata. |
+| URLs | Static navigation only | No catalog claim is serialized into a URL; prerequisite jumps are in-page and edge-authorized. |
+| Browser storage | Progress/theme only | Storage persists completion and shelf IDs plus theme preference; it does not cache catalog claim values. |
+| Caches | No catalog cache | No separate catalog cache/index persistence exists. |
+| Analytics/telemetry | Not implemented | No analytics surface exists. |
+| Logs/diagnostics/errors | No catalog-derived logging surface | Storage/auth errors are external service/runtime errors; no catalog metadata is intentionally logged. |
+| Screenshots/exports/shares | Not implemented | No application-generated screenshot, export, or share feature exists. |
+| Future integrations | Not implemented | Any future consumer must use the catalog access boundary and add surface-specific tests. |
 
-- card and table HTML;
-- accessible completion labels;
-- search text, filtered results, and mood filtering;
-- quick-shelf labels and progress summaries;
-- progress text and accessible progress attributes; or
-- empty-state output when the sentinel is submitted as a query.
+## Confirmed #48 structural-audit finding crosswalk
 
-This specifically tests the consumer side of the boundary: replacing an accessor call with a raw field read should make the regression fail.
+| Audit finding | Verification / disposition |
+|---|---|
+| F1 — legacy evaluator and override behavior | `review.test.js`, `catalog.test.js`, and `issue-67-review-lifecycle.test.js` verify the approved status/visibility contract and denial cases. |
+| F2 — raw catalog records bypass the access boundary | Public identity-only collections and `issue-67-surface-contract.test.js` exercise the consumer boundary; #65 tests cover event-driven consumers and revocation. |
+| F3 — missing independent review lifecycle | `issue-67-review-lifecycle.test.js` covers the full status cross-product, stale snapshots, and scoped invalidation. |
+| F4 — relationship review and prerequisite exception | `issue-67-relationship-readiness.test.js`, `issue-67-deferred-relationship-deny.test.js`, and `issue-67-navigation-targets.test.js`. |
+| F5 — validator does not enforce the complete authorization envelope | `review.test.js`, `catalogValidation.test.js`, and lifecycle cross-product tests. |
+| F6 — editorial content types are conflated | Default-deny sentinel checks in `issue-67-surface-contract.test.js`, `visibility-surfaces.test.js`, and render tests. |
+| F7 — derived search/filter/order/group/count paths bypass policy | `issue-65-consumer-enforcement.test.js`, `visibility-surfaces.test.js`, `issue-67-surface-contract.test.js`, and `issue-67-filter-controls.test.js`. |
+| F8 — renderers and quick shelves read raw values | Card/table/details/shelf and accessibility sentinel tests in `issue-67-surface-contract.test.js`; event-driven revocation tests in #65. |
+| F9 — tests encoded legacy behavior and lacked matrix coverage | Replaced/extended by lifecycle, relationship, deferred-class, filter-control, navigation, and surface-contract suites; full CI remains required. |
+| F10 — policy/matrix approval metadata consistency | Documentation status was checked against the recorded #48 approval; no policy threshold or classification was changed in this milestone. |
 
-## Remaining #67 verification slices
+## Outstanding matrix blocker
 
-1. **Lifecycle and visibility contract:** complete status/requirement cross-product, missing and malformed envelopes, stale approvals, multi-work all-of requirements, explicit out-of-order completion, and revocation after unmarking.
-2. **Relationship/readiness separation:** each supported edge type, unknown and malformed edges, target metadata isolation, prerequisite display exception, and proof that deferred edges do not acquire labels, counts, navigation, or readiness semantics through disclosure accessors.
-3. **Surface expansion:** controls and filter-option population, result counts and grouping, sorting, navigation/jump targets, details/empty states, rendered DOM attributes, and accessible names/descriptions. Include direct raw-field and legacy bypass regressions identified by #48.
-4. **Final matrix crosswalk:** map every relevant matrix rule and every confirmed #48 access-path finding to a named test; record uncovered surfaces and explicit exclusions; run full `npm test` and `npm run build`.
+The approved policy requires an individual character entry to be able to impose a stricter visibility requirement than its containing work's character list. The current catalog accessor treats `keyCharacters` as one field-level claim and returns the whole array after that outer claim is eligible; it does not independently evaluate per-character claim envelopes. The active catalog has no approved character entries and the #66 candidate remains isolated, so this does not activate or expose real content. However, the per-entry contract is not currently representable/verified end to end.
 
-## Boundaries
+This is an access/schema follow-up for #65, not a reason to weaken the policy or infer entry eligibility. Do not mark the matrix crosswalk complete or authorize release until the access contract can enforce and test the stricter per-character requirement. The #67 sign-off must include a synthetic regression proving that an individually stricter entry remains hidden after the containing work is completed and becomes visible only after its own requirement is met.
 
-- Candidate catalog remains isolated and is not activated or runtime-wired.
+## Explicit boundaries
+
+- The #66 candidate remains isolated and inactive.
 - No policy thresholds, field classifications, or relationship semantics are changed.
-- The 52 deferred relationship dispositions remain deferred; tests must not infer their meaning.
+- The 52 deferred #66 relationship dispositions remain deferred; tests do not infer their meaning.
 - No real reader progress, accounts, remote services, or catalog prose are used.
-- Passing this initial slice is not final end-to-end sign-off or release authorization.
+- Unsupported import, suggestion, tooltip/popover, analytics, export/share, screenshot, and future-integration surfaces are not claimed as tested; they require coverage if implemented.
+- This document is a milestone 4 crosswalk candidate, not final end-to-end sign-off or release authorization.
