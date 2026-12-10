@@ -62,17 +62,31 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-001",
+            "sourceType": "official"
+          },
+          {
+            "id": "evidence-006",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The author recommends sequential reading and identifies the later installment as a sequel; this supports recommended context, not a strict prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-002",
@@ -166,17 +180,27 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-007",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The official guidance recommends completing the full original trilogy; this individual edge records only one member of that required background set.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "required_prerequisite",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-006",
@@ -186,16 +210,26 @@
       "historicalDispositionLead": null,
       "factualVerification": {
         "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "evidence": [
+          {
+            "id": "evidence-008",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "low",
+        "uncertainty": "The official source establishes prequel status but does not establish whether prior reading of the later novel is recommended or necessary.",
+        "reviewedAt": "2026-12-10"
       },
       "semanticDisposition": "unresolved",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "needs_review",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-007",
@@ -1142,6 +1176,30 @@
       "url": "https://www.brandonsanderson.com/pages/the-stormlight-archive-series",
       "accessedAt": "2026-12-10",
       "supports": "The official series page positions two Story Deck entries as separate numbered entries after the second main installment; it does not establish that the catalog's combined record is a single work or a required prerequisite."
+    },
+    {
+      "id": "evidence-006",
+      "sourceType": "official",
+      "title": "The Stormlight Archive Series",
+      "url": "https://www.brandonsanderson.com/pages/the-stormlight-archive-series",
+      "accessedAt": "2026-12-10",
+      "supports": "The author labels the earlier novel as Book 1 and the later novel as Book 2 and describes the latter as its sequel."
+    },
+    {
+      "id": "evidence-007",
+      "sourceType": "official",
+      "title": "The Mistborn Saga — The Original Trilogy",
+      "url": "https://www.brandonsanderson.com/pages/the-mistborn-saga-the-original-trilogy",
+      "accessedAt": "2026-12-10",
+      "supports": "The author describes the companion novella as building on the original trilogy and says reading it without that background will be confusing; the page explicitly recommends completing the trilogy first."
+    },
+    {
+      "id": "evidence-008",
+      "sourceType": "official",
+      "title": "Mistborn — The Eleventh Metal",
+      "url": "https://www.brandonsanderson.com/blogs/blog/mistborn-the-eleventh-metal",
+      "accessedAt": "2026-12-10",
+      "supports": "The author identifies this short story as a prequel; the source does not state that the later novel is required reading before it."
     }
   ]
 }
