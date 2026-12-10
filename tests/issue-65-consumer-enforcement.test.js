@@ -46,6 +46,14 @@ vi.mock("../src/lib/catalog.js", () => {
     if (!visibleFields.has(field) || !hasCompletion(work, completedWorkIds)) return undefined;
     return work[field];
   };
+  const relationshipsFor = (work, completed = []) =>
+    hasCompletion(work, completed)
+      ? (work.relationships ?? []).map(({ targetId, type }) => ({ targetId, type }))
+      : [];
+  const prerequisitesFor = (work, completed = []) =>
+    hasCompletion(work, completed)
+      ? [{ id: "synthetic-work-b", title: "Synthetic Work B" }]
+      : [];
 
   return {
     BOOKS: fixture.works,
@@ -55,7 +63,7 @@ vi.mock("../src/lib/catalog.js", () => {
     getStatus: (work, completed = []) =>
       completed.includes(work?.id) ? "completed" : "unlocked",
     getMissingPrereqs: (work, completed = []) =>
-      getVisibleWorkPrerequisites(work, completed).filter(({ id }) => !completed.includes(id)),
+      prerequisitesFor(work, completed).filter(({ id }) => !completed.includes(id)),
     getProgressSummary: (completed = []) => ({
       total: fixture.works.length,
       completed: completed.length,
@@ -72,21 +80,15 @@ vi.mock("../src/lib/catalog.js", () => {
         const value = valueFor(work, field, completed);
         if (value !== undefined) safe[field] = value;
       }
-      safe.relationships = getVisibleWorkRelationships(work, completed);
+      safe.relationships = relationshipsFor(work, completed);
       return safe;
     },
     getWorkRelationships: (work, type, completed = []) => {
       const edges = getVisibleWorkRelationships(work, completed);
       return type === undefined ? edges : edges.filter((edge) => edge.type === type);
     },
-    getVisibleWorkRelationships: (work, completed = []) =>
-      hasCompletion(work, completed)
-        ? (work.relationships ?? []).map(({ targetId, type }) => ({ targetId, type }))
-        : [],
-    getVisibleWorkPrerequisites: (work, completed = []) =>
-      hasCompletion(work, completed)
-        ? [{ id: "synthetic-work-b", title: "Synthetic Work B" }]
-        : [],
+    getVisibleWorkRelationships: relationshipsFor,
+    getVisibleWorkPrerequisites: prerequisitesFor,
     getCollectionMetadataValue: () => undefined,
   };
 });
