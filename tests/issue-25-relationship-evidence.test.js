@@ -8,6 +8,7 @@ describe("issue #25 relationship evidence register", () => {
     targetWorkId: edge.targetId,
     legacyType: edge.type,
   })));
+  const evidenceById = new Map(register.edgeEvidenceSources.map((source) => [source.id, source]));
 
   it("accounts for every catalog relationship in stable traversal order", () => {
     expect(register.catalogSnapshot.workCount).toBe(works.length);
@@ -21,23 +22,44 @@ describe("issue #25 relationship evidence register", () => {
     }))).toEqual(catalogEdges);
   });
 
-  it("keeps the aggregate historical lead unmapped", () => {
+  it("keeps the historical aggregate lead unmapped", () => {
     expect(register.historicalAggregateLead.status).toBe("unmapped_historical_lead");
     expect(register.edges.every((edge) => edge.historicalDispositionLead === null)).toBe(true);
-    expect(register.edges.every((edge) => edge.semanticDisposition === "unresolved")).toBe(true);
   });
 
-  it("keeps factual verification and spoiler review independently unapproved", () => {
+  it("resolves every edge evidence reference to an attributable source record", () => {
+    expect(register.edgeEvidenceSources.length).toBeGreaterThan(0);
     for (const edge of register.edges) {
-      expect(edge.factualVerification.status).toBe("needs_verification");
-      expect(edge.factualVerification.evidence).toEqual([]);
+      for (const evidence of edge.factualVerification.evidence) {
+        const source = evidenceById.get(evidence.id);
+        expect(source, `missing source for ${edge.edgeRef}: ${evidence.id}`).toBeDefined();
+        expect(source.sourceType).toBe(evidence.sourceType);
+        expect(source.url).toMatch(/^https:\/\//);
+        expect(source.accessedAt).toMatch(/^\\d{4}-\\d{2}-\\d{2}$/);
+      }
+    }
+  });
+
+  it("keeps semantic proposals separate from spoiler approval", () => {
+    const proposed = register.edges.filter((edge) => edge.semanticReview?.status === "proposed");
+    expect(proposed.map((edge) => [edge.edgeRef, edge.semanticDisposition])).toEqual([
+      ["edge-003", "recommended_context"],
+      ["edge-004", "recommended_context"],
+      ["edge-008", "required_prerequisite"],
+      ["edge-012", "recommended_context"],
+    ]);
+    expect(register.edges.find((edge) => edge.edgeRef === "edge-011").semanticReview.status)
+      .toBe("needs_review");
+    for (const edge of register.edges) {
       expect(edge.spoilerReview.status).toBe("not_reviewed");
       expect(edge.spoilerReview.visibilityRequirement).toBeNull();
     }
   });
 
-  it("does not attach general guidance sources as edge-specific evidence", () => {
-    expect(register.sharedContextSources.length).toBeGreaterThan(0);
-    expect(register.edges.every((edge) => edge.factualVerification.evidence.length === 0)).toBe(true);
+  it("does not treat shared general guidance as edge-specific evidence", () => {
+    const sharedIds = new Set(register.sharedContextSources.map((source) => source.id));
+    for (const edge of register.edges) {
+      expect(edge.factualVerification.evidence.every((item) => !sharedIds.has(item.id))).toBe(true);
+    }
   });
 });
