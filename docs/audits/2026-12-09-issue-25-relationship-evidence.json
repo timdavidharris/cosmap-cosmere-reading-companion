@@ -1084,17 +1084,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-016",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": null,
+        "conclusion": "The author groups the two works within Hoid's Travails and explicitly permits reading them in any order; their association is not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-044",
@@ -1103,17 +1114,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-016",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": null,
+        "conclusion": "The author groups the two works within Hoid's Travails and explicitly permits reading them in any order; their association is not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-045",
@@ -1388,6 +1410,14 @@
       "url": "https://www.brandonsanderson.com/pages/the-mistborn-saga-the-wax-wayne-series",
       "accessedAt": "2026-12-10",
       "supports": "The author identifies the final volume of the second saga as continuing the preceding volume's series story."
+    },
+    {
+      "id": "evidence-016",
+      "sourceType": "official",
+      "title": "State of the Sanderson 2025",
+      "url": "https://www.brandonsanderson.com/blogs/blog/state-of-the-sanderson-2025",
+      "accessedAt": "2026-12-10",
+      "supports": "The author groups these works within Hoid's Travails and explicitly says they can be read in any order; chronological placement is stated separately from reading requirements."
     }
   ]
 }
