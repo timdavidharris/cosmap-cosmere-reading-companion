@@ -40,8 +40,7 @@ All fixtures and sentinels are fictional and neutral. No catalog prose, real wor
 | Review dimensions independent; disputed/rejected/missing states deny | `tests/issue-67-review-lifecycle.test.js` (all 16 factual/spoiler status combinations) |
 | New or normalized claims default to unverified and not reviewed | `tests/review.test.js`; `tests/issue-65-character-entry-visibility.test.js` |
 | Exposure requires verified factual review, approved spoiler review, and an explicit satisfied visibility requirement | `tests/review.test.js`; `tests/issue-67-review-lifecycle.test.js` |
-| Containing-list and per-entry gates both apply; the outer list's owner-work identity gate is a separate pending check | `tests/issue-65-character-entry-visibility.test.js`; `tests/issue-67-character-entry-surface.test.js` |
-| Outer character-list approval must require completion of its owning work | Pending #65 PR [#92](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/pull/92); the generic validator currently accepts an unrelated completion-work reference. |
+| Containing-list, owning-work completion, and per-entry gates all apply | `tests/issue-65-character-entry-visibility.test.js`; `tests/issue-65-character-list-owner-gate.test.js`; `tests/issue-65-character-list-owner-gate-runtime.test.js`; `tests/issue-67-character-entry-surface.test.js` |
 | Stricter individual character-entry thresholds override the containing list's threshold | `tests/issue-65-character-entry-visibility.test.js`; `tests/issue-67-character-entry-surface.test.js` |
 | Review approval scoped to exact claim/entry, including nested character entries | `tests/issue-67-review-lifecycle.test.js`; `tests/review.test.js`; `tests/issue-65-character-entry-visibility.test.js`; `tests/issue-65-character-entry-validation.test.js` |
 | Empty prerequisite/all-works requirements deny | `tests/issue-67-review-lifecycle.test.js`; `tests/catalogValidation.test.js` |
@@ -100,11 +99,11 @@ Synthetic coverage now includes:
 
 The outer list snapshot tracks entry values rather than nested review bookkeeping. This preserves a valid list approval when nested review state changes, while content changes still invalidate the list snapshot. No real character data was migrated or reclassified. The #66 candidate remains isolated.
 
-### Additional owner-completion gate blocker
+### Owner-completion gate integrated
 
-The policy's character-list allowance is tied to completion of the work that owns the list. Final reconciliation found that the generic `after_completion` contract currently accepts a different known work ID for the outer `keyCharacters` claim. That means an unrelated completion could satisfy the outer gate before the owning work is complete. The nested-entry checks from #90 do not close this distinct outer-list requirement.
+The separate outer-list owner-completion gap was fixed in #65 PR [#92](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/pull/92), merged into `feature/48-spoiler-policy` at merge commit `85f4e80289b301c721feafb4b62a24afdf3cb77e`. The validator now requires the outer `keyCharacters` claim to use `after_completion` for its owning work, or an `after_all_works_completed` requirement that includes the owner. The canonical catalog access boundary enforces the same rule at runtime. Nested entries retain their independent and potentially stricter requirements.
 
-This is owned by #65. Draft PR [#92](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/pull/92) requires the outer list to use `after_completion` for its owning work, or an `after_all_works_completed` requirement that includes the owner, and applies the rule in both strict validation and runtime access. Keep this row open until PR #92 is reviewed, merged, and verified on the integration branch. Do not mark the character-list matrix item or #67 milestone 4 complete before then.
+Synthetic coverage is provided by `tests/issue-65-character-list-owner-gate.test.js` and `tests/issue-65-character-list-owner-gate-runtime.test.js`, including unrelated-work denial, owner completion, and additional all-of requirements. The integration merge is now included in this #67 branch; the refreshed full CI run below is the remaining verification for this crosswalk candidate.
 
 
 Milestone 4 must still demonstrate this contract end to end through the rendered and derived surfaces and reconcile all remaining #48 audit findings. PR #90's implementation and targeted tests clear the schema/access prerequisite; they do not by themselves constitute #67's final surface sign-off.
