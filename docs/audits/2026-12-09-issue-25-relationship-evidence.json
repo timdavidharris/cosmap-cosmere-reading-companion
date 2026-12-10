@@ -608,17 +608,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-010",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes installment order but not strict prerequisite necessity.",
+        "conclusion": "The official series page identifies this as the fifth main installment after the fourth; this supports recommended series sequence.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-023",
@@ -627,17 +638,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-012",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": null,
+        "conclusion": "The author permits this later-era novel as an entry point while warning that it contains spoilers for the earlier trilogy; prior context is recommended, not mandatory.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-024",
@@ -646,17 +668,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-013",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes a follow-on placement, not a strict prerequisite.",
+        "conclusion": "The author states that the short-fiction episodes follow the character's earlier appearance in the associated novel.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-025",
@@ -665,17 +698,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-011",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes sequential series context but does not state that the earlier volume is a strict prerequisite.",
+        "conclusion": "The official series page identifies this as the second installment following the first and says it directly connects to the earlier volume.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-026",
@@ -684,17 +728,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-011",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "The source establishes sequential series context but does not state that the earlier volume is a strict prerequisite.",
+        "conclusion": "The official series page identifies this as the third installment and describes it as continuing the preceding volume's story.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "recommended_context",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-027",
@@ -703,17 +758,28 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "disputed",
+        "evidence": [
+          {
+            "id": "evidence-014",
+            "sourceType": "official"
+          }
+        ],
+        "confidence": "high",
+        "uncertainty": "This is evidence against the current prerequisite direction; determine whether the edge should be removed or reversed during maintainer review.",
+        "conclusion": "The author identifies the companion novella as containing minor spoilers for this later volume, which conflicts with the current direction of a prerequisite relationship.",
+        "reviewedAt": "2026-12-10"
       },
       "semanticDisposition": "unresolved",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "needs_review",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-028",
@@ -1263,6 +1329,46 @@
       "url": "https://www.brandonsanderson.com/pages/the-stormlight-archive-series",
       "accessedAt": "2026-12-10",
       "supports": "The author's official series page identifies the main-volume sequence, positions the intermediate novellas, and gives the placement of the relevant novella between the adjacent main installments."
+    },
+    {
+      "id": "evidence-010",
+      "sourceType": "official",
+      "title": "The Stormlight Archive Series",
+      "url": "https://www.brandonsanderson.com/pages/the-stormlight-archive-series",
+      "accessedAt": "2026-12-10",
+      "supports": "The author identifies the fourth and fifth main installments in sequence; this supports recommended series order, not a strict prerequisite determination."
+    },
+    {
+      "id": "evidence-011",
+      "sourceType": "official",
+      "title": "The Mistborn Saga — The Wax & Wayne Series",
+      "url": "https://www.brandonsanderson.com/pages/the-mistborn-saga-the-wax-wayne-series",
+      "accessedAt": "2026-12-10",
+      "supports": "The author presents the relevant works as successive numbered installments and describes the later volumes as continuing the same series story."
+    },
+    {
+      "id": "evidence-012",
+      "sourceType": "official",
+      "title": "What Order Should I Read Them In?",
+      "url": "https://faq.brandonsanderson.com/knowledge-base/what-order-should-i-read-them-in/",
+      "accessedAt": "2026-12-10",
+      "supports": "The author says one later-era novel can serve as an entry point but warns that it contains spoilers for the original trilogy; this supports prior-series context as a recommendation, not a hard access requirement."
+    },
+    {
+      "id": "evidence-013",
+      "sourceType": "official",
+      "title": "Mistborn Adventure Game Alloy of Law Supplement, New Allomancer Jak Story",
+      "url": "https://www.brandonsanderson.com/blogs/blog/mistborn-adventure-game-alloy-of-law-supplement-new-allomancer-jak-story-giveaway",
+      "accessedAt": "2026-12-10",
+      "supports": "The author states that the short-fiction episodes follow the character's appearance in the earlier-era novel."
+    },
+    {
+      "id": "evidence-014",
+      "sourceType": "official",
+      "title": "The Mistborn Saga — The Original Trilogy",
+      "url": "https://www.brandonsanderson.com/pages/the-mistborn-saga-the-original-trilogy",
+      "accessedAt": "2026-12-10",
+      "supports": "The author explicitly notes that the companion novella contains minor spoilers for a later-series volume, which conflicts with treating the novella as a prerequisite to that later volume."
     }
   ]
 }
