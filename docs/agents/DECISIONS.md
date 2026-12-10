@@ -2,6 +2,11 @@
 
 Record durable product and technical decisions here. Keep entries concise, spoiler-safe, and focused on the decision and its rationale. Add new decisions at the top.
 
+## 2026-12-10 — Require Mistborn: Secret History before The Lost Metal (#25)
+
+- **Decision:** Treat *Mistborn: Secret History* as a hard required prerequisite for *The Lost Metal*. Keep the existing prerequisite chain from *Secret History* through *The Hero of Ages*, *The Well of Ascension*, and *The Final Empire*, so completion of the original Era 1 trilogy remains required before *Secret History* becomes available.
+- **Rationale:** This is an explicit maintainer-approved reading-readiness gate recorded during the #25 review. It is an editorial product decision; publication chronology alone is not being treated as proof of prerequisite necessity. The separate disputed *The Bands of Mourning* → *Secret History* case remains unresolved pending its own maintainer disposition. No spoiler-review approval is implied.
+
 ## 2026-12-09 — Catalog audit measurement conventions (#25)
 
 - **Publication date:** Define a work's `publicationDate` as the earliest date it became available to the general public. Exclude private advance copies, backer-only access, and other non-public early access. Do not replace the initial public-release date with a later edition, format, or territory date. If the earliest public date or its precision cannot be established, retain an explicit unresolved status rather than guessing.
