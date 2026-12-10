@@ -118,7 +118,7 @@ describe("issue 65 independent character-entry visibility", () => {
     const work = syntheticWork(list);
 
     entry.value = "SYNTHETIC_CHANGED_ENTRY_SENTINEL";
-    expect(getWorkMetadataValue(work, "keyCharacters", [LIST_GATE, ENTRY_GATE])).toEqual([]);
+    expect(getWorkMetadataValue(work, "keyCharacters", [LIST_GATE, ENTRY_GATE])).toBeUndefined();
 
     const disputed = approvedClaim(
       SENTINEL,
