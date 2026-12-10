@@ -72,6 +72,27 @@ describe("unified catalog access", () => {
     expect(validatePrerequisiteGraph(works)).toEqual([]);
   });
 
+  it("validates missing, duplicate, self, and cyclic required edges", () => {
+    const works = [
+      { id: "work-a", relationships: [
+        { targetId: "missing-work", type: "required_prerequisite" },
+        { targetId: "work-a", type: "required_prerequisite" },
+        { targetId: "work-b", type: "required_prerequisite" },
+        { targetId: "work-b", type: "required_prerequisite" },
+      ] },
+      { id: "work-b", relationships: [
+        { targetId: "work-a", type: "required_prerequisite" },
+      ] },
+    ];
+    const types = validatePrerequisiteGraph(works).map((finding) => finding.type);
+    expect(types).toEqual(expect.arrayContaining([
+      "missing-reference",
+      "self-reference",
+      "duplicate-reference",
+      "cycle",
+    ]));
+  });
+
   it("preserves prerequisite-based status and missing-work resolution", () => {
     const item = BOOK_MAP["words-of-radiance"];
     expect(getStatus(item, [])).toBe("locked");
