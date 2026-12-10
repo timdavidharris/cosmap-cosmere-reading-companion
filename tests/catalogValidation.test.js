@@ -30,7 +30,7 @@ describe("target catalog validation", () => {
         },
         keyCharacters: {
           value: [],
-          visibility: { type: "after_completion", workId: "work-b" },
+          visibility: { type: "after_completion", workId: "work-a" },
         },
       }),
       validWork("work-b", {
@@ -57,7 +57,7 @@ describe("target catalog validation", () => {
       moods: ["Synthetic Mood"],
       keyCharacters: {
         value: ["Synthetic Character"],
-        visibility: { type: "after_required_prerequisites" },
+        visibility: { type: "after_completion", workId: "work-a" },
       },
       unlockHints: ["Synthetic Hint"],
       vibe: {

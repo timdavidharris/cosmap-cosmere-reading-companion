@@ -1,4 +1,5 @@
 import { validateReviewEnvelope } from "./review.js";
+import { includesOwningWorkCompletion } from "./visibility.js";
 
 export { validateReviewEnvelope };
 
@@ -285,6 +286,18 @@ export function validateReviewContracts(works, collections = []) {
           continue;
         }
         validateClaimReferences(candidate, id, `${field}.review`, work);
+        if (validateReviewEnvelope(candidate)
+          && candidate.review.spoilerReview.status === "approved"
+          && !includesOwningWorkCompletion(
+            candidate.review.spoilerReview.visibilityRequirement,
+            id,
+          )) {
+          add(
+            "character-list-requires-owning-work-completion",
+            id,
+            `${field}.review.spoilerReview.visibilityRequirement`,
+          );
+        }
         if (!Array.isArray(candidate.value)) {
           add("invalid-field-type", id, `${field}.value`);
           continue;
