@@ -102,7 +102,7 @@ This section converts the 35-work evidence register above into the application q
 ### Application rules
 
 1. **Do not promote a candidate to the selected catalog measurement solely from this report.** A source may establish that one named edition has a given count/runtime without establishing the longest eligible edition required by the approved measurement policy.
-2. For a directly supported edition-specific fact, #36 may create a provenance evidence record with the source reference and its type. Use `official` for a direct publisher/producer/retailer product listing and `corroborated_secondary` for bibliographic indexes, comparison sites, booksellers, or derived/transcribed section measurements. Do not use `editorial_guidance` as a substitute for factual evidence.
+2. For a directly supported edition-specific fact, #36 may create a provenance evidence record with the source reference and its type. Use `official` for a direct author, publisher, or producer source (including a producer's own product listing). A retailer or marketplace listing such as Audible or Google Play is `corroborated_secondary`, even when inspected directly; it can still have high confidence for the narrow claim that the identified retailer listing displays a particular edition/runtime. Use `corroborated_secondary` as well for bibliographic indexes, comparison sites, booksellers, and derived/transcribed section measurements. Use `editorial_guidance` only for editorial recommendations, never as a substitute for factual evidence.
 3. Record the source's actual verification date. The report's source-date note distinguishes new checks made on **2026-12-10** from evidence carried forward from #25 on **2026-12-07**; do not assign the newer date to a carried-forward source. Maintainer-supplied chapter transcription is dated **2026-12-07**.
 4. Keep factual status separate from spoiler review. The handoff does not assign or approve any spoiler status, visibility requirement, or exposure eligibility. #65's review envelope remains authoritative; new or changed claims default to factual `needs_verification` (or `draft` before review) and spoiler `not_reviewed`.
 5. A selected work-level measurement remains `needs_verification` until the longest eligible edition/recording is established. Where named evidence conflicts on identity or pagination, preserve the conflict as `disputed` evidence rather than choosing the larger number.
@@ -161,6 +161,10 @@ For each evidence ID above, #36 should create an internal evidence record contai
 
 Each measurement claim must link only to its own evidence references. Page-count and standard-audio claims are separate; a dramatized adaptation is a separately typed audio claim. Do not attach the same collection-level measurement as proof of multiple contained work-level measurements.
 
+### Status vocabulary clarification
+
+The prose dispositions in the evidence register are research outcomes, not additional schema statuses. When #36 maps them into review metadata, use only the #65 factual vocabulary: `needs_verification` for candidates, incomplete searches, unidentified current values, or unresolved maximum-selection claims; `disputed` for a specific conflicting claim whose identity or measurement evidence cannot yet be reconciled; `verified` only for a narrow claim whose source and exact value have been reviewed; and `draft` for a new claim before substantive review. Keep `unresolved`, `candidate`, and `not established` as explanatory prose only, never as serialized factual status values. The independent spoiler status remains `not_reviewed` unless the exact claim receives its own spoiler review.
+
 ### Approval and application boundary
 
 - The report does **not** approve any selected `length` or `hours` replacement. The current generic fields lack edition and duration-type context, so no safe direct substitution is authorized.
@@ -168,6 +172,19 @@ Each measurement claim must link only to its own evidence references. Page-count
 - No claim receives spoiler `approved` status or a visibility requirement from this handoff. Apply #65's independent factual/spoiler review contract and fail-closed defaults.
 - #35 must resolve publication/work identity and the grouped-record migration boundary before #36 applies work-level measurements for the paired two-story publication.
 - Keep all unresolved values unresolved. This handoff is complete as an application queue, not as blanket factual approval or catalog-change authorization.
+
+## Completeness and consistency pass
+
+A final static reconciliation was performed against `src/data/works.json` on `main` (blob `35f7c784b2bb26ff56f0ec5cad541bf5dd4b7122`) and the corresponding file on `feature/48-spoiler-policy`; both branches contain the same 35 work IDs and the same catalog blob at this checkpoint.
+
+- The evidence/disposition register contains exactly 35 unique work rows, matching the catalog IDs in catalog order; every row has at least one attributable source URL or an explicit no-source finding within its row.
+- The #36 claim table contains exactly 35 unique work rows, matching the same catalog IDs. Its 70 references (`108-P01`–`108-P35` and `108-A01`–`108-A35`) are complete and unique, with one print/graphic and one standard-audio handoff reference per catalog record.
+- All 35 numeric `hours` values in the baseline reconcile to the minute values in the corresponding `length` strings when rounded to the nearest minute. This confirms internal transcription consistency only; it does not verify any edition or runtime claim.
+- The report uses only the recorded evidence dates `2026-12-10` and `2026-12-07`; no later or inferred verification date was found. The #35 and #36 handoffs, measurement policy, source-date note, and catalog-change boundary are present and consistent with the issue scope and the #65 review lifecycle.
+- The source-type mapping was tightened: direct retailer/marketplace listings are corroborated-secondary evidence, not automatically official publisher/producer evidence. The confidence assigned to the narrow observation of a retailer's own listing remains a separate judgment.
+- No missing or duplicate work/claim references were found. The grouped-work, anthology-containment, dramatized-audio, and disputed-pagination cases remain explicitly bounded and are not converted into unsupported work-level measurements.
+
+This was a static documentation/data reconciliation, not a substantive re-verification of every linked external source. No application tests or production build were run because the change remains documentation-only; no catalog or runtime code changed.
 
 ## Overall disposition and handoff
 
