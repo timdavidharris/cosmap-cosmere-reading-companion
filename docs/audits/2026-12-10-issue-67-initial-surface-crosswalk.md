@@ -40,7 +40,7 @@ All fixtures and sentinels are fictional and neutral. No catalog prose, real wor
 | Review dimensions independent; disputed/rejected/missing states deny | `tests/issue-67-review-lifecycle.test.js` (all 16 factual/spoiler status combinations) |
 | New or normalized claims default to unverified and not reviewed | `tests/review.test.js`; `tests/issue-65-character-entry-visibility.test.js` |
 | Exposure requires verified factual review, approved spoiler review, and an explicit satisfied visibility requirement | `tests/review.test.js`; `tests/issue-67-review-lifecycle.test.js` |
-| Completed-work character lists remain scoped to their containing-list requirement | `tests/issue-65-character-entry-visibility.test.js`; `tests/issue-67-character-entry-surface.test.js` |
+| Containing-list and per-entry gates both apply; the outer list's owner-work identity gate is a separate pending check | `tests/issue-65-character-entry-visibility.test.js`; `tests/issue-67-character-entry-surface.test.js` |\n| Outer character-list approval must require completion of its owning work | Pending #65 PR [#92](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/pull/92); the generic validator currently accepts an unrelated completion-work reference. |
 | Stricter individual character-entry thresholds override the containing list's threshold | `tests/issue-65-character-entry-visibility.test.js`; `tests/issue-67-character-entry-surface.test.js` |
 | Review approval scoped to exact claim/entry, including nested character entries | `tests/issue-67-review-lifecycle.test.js`; `tests/review.test.js`; `tests/issue-65-character-entry-visibility.test.js`; `tests/issue-65-character-entry-validation.test.js` |
 | Empty prerequisite/all-works requirements deny | `tests/issue-67-review-lifecycle.test.js`; `tests/catalogValidation.test.js` |
@@ -98,6 +98,13 @@ Synthetic coverage now includes:
 - `tests/issue-67-character-entry-surface.test.js`: actual card rendering exposes only the independently approved entry after both list and entry requirements are complete, omits unreviewed sibling entries, and revokes the rendered entry immediately when the stricter completion is removed.
 
 The outer list snapshot tracks entry values rather than nested review bookkeeping. This preserves a valid list approval when nested review state changes, while content changes still invalidate the list snapshot. No real character data was migrated or reclassified. The #66 candidate remains isolated.
+
+### Additional owner-completion gate blocker
+
+The policy's character-list allowance is tied to completion of the work that owns the list. Final reconciliation found that the generic `after_completion` contract currently accepts a different known work ID for the outer `keyCharacters` claim. That means an unrelated completion could satisfy the outer gate before the owning work is complete. The nested-entry checks from #90 do not close this distinct outer-list requirement.
+
+This is owned by #65. Draft PR [#92](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/pull/92) requires the outer list to use `after_completion` for its owning work, or an `after_all_works_completed` requirement that includes the owner, and applies the rule in both strict validation and runtime access. Keep this row open until PR #92 is reviewed, merged, and verified on the integration branch. Do not mark the character-list matrix item or #67 milestone 4 complete before then.
+
 
 Milestone 4 must still demonstrate this contract end to end through the rendered and derived surfaces and reconcile all remaining #48 audit findings. PR #90's implementation and targeted tests clear the schema/access prerequisite; they do not by themselves constitute #67's final surface sign-off.
 
