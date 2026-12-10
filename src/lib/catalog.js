@@ -53,7 +53,8 @@ export const BOOKS = WORKS;
 export const BOOK_MAP = WORK_MAP;
 
 function resolveWork(work) {
-  const id = typeof work === "string" ? work : work?.id;
+  if (typeof work === "string") return INTERNAL_WORK_MAP[work];
+  const id = work?.id;
   return typeof id === "string" && Object.hasOwn(INTERNAL_WORK_MAP, id)
     ? INTERNAL_WORK_MAP[id]
     : work;
