@@ -14,7 +14,7 @@ describe("issue 66 migration and progress compatibility", () => {
     expect(new Set(candidateIds).size).toBe(35);
   });
 
-  it("accounts for every existing relationship reference without promoting deferred edges", () => {
+  it("keeps the approved post-audit edge active outside the 52-edge candidate baseline", () => {
     const activeEdgeCount = works.reduce(
       (total, work) => total + work.relationships.length,
       0,
@@ -24,7 +24,17 @@ describe("issue 66 migration and progress compatibility", () => {
       `edge-${String(index + 1).padStart(3, "0")}`,
     );
 
-    expect(activeEdgeCount).toBe(52);
+    expect(activeEdgeCount).toBe(53);
+    expect(works.flatMap((work) => work.relationships.map((edge) => ({
+      sourceWorkId: work.id,
+      targetWorkId: edge.targetId,
+      type: edge.type,
+    })))).toContainEqual({
+      sourceWorkId: "lost-metal",
+      targetWorkId: "secret-history",
+      type: "required_prerequisite",
+    });
+    expect(candidate.relationshipDispositions).toHaveLength(52);
     expect(refs).toEqual(expectedRefs);
     expect(new Set(refs).size).toBe(52);
     expect(candidate.relationshipDispositions.every(
