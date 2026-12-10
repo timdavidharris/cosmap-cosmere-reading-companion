@@ -209,25 +209,26 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
+        "status": "verified",
         "evidence": [
           {
             "id": "evidence-008",
             "sourceType": "official"
           }
         ],
-        "confidence": "low",
-        "uncertainty": "The official source establishes prequel status but does not establish whether prior reading of the later novel is recommended or necessary.",
-        "reviewedAt": "2026-12-10"
+        "confidence": "high",
+        "uncertainty": "The official source identifies this as a prequel/companion story but does not require reading the main novel first.",
+        "reviewedAt": "2026-12-10",
+        "conclusion": "The author identifies this as a prequel story in the same series; that supports a related-work association rather than a required-prerequisite relationship."
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
       "reviewedAt": null,
       "semanticReview": {
-        "status": "needs_review",
+        "status": "proposed",
         "reviewedAt": "2026-12-10"
       }
     },
@@ -238,17 +239,32 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-019",
+            "sourceType": "official"
+          },
+          {
+            "id": "evidence-020",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The source pairing supports a supplementary system-context relationship only; it does not establish a reading prerequisite.",
+        "conclusion": "The collection identifies planetary-system essays as supplementary system material, and a corroborating reference places the target novel on the matching system; this is related context, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-008",
@@ -286,17 +302,32 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-019",
+            "sourceType": "official"
+          },
+          {
+            "id": "evidence-021",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The source pairing supports a supplementary system-context relationship only; it does not establish a reading prerequisite.",
+        "conclusion": "The collection identifies planetary-system essays as supplementary system material, and a corroborating reference places the target novel on the matching system; this is related context, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-010",
@@ -305,17 +336,32 @@
       "legacyType": "required_prerequisite",
       "historicalDispositionLead": null,
       "factualVerification": {
-        "status": "needs_verification",
-        "evidence": [],
-        "confidence": "unassessed",
-        "uncertainty": "No edge-specific source mapping is retained in the current audit checkpoint."
+        "status": "verified",
+        "evidence": [
+          {
+            "id": "evidence-019",
+            "sourceType": "official"
+          },
+          {
+            "id": "evidence-022",
+            "sourceType": "corroborated_secondary"
+          }
+        ],
+        "confidence": "moderate",
+        "uncertainty": "The source pairing supports a supplementary system-context relationship only; it does not establish a reading prerequisite.",
+        "conclusion": "The collection identifies planetary-system essays as supplementary system material, and a corroborating reference places the target novel on the matching system; this is related context, not a prerequisite.",
+        "reviewedAt": "2026-12-10"
       },
-      "semanticDisposition": "unresolved",
+      "semanticDisposition": "related_work",
       "spoilerReview": {
         "status": "not_reviewed",
         "visibilityRequirement": null
       },
-      "reviewedAt": null
+      "reviewedAt": null,
+      "semanticReview": {
+        "status": "proposed",
+        "reviewedAt": "2026-12-10"
+      }
     },
     {
       "edgeRef": "edge-011",
@@ -1460,6 +1506,38 @@
       "url": "https://www.brandonsanderson.com/pages/collections-cosmere",
       "accessedAt": "2026-12-10",
       "supports": "The official collection page identifies the linked short fiction as a story set on Threnody."
+    },
+    {
+      "id": "evidence-019",
+      "sourceType": "official",
+      "title": "Collections — Arcanum Unbounded",
+      "url": "https://www.brandonsanderson.com/pages/collections-cosmere",
+      "accessedAt": "2026-12-10",
+      "supports": "The author describes the collection as including essays and illustrations for the planetary systems in which its stories are set."
+    },
+    {
+      "id": "evidence-020",
+      "sourceType": "corroborated_secondary",
+      "title": "The Hero of Ages — The Coppermind",
+      "url": "https://coppermind.net/wiki/The_Hero_of_Ages",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference identifies the novel's setting as Scadrial."
+    },
+    {
+      "id": "evidence-021",
+      "sourceType": "corroborated_secondary",
+      "title": "Sel — The Coppermind",
+      "url": "https://coppermind.net/wiki/Selish",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference identifies Sel as the setting of Elantris and related Selish fiction."
+    },
+    {
+      "id": "evidence-022",
+      "sourceType": "corroborated_secondary",
+      "title": "Category: Roshar — The Coppermind",
+      "url": "https://coppermind.net/wiki/Category:Roshar",
+      "accessedAt": "2026-12-10",
+      "supports": "The reference identifies Roshar as the setting of The Stormlight Archive, including Words of Radiance."
     }
   ]
 }
