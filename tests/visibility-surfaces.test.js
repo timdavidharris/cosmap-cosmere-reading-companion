@@ -248,6 +248,7 @@ describe("shared metadata visibility across reader surfaces", () => {
     const baselineWork = WORKS[0];
     expect(getWorkMetadataValue(baselineWork, "title")).toBeTypeOf("string");
     expect(getWorkMetadataValue(baselineWork, "world")).toBeTypeOf("string");
+    expect(getWorkMetadataValue(WORKS[31], "world")).toBeUndefined();
 
     expect(getCollectionMetadataValue({ id: "synthetic-collection", title: "Synthetic collection" }, "title"))
       .toBeUndefined();
