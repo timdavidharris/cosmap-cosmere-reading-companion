@@ -27,11 +27,11 @@ This checkpoint does not assert that earlier private research was necessarily in
 
 ## Required per-edge evidence record
 
-For each neutral reference from #66, the #25 evidence workflow must retain, in an approved restricted location:
+For each neutral reference from #66, the #25 evidence workflow must retain in a structured repository data file (for example, JSON) or another appropriate code/data artifact:
 
 - the neutral edge reference;
 - a source URL or stable source reference and access/verification date;
-- the narrow claim the source supports, without copying plot-bearing excerpts;
+- the narrow structured conclusion the source supports; narrative plot explanations and verbatim source excerpts are not needed in the evidence record;
 - source class (official, corroborated secondary, or editorial guidance);
 - factual status: `draft`, `needs_verification`, `verified`, or `disputed`;
 - confidence and unresolved uncertainty;
@@ -52,4 +52,4 @@ If an edge cannot be safely verified or classified, preserve it as unresolved an
 
 ## Next action
 
-The repository does not currently identify an approved restricted location for retaining the edge-reference-to-source mapping. Before recording that mapping, the maintainer must identify or approve the restricted evidence location/workflow. Until then, keep public GitHub artifacts limited to this spoiler-neutral status and do not publish a reverse-mappable edge-by-edge classification.
+Continue the edge-by-edge evidence reconciliation using a straightforward structured code/data file. The mapping may retain the actual source references and relationship data needed for implementation; it does not need a restricted repository location or an obfuscation layer. Keep narrative spoiler explanations and source excerpts out of issues, PRs, commit messages, documentation prose, and ordinary development conversation. No separate evidence-management infrastructure is required.
