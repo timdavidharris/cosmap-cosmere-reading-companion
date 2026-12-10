@@ -4,9 +4,11 @@ import {
   getWorkById,
   getWorkRelationships,
   getVisibleWorkRelationships,
+  getVisibleWorkPrerequisites,
+  getMissingPrereqs,
   getWorkMetadataValue,
-  isMetadataVisible,
 } from "../src/lib/catalog.js";
+import { isMetadataVisible } from "../src/lib/visibility.js";
 import { getBookSearchText, getFilteredAndSortedBooks } from "../src/lib/filters.js";
 import { getMoodGroups } from "../src/lib/moods.js";
 import { BOOKS, WORKS } from "../src/lib/catalog.js";
@@ -120,6 +122,34 @@ describe("shared metadata visibility across reader surfaces", () => {
     expect(renderCardLoreSection(work, "completed", [], completed)).not.toContain(SENTINEL);
   });
 
+  it("limits prerequisite-title disclosure to grandfathered or individually approved edges", () => {
+    const baseline = WORKS.find((candidate) => getVisibleWorkPrerequisites(candidate).length > 0);
+    expect(baseline).toBeDefined();
+    expect(getVisibleWorkPrerequisites(baseline).every((item) => typeof item.title === "string")).toBe(true);
+
+    const newEdge = {
+      targetId: KNOWN_TARGET_ID,
+      type: "required_prerequisite",
+      context: null,
+      review: {},
+    };
+    const candidateWork = { id: "synthetic-work", relationships: [newEdge] };
+    expect(getVisibleWorkPrerequisites(candidateWork)).toEqual([]);
+    expect(getMissingPrereqs(candidateWork)).toEqual([]);
+
+    const edgeValue = { targetId: KNOWN_TARGET_ID, type: "required_prerequisite" };
+    const reviewedWork = {
+      id: "synthetic-work",
+      relationships: [{
+        ...edgeValue,
+        context: null,
+        review: approvedReview(edgeValue, { type: "always" }),
+      }],
+    };
+    expect(getVisibleWorkPrerequisites(reviewedWork)).toHaveLength(1);
+    expect(getMissingPrereqs(reviewedWork)).toHaveLength(1);
+  });
+
   it("returns only approved relationship fields and rejects malformed references", () => {
     const knownTargetId = KNOWN_TARGET_ID;
     const approvedEdge = (targetId, type, extra = {}) => {
@@ -207,22 +237,30 @@ describe("shared metadata visibility across reader surfaces", () => {
     }, "measurements")).toBeUndefined();
   });
 
-  it("preserves only the explicit safe-as-is field exceptions", () => {
-    expect(getWorkMetadataValue(work, "title")).toBe("Synthetic title");
-    expect(getWorkMetadataValue(work, "world")).toBe("Synthetic world");
+  it("limits grandfathered safe values to the exact existing baseline", () => {
+    expect(getWorkMetadataValue(work, "title")).toBeUndefined();
+    expect(getWorkMetadataValue(work, "world")).toBeUndefined();
     expect(getWorkMetadataValue({ ...work, worlds: ["Synthetic planetary system"] }, "worlds"))
-      .toEqual(["Synthetic planetary system"]);
+      .toBeUndefined();
     expect(getWorkMetadataValue({ ...work, workType: "Synthetic essay" }, "workType"))
-      .toBe("Synthetic essay");
+      .toBeUndefined();
+
+    const baselineWork = WORKS[0];
+    expect(getWorkMetadataValue(baselineWork, "title")).toBeTypeOf("string");
+    expect(getWorkMetadataValue(baselineWork, "world")).toBeTypeOf("string");
+    expect(getWorkMetadataValue(WORKS[31], "world")).toBeUndefined();
+
     expect(getCollectionMetadataValue({ id: "synthetic-collection", title: "Synthetic collection" }, "title"))
-      .toBe("Synthetic collection");
-    expect(getCollectionMetadataValue({ id: "synthetic-collection", title: "Synthetic collection", workIds: ["synthetic-work"] }, "workIds"))
       .toBeUndefined();
     expect(getCollectionMetadataValue({
       id: "synthetic-collection",
+      title: approvedClaim("Synthetic collection"),
+    }, "title")).toBe("Synthetic collection");
+    expect(getCollectionMetadataValue({
+      id: "synthetic-collection",
       title: "Synthetic collection",
-      world: "Synthetic world",
-    }, "world")).toBeUndefined();
+      workIds: ["synthetic-work"],
+    }, "workIds")).toBeUndefined();
   });
 
   it("keeps public catalog record and relationship helpers behind the access boundary", () => {
@@ -236,7 +274,7 @@ describe("shared metadata visibility across reader surfaces", () => {
 
   it("keeps accessibility labels on baseline-safe metadata only", () => {
     const label = getBookAccessibleLabel(work, []);
-    expect(label).toBe("Mark Synthetic title read");
+    expect(label).toBe("Mark work read");
     expect(label).not.toContain(SENTINEL);
   });
 

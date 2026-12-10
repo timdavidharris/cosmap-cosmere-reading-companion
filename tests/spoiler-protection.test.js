@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { setCompleted, toggleReading, toggleUpNext, normalize } from "../src/lib/actions.js";
 import { getBookSearchText } from "../src/lib/filters.js";
+import { WORKS, getWorkMetadataValue } from "../src/lib/catalog.js";
 import { validatePrerequisiteGraph } from "../src/lib/progress.js";
 
 const emptyProgress = () => ({ completed: [], readingIds: [], upNextIds: [] });
@@ -49,20 +50,20 @@ describe("locked search metadata", () => {
     crossovers: "Protected Connection Token",
   };
 
-  it("indexes only the explicit safe-as-is fields from unreviewed catalog data", () => {
-    const text = getBookSearchText(synthetic, []);
-    expect(text).toContain("visible title");
-    expect(text).toContain("visible world");
+  it("indexes only exact grandfathered baseline values, not arbitrary raw fields", () => {
+    const text = getBookSearchText(WORKS[0], []);
+    expect(text).toContain(getWorkMetadataValue(WORKS[0], "title").toLowerCase());
+    expect(text).toContain(getWorkMetadataValue(WORKS[0], "world").toLowerCase());
     expect(text).not.toContain("protected entity token");
     expect(text).not.toContain("protected connection token");
     expect(text).not.toContain("approved hint is not part of search");
+    expect(getBookSearchText(synthetic, [])).toBe("");
   });
 
   it("does not let readiness or completion bypass missing claim approvals", () => {
     for (const completed of [["synthetic-prerequisite"], ["synthetic-work"]]) {
       const text = getBookSearchText(synthetic, completed);
-      expect(text).toContain("visible title");
-      expect(text).toContain("visible world");
+      expect(text).toBe("");
       expect(text).not.toContain("visible series");
       expect(text).not.toContain("visible summary");
       expect(text).not.toContain("visible mood");
