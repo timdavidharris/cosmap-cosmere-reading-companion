@@ -37,6 +37,10 @@ All fixtures and sentinels are fictional and neutral. No catalog prose, real wor
 | Existing prerequisite title/link exception only | `tests/visibility-surfaces.test.js`; `tests/issue-67-navigation-targets.test.js` |
 | Content/evidence/context/visibility invalidation | `tests/issue-67-review-lifecycle.test.js`; `tests/review.test.js` |
 | Review dimensions independent; disputed/rejected/missing states deny | `tests/issue-67-review-lifecycle.test.js` (all 16 factual/spoiler status combinations) |
+| New or normalized claims default to unverified and not reviewed | `tests/review.test.js`; `tests/issue-65-character-entry-visibility.test.js` |
+| Exposure requires verified factual review, approved spoiler review, and an explicit satisfied visibility requirement | `tests/review.test.js`; `tests/issue-67-review-lifecycle.test.js` |
+| Completed-work character lists remain scoped to their containing-list requirement | `tests/issue-65-character-entry-visibility.test.js`; `tests/issue-67-character-entry-surface.test.js` |
+| Stricter individual character-entry thresholds override the containing list's threshold | `tests/issue-65-character-entry-visibility.test.js`; `tests/issue-67-character-entry-surface.test.js` |
 | Review approval scoped to exact claim/entry, including nested character entries | `tests/issue-67-review-lifecycle.test.js`; `tests/review.test.js`; `tests/issue-65-character-entry-visibility.test.js`; `tests/issue-65-character-entry-validation.test.js` |
 | Empty prerequisite/all-works requirements deny | `tests/issue-67-review-lifecycle.test.js`; `tests/catalogValidation.test.js` |
 | Errors/logs/metadata do not echo protected catalog values | Static consumer audit: no catalog-derived diagnostics, analytics, or error-reporting surface is implemented. Storage diagnostics log external error messages only. Revisit if telemetry or export surfaces are introduced. |
