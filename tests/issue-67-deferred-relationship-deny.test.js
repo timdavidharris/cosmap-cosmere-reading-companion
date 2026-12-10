@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { createClaim } from "../src/lib/review.js";
 
 const fixture = vi.hoisted(() => ({ works: [] }));
