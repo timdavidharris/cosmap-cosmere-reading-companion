@@ -28,7 +28,7 @@ function requiredPrerequisiteIds(work) {
 
 // Preserve stable source records while exposing the legacy read-model aliases.
 // Every policy-controlled field and edge receives a default-deny review envelope.
-export const WORKS = RAW_WORKS.map((rawWork) => {
+const INTERNAL_WORKS = RAW_WORKS.map((rawWork) => {
   const work = normalizeWorkReviewContracts(rawWork);
   return Object.freeze({
     ...work,
@@ -37,6 +37,13 @@ export const WORKS = RAW_WORKS.map((rawWork) => {
   });
 });
 
+const INTERNAL_WORK_MAP = Object.freeze(
+  Object.fromEntries(INTERNAL_WORKS.map((work) => [work.id, work])),
+);
+
+// Public catalog collections expose identity only. Protected source records stay
+// private to this module and all values must be requested through its access API.
+export const WORKS = Object.freeze(INTERNAL_WORKS.map(({ id }) => Object.freeze({ id })));
 export const WORK_MAP = Object.freeze(
   Object.fromEntries(WORKS.map((work) => [work.id, work])),
 );
@@ -45,8 +52,15 @@ export const WORK_MAP = Object.freeze(
 export const BOOKS = WORKS;
 export const BOOK_MAP = WORK_MAP;
 
+function resolveWork(work) {
+  const id = typeof work === "string" ? work : work?.id;
+  return typeof id === "string" && Object.hasOwn(INTERNAL_WORK_MAP, id)
+    ? INTERNAL_WORK_MAP[id]
+    : work;
+}
+
 export function getWorkById(id, completedWorkIds = []) {
-  const work = WORK_MAP[id];
+  const work = INTERNAL_WORK_MAP[id];
   if (!work) return undefined;
   const safeWork = { id: work.id };
   for (const field of ["title", "world", "worlds", "workType"]) {
@@ -75,21 +89,24 @@ export function getWorkRelationships(work, type, completedWorkIds = []) {
 }
 
 export function getRequiredPrerequisiteIds(work) {
-  return requiredPrerequisiteIds(work);
+  return requiredPrerequisiteIds(resolveWork(work));
 }
 
 export function getStatus(work, completed = []) {
-  if (!work || !Array.isArray(completed)) return "locked";
-  if (completed.includes(work.id)) return "completed";
+  const record = resolveWork(work);
+  if (!record || !Array.isArray(completed)) return "locked";
+  if (completed.includes(record.id)) return "completed";
   const completedIds = new Set(completed);
-  return getRequiredPrerequisiteIds(work).every((id) => completedIds.has(id))
+  return requiredPrerequisiteIds(record).every((id) => completedIds.has(id))
     ? "unlocked"
     : "locked";
 }
 
 export function getMissingPrereqs(work, completed = []) {
+  const record = resolveWork(work);
+  if (!record) return [];
   const completedIds = new Set(Array.isArray(completed) ? completed : []);
-  return getRequiredPrerequisiteIds(work)
+  return requiredPrerequisiteIds(record)
     .filter((id) => !completedIds.has(id))
     .map((id) => WORK_MAP[id])
     .filter(Boolean)
@@ -121,7 +138,7 @@ export function getProgressSummary(completed = []) {
 }
 
 // Structural validation reports identifiers and finding types only.
-export function validatePrerequisiteGraph(works = WORKS) {
+export function validatePrerequisiteGraph(works = INTERNAL_WORKS) {
   const findings = [];
   const byId = new Map(works.map((work) => [work.id, work]));
   const reportedCycles = new Set();
@@ -181,8 +198,9 @@ export function validatePrerequisiteGraph(works = WORKS) {
 const SAFE_AS_IS_FIELDS = new Set(["title", "world", "worlds", "workType"]);
 
 export function getWorkMetadataValue(work, field, completedWorkIds = []) {
-  if (!work || typeof field !== "string") return undefined;
-  const candidate = work[field];
+  const record = resolveWork(work);
+  if (!record || typeof field !== "string") return undefined;
+  const candidate = record[field];
   if (SAFE_AS_IS_FIELDS.has(field)) {
     if (typeof candidate === "string" && candidate.trim()) return candidate;
     if (field === "worlds" && Array.isArray(candidate)
@@ -203,7 +221,7 @@ export function getWorkMetadataValue(work, field, completedWorkIds = []) {
           },
           {
             completedWorkIds,
-            requiredPrerequisiteIds: getRequiredPrerequisiteIds(work),
+            requiredPrerequisiteIds: requiredPrerequisiteIds(record),
             knownWorkIds: Object.keys(WORK_MAP),
           },
         );
@@ -223,7 +241,7 @@ export function getWorkMetadataValue(work, field, completedWorkIds = []) {
     { value: candidate.value, visibility },
     {
       completedWorkIds,
-      requiredPrerequisiteIds: getRequiredPrerequisiteIds(work),
+      requiredPrerequisiteIds: requiredPrerequisiteIds(record),
       knownWorkIds: Object.keys(WORK_MAP),
     },
   );
@@ -249,8 +267,9 @@ export function getCollectionMetadataValue(collection, field) {
 }
 
 export function getVisibleWorkRelationships(work, completedWorkIds = []) {
-  if (!work || !Array.isArray(work.relationships)) return [];
-  return work.relationships.filter((relationship) => {
+  const record = resolveWork(work);
+  if (!record || !Array.isArray(record.relationships)) return [];
+  return record.relationships.filter((relationship) => {
     if (!relationship || typeof relationship !== "object"
       || !RELATIONSHIP_TYPES.has(relationship.type)
       || typeof relationship.targetId !== "string"
@@ -278,7 +297,7 @@ export function getVisibleWorkRelationships(work, completedWorkIds = []) {
 export function getVisibleWorkPrerequisites(work) {
   // The narrow #59 display exception preserves the existing prerequisite
   // title/link presentation without approving an edge's readiness semantics.
-  return getRequiredPrerequisiteIds(work)
+  return requiredPrerequisiteIds(resolveWork(work))
     .map((id) => WORK_MAP[id])
     .filter(Boolean)
     .map((target) => ({
