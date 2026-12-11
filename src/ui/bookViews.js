@@ -177,7 +177,7 @@ export function renderContent(state, publications = PUBLICATIONS) {
           <summary>Book details <span aria-hidden="true">＋</span></summary>
           <div class="book-details-content">
             <div class="mood-tags">${(getWorkMetadataValue(book, "moods", state.completed) ?? []).map((mood) => `<span class="mood-tag">${escapeHtml(mood)}</span>`).join("")}</div>
-            ${renderPublicationInfo(book, state.completed)}
+            ${renderPublicationInfo(book, state.completed, publications)}
             ${loreSection}
           </div>
         </details>
