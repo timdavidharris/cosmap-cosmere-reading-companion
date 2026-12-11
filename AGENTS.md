@@ -1,6 +1,6 @@
 # Agent guidance
 
-Start with the project context below before changing code or data. Keep all work focused on the active GitHub issue and avoid spoilers in every artifact and communication.
+Start with the project context below before changing code or data. Keep work focused on the active GitHub issue and follow the canonical spoiler policy.
 
 ## Required reading
 
@@ -19,13 +19,14 @@ Start with the project context below before changing code or data. Keep all work
 
 1. Read the active issue, relevant repository history/issues, and affected implementation before planning changes.
 2. Use the issue-first planning and handoff process in [GITHUB_WORKFLOW.md](docs/agents/GITHUB_WORKFLOW.md).
-3. Cut every work branch from the latest `main`; open pull requests against `main`.
+3. Follow the standard branch-from-`main` workflow unless the active issue explicitly authorizes a coordinated integration-branch exception; follow that issue's named base and PR target.
 4. Never merge without explicit maintainer approval.
 5. Keep pending release notes under `## [Unreleased]` throughout planning, implementation, and PR review. Never assign a release date based on an anticipated merge or deployment.
 6. Only move release notes to a versioned changelog heading and add the actual production deployment date after a successful production deployment has been confirmed. If deployment is delayed or fails, leave the notes under `[Unreleased]` and do not mark the release as dated/released.
-7. Apply [SPOILER_POLICY.md](docs/agents/SPOILER_POLICY.md) to research, code, tests, data, docs, commits, PRs, and conversation.
-8. Do not guess about canon, prerequisites, chronology, or technical behavior. Verify consequential claims and record uncertainty.
-9. Keep changes scoped, test them, and update release records when appropriate.
-10. Assign every pull request you open to the maintainer's GitHub account, `timdavidharris`, so it appears in the maintainer's assigned PR list. Do not assign it to the agent account.
+7. Do not guess about canon, prerequisites, chronology, or technical behavior. Verify consequential claims and record uncertainty.
+8. Keep changes scoped, test them, and update release records when appropriate.
+9. Assign every pull request you open to the maintainer's GitHub account, `timdavidharris`, so it appears in the maintainer's assigned PR list. Do not assign it to the agent account.
+
+The canonical spoiler policy governs spoiler classifications, review requirements, authorization, and disclosure surfaces. Follow [SPOILER_POLICY.md](docs/agents/SPOILER_POLICY.md) for those requirements rather than restating them here.
 
 When instructions conflict, follow the stricter spoiler-safety requirement and ask the maintainer when product intent is unclear.

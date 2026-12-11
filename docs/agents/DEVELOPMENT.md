@@ -27,7 +27,7 @@ The app remains usable with local browser storage when Supabase environment vari
 - Keep local-first progress behavior, account isolation, and existing migration compatibility intact.
 - Avoid unrelated refactors and user-facing feature additions in maintenance/release tasks.
 - Never add secrets or local environment files to version control.
-- Follow the issue's acceptance criteria and [SPOILER_POLICY.md](SPOILER_POLICY.md) before inspecting or changing book data.
+- Follow the issue's acceptance criteria and [SPOILER_POLICY.md](SPOILER_POLICY.md) when research or changes involve potentially spoiler-bearing material.
 
 ## Supabase setup
 
