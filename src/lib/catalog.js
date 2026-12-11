@@ -442,6 +442,31 @@ export function getVisiblePublicationInclusions(work, completedWorkIds = [], pub
   });
 }
 
+/** Return a collection title and its full contents only when every membership edge is independently visible. */
+export function getVisiblePublicationContentsForWork(work, completedWorkIds = [], publications = INTERNAL_PUBLICATIONS) {
+  const record = resolveWork(work);
+  if (!record || !Array.isArray(publications)) return [];
+  return publications.flatMap((publication) => {
+    if (!publicationContainsWork(publication, record.id, completedWorkIds)
+      || publicationClaimValue(publication.kind, completedWorkIds) !== "collection") return [];
+    const title = publicationClaimValue(publication.title, completedWorkIds);
+    if (typeof title !== "string" || !title.trim() || !Array.isArray(publication.workIds)) return [];
+    const contents = publication.workIds.map((edge) => {
+      if (!edge || typeof edge.value !== "string"
+        || publicationClaimValue(edge, completedWorkIds, edge.value) === undefined) return null;
+      const containedWork = INTERNAL_WORK_MAP[edge.value];
+      const containedTitle = containedWork
+        ? getWorkMetadataValue(containedWork, "title", completedWorkIds)
+        : undefined;
+      return typeof containedTitle === "string" && containedTitle.trim() ? containedTitle : null;
+    });
+    return [{
+      title,
+      contents: contents.every((item) => item !== null) ? contents : null,
+    }];
+  });
+}
+
 /** Formats require approved publication identity, containment, and format claims. */
 export function getRecordedPublicationFormats(workOrId, completedWorkIds = [], publications = INTERNAL_PUBLICATIONS) {
   const record = resolveWork(workOrId);
