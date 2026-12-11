@@ -47,18 +47,19 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).not.toContain("Key characters");
   });
 
-  it("shows only print page counts in Pages mode", () => {
+  it("prefers print page counts in Pages mode and falls back to audio when pages are missing", () => {
     stubDocument();
     renderContent({ ...createState("cards"), bookLengthDisplay: "pages" });
     expect(contentArea.innerHTML).toContain("pages");
-    expect(contentArea.innerHTML).not.toContain("audiobook");
+    expect(contentArea.innerHTML).toContain("audiobook");
   });
 
-  it("shows only standard audiobook runtimes in Audiobook runtime mode", () => {
+  it("prefers standard audiobook runtimes and falls back to pages when audio is missing", () => {
     stubDocument();
     renderContent({ ...createState("cards"), bookLengthDisplay: "audiobook" });
     expect(contentArea.innerHTML).toContain("audiobook");
-    expect(contentArea.innerHTML).not.toContain(" pages");
+    const combo = contentArea.innerHTML.match(/<article class="book-card [^"]+" id="book-elsecaller-lopen">([\\s\\S]*?)<\\/article>/);
+    expect(combo?.[1]).toContain("144 pages");
   });
 
   it("shows both available measurements in Both mode and in table view", () => {
