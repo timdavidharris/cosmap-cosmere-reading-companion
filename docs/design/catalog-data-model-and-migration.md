@@ -410,3 +410,16 @@ The typed relationship and spoiler-visibility work remains valuable. Its impleme
 - [x] Resume #25 against the accepted canonical structure (factual review remains a separate workstream).
 
 This document records the design decisions that preceded implementation. The canonical catalog and access layer are implemented; the legacy baseline and migration-only tooling have been retired after acceptance. Factual verification and spoiler classification remain separate downstream work.
+
+
+## 8. Typed measurement activation — 2026-12-11
+
+The active canonical `works.json` catalog now represents print pagination and audio duration independently under `measurements.pages` and `measurements.audio`. The former combined `length` display string and untyped numeric `hours` field have been removed from active work records; they are not fallback sources.
+
+- Page entries retain their edition, source, evidence reference, confidence, source type, audit date, and whether the value is a complete edition extent or a contained anthology section.
+- Audio entries retain an explicit `standard_audiobook` or `dramatized_adaptation` type, runtime in decimal hours, recording basis, source, and provenance.
+- A contained-section measurement is explicitly labeled as such in reader-facing display. It is not represented as a standalone edition or as a collection's total length.
+- Only supported, reviewed measurements are populated. Missing or unresolved claims remain absent; the grouped two-story record remains unmeasured pending its identity/progress disposition.
+- Reader preference controls only presentation. It is stored locally and does not enter progress synchronization.
+
+This activation consumes the spoiler-neutral #108 evidence handoff; it does not repeat research or alter stable work IDs, prerequisite edges, or reading progress.
