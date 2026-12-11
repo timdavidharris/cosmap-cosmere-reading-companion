@@ -90,6 +90,10 @@ vi.mock("../src/lib/catalog.js", () => {
     getVisibleWorkRelationships: relationshipsFor,
     getVisibleWorkPrerequisites: prerequisitesFor,
     getCollectionMetadataValue: () => undefined,
+    getVisiblePublicationInclusions: () => [],
+    getRecordedPublicationFormats: () => [],
+    getRecordedAccessMedia: () => [],
+    getVisiblePublicationMeasurements: () => [],
   };
 });
 
