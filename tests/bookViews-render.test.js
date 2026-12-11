@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BOOKS, getStatus, getWorkMetadataValue, getVisiblePublicationInclusions } from "../src/lib/catalog.js";
-import { renderContent } from "../src/ui/bookViews.js";
+import { renderContent, renderPublicationInfo } from "../src/ui/bookViews.js";
+import { createClaim } from "../src/lib/review.js";
 
 const contentArea = { innerHTML: "" };
 const resultsSummary = { textContent: "" };
@@ -99,5 +100,68 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).toContain('class="list-table-wrap"');
     expect(contentArea.innerHTML.match(/<tr id="book-/g)).toHaveLength(BOOKS.length);
     expect(contentArea.innerHTML).not.toContain("Prerequisite details appear after this work is read.");
+  });
+});
+
+
+describe("publication info rendering", () => {
+  function approved(value) {
+    const claim = createClaim(value);
+    const factual = claim.review.factualVerification;
+    factual.status = "verified";
+    factual.evidence = [{ id: "synthetic-source", sourceType: "official" }];
+    factual.reviewedValue = value;
+    factual.reviewedEvidence = factual.evidence;
+    factual.reviewedAt = "2026-12-10";
+    const spoiler = claim.review.spoilerReview;
+    spoiler.status = "approved";
+    spoiler.visibilityRequirement = { type: "always" };
+    spoiler.reviewedAt = "2026-12-10";
+    spoiler.reviewedValue = value;
+    spoiler.reviewedContext = null;
+    spoiler.reviewedVisibilityRequirement = { type: "always" };
+    return claim;
+  }
+
+  it("renders approved containment, formats, access media, and scoped measurements safely", () => {
+    const work = BOOKS.find((item) => getStatus(item, []) === "unlocked");
+    const publication = {
+      id: "synthetic-publication",
+      title: approved("Synthetic <Collection>"),
+      kind: approved("collection"),
+      formats: approved(["paperback"]),
+      accessMedia: approved(["physical", "digital"]),
+      workIds: [approved(work.id)],
+      measurements: [approved({
+        workId: work.id,
+        type: "print_pages",
+        value: 40,
+        unit: "pages",
+        basis: "section",
+        basisLabel: "Synthetic section",
+      })],
+    };
+
+    const html = renderPublicationInfo(work, [], [publication]);
+    expect(html).toContain("Also included in:");
+    expect(html).toContain("Synthetic &lt;Collection&gt;");
+    expect(html).toContain("Recorded formats:</strong> paperback");
+    expect(html).toContain("Access media:</strong> physical, digital");
+    expect(html).toContain("40 pages");
+    expect(html).toContain("Synthetic section");
+  });
+
+  it("does not render unreviewed publication claims", () => {
+    const work = BOOKS.find((item) => getStatus(item, []) === "unlocked");
+    const publication = {
+      id: "unreviewed-publication",
+      title: "Unreviewed collection",
+      kind: "collection",
+      formats: ["ebook"],
+      accessMedia: ["digital"],
+      workIds: [work.id],
+      measurements: [],
+    };
+    expect(renderPublicationInfo(work, [], [publication])).toBe("");
   });
 });
