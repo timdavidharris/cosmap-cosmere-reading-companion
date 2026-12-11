@@ -30,22 +30,28 @@ function isApprovedMeasurement(item) {
 export function getBookLengthMeasurements(book, preference = "both") {
   const mode = normalizeBookLengthPreference(preference);
   const measurements = book?.measurements ?? {};
-  const pages = mode === "audiobook"
-    ? null
-    : (Array.isArray(measurements.pages) ? measurements.pages : []).find(
-      (item) => Number.isInteger(item?.value) && item.value > 0 && isApprovedMeasurement(item),
-    ) ?? null;
-  const audio = mode === "pages"
-    ? null
-    : (Array.isArray(measurements.audio) ? measurements.audio : []).find(
-      (item) => item?.type === "standard_audiobook"
-        && Number.isFinite(item.hours)
-        && item.hours > 0
-        && isApprovedMeasurement(item),
-    ) ?? null;
-  return { pages, audio };
-}
+  const availablePages = (Array.isArray(measurements.pages) ? measurements.pages : []).find(
+    (item) => Number.isInteger(item?.value) && item.value > 0 && isApprovedMeasurement(item),
+  ) ?? null;
+  const availableAudio = (Array.isArray(measurements.audio) ? measurements.audio : []).find(
+    (item) => item?.type === "standard_audiobook"
+      && Number.isFinite(item.hours)
+      && item.hours > 0
+      && isApprovedMeasurement(item),
+  ) ?? null;
 
+  if (mode === "pages") {
+    return availablePages
+      ? { pages: availablePages, audio: null }
+      : { pages: null, audio: availableAudio };
+  }
+  if (mode === "audiobook") {
+    return availableAudio
+      ? { pages: null, audio: availableAudio }
+      : { pages: availablePages, audio: null };
+  }
+  return { pages: availablePages, audio: availableAudio };
+}
 export function formatAudiobookRuntime(hours) {
   if (!Number.isFinite(hours) || hours <= 0) return "";
   const totalMinutes = Math.round(hours * 60);
@@ -73,12 +79,15 @@ export function getBookLengthDisplay(book, preference = "both") {
 
 export function getBookLengthSortMetric(book, preference = "both") {
   const { pages, audio } = getBookLengthMeasurements(book, preference);
-  if (preference === "pages") return pages ? { type: "pages", value: pages.value } : null;
-  if (preference === "audiobook") return audio ? { type: "audio", value: audio.hours } : null;
+  if (preference === "pages") {
+    return pages ? { type: "pages", value: pages.value } : audio ? { type: "audio", value: audio.hours } : null;
+  }
+  if (preference === "audiobook") {
+    return audio ? { type: "audio", value: audio.hours } : pages ? { type: "pages", value: pages.value } : null;
+  }
   if (audio) return { type: "audio", value: audio.hours };
   return pages ? { type: "pages", value: pages.value } : null;
 }
-
 export function compareBookLengths(a, b, preference = "both", direction = 1) {
   const left = getBookLengthSortMetric(a, preference);
   const right = getBookLengthSortMetric(b, preference);
