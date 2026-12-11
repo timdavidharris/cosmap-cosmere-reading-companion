@@ -17,6 +17,8 @@ const VISIBILITY_TYPES = new Set([
 ]);
 const AUDIO_TYPES = new Set(["standard_audiobook", "dramatized_adaptation"]);
 const DATE_PRECISIONS = new Set(["year", "month", "day"]);
+const TEASER_REVIEW_STATUSES = new Set(["pending", "approved", "rejected", "disputed"]);
+const TEASER_REVIEW_FIELDS = ["factualVerification", "spoilerReview", "approval"];
 
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -69,6 +71,27 @@ function validateDate(record, recordId, add) {
       add("year-precision-requires-january-first", recordId, "publicationDate");
     } else if (precision === "month" && !record.publicationDate.endsWith("-01")) {
       add("month-precision-requires-first-day", recordId, "publicationDate");
+    }
+  }
+}
+
+function validateTeaser(work, recordId, add) {
+  if (!Object.hasOwn(work, "teaser")) return;
+  const teaser = work.teaser;
+  if (!isRecord(teaser)) {
+    add("invalid-teaser-object", recordId, "teaser");
+    return;
+  }
+  if (!nonEmptyString(teaser.text)) add("invalid-teaser-text", recordId, "teaser.text");
+  if (!isRecord(teaser.review)) {
+    add("invalid-teaser-review", recordId, "teaser.review");
+    return;
+  }
+  for (const field of TEASER_REVIEW_FIELDS) {
+    if (!Object.hasOwn(teaser.review, field)) {
+      add("missing-teaser-review-state", recordId, `teaser.review.${field}`);
+    } else if (!TEASER_REVIEW_STATUSES.has(teaser.review[field])) {
+      add("invalid-teaser-review-state", recordId, `teaser.review.${field}`);
     }
   }
 }
@@ -205,6 +228,7 @@ export function validateWorksCatalog(works, collections = []) {
       validateOptionalField(work, field, "array", id, add);
     }
     validateDate(work, id, add);
+    validateTeaser(work, id, add);
     for (const field of ["chronoOrder", "browseOrder"]) {
       if (work[field] !== undefined && !Number.isFinite(work[field])) {
         add("invalid-number", id, field);
