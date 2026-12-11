@@ -30,18 +30,41 @@ Do not begin implementation of a new feature/fix until the plan is agreed and an
 - Keep the document boundaries distinct: `ROADMAP.md` is forward-looking, `FEATURES.md` catalogs accepted and released capabilities, and `CHANGELOG.md` records release changes.
 - Do not add delivery dates, release promises, or unapproved proposals to the roadmap. Keep all content spoiler-safe.
 
-## Implementation
+## Implementation and branch selection
 
-1. Start from the latest `main` and create a dedicated, focused branch from it. Do not branch from another feature branch.
+1. Start from the latest `main` and create a dedicated, focused branch from it unless the active issue explicitly authorizes a coordinated integration-branch exception.
 2. Use the issue number in the branch name and commit/PR context (for example, `feature/123-short-description` or `docs/123-short-description`).
 3. Keep commits scoped and spoiler-safe. Do not mix unrelated work.
 4. Keep pending release notes under `## [Unreleased]` throughout planning, implementation, and PR review. Do not assign a release date based on an anticipated merge or deployment.
 5. Run the relevant tests and build; report exact outcomes.
-6. Open a pull request targeting `main`, link the issue, summarize changes, and include test results. Do not include spoilers or sensitive source explanations.
+6. Open a pull request targeting the branch named by the active issue, link the issue, summarize changes, and include test results. Do not include spoilers or sensitive source explanations.
+
+## Incremental feature delivery
+
+- Treat spoiler safety as a standing acceptance requirement for every feature, not as a blanket requirement to complete every catalog audit or migration before any release.
+- Each feature/PR must identify affected fields, relationships, derived outputs, and disclosure surfaces; satisfy the canonical policy; and include the relevant synthetic regression coverage.
+- Independently safe work may ship when its own scope, dependencies, evidence/provenance, and relevant safety checks are complete. Partial catalog coverage is acceptable; unresolved information stays omitted/hidden.
+- Apply stronger gates proportionate to the boundary changed: individual review for sensitive claims, edge-level review for real relationships, broad cross-surface regressions for shared access-boundary changes, and migration/cutover validation plus explicit approval for bulk candidate activation.
+- Research once and record a practical disposition. Do not require repeated audits or exhaustive corroboration unless a material conflict or defect warrants it.
+- Do not merge a large integration branch wholesale merely because its checks pass. Identify dependencies and promote focused, reviewed changes.
+- A policy requirement is never relaxed to accelerate delivery.
+
+## Coordinated integration-branch exceptions
+
+A maintainer-approved issue may explicitly authorize a coordinated integration branch when multiple interdependent phases genuinely require it. The issue must name the integration branch, phase branch base, PR target, and final approval gate.
+
+- Create each focused phase branch from the named integration branch and target its PR there.
+- Keep phase PRs independently reviewable, tested, and scoped.
+- Do not treat phase completion or integration-branch checks as authorization to release or merge to `main`.
+- Reassess whether unrelated, independently safe work can be promoted separately; the existence of an integration branch does not make it a universal release gate.
+- Do not merge the integration branch wholesale without explicit maintainer approval.
+- The final PR to `main` requires explicit maintainer approval.
+
+This is an issue-specific exception, not the default workflow for unrelated work.
 
 ## Pull request assignment
 
-- Assign every pull request opened by the agent to the maintainer's GitHub account, `timdavidharris`, in addition to any other explicitly requested assignees. This makes agent-authored PRs visible in the maintainer's assigned pull request list, including in the GitHub mobile app.
+- Assign every pull request opened by the agent to the maintainer's GitHub account, `timdavidharris`, in addition to any other explicitly requested assignees. This makes agent-authored PRs visible in the maintainer's assigned PR list, including in the GitHub mobile app.
 - Do not assign agent-authored PRs to the agent account as a substitute for assigning the maintainer.
 - Apply this to all PRs, including phase PRs targeting an integration branch and final PRs targeting `main`.
 
