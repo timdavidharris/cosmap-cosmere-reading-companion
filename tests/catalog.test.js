@@ -11,6 +11,7 @@ import {
   getMissingPrereqs,
   getProgressSummary,
   getVisiblePublicationInclusions,
+  getVisiblePublicationContentsForWork,
   getRecordedPublicationFormats,
   getRecordedAccessMedia,
   getPublicationMeasurements,
@@ -274,6 +275,30 @@ describe("publication catalog access", () => {
     expect(getRecordedAccessMedia(workA, [], publications)).toEqual(["physical", "digital"]);
     expect(getRecordedPublicationFormats(workA, [WORKS[0].id], publications)).toContain("large-print");
   });
+  it("reveals collection contents only when every membership edge is approved and visible", () => {
+    const workA = WORKS[0].id;
+    const workB = WORKS[1].id;
+    const publication = normalizePublicationReviewContracts({
+      id: "publication-contents",
+      title: approved("Synthetic Contents Collection"),
+      kind: approved("collection"),
+      formats: approved(["paperback"]),
+      accessMedia: approved(["physical"]),
+      workIds: [approved(workA), approved(workB)],
+      measurements: [],
+    });
+    const contents = getVisiblePublicationContentsForWork({ id: workA }, [], [publication]);
+    expect(contents).toHaveLength(1);
+    expect(contents[0].title).toBe("Synthetic Contents Collection");
+    expect(contents[0].contents).toEqual([
+      getWorkMetadataValue({ id: workA }, "title", []),
+      getWorkMetadataValue({ id: workB }, "title", []),
+    ]);
+
+    publication.workIds[1] = createClaim(workB);
+    expect(getVisiblePublicationContentsForWork({ id: workA }, [], [publication])[0].contents).toBeNull();
+  });
+
   it("keeps measurements associated with both publication and contained work", () => {
     const publications = fixtures();
     expect(getPublicationMeasurements("publication-standalone", "work-a", [], publications)).toHaveLength(2);
