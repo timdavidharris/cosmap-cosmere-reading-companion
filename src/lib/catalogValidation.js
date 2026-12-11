@@ -175,7 +175,7 @@ function validateVisibility(record, recordId, workIds, add) {
  * Validate the proposed works.json and optional collections.json structures.
  * Findings contain identifiers, field paths, and codes only—never catalog prose.
  */
-export function validateWorksCatalog(works, collections = []) {
+export function validateWorksCatalog(works, collections = [], publications = []) {
   const findings = [];
   const add = (code, recordId = null, path = "") => findings.push({ code, recordId, path });
   if (!Array.isArray(works)) {
