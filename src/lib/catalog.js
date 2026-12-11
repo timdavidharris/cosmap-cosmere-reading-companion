@@ -440,6 +440,20 @@ export function getRecordedPublicationFormats(workOrId, completedWorkIds = [], p
 }
 
 /** Measurements are scoped to a publication and the specific contained work. */
+export function getRecordedAccessMedia(workOrId, completedWorkIds = [], publications = INTERNAL_PUBLICATIONS) {
+  const record = resolveWork(workOrId);
+  if (!record || !Array.isArray(publications)) return [];
+  return [...new Set(publications.flatMap((publication) => {
+    if (!publicationContainsWork(publication, record.id, completedWorkIds)) return [];
+    const title = publicationClaimValue(publication.title, completedWorkIds);
+    if (typeof title !== "string" || !title.trim()) return [];
+    const media = publicationClaimValue(publication.accessMedia, completedWorkIds);
+    return Array.isArray(media)
+      ? media.filter((item) => typeof item === "string" && item.trim())
+      : [];
+  }))];
+}
+
 export function getPublicationMeasurements(publicationId, workId, completedWorkIds = [], publications = INTERNAL_PUBLICATIONS) {
   const publication = Array.isArray(publications)
     ? publications.find((item) => item.id === publicationId)
