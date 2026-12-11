@@ -1,4 +1,54 @@
 import RAW_WORKS from "../data/works.json";
+import RAW_PUBLICATIONS from "../data/publications.json";
+
+export const PUBLICATIONS = Object.freeze(RAW_PUBLICATIONS.map((publication) => Object.freeze({
+  ...publication,
+  workIds: Object.freeze([...(publication.workIds || [])]),
+  formats: Object.freeze([...(publication.formats || [])]),
+  accessMedia: Object.freeze([...(publication.accessMedia || [])]),
+  measurements: Object.freeze([...(publication.measurements || [])]),
+})));
+
+export const PUBLICATION_MAP = Object.freeze(
+  Object.fromEntries(PUBLICATIONS.map((publication) => [publication.id, publication])),
+);
+
+/**
+ * Return publications that explicitly contain a work. This is a packaging
+ * lookup only; it never creates a second work or progress identity.
+ */
+export function getPublicationsForWork(workId, publications = PUBLICATIONS) {
+  if (typeof workId !== "string" || !Array.isArray(publications)) return [];
+  return publications.filter((publication) => publication.workIds?.includes(workId));
+}
+
+export function getCollectionPublicationsForWork(workId, publications = PUBLICATIONS) {
+  return getPublicationsForWork(workId, publications)
+    .filter((publication) => publication.kind === "collection");
+}
+
+export function getPublicationMeasurements(publicationId, workId, publications = PUBLICATIONS) {
+  const publication = publications.find((item) => item.id === publicationId);
+  if (!publication || !publication.workIds?.includes(workId)) return [];
+  return (publication.measurements || []).filter((measurement) => measurement.workId === workId);
+}
+
+export function getVisiblePublicationInclusions(work, completedWorkIds = [], publications = PUBLICATIONS) {
+  if (!work) return [];
+  const requiredPrerequisiteIds = getRequiredPrerequisiteIds(work);
+  return getCollectionPublicationsForWork(work.id, publications)
+    .filter((publication) => isMetadataVisible(
+      { value: publication.title, visibility: publication.visibility },
+      { completedWorkIds, requiredPrerequisiteIds },
+    ))
+    .map((publication) => publication.title);
+}
+
+export function getRecordedPublicationFormats(workId, publications = PUBLICATIONS) {
+  return [...new Set(getPublicationsForWork(workId, publications)
+    .flatMap((publication) => publication.formats || []))];
+}
+
 import { getVisibleMetadataValue, isMetadataVisible } from "./visibility.js";
 
 function requiredPrerequisiteIds(work) {
