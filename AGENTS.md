@@ -27,6 +27,6 @@ Start with the project context below before changing code or data. Keep work foc
 8. Keep changes scoped, test them, and update release records when appropriate.
 9. Assign every pull request you open to the maintainer's GitHub account, `timdavidharris`, so it appears in the maintainer's assigned PR list. Do not assign it to the agent account.
 
-The canonical spoiler policy governs spoiler classifications, review requirements, authorization, and disclosure surfaces. Follow [SPOILER_POLICY.md](docs/agents/SPOILER_POLICY.md) for those requirements rather than restating them here.
+The canonical spoiler policy governs work-based disclosure and reader-facing surfaces. Follow [SPOILER_POLICY.md](docs/agents/SPOILER_POLICY.md). Keep the model simple: public-safe content, owning-work completion, and only rare explicit all-of cross-work exceptions. Do not recreate claim-level review lifecycles or per-edge authorization without explicit maintainer approval.
 
 When instructions conflict, follow the stricter spoiler-safety requirement and ask the maintainer when product intent is unclear.
