@@ -27,10 +27,6 @@ describe("target catalog validation", () => {
             { type: "dramatized_adaptation", hours: 13.25, source: "Synthetic source" },
           ],
         },
-        keyCharacters: {
-          value: [],
-          visibility: { type: "after_completion", workId: "work-b" },
-        },
       }),
       validWork("work-b", {
         relationships: [{ targetId: "work-a", type: "required_prerequisite" }],
@@ -54,16 +50,11 @@ describe("target catalog validation", () => {
       era: "Synthetic Era",
       format: "Synthetic Format",
       moods: ["Synthetic Mood"],
-      keyCharacters: {
-        value: ["Synthetic Character"],
-        visibility: { type: "after_required_prerequisites" },
-      },
       unlockHints: ["Synthetic Hint"],
       vibe: {
         value: "Synthetic tone",
         visibility: { type: "always" },
       },
-      crossovers: "Synthetic connection note",
       recommendationGroup: "synthetic-group",
     });
     expect(validateWorksCatalog([valid])).toEqual([]);
@@ -76,10 +67,8 @@ describe("target catalog validation", () => {
         era: null,
         format: {},
         moods: "not-an-array",
-        keyCharacters: { value: "not-an-array" },
         unlockHints: [false],
         vibe: { value: ["not-a-string"] },
-        crossovers: [],
         recommendationGroup: "",
       }),
     ]);
@@ -92,10 +81,8 @@ describe("target catalog validation", () => {
       "era",
       "format",
       "moods",
-      "keyCharacters.value",
       "unlockHints",
       "vibe.value",
-      "crossovers",
       "recommendationGroup",
     ]));
     expect(JSON.stringify(findings)).not.toContain("not-an-array");
