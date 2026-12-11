@@ -39,6 +39,23 @@ describe("book length preference", () => {
     expect(getBookLengthMeasurements(work, "both")).toEqual({ pages, audio });
   });
 
+  it("falls back to pages when audiobook runtime is unavailable", () => {
+    const work = book({ pages: [pages] });
+    expect(getBookLengthMeasurements(work, "audiobook")).toEqual({ pages, audio: null });
+    expect(getBookLengthDisplay(work, "audiobook").text).toBe("384 pages");
+  });
+
+  it("falls back to standard audiobook runtime when pages are unavailable", () => {
+    const work = book({ audio: [audio] });
+    expect(getBookLengthMeasurements(work, "pages")).toEqual({ pages: null, audio });
+    expect(getBookLengthDisplay(work, "pages").text).toBe("12h 30m audiobook");
+  });
+
+  it("does not fall back to dramatized audio when pages mode has no print value", () => {
+    const work = book({ audio: [{ type: "dramatized_adaptation", hours: 15, verificationStatus: "verified" }] });
+    expect(getBookLengthDisplay(work, "pages")).toBeNull();
+  });
+
   it("never treats a dramatized adaptation as a standard audiobook", () => {
     const work = book({ audio: [{ type: "dramatized_adaptation", hours: 15, verificationStatus: "verified" }] });
     expect(getBookLengthMeasurements(work, "audiobook")).toEqual({ pages: null, audio: null });
