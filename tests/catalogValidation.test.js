@@ -279,7 +279,7 @@ describe("publication catalog validation", () => {
       kind: "standalone",
       formats: [],
       accessMedia: ["unknown"],
-      workIds: ["missing-work", "work-a", "work-a", "work-b"],
+      workIds: ["missing-work", "work-a", "work-a"],
       visibility: { type: "after_completion", workId: "missing-work" },
       measurements: [
         { workId: "work-b", type: "print_pages", value: 0, unit: "hours", basis: "recording" },
