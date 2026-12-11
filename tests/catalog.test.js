@@ -24,6 +24,18 @@ describe("unified catalog access", () => {
     expect(BOOK_MAP).toBe(WORK_MAP);
   });
 
+  it("uses separate typed page and audio measurements instead of legacy combined fields", () => {
+    for (const item of WORKS) {
+      expect(Object.hasOwn(item, "length")).toBe(false);
+      expect(Object.hasOwn(item, "hours")).toBe(false);
+    }
+    const whiteSand = BOOK_MAP["white-sand"].measurements;
+    expect(whiteSand.pages[0].value).toBe(496);
+    expect(whiteSand.audio.find((entry) => entry.type === "standard_audiobook")).toBeUndefined();
+    expect(whiteSand.audio.find((entry) => entry.type === "dramatized_adaptation")).toBeDefined();
+    expect(BOOK_MAP["elsecaller-lopen"].measurements).toBeUndefined();
+  });
+
   it("resolves required prerequisites from typed relationships only", () => {
     const item = work("work-c", [
       { targetId: "work-a", type: "required_prerequisite" },
