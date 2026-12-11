@@ -121,7 +121,7 @@ describe("book view rendering", () => {
     renderContent(createState("cards"), publications);
     expect(contentArea.innerHTML).toContain("Also included in:");
     expect(contentArea.innerHTML).toContain("Synthetic &lt;Collection&gt;");
-    expect(contentArea.innerHTML).toContain("Recorded formats:");
+    expect(contentArea.innerHTML).toContain("Publication formats:");
     expect(contentArea.innerHTML).toContain("paperback, ebook");
 
     renderContent(createState("list"), publications);
@@ -145,7 +145,7 @@ describe("book view rendering", () => {
 
     renderContent(createState("cards"), publications);
     expect(contentArea.innerHTML).not.toContain("Hidden Synthetic Collection");
-    expect(contentArea.innerHTML).not.toContain("Recorded formats:");
+    expect(contentArea.innerHTML).not.toContain("Publication formats:");
   });
 
 });
