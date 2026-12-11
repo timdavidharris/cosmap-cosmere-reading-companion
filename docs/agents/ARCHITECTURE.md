@@ -34,8 +34,8 @@ CosMap is a browser application built with vanilla JavaScript ES modules and Vit
 
 ## Spoiler-protection boundary
 
-[SPOILER_POLICY.md](SPOILER_POLICY.md) is the sole authority for spoiler classifications, review/approval requirements, disclosure surfaces, and exceptions. Its companion [SPOILER_VISIBILITY_MATRIX.json](SPOILER_VISIBILITY_MATRIX.json) is the machine-readable policy contract; update the policy and matrix together when approved policy rules change.
+[SPOILER_POLICY.md](SPOILER_POLICY.md) is the sole authority for the intentionally simple work-based disclosure rules. Its companion [SPOILER_VISIBILITY_MATRIX.json](SPOILER_VISIBILITY_MATRIX.json) records the public, owning-work, and rare all-of disclosure levels; update both together when the maintainer approves a policy change.
 
-The catalog access layer is the application enforcement boundary. Keep policy evaluation centralized and ensure UI and derived-data modules consume policy-authorized catalog values rather than bypassing that boundary. Keep this section focused on architecture; do not duplicate policy thresholds, field classifications, or exceptions here.
+Keep enforcement centralized in the catalog access layer. UI and derived-data modules must consume only values allowed for the reader's completed works. Do not introduce claim-level review lifecycles or per-edge authorization by default. Readiness and spoiler disclosure remain separate concerns.
 
 The browser-only catalog remains client-delivered. Spoiler gating is an accidental-disclosure safeguard, not confidentiality or access control. A determined user can inspect downloaded assets or runtime data. Stronger confidentiality would require a separately scoped and approved architecture decision.
