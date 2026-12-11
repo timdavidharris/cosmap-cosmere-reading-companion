@@ -49,6 +49,7 @@ vi.mock("../src/lib/catalog.js", () => ({
   getWorkById: () => ({ id: "synthetic-work", title: "Synthetic safe title" }),
   getCollectionMetadataValue: () => undefined,
     getVisiblePublicationInclusions: () => [],
+  getVisiblePublicationContentsForWork: () => [],
     getRecordedPublicationFormats: () => [],
     getRecordedAccessMedia: () => [],
     getVisiblePublicationMeasurements: () => [],
