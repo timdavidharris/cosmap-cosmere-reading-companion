@@ -279,7 +279,124 @@ export function validateWorksCatalog(works, collections = []) {
       }
     }
   }
+  validatePublications(publications, works, Array.isArray(collections) ? collections : [], add);
   return findings;
+}
+
+
+const PUBLICATION_KINDS = new Set(["standalone", "collection"]);
+const PUBLICATION_MEASUREMENT_TYPES = new Set([
+  "print_pages",
+  "standard_audiobook_runtime",
+  "dramatized_audio_runtime",
+]);
+const MEASUREMENT_BASES = new Set(["edition", "recording", "section"]);
+const ACCESS_MEDIA = new Set(["physical", "digital"]);
+
+function validatePublications(publications, works, collections, add) {
+  if (!Array.isArray(publications)) {
+    add("invalid-array", null, "publications");
+    return;
+  }
+
+  const workIds = new Set(works.filter(isRecord).map((work) => work.id).filter(nonEmptyString));
+  const usedIds = new Set([
+    ...workIds,
+    ...collections.filter(isRecord).map((item) => item.id).filter(nonEmptyString),
+  ]);
+  const publicationIds = new Set();
+
+  for (const publication of publications) {
+    if (!isRecord(publication)) {
+      add("invalid-object", null, "publications");
+      continue;
+    }
+    const id = nonEmptyString(publication.id) ? publication.id : null;
+    if (!id) add("missing-id", null, "publications.id");
+    if (!nonEmptyString(publication.title)) add("missing-title", id, "title");
+    if (id && (usedIds.has(id) || publicationIds.has(id))) {
+      add("duplicate-or-colliding-id", id, "id");
+    }
+    if (id) publicationIds.add(id);
+
+    if (!PUBLICATION_KINDS.has(publication.kind)) {
+      add("invalid-publication-kind", id, "kind");
+    }
+    if (!Array.isArray(publication.formats)
+      || publication.formats.length === 0
+      || publication.formats.some((format) => !nonEmptyString(format))) {
+      add("invalid-publication-formats", id, "formats");
+    }
+    if (!Array.isArray(publication.accessMedia)
+      || publication.accessMedia.length === 0
+      || publication.accessMedia.some((media) => !ACCESS_MEDIA.has(media))) {
+      add("invalid-access-media", id, "accessMedia");
+    }
+    if (!Array.isArray(publication.workIds) || publication.workIds.length === 0) {
+      add("invalid-publication-work-ids", id, "workIds");
+    } else {
+      const seenWorkIds = new Set();
+      for (const [index, workId] of publication.workIds.entries()) {
+        const path = `workIds[${index}]`;
+        if (!nonEmptyString(workId)) add("invalid-reference-id", id, path);
+        else if (!workIds.has(workId)) add("missing-work-reference", id, path);
+        if (seenWorkIds.has(workId)) add("duplicate-work-reference", id, path);
+        seenWorkIds.add(workId);
+      }
+      if (publication.kind === "standalone" && publication.workIds.length !== 1) {
+        add("standalone-publication-work-count", id, "workIds");
+      }
+    }
+
+    const visibility = publication.visibility;
+    if (!isRecord(visibility) || !VISIBILITY_TYPES.has(visibility.type)) {
+      add("invalid-visibility-policy", id, "visibility");
+    } else if (visibility.type === "after_completion") {
+      if (!nonEmptyString(visibility.workId)) {
+        add("missing-visibility-work-id", id, "visibility.workId");
+      } else if (!workIds.has(visibility.workId)) {
+        add("missing-visibility-work-reference", id, "visibility.workId");
+      }
+    }
+
+    if (publication.measurements !== undefined && !Array.isArray(publication.measurements)) {
+      add("invalid-array", id, "measurements");
+      continue;
+    }
+    const seenClaims = new Set();
+    for (const [index, measurement] of (publication.measurements || []).entries()) {
+      const path = `measurements[${index}]`;
+      if (!isRecord(measurement)) {
+        add("invalid-object", id, path);
+        continue;
+      }
+      if (!nonEmptyString(measurement.workId)) {
+        add("invalid-reference-id", id, `${path}.workId`);
+      } else if (!Array.isArray(publication.workIds) || !publication.workIds.includes(measurement.workId)) {
+        add("measurement-work-not-contained", id, `${path}.workId`);
+      }
+      if (!PUBLICATION_MEASUREMENT_TYPES.has(measurement.type)) {
+        add("invalid-publication-measurement-type", id, `${path}.type`);
+      }
+      const expectedUnit = measurement.type === "print_pages" ? "pages" : "hours";
+      if (measurement.unit !== expectedUnit) {
+        add("invalid-publication-measurement-unit", id, `${path}.unit`);
+      }
+      if (!Number.isFinite(measurement.value) || measurement.value <= 0
+        || (measurement.type === "print_pages" && !Number.isInteger(measurement.value))) {
+        add("invalid-publication-measurement-value", id, `${path}.value`);
+      }
+      if (!MEASUREMENT_BASES.has(measurement.basis)) {
+        add("invalid-publication-measurement-basis", id, `${path}.basis`);
+      }
+      if (measurement.basisLabel !== undefined && !nonEmptyString(measurement.basisLabel)) {
+        add("invalid-publication-measurement-basis-label", id, `${path}.basisLabel`);
+      }
+      const key = `${measurement.workId}|${measurement.type}`;
+      if (seenClaims.has(key)) add("duplicate-publication-measurement", id, path);
+      seenClaims.add(key);
+    }
+  }
 }
 
 function validateVisibilityForWorks(works, workIds, add) {
