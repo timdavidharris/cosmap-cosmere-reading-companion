@@ -157,7 +157,7 @@ function validateVisibility(record, recordId, workIds, add) {
     if (!isRecord(value) || value.visibility === undefined) continue;
     const visibility = value.visibility;
     const path = `${field}.visibility`;
-    if (!isRecord(visibility) || !PUBLICATION_VISIBILITY_TYPES.has(visibility.type)) {
+    if (!isRecord(visibility) || !VISIBILITY_TYPES.has(visibility.type)) {
       add("invalid-visibility-policy", recordId, path);
       continue;
     }
@@ -350,7 +350,7 @@ function validatePublications(publications, works, collections, add) {
     }
 
     const visibility = publication.visibility;
-    if (!isRecord(visibility) || !VISIBILITY_TYPES.has(visibility.type)) {
+    if (!isRecord(visibility) || !PUBLICATION_VISIBILITY_TYPES.has(visibility.type)) {
       add("invalid-visibility-policy", id, "visibility");
     } else if (visibility.type === "after_completion" || visibility.type === "after_prerequisites_or_completion") {
       if (!nonEmptyString(visibility.workId)) {
