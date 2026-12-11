@@ -6,6 +6,8 @@ Notable changes to The CosMap are documented here. This file follows a Keep a Ch
 
 ### Changed
 
+- Replaced the combined legacy book-length fields with separate, sourced print-page and typed audio measurements; added a locally saved Pages / Audiobook runtime / Both display preference.
+
 - Suppressed the short book-card blurb surface as a conservative spoiler-reduction measure.
 
 ### Added
