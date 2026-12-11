@@ -168,6 +168,9 @@ describe("publication access and work identity", () => {
       accessMedia: ["digital"],
       workIds: ["work-a"],
       visibility: { type: "after_completion", workId: "work-b" },
+      measurements: [
+        { workId: "work-a", type: "print_pages", value: 390, unit: "pages", basis: "edition" },
+      ],
     },
   ];
 
@@ -184,6 +187,10 @@ describe("publication access and work identity", () => {
       .toHaveLength(2);
     expect(getPublicationMeasurements("publication-collection", "work-b", publications))
       .toEqual([]);
+    expect(getPublicationMeasurements("publication-hidden", "work-a", publications))
+      .toEqual([]);
+    expect(getPublicationMeasurements("publication-hidden", "work-a", publications, ["work-b"]))
+      .toHaveLength(1);
     expect(getRecordedPublicationFormats("work-a", publications))
       .toEqual(["paperback", "ebook"]);
   });
