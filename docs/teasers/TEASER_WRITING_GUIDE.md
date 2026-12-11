@@ -1,6 +1,17 @@
 # Teaser writing and review guide
 
-This guide governs the draft teaser copy prepared for #129/#130. Teasers are short descriptions of the reading experience, not plot summaries or lore previews.
+This guide governs teaser copy prepared for #129/#130. Teasers are short, independently authored descriptions of the reading experience—not plot summaries, lore previews, or expanded versions of existing catalog metadata.
+
+## Purpose
+
+A teaser should help a reader understand the kind of experience a work offers. It may describe a distinctive combination of:
+- Broad genre or subgenre flavor.
+- Atmosphere and tone.
+- Narrative approach, such as mystery, adventure, comedy, or introspection.
+- High-level thematic interests.
+- Reading feel, such as playful, tense, reflective, or expansive.
+
+Use only the ingredients that genuinely distinguish the work. Do not pad copy with length, format, or generic claims such as “immersive fantasy adventure” when those details are already available elsewhere in the catalog. Avoid repeating the same sentence structure across multiple works.
 
 ## Hard content restriction: no named entities
 
@@ -12,46 +23,50 @@ A teaser must contain no proper names or named-entity references of any kind. Th
 - Named locations, regions, planets, systems, and other proper-noun settings.
 - Distinctive descriptions that allow a reader to identify one of the above without the name.
 
-Do not assume a name is safe because it appears in a work title, catalog field, public source, or previously visible metadata. The restriction applies to teaser text itself. Ordinary generic nouns (for example, "a city", "a mystery", or "a magical system") are allowed only when they do not imply a specific protected entity or reveal.
-
-## Allowed content
-
-- Broad genre and tone, when independently supported.
-- Work format and approximate reading experience.
-- High-level descriptions of length or structure.
-- General atmosphere that does not imply a specific event, identity, relationship, crossover, or outcome.
+Do not assume a name is safe because it appears in a work title, catalog field, public source, or previously visible metadata. The restriction applies to teaser text itself. Ordinary generic nouns (for example, “a city”, “a mystery”, or “a magical system”) are allowed only when they do not imply a specific protected entity or reveal.
 
 ## Prohibited content
 
-- Plot events, twists, outcomes, stakes that reveal a specific conflict, and chronology.
+- Plot events, twists, outcomes, chronology, or specific conflict details.
 - Character identities, roles, relationships, or distinctive traits.
 - Artifacts, named objects, named creatures, organizations, factions, or named places.
-- Crossover specifics, future developments, and references to other works' characters or lore.
+- Crossover specifics, future developments, or references to other works' characters or lore.
 - Any wording copied, paraphrased, condensed, or repackaged from the existing `vibe` or `crossovers` fields.
 - Claims that cannot be supported without consulting spoiler-bearing material.
+- Descriptions that infer story content from a title alone.
+
+## Research and drafting
+
+- Prefer safe structural facts and spoiler-safe official editorial descriptions.
+- If a more distinctive claim requires content research, inspect only the minimum source material needed and keep source notes separate from public-facing teaser text.
+- Do not use spoiler-rich catalog fields as source material. In particular, do not mine `vibe`, `crossovers`, mood tags, relationship metadata, unlock hints, or character metadata.
+- Do not paste source excerpts or plot explanations into issues, PRs, commits, tests, documentation, or ordinary development conversation.
+- If a distinctive description cannot be supported safely, leave the teaser absent rather than inventing a claim.
 
 ## Style
 
-- Aim for one concise sentence, generally 12–24 words.
-- Use neutral, reader-oriented language; avoid hype and sales language.
-- Describe the kind of reading experience, not what happens in the story.
-- Prefer omission over inference. If a safe description cannot be supported, leave the teaser blank and record why in review notes.
+- Aim for one concise sentence, generally 15–30 words.
+- Write for readers, not catalog maintainers: communicate what the experience feels like and what kind of reader may enjoy it.
+- Favor specificity of tone and narrative experience over length, format, or broad genre labels alone.
+- Keep the copy independently authored, clear, and restrained; avoid hype and sales language.
+- Vary sentence structure and vocabulary across the catalog.
 
 ## Verification and approval lifecycle
 
 Each draft records:
-- `factualVerification: "structural-metadata-only"` — only the catalog's non-plot work-format/type information was used; no plot or lore claim is asserted.
+- `factualVerification: "pending"` — the teaser's experiential claims still need source/factual review.
 - `spoilerReview: "pending"` — the draft has not yet received maintainer spoiler review.
 - `approval: "pending"` — the draft is not approved for reader-facing use.
 
-Only an explicitly approved teaser may be integrated for display. Draft, missing, malformed, disputed, or unapproved content must remain unpublished. The current batch is intentionally pending review; no teaser in this batch is approved.
+Only an explicitly approved teaser may be integrated for display. Draft, missing, malformed, disputed, or unapproved content must remain unpublished. No teaser in the current batch is approved.
 
 ## Review checklist
 
 For every teaser, confirm:
-1. There are no proper names or named-entity references, including artifacts and indirect identifiers.
-2. There are no plot events, outcomes, relationship details, crossover clues, or chronology hints.
-3. The wording is independently authored and does not reuse the legacy descriptive fields.
-4. Every factual statement is supported by safe, non-plot metadata.
-5. The copy communicates only a broad reading experience.
-6. Approval remains pending until the maintainer explicitly accepts it.
+1. It offers useful information beyond existing length and format metadata.
+2. It contains no proper names or named-entity references, including artifacts and indirect identifiers.
+3. It contains no plot events, outcomes, relationship details, crossover clues, or chronology hints.
+4. It is independently authored and does not reuse legacy descriptive fields.
+5. Every factual or experiential claim is supported by safe source material.
+6. Its tone and sentence structure add variety across the catalog.
+7. Approval remains pending until the maintainer explicitly accepts it.
