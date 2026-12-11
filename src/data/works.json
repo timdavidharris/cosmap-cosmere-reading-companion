@@ -9,9 +9,9 @@
     "format": "Book / Audiobook",
     "length": "Novel (24h 56min)",
     "teaser": {
-      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "text": "A colorful, playful fantasy with a strong sense of wonder, balancing imaginative magic with humor, warmth, and questions of trust.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -52,9 +52,9 @@
     "format": "Book / Audiobook",
     "length": "Epic Novel (45h 29min)",
     "teaser": {
-      "text": "A sweeping fantasy novel offering an expansive, immersive reading experience across a substantial story.",
+      "text": "A monumental, multi-perspective epic for readers who enjoy patient worldbuilding, layered cultures, and an emotionally weighty reading experience.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -95,9 +95,9 @@
     "format": "Book / Audiobook",
     "length": "Epic Novel (48h 15min)",
     "teaser": {
-      "text": "A sweeping fantasy novel offering an expansive, immersive reading experience across a substantial story.",
+      "text": "A high-energy epic fantasy that pairs sweeping scope with intimate character drama, sharp momentum, and moments of levity.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -149,9 +149,9 @@
     "format": "Book / Audiobook",
     "length": "Novel (24h 39min)",
     "teaser": {
-      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "text": "A darkly inventive fantasy blending heist-like momentum, clever magical problem-solving, and the tension of an oppressive society.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -192,9 +192,9 @@
     "format": "Book / Audiobook",
     "length": "Novel (29h 2min)",
     "teaser": {
-      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "text": "A politically minded fantasy about the strain of power, competing ideals, and the uncertainty that follows profound change.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -240,9 +240,9 @@
     "format": "Book / Audiobook",
     "length": "Novel (27h 25min)",
     "teaser": {
-      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "text": "A mythic, emotionally resonant fantasy finale focused on big questions, converging ideas, and the payoff of a long narrative arc.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -288,9 +288,9 @@
     "format": "Book / Audiobook",
     "length": "Novella (5h 30min)",
     "teaser": {
-      "text": "A compact fantasy novella offering a focused story in a shorter, self-contained format.",
+      "text": "A compact, idea-driven fantasy novella for readers who enjoy close attention, layered perspective, and reflective storytelling.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -335,9 +335,9 @@
     "format": "Book / Audiobook",
     "length": "Short Story (0h 50min)",
     "teaser": {
-      "text": "A brief fantasy story suited to a short reading session and a focused narrative experience.",
+      "text": "A brisk fantasy short story with a playful edge, offering a focused burst of adventure and an easy, quick-reading pace.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -378,9 +378,9 @@
     "format": "Book / Audiobook",
     "length": "Essay (0h 15min)",
     "teaser": {
-      "text": "A concise reference essay offering background context for readers interested in the wider fictional setting.",
+      "text": "A concise worldbuilding essay exploring how the physical rules of an imagined world shape its broader possibilities.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -420,9 +420,9 @@
     "format": "Book / Audiobook",
     "length": "Essay (0h 15min)",
     "teaser": {
-      "text": "A concise reference essay offering background context for readers interested in the wider fictional setting.",
+      "text": "A speculative cosmology essay focused on environmental forces, natural laws, and the ways a fictional setting holds together.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -458,9 +458,9 @@
     "format": "Graphic Novel",
     "length": "Graphic Novel (14h 0min Audio)",
     "teaser": {
-      "text": "A visual fantasy adventure told through sequential art, offering an illustrated alternative to prose.",
+      "text": "An illustrated fantasy adventure where expressive artwork, visual pacing, and a vivid sense of place carry the storytelling.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -499,9 +499,9 @@
     "format": "Book / Audiobook",
     "length": "Novel (28h 6min)",
     "teaser": {
-      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "text": "A thoughtful standalone fantasy blending mystery, idealism, and questions about how societies define value and belonging.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -542,9 +542,9 @@
     "format": "Book / Audiobook",
     "length": "Short Story (0h 52min)",
     "teaser": {
-      "text": "A brief fantasy story suited to a short reading session and a focused narrative experience.",
+      "text": "A short, hopeful fantasy tale with a fable-like quality, offering a focused story and a gentler emotional register.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -586,9 +586,9 @@
     "format": "Book / Audiobook",
     "length": "Essay (0h 15min)",
     "teaser": {
-      "text": "A concise reference essay offering background context for readers interested in the wider fictional setting.",
+      "text": "A lore-focused essay for readers interested in intricate speculative systems and the ways different forms of magic shape a setting.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -630,9 +630,9 @@
     "format": "Book / Audiobook",
     "length": "Novella (3h 54min)",
     "teaser": {
-      "text": "A compact fantasy novella offering a focused story in a shorter, self-contained format.",
+      "text": "An intimate, idea-rich fantasy novella exploring creativity, identity, and the philosophical questions behind transformation.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -670,9 +670,9 @@
     "format": "Book / Audiobook",
     "length": "Essay (0h 15min)",
     "teaser": {
-      "text": "A concise reference essay offering background context for readers interested in the wider fictional setting.",
+      "text": "A compact cosmological overview for readers who enjoy tracing the rules, boundaries, and strange possibilities of an imagined universe.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -708,9 +708,9 @@
     "format": "Book / Audiobook",
     "length": "Novella (2h 20min)",
     "teaser": {
-      "text": "A compact fantasy novella offering a focused story in a shorter, self-contained format.",
+      "text": "A tense, atmospheric fantasy novella with a dark folkloric edge, leaning into suspense, survival, and uneasy moral choices.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -749,9 +749,9 @@
     "format": "Book / Audiobook",
     "length": "Essay (0h 15min)",
     "teaser": {
-      "text": "A concise reference essay offering background context for readers interested in the wider fictional setting.",
+      "text": "A setting-focused essay for readers interested in large-scale worldbuilding, natural history, and the forces that shape an imagined environment.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -794,9 +794,9 @@
     "format": "Book",
     "length": "Short Stories (1h 30min)",
     "teaser": {
-      "text": "A collection of brief fantasy stories offering several compact reading experiences.",
+      "text": "A comic fantasy short story with an irreverent voice, quick-moving humor, and a deliberately smaller scale than an epic.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -838,9 +838,9 @@
     "format": "Book / Audiobook",
     "length": "Novella (6h 26min)",
     "teaser": {
-      "text": "A compact fantasy novella offering a focused story in a shorter, self-contained format.",
+      "text": "A nimble, character-centered fantasy novella with a playful voice, quick pacing, and a more intimate scale than an epic.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -884,9 +884,9 @@
     "format": "Book / Audiobook",
     "length": "Epic Novel (55h 5min)",
     "teaser": {
-      "text": "A sweeping fantasy novel offering an expansive, immersive reading experience across a substantial story.",
+      "text": "A weighty epic fantasy marked by moral complexity, emotional intensity, and an expansive exploration of history and responsibility.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -943,9 +943,9 @@
     "format": "Book / Audiobook",
     "length": "Novella (7h 10min)",
     "teaser": {
-      "text": "A compact fantasy novella offering a focused story in a shorter, self-contained format.",
+      "text": "A brisk adventure novella balancing discovery, humor, and a compact journey within a much larger fantasy canvas.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -989,9 +989,9 @@
     "format": "Book / Audiobook",
     "length": "Epic Novel (57h 26min)",
     "teaser": {
-      "text": "A sweeping fantasy novel offering an expansive, immersive reading experience across a substantial story.",
+      "text": "A dense, introspective epic that leans into experimentation, ethical tension, and the intersection of knowledge and belief.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -1056,9 +1056,9 @@
     "format": "Book / Audiobook",
     "length": "Epic Novel (62h 48min)",
     "teaser": {
-      "text": "A sweeping fantasy novel offering an expansive, immersive reading experience across a substantial story.",
+      "text": "A culmination-sized epic for readers who enjoy high emotional stakes, converging themes, and the payoff of long-running ideas.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -1106,9 +1106,9 @@
     "format": "Book / Audiobook",
     "length": "Novel (10h 48min)",
     "teaser": {
-      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "text": "A brisk, genre-blending fantasy with a western-inflected adventure feel, practical ingenuity, and a fast-moving tone.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -1153,9 +1153,9 @@
     "format": "Book / Audiobook",
     "length": "Short Story (1h 18min)",
     "teaser": {
-      "text": "A brief fantasy story suited to a short reading session and a focused narrative experience.",
+      "text": "A comic, pulpy fantasy romp presented with an exaggerated adventure-story sensibility and a playful sense of parody.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -1196,9 +1196,9 @@
     "format": "Book / Audiobook",
     "length": "Novel (12h 37min)",
     "teaser": {
-      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "text": "A mystery-tinged fantasy with a sharper, more reflective mood, exploring public trust, private motives, and the costs of progress.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -1243,9 +1243,9 @@
     "format": "Book / Audiobook",
     "length": "Novel (14h 41min)",
     "teaser": {
-      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "text": "A fast-moving adventure fantasy mixing puzzle-box intrigue, humor, and the pleasure of speculative invention.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -1296,9 +1296,9 @@
     "format": "Book / Audiobook",
     "length": "Novel (18h 46min)",
     "teaser": {
-      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "text": "A high-velocity fantasy finale with a broad ensemble feel, layered mysteries, and an emphasis on consequences and payoff.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -1362,9 +1362,9 @@
     "format": "Book / Audiobook",
     "length": "Novel (12h 27min)",
     "teaser": {
-      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "text": "A whimsical, storybook-flavored fantasy with a strong narrative voice, playful invention, and an adventurous spirit.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -1431,9 +1431,9 @@
     "format": "Book / Audiobook",
     "length": "Novel (14h 53min)",
     "teaser": {
-      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "text": "A romantic, reflective fantasy with a dreamlike atmosphere, gentle humor, and an interest in creativity and connection.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -1490,14 +1490,6 @@
     "hours": 12.7,
     "format": "Book / Audiobook",
     "length": "Novel (12h 42min)",
-    "teaser": {
-      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
-      "review": {
-        "factualVerification": "structural-metadata-only",
-        "spoilerReview": "pending",
-        "approval": "pending"
-      }
-    },
     "moods": [
       "Cosmere Lore Deep-Dive",
       "Standalone"
@@ -1541,9 +1533,9 @@
     "format": "Book / Audiobook",
     "length": "Novel (10h 55min)",
     "teaser": {
-      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "text": "A kinetic, high-concept fantasy adventure with a brisk pace, a vivid sense of motion, and an undercurrent of reflection.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -1602,9 +1594,9 @@
     "format": "Book / Audiobook",
     "length": "Essay (0h 15min)",
     "teaser": {
-      "text": "A concise reference essay offering background context for readers interested in the wider fictional setting.",
+      "text": "An accessible companion essay for readers who enjoy speculative cosmology, the architecture of fictional worlds, and big-picture ideas.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
@@ -1640,9 +1632,9 @@
     "format": "Book / Audiobook",
     "length": "Novel (16h 53min)",
     "teaser": {
-      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "text": "An expansive, maritime-flavored fantasy adventure emphasizing exploration, atmosphere, and the wonder of unfamiliar horizons.",
       "review": {
-        "factualVerification": "structural-metadata-only",
+        "factualVerification": "pending",
         "spoilerReview": "pending",
         "approval": "pending"
       }
