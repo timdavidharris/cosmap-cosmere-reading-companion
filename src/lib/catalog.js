@@ -406,6 +406,24 @@ function publicationClaimValue(claim, completedWorkIds = [], owningWorkId = null
   );
 }
 
+const PUBLICATION_MEASUREMENT_TYPES = new Set([
+  "print_pages",
+  "standard_audiobook_runtime",
+  "dramatized_audio_runtime",
+]);
+
+function isValidPublicationMeasurement(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)
+    || !PUBLICATION_MEASUREMENT_TYPES.has(value.type)
+    || !Number.isFinite(value.value) || value.value <= 0) return false;
+  const isPrint = value.type === "print_pages";
+  if (isPrint && (!Number.isInteger(value.value) || value.unit !== "pages")) return false;
+  if (!isPrint && value.unit !== "hours") return false;
+  const validBasis = isPrint ? ["edition", "section"] : ["recording", "section"];
+  return validBasis.includes(value.basis)
+    && (value.basis !== "section" || (typeof value.basisLabel === "string" && value.basisLabel.trim()));
+}
+
 function publicationContainsWork(publication, workId, completedWorkIds = []) {
   if (!Array.isArray(publication?.workIds)) return false;
   return publication.workIds.some((edge) => edge?.value === workId
@@ -449,7 +467,7 @@ export function getRecordedAccessMedia(workOrId, completedWorkIds = [], publicat
     if (typeof title !== "string" || !title.trim()) return [];
     const media = publicationClaimValue(publication.accessMedia, completedWorkIds);
     return Array.isArray(media)
-      ? media.filter((item) => typeof item === "string" && item.trim())
+      ? media.filter((item) => item === "physical" || item === "digital")
       : [];
   }))];
 }
@@ -464,7 +482,7 @@ export function getPublicationMeasurements(publicationId, workId, completedWorkI
   return publication.measurements.flatMap((claim) => {
     if (claim?.value?.workId !== workId) return [];
     const value = publicationClaimValue(claim, completedWorkIds, workId);
-    return value && typeof value === "object" ? [value] : [];
+    return isValidPublicationMeasurement(value) ? [value] : [];
   });
 }
 
@@ -479,7 +497,7 @@ export function getVisiblePublicationMeasurements(workOrId, completedWorkIds = [
     return publication.measurements.flatMap((claim) => {
       if (claim?.value?.workId !== record.id) return [];
       const value = publicationClaimValue(claim, completedWorkIds, record.id);
-      return value && typeof value === "object" ? [{ ...value, publicationTitle: title }] : [];
+      return isValidPublicationMeasurement(value) ? [{ ...value, publicationTitle: title }] : [];
     });
   });
 }
