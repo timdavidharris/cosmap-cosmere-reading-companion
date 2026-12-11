@@ -37,7 +37,8 @@ Illustrative shape (all values are synthetic):
         "type": "print_pages",
         "value": 42,
         "unit": "pages",
-        "basis": "section"
+        "basis": "section",
+        "basisLabel": "Synthetic section"
       },
       "context": null,
       "review": {}
