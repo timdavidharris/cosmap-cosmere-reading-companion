@@ -1,6 +1,6 @@
 # Cosmere data guidelines
 
-These standards apply to book metadata, publication information, reading order, prerequisites, chronology, connections, and other catalog claims. [SPOILER_POLICY.md](SPOILER_POLICY.md) is the sole authority for spoiler classification, claim-level review and approval, visibility requirements, disclosure obligations, and exceptions. This document covers source quality and the practical research handoff only.
+These standards apply to work metadata, publication information, reading order, prerequisites, chronology, connections, and other catalog facts. [SPOILER_POLICY.md](SPOILER_POLICY.md) is the sole authority for the simple work-based spoiler disclosure rules. This document covers source quality and the practical research handoff only.
 
 ## Source hierarchy
 
@@ -22,9 +22,9 @@ A source's place in this hierarchy does not make every claim authoritative for e
 
 ## Spoiler-aware research handoff
 
-An authorized reviewer may inspect the minimum source material necessary to complete a legitimate verification or review task. Prefer schema, identifiers, references, and non-narrative metadata when those are sufficient; do not broaden source inspection beyond the claim under review.
+An authorized reviewer may inspect the minimum source material necessary to complete a legitimate factual verification task. Prefer schema, identifiers, references, and non-narrative metadata when those are sufficient; do not broaden source inspection beyond the claim under review.
 
-Keep plot-bearing excerpts and explanations out of ordinary issues, pull-request descriptions and comments, commit messages, tests, documentation prose, and routine development conversation. A normal handoff should provide a spoiler-safe conclusion, identify the evidence by reference, and state remaining uncertainty without reproducing the source passage or plot rationale. If a safe conclusion cannot be produced, pause and ask the maintainer how to proceed.
+Keep plot-bearing excerpts and explanations out of ordinary issues, pull-request descriptions and comments, commit messages, tests, documentation prose, and routine development conversation. A normal handoff should provide a spoiler-neutral factual conclusion, identify the evidence by reference, and state remaining uncertainty without reproducing source passages or plot rationale. Assign any potentially revealing content to its owning work under the work-based policy; use the rare explicit all-of exception only when genuinely necessary. If a safe conclusion cannot be produced, pause and ask the maintainer how to proceed.
 
 Do not create a separate restricted evidence store or other infrastructure solely to conceal repository contents. Structured catalog and evidence data may retain the actual values and source references needed by the application and legitimate review workflow; keep narrative explanation out of ordinary prose artifacts.
 
