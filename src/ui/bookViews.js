@@ -1,6 +1,7 @@
-import { getStatus, getMissingPrereqs, getWorkMetadataValue, getApprovedTeaser, BOOKS } from "../lib/catalog.js";
+import { getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getApprovedTeaser, BOOKS } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
+import { getBookLengthDisplay } from "../lib/bookMeasurements.js";
 
 export function formatPublicationDate(book) {
   const date = new Date(`${book.publicationDate}T00:00:00Z`);
@@ -78,6 +79,13 @@ function statusLabel(book, status, state) {
   return '<span class="badge badge-unlocked">Ready to read</span>';
 }
 
+function renderBookLength(book, state) {
+  const measurements = getWorkMeasurements(book, state.completed);
+  const display = getBookLengthDisplay({ measurements }, state.bookLengthDisplay);
+  if (!display) return "";
+  return `<span class="book-length" title="${escapeHtml(display.title)}" aria-label="Book length: ${escapeHtml(display.text)}">${escapeHtml(display.text)}</span>`;
+}
+
 export function renderContent(state, books = BOOKS) {
   const container = document.getElementById("content-area");
   const list = getFilteredAndSortedBooks(state, books);
@@ -102,7 +110,7 @@ export function renderContent(state, books = BOOKS) {
           <td class="teaser-cell">${renderTeaser(book)}</td>
           <td>${statusLabel(book, status, state)}${shelfActions(book, status, state)}</td>
           <td>${escapeHtml(book.world)}</td>
-          <td>${escapeHtml(book.length)}</td>
+          <td>${renderBookLength(book, state)}</td>
           <td>${formatPublicationDate(book)}</td>
           <td>${prereqHtml}</td>
         </tr>
@@ -142,7 +150,7 @@ export function renderContent(state, books = BOOKS) {
               <span>Read</span>
             </label>
           </div>
-          <div class="meta-line"><span>${escapeHtml(book.length)}</span><span>Published ${formatPublicationDate(book)}</span></div>
+          <div class="meta-line">${renderBookLength(book, state)}<span>Published ${formatPublicationDate(book)}</span></div>
           ${renderTeaser(book)}
           ${shelfActions(book, status, state)}
         </div>

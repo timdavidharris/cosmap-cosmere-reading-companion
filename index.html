@@ -45,6 +45,14 @@
             <button type="button" id="google-sign-in" class="auth-btn"><span aria-hidden="true">G</span> Sign in with Google</button>
             <button type="button" id="sign-out" class="auth-btn auth-btn-secondary" hidden>Sign out</button>
           </div>
+          <div class="account-setting">
+            <label for="book-length-display">Book length display</label>
+            <select id="book-length-display" class="account-setting-select">
+              <option value="pages">Pages</option>
+              <option value="audiobook">Audiobook runtime</option>
+              <option value="both" selected>Both (default)</option>
+            </select>
+          </div>
           <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
             <span aria-hidden="true" class="theme-toggle-icon">☾</span>
             <span id="theme-toggle-label">Switch to dark mode</span>

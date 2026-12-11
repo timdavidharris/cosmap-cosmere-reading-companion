@@ -17,6 +17,9 @@ const VISIBILITY_TYPES = new Set([
 ]);
 const AUDIO_TYPES = new Set(["standard_audiobook", "dramatized_adaptation"]);
 const DATE_PRECISIONS = new Set(["year", "month", "day"]);
+const MEASUREMENT_CONFIDENCE = new Set(["high", "medium", "low"]);
+const MEASUREMENT_SOURCE_TYPES = new Set(["official", "corroborated_secondary", "maintainer_supplied_transcription"]);
+const MEASUREMENT_BASES = new Set(["edition", "contained_section", "complete_recording", "complete_adaptation"]);
 const TEASER_REVIEW_STATUSES = new Set(["pending", "approved", "rejected", "disputed"]);
 const TEASER_REVIEW_FIELDS = ["factualVerification", "spoilerReview", "approval"];
 
@@ -172,6 +175,23 @@ function validateProvenance(item, recordId, path, add) {
   if (item.verificationStatus !== undefined
     && !VERIFICATION_STATUSES.has(item.verificationStatus)) {
     add("invalid-verification-status", recordId, `${path}.verificationStatus`);
+  }
+  if (item.evidenceId !== undefined && !nonEmptyString(item.evidenceId)) {
+    add("invalid-evidence-id", recordId, `${path}.evidenceId`);
+  }
+  if (item.confidence !== undefined && !MEASUREMENT_CONFIDENCE.has(item.confidence)) {
+    add("invalid-measurement-confidence", recordId, `${path}.confidence`);
+  }
+  if (item.sourceType !== undefined && !MEASUREMENT_SOURCE_TYPES.has(item.sourceType)) {
+    add("invalid-measurement-source-type", recordId, `${path}.sourceType`);
+  }
+  if (item.basis !== undefined && !MEASUREMENT_BASES.has(item.basis)) {
+    add("invalid-measurement-basis", recordId, `${path}.basis`);
+  }
+  for (const field of ["auditDate", "transcriptionDate"]) {
+    if (item[field] !== undefined && !validCalendarDate(item[field])) {
+      add("invalid-measurement-date", recordId, `${path}.${field}`);
+    }
   }
 }
 

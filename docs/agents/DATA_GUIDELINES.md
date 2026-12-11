@@ -36,3 +36,8 @@ Keep source notes out of public-facing fields unless those fields are explicitly
 2. If content research is unavoidable, use a spoiler-aware researcher/reviewer and inspect only the minimum source material required.
 3. Do not paste source excerpts or plot explanations into the issue, PR, commit, tests, documentation, or ordinary development conversation.
 4. Report only the safe conclusion necessary to implement the change. If a safe summary cannot be produced, pause and ask the maintainer how to proceed.
+
+
+## Typed book measurements
+
+Keep print page counts in `measurements.pages` and audio durations in `measurements.audio`. Every audio entry must identify its type; a dramatized adaptation is never a standard audiobook. Retain the narrow edition/recording basis, source reference, evidence ID, confidence, source type, and audit date where available. Use `contained_section` only for an attributable anthology section and make that basis explicit in display. Do not reuse legacy untyped duration values, assign collection totals to contained works, or fill unresolved measurements by inference.

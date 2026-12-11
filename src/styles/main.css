@@ -2337,3 +2337,34 @@ button,select,input {
 :root[data-theme="dark"] .book-teaser {
   color: #c5cec6;
 }
+
+
+/* Book-length display preference and compact measurement labels. */
+.account-setting {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.account-setting label {
+  color: var(--text-muted);
+  font-size: .76rem;
+  font-weight: 650;
+}
+.account-setting-select {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: .82rem;
+}
+.book-length {
+  color: var(--text);
+  font-weight: 650;
+}
+:root[data-theme="dark"] .account-setting-select {
+  color-scheme: dark;
+}

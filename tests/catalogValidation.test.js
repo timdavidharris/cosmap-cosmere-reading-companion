@@ -21,7 +21,7 @@ describe("target catalog validation", () => {
         browseOrder: 1,
         startingPathOrder: 1,
         measurements: {
-          pages: [{ value: 384, edition: "Synthetic edition", source: "Synthetic source", verificationStatus: "cross_validated" }],
+          pages: [{ value: 384, edition: "Synthetic edition", source: "Synthetic source", verificationStatus: "cross_validated", evidenceId: "synthetic-P01", confidence: "high", sourceType: "official", basis: "edition", auditDate: "2026-12-10" }],
           audio: [
             { type: "standard_audiobook", hours: 12.5, verificationStatus: "verified" },
             { type: "dramatized_adaptation", hours: 13.25, source: "Synthetic source" },
@@ -190,6 +190,23 @@ describe("target catalog validation", () => {
       "invalid-audio-type",
       "invalid-audio-hours",
       "invalid-verification-status",
+    ]));
+  });
+
+  it("rejects malformed measurement provenance metadata", () => {
+    const findings = validateWorksCatalog([
+      validWork("work-a", {
+        measurements: {
+          pages: [{ value: 120, source: "Synthetic source", verificationStatus: "verified", evidenceId: "", confidence: "certain", sourceType: "unknown", basis: "unknown", auditDate: "not-a-date" }],
+        },
+      }),
+    ]);
+    expect(findings.map((finding) => finding.code)).toEqual(expect.arrayContaining([
+      "invalid-evidence-id",
+      "invalid-measurement-confidence",
+      "invalid-measurement-source-type",
+      "invalid-measurement-basis",
+      "invalid-measurement-date",
     ]));
   });
 

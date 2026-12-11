@@ -2,10 +2,13 @@ import "./styles/main.css";
 import packageJson from "../package.json";
 import { state } from "./state.js";
 import { loadProgress, syncProgressForUser } from "./lib/storage.js";
+import { loadBookLengthPreference } from "./lib/bookMeasurements.js";
 import { initializeAuth } from "./lib/auth.js";
 import { normalize } from "./lib/actions.js";
 import { populateFilterOptions, bindControls } from "./ui/controls.js";
 import { refreshAll } from "./ui/render.js";
+
+state.bookLengthDisplay = loadBookLengthPreference();
 
 const saved = loadProgress();
 if (saved) {
