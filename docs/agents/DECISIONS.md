@@ -1,3 +1,12 @@
+## 2026-12-11 — Work-based spoiler protection
+
+- **Decision:** Make the individual work the default unit of spoiler protection. Broad newcomer-safe metadata is public; details belonging to a work unlock when that work is explicitly marked complete.
+- **Decision:** Allow a rare explicit all-of completion requirement when information genuinely depends on multiple works. Do not create claim-level review lifecycles or per-relationship authorization as the default model.
+- **Decision:** Keep factual provenance and verification separate from spoiler protection. Evidence quality does not authorize disclosure, and spoiler classification does not verify a fact.
+- **Decision:** Preserve a central catalog access boundary, explicit completion, out-of-order completion, immediate revocation, fail-closed handling of unknown data, and the separation between reading readiness and spoiler disclosure.
+- **Supersedes:** The detailed claim-level policy and matrix approved on 2026-12-08. Historical policy and implementation remain in Git history and issue #48 but are no longer current requirements.
+- **Rationale:** CosMap is a small, local-first hobby project. Work-scoped gates provide the intended accidental-spoiler protection without maintaining a general-purpose authorization and review engine.
+
 ## 2026-12-10 — Practical representative measurements for Issue #108
 
 - **Decision:** For Issue #108 and its page-length/audio-runtime handoffs to #35 and #36, select one reasonable, identifiable English-language print/graphic publication and one reasonable, identifiable English-language standard audiobook recording for each applicable work. One credible, attributable source per measurement is sufficient. Prefer official publisher/producer sources when readily available; reputable booksellers, retailers, libraries, and bibliographic catalogues are acceptable.
