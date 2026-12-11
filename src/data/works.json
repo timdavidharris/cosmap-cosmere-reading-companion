@@ -1106,7 +1106,23 @@
         "targetId": "words-of-radiance",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 144,
+          "edition": "Dragonsteel Story Deck Double Book, first edition, second printing; ISBN 978-1-938570-57-5",
+          "source": "https://www.dragonsteelbooks.com/products/elsecaller-king-lopen-story-deck-double-book",
+          "verificationStatus": "verified",
+          "evidenceId": "135-P01",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-11",
+          "notes": "Official publisher listing identifies the combined print volume as 144 pages. No standard audiobook runtime was found in the reviewed publisher/provider listings."
+        }
+      ]
+    }
   },
   {
     "id": "edgedancer",
