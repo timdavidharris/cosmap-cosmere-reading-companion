@@ -1,5 +1,6 @@
 import RAW_WORKS from "../data/works.json";
 import RAW_PUBLICATIONS from "../data/publications.json";
+import { getVisibleMetadataValue, isMetadataVisible } from "./visibility.js";
 
 export const PUBLICATIONS = Object.freeze(RAW_PUBLICATIONS.map((publication) => Object.freeze({
   ...publication,
@@ -44,12 +45,16 @@ export function getVisiblePublicationInclusions(work, completedWorkIds = [], pub
     .map((publication) => publication.title);
 }
 
-export function getRecordedPublicationFormats(workId, publications = PUBLICATIONS) {
+export function getRecordedPublicationFormats(workId, publications = PUBLICATIONS, completedWorkIds = []) {
+  const work = WORK_MAP[workId];
+  const requiredPrerequisiteIds = getRequiredPrerequisiteIds(work);
   return [...new Set(getPublicationsForWork(workId, publications)
+    .filter((publication) => isMetadataVisible(
+      { value: publication.formats, visibility: publication.visibility },
+      { completedWorkIds, requiredPrerequisiteIds },
+    ))
     .flatMap((publication) => publication.formats || []))];
 }
-
-import { getVisibleMetadataValue, isMetadataVisible } from "./visibility.js";
 
 function requiredPrerequisiteIds(work) {
   if (Array.isArray(work?.relationships)) {
