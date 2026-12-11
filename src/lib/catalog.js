@@ -28,9 +28,20 @@ export function getCollectionPublicationsForWork(workId, publications = PUBLICAT
     .filter((publication) => publication.kind === "collection");
 }
 
-export function getPublicationMeasurements(publicationId, workId, publications = PUBLICATIONS) {
+export function getPublicationMeasurements(
+  publicationId,
+  workId,
+  publications = PUBLICATIONS,
+  completedWorkIds = [],
+) {
+  if (!Array.isArray(publications)) return [];
   const publication = publications.find((item) => item.id === publicationId);
   if (!publication || !publication.workIds?.includes(workId)) return [];
+  const work = WORK_MAP[workId];
+  if (!isMetadataVisible(
+    { value: publication.measurements || [], visibility: publication.visibility },
+    { completedWorkIds, requiredPrerequisiteIds: getRequiredPrerequisiteIds(work) },
+  )) return [];
   return (publication.measurements || []).filter((measurement) => measurement.workId === workId);
 }
 
