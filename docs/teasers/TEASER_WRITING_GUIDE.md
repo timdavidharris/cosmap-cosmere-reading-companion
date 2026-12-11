@@ -54,11 +54,11 @@ Do not assume a name is safe because it appears in a work title, catalog field, 
 ## Verification and approval lifecycle
 
 Each draft records three independent review states:
-- `factualVerification` — remains `"pending"` until the teaser's experiential claims have been checked against safe, appropriate source material; use `"approved"` only when that verification is complete.
+- `factualVerification` — remains `"pending"` until the teaser's experiential claims have been assessed against the agreed safe-content rules and review process. A maintainer may explicitly accept a process-based verification pass using the established drafting constraints and independent AI review (ChatGPT and Gemini) when the claims are deliberately limited to broad, non-plot-bearing reading-experience descriptions. Record that this is process-based acceptance; do not imply a separate source-by-source lore audit when one was not performed.
 - `spoilerReview` — use `"approved"` only after the complete teaser text has been checked against the hard content restrictions and prohibited-content list in this guide.
 - `approval` — records the maintainer's editorial acceptance of the copy; it does not substitute for factual verification or spoiler review.
 
-A teaser is eligible for reader-facing display only when all three states are `"approved"`. Missing, malformed, disputed, draft, or partially reviewed content must remain unpublished. The current 34 populated teasers have maintainer editorial approval and spoiler-review sign-off; factual verification remains pending, so none is yet eligible for display.
+A teaser is eligible for reader-facing display only when all three states are `"approved"`. Missing, malformed, disputed, draft, or partially reviewed content must remain unpublished. For this batch, the maintainer explicitly accepted process-based factual verification relying on the established teaser-generation rules and ChatGPT/Gemini review. All 34 populated teasers therefore have factual-verification approval, spoiler-review approval, and maintainer editorial approval. This records acceptance of the constrained review process, not a claim that every sentence received a separate source-by-source lore audit.
 
 ## Review checklist
 
@@ -67,6 +67,6 @@ For every teaser, confirm:
 2. It contains no proper names or named-entity references, including artifacts and indirect identifiers.
 3. It contains no plot events, outcomes, relationship details, crossover clues, or chronology hints.
 4. It is independently authored and does not reuse legacy descriptive fields.
-5. Every factual or experiential claim is supported by safe source material.
+5. Every factual or experiential claim is supported by safe source material, or the maintainer has explicitly accepted the documented process-based verification method for this constrained teaser batch.
 6. Its tone and sentence structure add variety across the catalog.
 7. Approval remains pending until the maintainer explicitly accepts it.
