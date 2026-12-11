@@ -249,7 +249,8 @@
           "confidence": "medium",
           "sourceType": "corroborated_secondary",
           "basis": "complete_recording",
-          "auditDate": "2026-12-10"
+          "auditDate": "2026-12-10",
+          "notes": "The audit's selected 24h59 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
         }
       ]
     }
@@ -315,7 +316,8 @@
           "confidence": "medium",
           "sourceType": "corroborated_secondary",
           "basis": "complete_recording",
-          "auditDate": "2026-12-10"
+          "auditDate": "2026-12-10",
+          "notes": "The selected 29h17 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
         }
       ]
     }
@@ -381,7 +383,8 @@
           "confidence": "high",
           "sourceType": "corroborated_secondary",
           "basis": "complete_recording",
-          "auditDate": "2026-12-10"
+          "auditDate": "2026-12-10",
+          "notes": "The selected 27h45 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
         }
       ]
     }
@@ -448,7 +451,8 @@
           "sourceType": "maintainer_supplied_transcription",
           "basis": "contained_section",
           "auditDate": "2026-12-10",
-          "transcriptionDate": "2026-12-07"
+          "transcriptionDate": "2026-12-07",
+          "notes": "Maintainer-supplied anthology section transcription totals 5h58m02s including postscript; the unexplained legacy duration is not retained as an alternative verified measurement."
         }
       ]
     }
@@ -801,7 +805,8 @@
           "sourceType": "maintainer_supplied_transcription",
           "basis": "contained_section",
           "auditDate": "2026-12-10",
-          "transcriptionDate": "2026-12-07"
+          "transcriptionDate": "2026-12-07",
+          "notes": "Maintainer-supplied anthology section transcription totals 48m18s including postscript; the unexplained legacy duration is not retained as an alternative verified measurement."
         }
       ]
     }
@@ -1010,7 +1015,8 @@
           "sourceType": "maintainer_supplied_transcription",
           "basis": "contained_section",
           "auditDate": "2026-12-10",
-          "transcriptionDate": "2026-12-07"
+          "transcriptionDate": "2026-12-07",
+          "notes": "Maintainer-supplied anthology section transcription totals 2h09m33s including postscript; the unexplained legacy duration is not retained as an alternative verified measurement."
         }
       ]
     }
@@ -1587,7 +1593,8 @@
           "sourceType": "maintainer_supplied_transcription",
           "basis": "contained_section",
           "auditDate": "2026-12-10",
-          "transcriptionDate": "2026-12-07"
+          "transcriptionDate": "2026-12-07",
+          "notes": "Maintainer-supplied anthology section transcription totals 48m00s including postscript; the unexplained legacy duration is not retained as an alternative verified measurement."
         }
       ]
     }
@@ -1652,7 +1659,8 @@
           "confidence": "medium",
           "sourceType": "corroborated_secondary",
           "basis": "complete_recording",
-          "auditDate": "2026-12-10"
+          "auditDate": "2026-12-10",
+          "notes": "The selected 12h57 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
         }
       ]
     }
@@ -1722,7 +1730,8 @@
           "confidence": "medium",
           "sourceType": "corroborated_secondary",
           "basis": "complete_recording",
-          "auditDate": "2026-12-10"
+          "auditDate": "2026-12-10",
+          "notes": "The selected 15h01 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
         }
       ]
     }
@@ -1892,7 +1901,8 @@
           "confidence": "medium",
           "sourceType": "corroborated_secondary",
           "basis": "complete_recording",
-          "auditDate": "2026-12-10"
+          "auditDate": "2026-12-10",
+          "notes": "The selected 12h31 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
         }
       ]
     }
@@ -1972,7 +1982,8 @@
           "confidence": "high",
           "sourceType": "corroborated_secondary",
           "basis": "complete_recording",
-          "auditDate": "2026-12-10"
+          "auditDate": "2026-12-10",
+          "notes": "The selected 14h43m24s listing replaces the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
         }
       ]
     }
@@ -2023,7 +2034,8 @@
           "confidence": "high",
           "sourceType": "official",
           "basis": "edition",
-          "auditDate": "2026-12-10"
+          "auditDate": "2026-12-10",
+          "notes": "The audit notes a competing 452-page Dragonsteel hardcover listing; the selected 384-page official Tor edition remains the attributable representative edition."
         }
       ],
       "audio": [
@@ -2117,7 +2129,8 @@
           "confidence": "high",
           "sourceType": "corroborated_secondary",
           "basis": "complete_recording",
-          "auditDate": "2026-12-10"
+          "auditDate": "2026-12-10",
+          "notes": "The selected 11h11 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
         }
       ]
     }
@@ -2229,7 +2242,8 @@
           "confidence": "high",
           "sourceType": "official",
           "basis": "edition",
-          "auditDate": "2026-12-10"
+          "auditDate": "2026-12-10",
+          "notes": "The audit notes a competing 465-page Dragonsteel hardcover listing; the selected 416-page official Tor edition remains the attributable representative edition."
         }
       ],
       "audio": [
