@@ -35,6 +35,11 @@ vi.mock("../src/lib/catalog.js", () => {
     getStatus: (_work, completed = []) =>
       completed.includes("synthetic-work-a") ? "completed" : "unlocked",
     getMissingPrereqs: () => [],
+    getVisiblePublicationInclusions: () => [],
+    getRecordedPublicationFormats: () => [],
+    getRecordedAccessMedia: () => [],
+    getVisiblePublicationMeasurements: () => [],
+
     getWorkMetadataValue: (_work, field, completed = []) => {
       if (field === "title") return "Synthetic Work A";
       if (field === "world") return "Synthetic System";
