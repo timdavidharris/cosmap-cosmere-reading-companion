@@ -243,6 +243,7 @@ describe("publication catalog access", () => {
       measurements: [
         approved({ workId: "work-a", type: "print_pages", value: 384, unit: "pages", basis: "edition" }),
         approved({ workId: "work-a", type: "standard_audiobook_runtime", value: 12.5, unit: "hours", basis: "recording" }),
+        approved({ workId: "work-a", type: "unsupported_runtime", value: 7, unit: "hours", basis: "recording" }),
       ],
     }),
     normalizePublicationReviewContracts({
@@ -275,6 +276,8 @@ describe("publication catalog access", () => {
     const publications = fixtures();
     expect(getPublicationMeasurements("publication-standalone", "work-a", [], publications)).toHaveLength(2);
     expect(getPublicationMeasurements("publication-collection", "work-b", [], publications)).toEqual([]);
+    expect(getVisiblePublicationMeasurements({ id: "work-a", relationships: [] }, [], publications))
+      .toHaveLength(3);
     expect(getVisiblePublicationMeasurements({ id: "work-a", relationships: [] }, [], publications))
       .toEqual(expect.arrayContaining([
         expect.objectContaining({ type: "print_pages", value: 384, publicationTitle: "Synthetic Standalone" }),
