@@ -1,7 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { getApprovedTeaser } from "../src/lib/catalog.js";
 import { validateWorksCatalog } from "../src/lib/catalogValidation.js";
-import { renderTeaser } from "../src/ui/bookViews.js";
+import { renderContent, renderTeaser } from "../src/ui/bookViews.js";
 
 const approvedReview = {
   factualVerification: "approved",
@@ -20,14 +20,54 @@ const work = (teaserValue) => ({
   ...(teaserValue === undefined ? {} : { teaser: teaserValue }),
 });
 
+const contentArea = { innerHTML: "" };
+const resultsSummary = { textContent: "" };
+afterEach(() => {
+  vi.unstubAllGlobals();
+  contentArea.innerHTML = "";
+  resultsSummary.textContent = "";
+});
+function syntheticState(viewMode, completed = []) {
+  return {
+    completed, readingIds: [], upNextIds: [], activeTab: "all",
+    moodFilter: "ALL", worldFilter: "ALL", searchQuery: "",
+    sortBy: "readiness", viewMode,
+  };
+}
+function renderSynthetic(candidate, viewMode, completed = []) {
+  vi.stubGlobal("document", {
+    getElementById(id) {
+      if (id === "content-area") return contentArea;
+      if (id === "results-summary") return resultsSummary;
+      return null;
+    },
+  });
+  renderContent(syntheticState(viewMode, completed), [candidate]);
+  return contentArea.innerHTML;
+}
+
 describe("approved book teasers", () => {
-  it("exposes approved teaser copy at locked, unlocked, and completed reading stages", () => {
+  it("renders approved teaser copy in cards and table rows at every reading stage", () => {
     const candidate = work(teaser());
-    for (const status of ["locked", "unlocked", "completed"]) {
-      expect(status).toBeTruthy();
-      expect(getApprovedTeaser(candidate)).toBe("Synthetic reading experience.");
-      expect(renderTeaser(candidate)).toContain("Synthetic reading experience.");
+    candidate.world = "Synthetic World";
+    candidate.length = "Synthetic length";
+    candidate.series = "Synthetic Series";
+    candidate.publicationDate = "2000-01-01";
+    candidate.moods = [];
+    candidate.browseOrder = 1;
+    for (const completed of [[], ["synthetic-prerequisite"], ["synthetic-work"]]) {
+      const card = renderSynthetic(candidate, "cards", completed);
+      expect(card).toContain('<p class="book-teaser">Synthetic reading experience.</p>');
+      const table = renderSynthetic(candidate, "list", completed);
+      expect(table).toContain('<td class="teaser-cell"><p class="book-teaser">Synthetic reading experience.</p></td>');
     }
+    expect(getApprovedTeaser(candidate)).toBe("Synthetic reading experience.");
+  });
+
+  it("does not render pending catalog drafts", () => {
+    const pending = work(teaser({ review: { ...approvedReview, factualVerification: "pending" } }));
+    expect(renderSynthetic(pending, "cards")).not.toContain("book-teaser");
+    expect(renderSynthetic(pending, "list")).not.toContain("book-teaser");
   });
 
   it("fails closed when any independent review state is not approved", () => {
