@@ -5,9 +5,7 @@
     "series": "Standalone (Nalthis)",
     "era": "Classical Cosmere",
     "chronoOrder": 7,
-    "hours": 24.93,
     "format": "Book / Audiobook",
-    "length": "Novel (24h 56min)",
     "teaser": {
       "text": "A colorful, playful fantasy with a strong sense of wonder, balancing imaginative magic with humor, warmth, and questions of trust.",
       "review": {
@@ -32,7 +30,22 @@
     "recommendationGroup": "starting-path",
     "browseOrder": 1,
     "legacyWorld": "Nalthis",
-    "relationships": []
+    "relationships": [],
+    "measurements": {
+      "pages": [
+        {
+          "value": 688,
+          "edition": "Macmillan/Tor ISBN 9780765360038",
+          "source": "https://us.macmillan.com/books/9780765360038/warbreaker/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P01",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "way-of-kings",
@@ -40,9 +53,7 @@
     "series": "The Stormlight Archive #1",
     "era": "Pre-True Desolation",
     "chronoOrder": 11,
-    "hours": 45.48,
     "format": "Book / Audiobook",
-    "length": "Epic Novel (45h 29min)",
     "teaser": {
       "text": "A monumental, multi-perspective epic for readers who enjoy patient worldbuilding, layered cultures, and an emotionally weighty reading experience.",
       "review": {
@@ -66,7 +77,22 @@
     "recommendationGroup": "starting-path",
     "browseOrder": 2,
     "legacyWorld": "Roshar",
-    "relationships": []
+    "relationships": [],
+    "measurements": {
+      "pages": [
+        {
+          "value": 1280,
+          "edition": "Macmillan/Tor ISBN 9780765365279",
+          "source": "https://us.macmillan.com/books/9780765365279/thewayofkings/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P02",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "words-of-radiance",
@@ -74,9 +100,7 @@
     "series": "The Stormlight Archive #2",
     "era": "Pre-True Desolation",
     "chronoOrder": 12,
-    "hours": 48.25,
     "format": "Book / Audiobook",
-    "length": "Epic Novel (48h 15min)",
     "teaser": {
       "text": "A high-energy epic fantasy that pairs sweeping scope with intimate character drama, sharp momentum, and moments of levity.",
       "review": {
@@ -110,7 +134,22 @@
         "targetId": "warbreaker",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 1328,
+          "edition": "Macmillan/Tor ISBN 9780765365286",
+          "source": "https://us.macmillan.com/books/9780765365286/wordsofradiance/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P03",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "final-empire",
@@ -118,9 +157,7 @@
     "series": "Mistborn Era 1 #1",
     "era": "Classical Cosmere",
     "chronoOrder": 8,
-    "hours": 24.65,
     "format": "Book / Audiobook",
-    "length": "Novel (24h 39min)",
     "teaser": {
       "text": "A darkly inventive fantasy blending heist-like momentum, clever magical problem-solving, and the tension of an oppressive society.",
       "review": {
@@ -144,7 +181,22 @@
     "recommendationGroup": "starting-path",
     "browseOrder": 4,
     "legacyWorld": "Scadrial",
-    "relationships": []
+    "relationships": [],
+    "measurements": {
+      "pages": [
+        {
+          "value": 672,
+          "edition": "Gollancz ISBN 9780575089914",
+          "source": "https://thecleevebookshop.co.uk/products/9780575089914",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P04",
+          "confidence": "medium",
+          "sourceType": "corroborated_secondary",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "well-of-ascension",
@@ -152,9 +204,7 @@
     "series": "Mistborn Era 1 #2",
     "era": "Classical Cosmere",
     "chronoOrder": 9,
-    "hours": 29.03,
     "format": "Book / Audiobook",
-    "length": "Novel (29h 2min)",
     "teaser": {
       "text": "A politically minded fantasy about the strain of power, competing ideals, and the uncertainty that follows profound change.",
       "review": {
@@ -183,7 +233,22 @@
         "targetId": "final-empire",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 816,
+          "edition": "Macmillan/Tor ISBN 9781250318572",
+          "source": "https://us.macmillan.com/books/9781250318572/thewellofascension/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P05",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "hero-of-ages",
@@ -191,9 +256,7 @@
     "series": "Mistborn Era 1 #3",
     "era": "Classical Cosmere",
     "chronoOrder": 10,
-    "hours": 27.42,
     "format": "Book / Audiobook",
-    "length": "Novel (27h 25min)",
     "teaser": {
       "text": "A mythic, emotionally resonant fantasy exploring big questions through an intricate blend of personal stakes, mystery, and larger ideas.",
       "review": {
@@ -222,7 +285,22 @@
         "targetId": "well-of-ascension",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 784,
+          "edition": "Macmillan/Tor ISBN 9781250868312",
+          "source": "https://us.macmillan.com/books/9781250868312/theheroofages/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P06",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "secret-history",
@@ -230,9 +308,7 @@
     "series": "Arcanum Unbounded (Scadrial)",
     "era": "Classical Cosmere",
     "chronoOrder": 10.5,
-    "hours": 5.5,
     "format": "Book / Audiobook",
-    "length": "Novella (5h 30min)",
     "teaser": {
       "text": "A compact, idea-driven fantasy novella for readers who enjoy close attention, layered perspective, and reflective storytelling.",
       "review": {
@@ -261,7 +337,22 @@
         "targetId": "hero-of-ages",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 240,
+          "edition": "Macmillan ISBN 9781250859143",
+          "source": "https://us.macmillan.com/books/9781250859143/mistbornsecrethistory/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P07",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "eleventh-metal",
@@ -269,9 +360,7 @@
     "series": "Arcanum Unbounded (Scadrial)",
     "era": "Classical Cosmere",
     "chronoOrder": 7.5,
-    "hours": 0.83,
     "format": "Book / Audiobook",
-    "length": "Short Story (0h 50min)",
     "teaser": {
       "text": "A brisk fantasy short story with a playful edge, offering a focused burst of adventure and an easy, quick-reading pace.",
       "review": {
@@ -299,7 +388,22 @@
         "targetId": "final-empire",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 22,
+          "edition": "Arcanum Unbounded section pp. 175–196",
+          "source": "https://openlibrary.org/works/OL17770504W/Arcanum_Unbounded",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P08",
+          "confidence": "medium",
+          "sourceType": "corroborated_secondary",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "scadrial-essay",
@@ -307,9 +411,7 @@
     "series": "Arcanum Unbounded",
     "era": "In-Universe Reference",
     "chronoOrder": 24,
-    "hours": 0.25,
     "format": "Book / Audiobook",
-    "length": "Essay (0h 15min)",
     "teaser": {
       "text": "A concise worldbuilding essay exploring how the physical rules of an imagined world shape its broader possibilities.",
       "review": {
@@ -337,7 +439,22 @@
         "targetId": "hero-of-ages",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 4,
+          "edition": "Arcanum Unbounded section pp. 149–152",
+          "source": "https://openlibrary.org/works/OL17770504W/Arcanum_Unbounded",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P09",
+          "confidence": "medium",
+          "sourceType": "corroborated_secondary",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "taldain-essay",
@@ -345,9 +462,7 @@
     "series": "Arcanum Unbounded",
     "era": "In-Universe Reference",
     "chronoOrder": 24,
-    "hours": 0.25,
     "format": "Book / Audiobook",
-    "length": "Essay (0h 15min)",
     "teaser": {
       "text": "A speculative cosmology essay focused on environmental forces, natural laws, and the ways a fictional setting holds together.",
       "review": {
@@ -370,7 +485,22 @@
     "recommendationGroup": "explore",
     "browseOrder": 10,
     "legacyWorld": "Taldain",
-    "relationships": []
+    "relationships": [],
+    "measurements": {
+      "pages": [
+        {
+          "value": 4,
+          "edition": "Arcanum Unbounded section pp. 367–370",
+          "source": "https://openlibrary.org/works/OL17770504W/Arcanum_Unbounded",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P10",
+          "confidence": "medium",
+          "sourceType": "corroborated_secondary",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "white-sand",
@@ -378,9 +508,7 @@
     "series": "White Sand",
     "era": "Earliest Chronological Cosmere",
     "chronoOrder": 1,
-    "hours": 14,
     "format": "Graphic Novel",
-    "length": "Graphic Novel (14h 0min Audio)",
     "teaser": {
       "text": "An illustrated fantasy adventure where expressive artwork, visual pacing, and a vivid sense of place carry the storytelling.",
       "review": {
@@ -404,7 +532,22 @@
     "recommendationGroup": "explore",
     "browseOrder": 11,
     "legacyWorld": "Taldain",
-    "relationships": []
+    "relationships": [],
+    "measurements": {
+      "pages": [
+        {
+          "value": 496,
+          "edition": "Complete White Sand omnibus ISBN 9781524122584",
+          "source": "https://dynamite.com/WHITE-SAND-OMNIBUS-TRADE-PAPERBACK/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P11",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "elantris",
@@ -412,9 +555,7 @@
     "series": "Elantris #1",
     "era": "Early Cosmere",
     "chronoOrder": 2,
-    "hours": 28.1,
     "format": "Book / Audiobook",
-    "length": "Novel (28h 6min)",
     "teaser": {
       "text": "A thoughtful standalone fantasy blending mystery, idealism, and questions about how societies define value and belonging.",
       "review": {
@@ -439,7 +580,22 @@
     "recommendationGroup": "explore",
     "browseOrder": 12,
     "legacyWorld": "Sel",
-    "relationships": []
+    "relationships": [],
+    "measurements": {
+      "pages": [
+        {
+          "value": 656,
+          "edition": "Macmillan/Tor ISBN 9780765350374",
+          "source": "https://us.macmillan.com/books/9780765350374/elantris/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P12",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "hope-of-elantris",
@@ -447,9 +603,7 @@
     "series": "Arcanum Unbounded (Sel)",
     "era": "Early Cosmere",
     "chronoOrder": 3,
-    "hours": 0.87,
     "format": "Book / Audiobook",
-    "length": "Short Story (0h 52min)",
     "teaser": {
       "text": "A short, hopeful fantasy tale with a fable-like quality, offering a focused story and a gentler emotional register.",
       "review": {
@@ -477,7 +631,22 @@
         "targetId": "elantris",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 24,
+          "edition": "Arcanum Unbounded section pp. 125–148",
+          "source": "https://openlibrary.org/works/OL17770504W/Arcanum_Unbounded",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P13",
+          "confidence": "medium",
+          "sourceType": "corroborated_secondary",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "selish-essay",
@@ -485,9 +654,7 @@
     "series": "Arcanum Unbounded",
     "era": "In-Universe Reference",
     "chronoOrder": 24,
-    "hours": 0.25,
     "format": "Book / Audiobook",
-    "length": "Essay (0h 15min)",
     "teaser": {
       "text": "A lore-focused essay for readers interested in intricate speculative systems and the ways different forms of magic shape a setting.",
       "review": {
@@ -515,7 +682,22 @@
         "targetId": "elantris",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 4,
+          "edition": "Arcanum Unbounded section pp. 15–18",
+          "source": "https://openlibrary.org/works/OL17770504W/Arcanum_Unbounded",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P14",
+          "confidence": "medium",
+          "sourceType": "corroborated_secondary",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "emperors-soul",
@@ -523,9 +705,7 @@
     "series": "Arcanum Unbounded (Sel)",
     "era": "Early Cosmere",
     "chronoOrder": 4,
-    "hours": 3.9,
     "format": "Book / Audiobook",
-    "length": "Novella (3h 54min)",
     "teaser": {
       "text": "An intimate, idea-rich fantasy novella exploring creativity, identity, and the philosophical questions behind transformation.",
       "review": {
@@ -550,7 +730,22 @@
     "recommendationGroup": "explore",
     "browseOrder": 15,
     "legacyWorld": "Sel",
-    "relationships": []
+    "relationships": [],
+    "measurements": {
+      "pages": [
+        {
+          "value": 192,
+          "edition": "Tachyon 10th-anniversary paperback ISBN 9781616964023",
+          "source": "https://assets.unsw.press/Resources/sep25f_nz_rs.pdf#page=30",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P15",
+          "confidence": "high",
+          "sourceType": "corroborated_secondary",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "threnodite-essay",
@@ -558,9 +753,7 @@
     "series": "Arcanum Unbounded",
     "era": "In-Universe Reference",
     "chronoOrder": 24,
-    "hours": 0.25,
     "format": "Book / Audiobook",
-    "length": "Essay (0h 15min)",
     "teaser": {
       "text": "A compact cosmological overview for readers who enjoy tracing the rules, boundaries, and strange possibilities of an imagined universe.",
       "review": {
@@ -583,7 +776,22 @@
     "recommendationGroup": "explore",
     "browseOrder": 16,
     "legacyWorld": "Threnody",
-    "relationships": []
+    "relationships": [],
+    "measurements": {
+      "pages": [
+        {
+          "value": 4,
+          "edition": "Arcanum Unbounded section pp. 415–418",
+          "source": "https://openlibrary.org/works/OL17770504W/Arcanum_Unbounded",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P16",
+          "confidence": "medium",
+          "sourceType": "corroborated_secondary",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "shadows-for-silence",
@@ -591,9 +799,7 @@
     "series": "Arcanum Unbounded (Threnody)",
     "era": "Mid Cosmere",
     "chronoOrder": 5,
-    "hours": 2.33,
     "format": "Book / Audiobook",
-    "length": "Novella (2h 20min)",
     "teaser": {
       "text": "A tense, atmospheric fantasy novella with a dark folkloric edge, leaning into suspense, survival, and uneasy moral choices.",
       "review": {
@@ -626,9 +832,7 @@
     "series": "Arcanum Unbounded",
     "era": "In-Universe Reference",
     "chronoOrder": 24,
-    "hours": 0.25,
     "format": "Book / Audiobook",
-    "length": "Essay (0h 15min)",
     "teaser": {
       "text": "A setting-focused essay for readers interested in large-scale worldbuilding, natural history, and the forces that shape an imagined environment.",
       "review": {
@@ -656,7 +860,22 @@
         "targetId": "words-of-radiance",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 4,
+          "edition": "Arcanum Unbounded section pp. 533–536",
+          "source": "https://openlibrary.org/works/OL17770504W/Arcanum_Unbounded",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P18",
+          "confidence": "medium",
+          "sourceType": "corroborated_secondary",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "elsecaller-lopen",
@@ -664,9 +883,7 @@
     "series": "Stormlight Short Fiction",
     "era": "True Desolation",
     "chronoOrder": 12.2,
-    "hours": 1.5,
     "format": "Book",
-    "length": "Short Stories (1h 30min)",
     "teaser": {
       "text": "A comic fantasy short story with an irreverent voice, quick-moving humor, and a deliberately smaller scale than an epic.",
       "review": {
@@ -702,9 +919,7 @@
     "series": "The Stormlight Archive #2.5",
     "era": "True Desolation",
     "chronoOrder": 12.5,
-    "hours": 6.43,
     "format": "Book / Audiobook",
-    "length": "Novella (6h 26min)",
     "teaser": {
       "text": "A nimble, character-centered fantasy novella with a playful voice, quick pacing, and a more intimate scale than an epic.",
       "review": {
@@ -733,7 +948,22 @@
         "targetId": "words-of-radiance",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 272,
+          "edition": "Macmillan hardcover ISBN 9781250166548",
+          "source": "https://us.macmillan.com/books/9781250166548/edgedancer/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P20",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "oathbringer",
@@ -741,9 +971,7 @@
     "series": "The Stormlight Archive #3",
     "era": "True Desolation",
     "chronoOrder": 13,
-    "hours": 55.08,
     "format": "Book / Audiobook",
-    "length": "Epic Novel (55h 5min)",
     "teaser": {
       "text": "A weighty epic fantasy marked by moral complexity, emotional intensity, and an expansive exploration of history and responsibility.",
       "review": {
@@ -781,7 +1009,22 @@
         "targetId": "warbreaker",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 1248,
+          "edition": "Macmillan/Tor ISBN 9780765399830",
+          "source": "https://us.macmillan.com/books/9780765399830/oathbringer/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P21",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "dawnshard",
@@ -789,9 +1032,7 @@
     "series": "The Stormlight Archive #3.5",
     "era": "True Desolation",
     "chronoOrder": 13.5,
-    "hours": 7.17,
     "format": "Book / Audiobook",
-    "length": "Novella (7h 10min)",
     "teaser": {
       "text": "A brisk adventure novella balancing discovery, humor, and a compact journey within a much larger fantasy canvas.",
       "review": {
@@ -820,7 +1061,22 @@
         "targetId": "oathbringer",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 304,
+          "edition": "Macmillan/Tor ISBN 9781250850553",
+          "source": "https://us.macmillan.com/books/9781250850553/dawnshard/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P22",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "rhythm-of-war",
@@ -828,9 +1084,7 @@
     "series": "The Stormlight Archive #4",
     "era": "True Desolation",
     "chronoOrder": 14,
-    "hours": 57.43,
     "format": "Book / Audiobook",
-    "length": "Epic Novel (57h 26min)",
     "teaser": {
       "text": "A dense, introspective epic that leans into experimentation, ethical tension, and the intersection of knowledge and belief.",
       "review": {
@@ -876,7 +1130,22 @@
         "targetId": "shadows-for-silence",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 1232,
+          "edition": "Macmillan/Tor ISBN 9780765326386",
+          "source": "https://us.macmillan.com/books/9780765326386/rhythmofwar/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P23",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "wind-and-truth",
@@ -884,9 +1153,7 @@
     "series": "The Stormlight Archive #5",
     "era": "End of Stormlight Arc 1",
     "chronoOrder": 15,
-    "hours": 62.8,
     "format": "Book / Audiobook",
-    "length": "Epic Novel (62h 48min)",
     "teaser": {
       "text": "An expansive epic fantasy combining intense emotional drama, complex moral questions, and a broad exploration of responsibility and belief.",
       "review": {
@@ -916,7 +1183,22 @@
         "targetId": "rhythm-of-war",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 1408,
+          "edition": "Macmillan/Tor ISBN 9781250319227",
+          "source": "https://us.macmillan.com/books/9781250319227/windandtruth/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P24",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "alloy-of-law",
@@ -924,9 +1206,7 @@
     "series": "Mistborn Era 2 #1",
     "era": "Industrial Era",
     "chronoOrder": 16,
-    "hours": 10.8,
     "format": "Book / Audiobook",
-    "length": "Novel (10h 48min)",
     "teaser": {
       "text": "A brisk, genre-blending fantasy with a western-inflected adventure feel, practical ingenuity, and a fast-moving tone.",
       "review": {
@@ -956,7 +1236,22 @@
         "targetId": "hero-of-ages",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 416,
+          "edition": "Macmillan/Tor ISBN 9780765368546",
+          "source": "https://us.macmillan.com/books/9780765368546/thealloyoflaw/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P25",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "allomancer-jak",
@@ -964,9 +1259,7 @@
     "series": "Arcanum Unbounded (Mistborn Era 2)",
     "era": "Industrial Era",
     "chronoOrder": 16.5,
-    "hours": 1.3,
     "format": "Book / Audiobook",
-    "length": "Short Story (1h 18min)",
     "teaser": {
       "text": "A comic, pulpy fantasy romp presented with an exaggerated adventure-story sensibility and a playful sense of parody.",
       "review": {
@@ -994,7 +1287,22 @@
         "targetId": "alloy-of-law",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 22,
+          "edition": "Arcanum Unbounded section extent",
+          "source": "https://openlibrary.org/works/OL17770504W/Arcanum_Unbounded",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P26",
+          "confidence": "medium",
+          "sourceType": "corroborated_secondary",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "shadows-of-self",
@@ -1002,9 +1310,7 @@
     "series": "Mistborn Era 2 #2",
     "era": "Industrial Era",
     "chronoOrder": 17,
-    "hours": 12.62,
     "format": "Book / Audiobook",
-    "length": "Novel (12h 37min)",
     "teaser": {
       "text": "A mystery-tinged fantasy with a sharper, more reflective mood, exploring public trust, private motives, and the costs of progress.",
       "review": {
@@ -1032,7 +1338,22 @@
         "targetId": "alloy-of-law",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 464,
+          "edition": "Macmillan/Tor ISBN 9780765378569",
+          "source": "https://us.macmillan.com/books/9780765378569/shadowsofself/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P27",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "bands-of-mourning",
@@ -1040,9 +1361,7 @@
     "series": "Mistborn Era 2 #3",
     "era": "Industrial Era",
     "chronoOrder": 18,
-    "hours": 14.68,
     "format": "Book / Audiobook",
-    "length": "Novel (14h 41min)",
     "teaser": {
       "text": "A fast-moving adventure fantasy mixing puzzle-box intrigue, humor, and the pleasure of speculative invention.",
       "review": {
@@ -1075,7 +1394,22 @@
         "targetId": "secret-history",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 528,
+          "edition": "Macmillan/Tor ISBN 9780765378583",
+          "source": "https://us.macmillan.com/books/9780765378583/thebandsofmourning/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P28",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "lost-metal",
@@ -1083,9 +1417,7 @@
     "series": "Mistborn Era 2 #4",
     "era": "Industrial Era",
     "chronoOrder": 19,
-    "hours": 18.77,
     "format": "Book / Audiobook",
-    "length": "Novel (18h 46min)",
     "teaser": {
       "text": "A fast-paced fantasy adventure blending ensemble storytelling, layered mysteries, and inventive problem-solving with a heightened sense of urgency.",
       "review": {
@@ -1130,7 +1462,22 @@
         "targetId": "secret-history",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 784,
+          "edition": "Macmillan/Tor 2024 edition ISBN 9780765391216",
+          "source": "https://us.macmillan.com/books/9780765391216/thelostmetal/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P29",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "tress",
@@ -1138,9 +1485,7 @@
     "series": "Hoid's Travails #1",
     "era": "Space Age Cosmere",
     "chronoOrder": 20,
-    "hours": 12.45,
     "format": "Book / Audiobook",
-    "length": "Novel (12h 27min)",
     "teaser": {
       "text": "A whimsical, storybook-flavored fantasy with a strong narrative voice, playful invention, and an adventurous spirit.",
       "review": {
@@ -1191,7 +1536,22 @@
         "targetId": "wind-and-truth",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 384,
+          "edition": "Macmillan/Tor ISBN 9781250899651",
+          "source": "https://us.macmillan.com/books/9781250899651/tressoftheemeraldsea/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P30",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "yumi",
@@ -1199,9 +1559,7 @@
     "series": "Hoid's Travails #2",
     "era": "Space Age Cosmere",
     "chronoOrder": 21,
-    "hours": 14.88,
     "format": "Book / Audiobook",
-    "length": "Novel (14h 53min)",
     "teaser": {
       "text": "A romantic, reflective fantasy with a dreamlike atmosphere, gentle humor, and an interest in creativity and connection.",
       "review": {
@@ -1244,7 +1602,22 @@
         "targetId": "shadows-for-silence",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 384,
+          "edition": "Macmillan/Tor ISBN 9781250899705",
+          "source": "https://us.macmillan.com/books/9781250899705/yumiandthenightmarepainter/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P31",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "fires-of-december",
@@ -1252,9 +1625,7 @@
     "series": "Hoid's Travails #4",
     "era": "Space Age Cosmere",
     "chronoOrder": 21.5,
-    "hours": 12.7,
     "format": "Book / Audiobook",
-    "length": "Novel (12h 42min)",
     "moods": [
       "Cosmere Lore Deep-Dive",
       "Standalone"
@@ -1282,7 +1653,22 @@
         "targetId": "yumi",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 384,
+          "edition": "Macmillan/Tor ISBN 9781250462657",
+          "source": "https://us.macmillan.com/books/9781250462657/thefiresofdecember/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P32",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "sunlit-man",
@@ -1290,9 +1676,7 @@
     "series": "Hoid's Travails #3",
     "era": "Space Age Cosmere",
     "chronoOrder": 22,
-    "hours": 10.92,
     "format": "Book / Audiobook",
-    "length": "Novel (10h 55min)",
     "teaser": {
       "text": "A kinetic, high-concept fantasy adventure with a brisk pace, a vivid sense of motion, and an undercurrent of reflection.",
       "review": {
@@ -1335,7 +1719,22 @@
         "targetId": "shadows-for-silence",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 400,
+          "edition": "Macmillan/Tor ISBN 9781250899729",
+          "source": "https://us.macmillan.com/books/9781250899729/thesunlitman/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P33",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "drominad-essay",
@@ -1343,9 +1742,7 @@
     "series": "Arcanum Unbounded",
     "era": "In-Universe Reference",
     "chronoOrder": 24,
-    "hours": 0.25,
     "format": "Book / Audiobook",
-    "length": "Essay (0h 15min)",
     "teaser": {
       "text": "An accessible companion essay for readers who enjoy speculative cosmology, the architecture of fictional worlds, and big-picture ideas.",
       "review": {
@@ -1368,7 +1765,22 @@
     "recommendationGroup": "explore",
     "browseOrder": 34,
     "legacyWorld": "First of the Sun",
-    "relationships": []
+    "relationships": [],
+    "measurements": {
+      "pages": [
+        {
+          "value": 4,
+          "edition": "Arcanum Unbounded section pp. 475–478",
+          "source": "https://openlibrary.org/works/OL17770504W/Arcanum_Unbounded",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P34",
+          "confidence": "medium",
+          "sourceType": "corroborated_secondary",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "isles-of-emberdark",
@@ -1376,9 +1788,7 @@
     "series": "Secret Project #5 (incorporates Sixth of the Dusk)",
     "era": "Far Future Space Age",
     "chronoOrder": 23,
-    "hours": 16.88,
     "format": "Book / Audiobook",
-    "length": "Novel (16h 53min)",
     "teaser": {
       "text": "An expansive, maritime-flavored fantasy adventure emphasizing exploration, atmosphere, and the wonder of unfamiliar horizons.",
       "review": {
@@ -1421,6 +1831,21 @@
         "targetId": "drominad-essay",
         "type": "required_prerequisite"
       }
-    ]
+    ],
+    "measurements": {
+      "pages": [
+        {
+          "value": 416,
+          "edition": "Macmillan/Tor ISBN 9781250415394",
+          "source": "https://us.macmillan.com/books/9781250415394/islesoftheemberdark/",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P35",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   }
 ]
