@@ -6,6 +6,7 @@ import { saveProgress } from "../lib/storage.js";
 import { refreshAll, renderContent } from "./render.js";
 import { jumpToBook } from "./jump.js";
 import { bindFeedbackForm } from "./feedback.js";
+import { saveBookLengthPreference } from "../lib/bookMeasurements.js";
 
 export function populateFilterOptions() {
   const moodSelect = document.getElementById("mood-select");
@@ -164,6 +165,13 @@ export function bindControls() {
     const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     applyTheme(nextTheme);
     try { localStorage.setItem("cosmap-theme", nextTheme); } catch { /* Theme still works for this session. */ }
+  });
+
+  const lengthDisplaySelect = document.getElementById("book-length-display");
+  lengthDisplaySelect.value = state.bookLengthDisplay;
+  lengthDisplaySelect.addEventListener("change", (event) => {
+    state.bookLengthDisplay = saveBookLengthPreference(event.target.value);
+    renderContent();
   });
 
   const accountMenu = document.getElementById("account-menu");
