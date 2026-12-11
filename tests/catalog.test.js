@@ -164,8 +164,8 @@ describe("publication access and work identity", () => {
       id: "publication-hidden",
       title: "Hidden Synthetic Collection",
       kind: "collection",
-      formats: ["ebook"],
-      accessMedia: ["digital"],
+      formats: ["large-print"],
+      accessMedia: ["physical"],
       workIds: ["work-a"],
       visibility: { type: "after_completion", workId: "work-b" },
       measurements: [
@@ -193,6 +193,8 @@ describe("publication access and work identity", () => {
       .toHaveLength(1);
     expect(getRecordedPublicationFormats("work-a", publications))
       .toEqual(["paperback", "ebook"]);
+    expect(getRecordedPublicationFormats("work-a", publications, ["work-b"]))
+      .toContain("large-print");
   });
 
   it("applies the shared visibility policy to collection-inclusion titles", () => {
