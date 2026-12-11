@@ -418,8 +418,8 @@ export function getVisiblePublicationInclusions(work, completedWorkIds = [], pub
   if (!record || !Array.isArray(publications)) return [];
   return publications.flatMap((publication) => {
     if (!publicationContainsWork(publication, record.id, completedWorkIds)) return [];
-    if (publicationClaimValue(publication.kind, completedWorkIds, record.id) !== "collection") return [];
-    const title = publicationClaimValue(publication.title, completedWorkIds, record.id);
+    if (publicationClaimValue(publication.kind, completedWorkIds) !== "collection") return [];
+    const title = publicationClaimValue(publication.title, completedWorkIds);
     return typeof title === "string" && title.trim() ? [title] : [];
   });
 }
@@ -430,9 +430,9 @@ export function getRecordedPublicationFormats(workOrId, completedWorkIds = [], p
   if (!record || !Array.isArray(publications)) return [];
   return [...new Set(publications.flatMap((publication) => {
     if (!publicationContainsWork(publication, record.id, completedWorkIds)) return [];
-    const title = publicationClaimValue(publication.title, completedWorkIds, record.id);
+    const title = publicationClaimValue(publication.title, completedWorkIds);
     if (typeof title !== "string" || !title.trim()) return [];
-    const formats = publicationClaimValue(publication.formats, completedWorkIds, record.id);
+    const formats = publicationClaimValue(publication.formats, completedWorkIds);
     return Array.isArray(formats)
       ? formats.filter((format) => typeof format === "string" && format.trim())
       : [];
@@ -445,7 +445,7 @@ export function getPublicationMeasurements(publicationId, workId, completedWorkI
     ? publications.find((item) => item.id === publicationId)
     : undefined;
   if (!publication || !publicationContainsWork(publication, workId, completedWorkIds)) return [];
-  const title = publicationClaimValue(publication.title, completedWorkIds, workId);
+  const title = publicationClaimValue(publication.title, completedWorkIds);
   if (typeof title !== "string" || !title.trim() || !Array.isArray(publication.measurements)) return [];
   return publication.measurements.flatMap((claim) => {
     if (claim?.value?.workId !== workId) return [];
@@ -460,7 +460,7 @@ export function getVisiblePublicationMeasurements(workOrId, completedWorkIds = [
   if (!record || !Array.isArray(publications)) return [];
   return publications.flatMap((publication) => {
     if (!publicationContainsWork(publication, record.id, completedWorkIds)) return [];
-    const title = publicationClaimValue(publication.title, completedWorkIds, record.id);
+    const title = publicationClaimValue(publication.title, completedWorkIds);
     if (typeof title !== "string" || !title.trim() || !Array.isArray(publication.measurements)) return [];
     return publication.measurements.flatMap((claim) => {
       if (claim?.value?.workId !== record.id) return [];
