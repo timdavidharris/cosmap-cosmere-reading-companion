@@ -1,6 +1,11 @@
 import RAW_WORKS from "../data/works.json";
+import RAW_PUBLICATIONS from "../data/publications.json";
 import { includesOwningWorkCompletion, isMetadataVisible } from "./visibility.js";
-import { isClaimEligible, normalizeWorkReviewContracts } from "./review.js";
+import {
+  isClaimEligible,
+  normalizePublicationReviewContracts,
+  normalizeWorkReviewContracts,
+} from "./review.js";
 
 function getVisibleMetadataValue(metadata, context) {
   return isMetadataVisible(metadata, context) ? metadata.value : undefined;
@@ -51,6 +56,14 @@ const INTERNAL_WORK_MAP = Object.freeze(
 export const WORKS = Object.freeze(INTERNAL_WORKS.map(({ id }) => Object.freeze({ id })));
 export const WORK_MAP = Object.freeze(
   Object.fromEntries(WORKS.map((work) => [work.id, work])),
+);
+
+const INTERNAL_PUBLICATIONS = RAW_PUBLICATIONS.map(normalizePublicationReviewContracts);
+export const PUBLICATIONS = Object.freeze(
+  INTERNAL_PUBLICATIONS.map(({ id }) => Object.freeze({ id })),
+);
+export const PUBLICATION_MAP = Object.freeze(
+  Object.fromEntries(PUBLICATIONS.map((publication) => [publication.id, publication])),
 );
 
 // Compatibility aliases for modules not yet migrated to work terminology.
@@ -379,6 +392,66 @@ export function getCollectionMetadataValue(collection, field, completedWorkIds =
     { completedWorkIds, knownWorkIds: Object.keys(WORK_MAP) },
   );
 }
+
+function publicationClaimValue(claim, completedWorkIds = [], owningWorkId = null) {
+  if (!isClaimEligible(claim)) return undefined;
+  const work = owningWorkId ? INTERNAL_WORK_MAP[owningWorkId] : null;
+  return getVisibleMetadataValue(
+    { value: claim.value, visibility: claim.review.spoilerReview.visibilityRequirement },
+    {
+      completedWorkIds,
+      requiredPrerequisiteIds: work ? requiredPrerequisiteIds(work) : [],
+      knownWorkIds: Object.keys(WORK_MAP),
+    },
+  );
+}
+
+function publicationContainsWork(publication, workId, completedWorkIds = []) {
+  if (!Array.isArray(publication?.workIds)) return false;
+  return publication.workIds.some((edge) => edge?.value === workId
+    && publicationClaimValue(edge, completedWorkIds, workId) !== undefined);
+}
+
+/** Approved collection titles containing a work; packaging never creates a work identity. */
+export function getVisiblePublicationInclusions(work, completedWorkIds = []) {
+  const record = resolveWork(work);
+  if (!record) return [];
+  return INTERNAL_PUBLICATIONS.flatMap((publication) => {
+    if (!publicationContainsWork(publication, record.id, completedWorkIds)) return [];
+    if (publicationClaimValue(publication.kind, completedWorkIds, record.id) !== "collection") return [];
+    const title = publicationClaimValue(publication.title, completedWorkIds, record.id);
+    return typeof title === "string" && title.trim() ? [title] : [];
+  });
+}
+
+/** Formats require approved publication identity, containment, and format claims. */
+export function getRecordedPublicationFormats(workOrId, completedWorkIds = []) {
+  const record = resolveWork(workOrId);
+  if (!record) return [];
+  return [...new Set(INTERNAL_PUBLICATIONS.flatMap((publication) => {
+    if (!publicationContainsWork(publication, record.id, completedWorkIds)) return [];
+    const title = publicationClaimValue(publication.title, completedWorkIds, record.id);
+    if (typeof title !== "string" || !title.trim()) return [];
+    const formats = publicationClaimValue(publication.formats, completedWorkIds, record.id);
+    return Array.isArray(formats)
+      ? formats.filter((format) => typeof format === "string" && format.trim())
+      : [];
+  }))];
+}
+
+/** Measurements are scoped to a publication and the specific contained work. */
+export function getPublicationMeasurements(publicationId, workId, completedWorkIds = []) {
+  const publication = INTERNAL_PUBLICATIONS.find((item) => item.id === publicationId);
+  if (!publication || !publicationContainsWork(publication, workId, completedWorkIds)) return [];
+  const title = publicationClaimValue(publication.title, completedWorkIds, workId);
+  if (typeof title !== "string" || !title.trim() || !Array.isArray(publication.measurements)) return [];
+  return publication.measurements.flatMap((claim) => {
+    if (claim?.value?.workId !== workId) return [];
+    const value = publicationClaimValue(claim, completedWorkIds, workId);
+    return value && typeof value === "object" ? [value] : [];
+  });
+}
+
 
 export function getVisibleWorkRelationships(work, completedWorkIds = []) {
   const record = resolveWork(work);
