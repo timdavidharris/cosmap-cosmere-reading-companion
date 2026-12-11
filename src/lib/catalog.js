@@ -197,5 +197,22 @@ export function getVisibleWorkPrerequisites(work) {
     .filter(Boolean);
 }
 
+/**
+ * Return reader-facing teaser copy only when every review dimension is approved.
+ * This field is intentionally independent of reading progress: approved
+ * high-level teasers are safe at every stage, including locked works.
+ */
+export function getApprovedTeaser(work) {
+  const teaser = work?.teaser;
+  const review = teaser?.review;
+  if (!teaser || typeof teaser !== "object" || Array.isArray(teaser)) return undefined;
+  if (typeof teaser.text !== "string" || teaser.text.trim().length === 0) return undefined;
+  if (!review || typeof review !== "object" || Array.isArray(review)) return undefined;
+  if (review.factualVerification !== "approved"
+    || review.spoilerReview !== "approved"
+    || review.approval !== "approved") return undefined;
+  return teaser.text;
+}
+
 export { getVisibleMetadataValue, isMetadataVisible };
 

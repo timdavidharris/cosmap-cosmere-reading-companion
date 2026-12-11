@@ -24,10 +24,10 @@ export function getBookSearchText(book, completedWorkIds = []) {
     .toLowerCase();
 }
 
-export function getFilteredAndSortedBooks(state) {
+export function getFilteredAndSortedBooks(state, books = BOOKS) {
   const q = state.searchQuery.trim().toLowerCase();
 
-  const filtered = BOOKS.filter((b) => {
+  const filtered = books.filter((b) => {
     const st = getStatus(b, state.completed);
     if (state.activeTab === "unlocked" && st !== "unlocked") return false;
     if (state.activeTab === "unread" && st === "completed") return false;

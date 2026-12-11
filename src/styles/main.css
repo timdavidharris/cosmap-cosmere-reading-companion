@@ -2322,3 +2322,23 @@ button,select,input {
   line-height:1.6;
   text-align:center;
 }
+
+
+/* Reader-facing, spoiler-reviewed book teasers. */
+.book-teaser {
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+.teaser-cell {
+  min-width: 220px;
+  max-width: 360px;
+}
+.teaser-cell .book-teaser {
+  margin: 0;
+  min-width: 220px;
+}
+:root[data-theme="dark"] .book-teaser {
+  color: #c5cec6;
+}

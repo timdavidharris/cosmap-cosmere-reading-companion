@@ -1,4 +1,4 @@
-import { getStatus, getMissingPrereqs, getWorkMetadataValue, BOOKS } from "../lib/catalog.js";
+import { getStatus, getMissingPrereqs, getWorkMetadataValue, getApprovedTeaser, BOOKS } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 
@@ -13,6 +13,12 @@ export function formatPublicationDate(book) {
 export function getBookAccessibleLabel(book, completedWorkIds = []) {
   const title = getWorkMetadataValue(book, "title", completedWorkIds);
   return title ? `Mark ${title} read` : "Mark work read";
+}
+
+/** Shared, escaped teaser presentation for cards and the list/table view. */
+export function renderTeaser(book) {
+  const teaser = getApprovedTeaser(book);
+  return teaser ? `<p class="book-teaser">${escapeHtml(teaser)}</p>` : "";
 }
 
 // Keep the legacy copy and placement for locked work details.
@@ -90,11 +96,11 @@ function statusLabel(book, status, state) {
   return '<span class="badge badge-unlocked">Ready to read</span>';
 }
 
-export function renderContent(state) {
+export function renderContent(state, books = BOOKS) {
   const container = document.getElementById("content-area");
-  const list = getFilteredAndSortedBooks(state);
+  const list = getFilteredAndSortedBooks(state, books);
   const summary = document.getElementById("results-summary");
-  if (summary) summary.textContent = `${list.length} of ${BOOKS.length} books`;
+  if (summary) summary.textContent = `${list.length} of ${books.length} books`;
 
   if (list.length === 0) {
     container.innerHTML = `<div class="empty-state"><strong>No books found</strong><p>Try another search, switch reading-status tabs, or adjust your filters.</p></div>`;
@@ -111,6 +117,7 @@ export function renderContent(state) {
         <tr id="book-${book.id}" class="${status === "completed" ? "row-completed" : ""}">
           <td><input type="checkbox" data-toggle="${book.id}" ${status === "completed" ? "checked" : ""} aria-label="${escapeHtml(getBookAccessibleLabel(book, state.completed))}" /></td>
           <td><strong>${escapeHtml(book.title)}</strong><div class="table-series">${escapeHtml(book.series)}</div></td>
+          <td class="teaser-cell">${renderTeaser(book)}</td>
           <td>${statusLabel(book, status, state)}${shelfActions(book, status, state)}</td>
           <td>${escapeHtml(book.world)}</td>
           <td>${escapeHtml(book.length)}</td>
@@ -124,7 +131,7 @@ export function renderContent(state) {
     container.innerHTML = `
       <div class="list-table-wrap">
         <table>
-          <thead><tr><th>Read</th><th>Book</th><th>Status</th><th>World</th><th>Length</th><th>Published</th><th>Prerequisites</th><th>Connections / Why wait?</th></tr></thead>
+          <thead><tr><th>Read</th><th>Book</th><th>Teaser</th><th>Status</th><th>World</th><th>Length</th><th>Published</th><th>Prerequisites</th><th>Connections / Why wait?</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
@@ -155,6 +162,7 @@ export function renderContent(state) {
             </label>
           </div>
           <div class="meta-line"><span>${escapeHtml(book.length)}</span><span>Published ${formatPublicationDate(book)}</span></div>
+          ${renderTeaser(book)}
           ${shelfActions(book, status, state)}
         </div>
         <details class="book-details">
