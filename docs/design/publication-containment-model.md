@@ -8,7 +8,7 @@
 
 - A **work** remains the stable reader-facing and progress-tracked narrative identity in `src/data/works.json`.
 - A **publication** is an identifiable published item in `src/data/publications.json`. It may be a standalone publication of one work or a collection containing multiple works.
-- A **collection** is a publication whose `kind` is `collection`; it does not create a new work or progress identity.
+- A **collection** is a publication whose `kind` is `collection`; it does not create a new work or progress identity. The publication `kind` describes packaging only; it does not classify the narrative work as standalone or as a series entry. Work-level series membership remains independent, and any narrative standalone classification must follow the reviewed taxonomy from #109 rather than being inferred from publication packaging.
 - A **format** describes the publication form (for example, paperback, ebook, or standard audiobook).
 - **Access media** describes the delivery medium (`physical` or `digital`). It is not a claim that a retailer, library, or other source currently has the item available.
 - A **measurement** is associated with both a publication and the particular work within that publication. This permits section-level measurements without assigning a collection's whole-book length to every contained work.
