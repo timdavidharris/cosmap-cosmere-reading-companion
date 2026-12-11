@@ -1,10 +1,11 @@
 # Project status
 
-_Last reviewed: 2026-12-06_
+_Last reviewed: 2026-12-11_
 
 ## Current baseline
 
-- Repository default branch: `main`.
+- Repository default and sole active integration branch: `main`.
+- Frozen strict-spoiler-policy reference snapshot: [`reference/frozen-strict-spoiler-policy`](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/tree/reference/frozen-strict-spoiler-policy). This branch preserves the former `feature/48-spoiler-policy` branch at its final commit for historical reference; it is read-only and is not a development or integration target.
 - Application: vanilla JavaScript + Vite browser app.
 - Current release: `0.1.2` (maintenance and product-polish increment).
 - Existing MVP functionality is cataloged as the `0.1.0` rollout baseline; this is a baseline designation, not a claim about individual historical release dates.
