@@ -266,6 +266,8 @@ describe("publication catalog access", () => {
   it("keeps work identity stable across standalone and collection appearances", () => {
     const publications = fixtures();
     const workA = { id: "work-a", relationships: [] };
+    expect(WORKS).toHaveLength(35);
+    expect(getStatus(workA, [])).toBe("unlocked");
     expect(getVisiblePublicationInclusions(workA, [], publications)).toEqual(["Synthetic Collection"]);
     expect(getVisiblePublicationInclusions(workA, [WORKS[0].id], publications)).toEqual(["Synthetic Collection", "Hidden Collection"]);
     expect(getRecordedPublicationFormats(workA, [], publications)).toEqual(["paperback", "ebook"]);
