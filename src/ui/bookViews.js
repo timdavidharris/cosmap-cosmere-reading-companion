@@ -20,7 +20,7 @@ export function renderPublicationInfo(book, completedWorkIds = [], publications 
     ? `<div class="publication-inclusions"><strong>Also included in:</strong> ${inclusions.map(escapeHtml).join(", ")}</div>`
     : "";
   const formatHtml = formats.length > 0
-    ? `<div class="publication-formats"><strong>Recorded formats:</strong> ${formats.map(escapeHtml).join(", ")}</div>`
+    ? `<div class="publication-formats"><strong>Publication formats:</strong> ${formats.map(escapeHtml).join(", ")}</div>`
     : "";
   return `<div class="publication-info">${inclusionHtml}${formatHtml}</div>`;
 }
