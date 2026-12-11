@@ -388,3 +388,35 @@ describe("publication catalog validation", () => {
     expect(findings.map((finding) => finding.code)).toContain("missing-review-envelope");
   });
 });
+
+
+describe("publication boundaries", () => {
+  it("keeps series membership and acquisition availability outside publication containment", () => {
+    const publication = {
+      id: "publication-a",
+      title: createClaim("Synthetic publication"),
+      kind: createClaim("collection"),
+      formats: createClaim(["paperback"]),
+      accessMedia: createClaim(["physical"]),
+      workIds: [createClaim("work-a")],
+      series: createClaim("Synthetic Series"),
+      acquisitionAvailability: createClaim("Synthetic availability"),
+    };
+    const findings = validateWorksCatalog(
+      [validWork("work-a")],
+      [],
+      { requireReviewContracts: true },
+      [publication],
+    );
+    expect(findings).toContainEqual({
+      code: "unclassified-publication-field",
+      recordId: "publication-a",
+      path: "series",
+    });
+    expect(findings).toContainEqual({
+      code: "unclassified-publication-field",
+      recordId: "publication-a",
+      path: "acquisitionAvailability",
+    });
+  });
+});
