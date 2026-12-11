@@ -8,6 +8,14 @@
     "hours": 24.93,
     "format": "Book / Audiobook",
     "length": "Novel (24h 56min)",
+    "teaser": {
+      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Political Intrigue",
       "Colorful Magic",
@@ -43,6 +51,14 @@
     "hours": 45.48,
     "format": "Book / Audiobook",
     "length": "Epic Novel (45h 29min)",
+    "teaser": {
+      "text": "A sweeping fantasy novel offering an expansive, immersive reading experience across a substantial story.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Epic Worldbuilding",
       "Stormlight Mainline"
@@ -78,6 +94,14 @@
     "hours": 48.25,
     "format": "Book / Audiobook",
     "length": "Epic Novel (48h 15min)",
+    "teaser": {
+      "text": "A sweeping fantasy novel offering an expansive, immersive reading experience across a substantial story.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Epic Worldbuilding",
       "Stormlight Mainline"
@@ -124,6 +148,14 @@
     "hours": 24.65,
     "format": "Book / Audiobook",
     "length": "Novel (24h 39min)",
+    "teaser": {
+      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Heist / Rebellion",
       "Hard Magic"
@@ -159,6 +191,14 @@
     "hours": 29.03,
     "format": "Book / Audiobook",
     "length": "Novel (29h 2min)",
+    "teaser": {
+      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Political Intrigue",
       "Siege / Survival"
@@ -199,6 +239,14 @@
     "hours": 27.42,
     "format": "Book / Audiobook",
     "length": "Novel (27h 25min)",
+    "teaser": {
+      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Apocalyptic Stakes",
       "Cosmere Lore Deep-Dive"
@@ -239,6 +287,14 @@
     "hours": 5.5,
     "format": "Book / Audiobook",
     "length": "Novella (5h 30min)",
+    "teaser": {
+      "text": "A compact fantasy novella offering a focused story in a shorter, self-contained format.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Cosmere Lore Deep-Dive",
       "Short Palate Cleanser"
@@ -278,6 +334,14 @@
     "hours": 0.83,
     "format": "Book / Audiobook",
     "length": "Short Story (0h 50min)",
+    "teaser": {
+      "text": "A brief fantasy story suited to a short reading session and a focused narrative experience.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Short Palate Cleanser",
       "Origin Story"
@@ -313,6 +377,14 @@
     "hours": 0.25,
     "format": "Book / Audiobook",
     "length": "Essay (0h 15min)",
+    "teaser": {
+      "text": "A concise reference essay offering background context for readers interested in the wider fictional setting.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Cosmere Lore Deep-Dive",
       "Short Palate Cleanser"
@@ -347,6 +419,14 @@
     "hours": 0.25,
     "format": "Book / Audiobook",
     "length": "Essay (0h 15min)",
+    "teaser": {
+      "text": "A concise reference essay offering background context for readers interested in the wider fictional setting.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Cosmere Lore Deep-Dive",
       "Short Palate Cleanser"
@@ -377,6 +457,14 @@
     "hours": 14,
     "format": "Graphic Novel",
     "length": "Graphic Novel (14h 0min Audio)",
+    "teaser": {
+      "text": "A visual fantasy adventure told through sequential art, offering an illustrated alternative to prose.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Desert / Sea Adventure",
       "Origin Story"
@@ -410,6 +498,14 @@
     "hours": 28.1,
     "format": "Book / Audiobook",
     "length": "Novel (28h 6min)",
+    "teaser": {
+      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Political Intrigue",
       "Mystery / Noir",
@@ -445,6 +541,14 @@
     "hours": 0.87,
     "format": "Book / Audiobook",
     "length": "Short Story (0h 52min)",
+    "teaser": {
+      "text": "A brief fantasy story suited to a short reading session and a focused narrative experience.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Short Palate Cleanser"
     ],
@@ -481,6 +585,14 @@
     "hours": 0.25,
     "format": "Book / Audiobook",
     "length": "Essay (0h 15min)",
+    "teaser": {
+      "text": "A concise reference essay offering background context for readers interested in the wider fictional setting.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Cosmere Lore Deep-Dive",
       "Short Palate Cleanser"
@@ -517,6 +629,14 @@
     "hours": 3.9,
     "format": "Book / Audiobook",
     "length": "Novella (3h 54min)",
+    "teaser": {
+      "text": "A compact fantasy novella offering a focused story in a shorter, self-contained format.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Short Palate Cleanser",
       "Character Study",
@@ -549,6 +669,14 @@
     "hours": 0.25,
     "format": "Book / Audiobook",
     "length": "Essay (0h 15min)",
+    "teaser": {
+      "text": "A concise reference essay offering background context for readers interested in the wider fictional setting.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Cosmere Lore Deep-Dive",
       "Short Palate Cleanser"
@@ -579,6 +707,14 @@
     "hours": 2.33,
     "format": "Book / Audiobook",
     "length": "Novella (2h 20min)",
+    "teaser": {
+      "text": "A compact fantasy novella offering a focused story in a shorter, self-contained format.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Dark / Thriller",
       "Short Palate Cleanser",
@@ -612,6 +748,14 @@
     "hours": 0.25,
     "format": "Book / Audiobook",
     "length": "Essay (0h 15min)",
+    "teaser": {
+      "text": "A concise reference essay offering background context for readers interested in the wider fictional setting.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Cosmere Lore Deep-Dive",
       "Short Palate Cleanser"
@@ -649,6 +793,14 @@
     "hours": 1.5,
     "format": "Book",
     "length": "Short Stories (1h 30min)",
+    "teaser": {
+      "text": "A collection of brief fantasy stories offering several compact reading experiences.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Short Palate Cleanser",
       "Stormlight Mainline"
@@ -685,6 +837,14 @@
     "hours": 6.43,
     "format": "Book / Audiobook",
     "length": "Novella (6h 26min)",
+    "teaser": {
+      "text": "A compact fantasy novella offering a focused story in a shorter, self-contained format.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Stormlight Mainline",
       "Character Study",
@@ -723,6 +883,14 @@
     "hours": 55.08,
     "format": "Book / Audiobook",
     "length": "Epic Novel (55h 5min)",
+    "teaser": {
+      "text": "A sweeping fantasy novel offering an expansive, immersive reading experience across a substantial story.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Epic Worldbuilding",
       "Stormlight Mainline",
@@ -774,6 +942,14 @@
     "hours": 7.17,
     "format": "Book / Audiobook",
     "length": "Novella (7h 10min)",
+    "teaser": {
+      "text": "A compact fantasy novella offering a focused story in a shorter, self-contained format.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Stormlight Mainline",
       "Cosmere Lore Deep-Dive",
@@ -812,6 +988,14 @@
     "hours": 57.43,
     "format": "Book / Audiobook",
     "length": "Epic Novel (57h 26min)",
+    "teaser": {
+      "text": "A sweeping fantasy novel offering an expansive, immersive reading experience across a substantial story.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Stormlight Mainline",
       "Hard Magic",
@@ -871,6 +1055,14 @@
     "hours": 62.8,
     "format": "Book / Audiobook",
     "length": "Epic Novel (62h 48min)",
+    "teaser": {
+      "text": "A sweeping fantasy novel offering an expansive, immersive reading experience across a substantial story.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Stormlight Mainline",
       "Apocalyptic Stakes",
@@ -913,6 +1105,14 @@
     "hours": 10.8,
     "format": "Book / Audiobook",
     "length": "Novel (10h 48min)",
+    "teaser": {
+      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Mystery / Noir",
       "Short Palate Cleanser",
@@ -952,6 +1152,14 @@
     "hours": 1.3,
     "format": "Book / Audiobook",
     "length": "Short Story (1h 18min)",
+    "teaser": {
+      "text": "A brief fantasy story suited to a short reading session and a focused narrative experience.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Short Palate Cleanser",
       "Comedy"
@@ -987,6 +1195,14 @@
     "hours": 12.62,
     "format": "Book / Audiobook",
     "length": "Novel (12h 37min)",
+    "teaser": {
+      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Mystery / Noir",
       "Dark / Thriller"
@@ -1026,6 +1242,14 @@
     "hours": 14.68,
     "format": "Book / Audiobook",
     "length": "Novel (14h 41min)",
+    "teaser": {
+      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Desert / Sea Adventure",
       "Cosmere Lore Deep-Dive"
@@ -1071,6 +1295,14 @@
     "hours": 18.77,
     "format": "Book / Audiobook",
     "length": "Novel (18h 46min)",
+    "teaser": {
+      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Apocalyptic Stakes",
       "Cosmere Lore Deep-Dive"
@@ -1129,6 +1361,14 @@
     "hours": 12.45,
     "format": "Book / Audiobook",
     "length": "Novel (12h 27min)",
+    "teaser": {
+      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Whimsical / Cozy",
       "Standalone",
@@ -1190,6 +1430,14 @@
     "hours": 14.88,
     "format": "Book / Audiobook",
     "length": "Novel (14h 53min)",
+    "teaser": {
+      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Romantic / Heartwarming",
       "Standalone",
@@ -1242,6 +1490,14 @@
     "hours": 12.7,
     "format": "Book / Audiobook",
     "length": "Novel (12h 42min)",
+    "teaser": {
+      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Cosmere Lore Deep-Dive",
       "Standalone"
@@ -1284,6 +1540,14 @@
     "hours": 10.92,
     "format": "Book / Audiobook",
     "length": "Novel (10h 55min)",
+    "teaser": {
+      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Dark / Thriller",
       "Apocalyptic Stakes",
@@ -1337,6 +1601,14 @@
     "hours": 0.25,
     "format": "Book / Audiobook",
     "length": "Essay (0h 15min)",
+    "teaser": {
+      "text": "A concise reference essay offering background context for readers interested in the wider fictional setting.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Cosmere Lore Deep-Dive",
       "Short Palate Cleanser"
@@ -1367,6 +1639,14 @@
     "hours": 16.88,
     "format": "Book / Audiobook",
     "length": "Novel (16h 53min)",
+    "teaser": {
+      "text": "A full-length fantasy novel for readers looking for an immersive, sustained reading experience.",
+      "review": {
+        "factualVerification": "structural-metadata-only",
+        "spoilerReview": "pending",
+        "approval": "pending"
+      }
+    },
     "moods": [
       "Cosmere Lore Deep-Dive",
       "Sci-Fi / Space Age",
