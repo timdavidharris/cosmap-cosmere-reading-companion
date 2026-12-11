@@ -1,4 +1,4 @@
-import { getStatus, getMissingPrereqs, getWorkMetadataValue, getVisiblePublicationInclusions, getRecordedPublicationFormats, BOOKS } from "../lib/catalog.js";
+import { getStatus, getMissingPrereqs, getWorkMetadataValue, getVisiblePublicationInclusions, getRecordedPublicationFormats, PUBLICATIONS, BOOKS } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 
@@ -11,9 +11,9 @@ export function formatPublicationDate(book) {
 }
 
 
-export function renderPublicationInfo(book, completedWorkIds = []) {
-  const inclusions = getVisiblePublicationInclusions(book, completedWorkIds);
-  const formats = getRecordedPublicationFormats(book.id);
+export function renderPublicationInfo(book, completedWorkIds = [], publications = PUBLICATIONS) {
+  const inclusions = getVisiblePublicationInclusions(book, completedWorkIds, publications);
+  const formats = getRecordedPublicationFormats(book.id, publications);
   if (inclusions.length === 0 && formats.length === 0) return "";
 
   const inclusionHtml = inclusions.length > 0
@@ -105,7 +105,7 @@ function statusLabel(book, status, state) {
   return '<span class="badge badge-unlocked">Ready to read</span>';
 }
 
-export function renderContent(state) {
+export function renderContent(state, publications = PUBLICATIONS) {
   const container = document.getElementById("content-area");
   const list = getFilteredAndSortedBooks(state);
   const summary = document.getElementById("results-summary");
@@ -129,7 +129,7 @@ export function renderContent(state) {
           <td>${statusLabel(book, status, state)}${shelfActions(book, status, state)}</td>
           <td>${escapeHtml(book.world)}</td>
           <td>${escapeHtml(book.length)}</td>
-          <td>${renderPublicationInfo(book, state.completed)}</td>
+          <td>${renderPublicationInfo(book, state.completed, publications)}</td>
           <td>${formatPublicationDate(book)}</td>
           <td>${prereqHtml}</td>
           <td class="tie-in-cell">${renderListTieInsCell(book, status, state.completed)}</td>
