@@ -30,12 +30,12 @@ CosMap is a browser application built with vanilla JavaScript ES modules and Vit
 - Never place a Supabase service-role/secret key in client code.
 - Supabase progress is scoped to the authenticated user by row-level security.
 - Book metadata is data, not a trusted source of truth. Follow [DATA_GUIDELINES.md](DATA_GUIDELINES.md) for changes.
-- Preserve spoiler gating consistently across every rendering mode and navigation path.
+- Preserve the policy-aware catalog access boundary across rendering modes and navigation paths.
 
 ## Spoiler-protection boundary
 
-The authoritative rules are in [SPOILER_POLICY.md](SPOILER_POLICY.md), with the normative machine-readable field and relationship matrix in [SPOILER_VISIBILITY_MATRIX.json](SPOILER_VISIBILITY_MATRIX.json). This architecture document intentionally does not duplicate field thresholds or exceptions; update the canonical policy and matrix together when those rules change.
+[SPOILER_POLICY.md](SPOILER_POLICY.md) is the sole authority for spoiler classifications, review/approval requirements, disclosure surfaces, and exceptions. Its companion [SPOILER_VISIBILITY_MATRIX.json](SPOILER_VISIBILITY_MATRIX.json) is the machine-readable policy contract; update the policy and matrix together when approved policy rules change.
 
-The catalog access layer is the sole policy enforcement boundary. Readiness and spoiler authorization are independent. All rendering and derived-data paths must use policy-authorized values; unknown, unclassified, malformed, or unreviewed values fail closed. See the canonical policy for the approved prerequisite-title and “Why wait?” allowances, the completed-work character-list rule, and the full disclosure-surface contract.
+The catalog access layer is the application enforcement boundary. Keep policy evaluation centralized and ensure UI and derived-data modules consume policy-authorized catalog values rather than bypassing that boundary. Keep this section focused on architecture; do not duplicate policy thresholds, field classifications, or exceptions here.
 
 The browser-only catalog remains client-delivered. Spoiler gating is an accidental-disclosure safeguard, not confidentiality or access control. A determined user can inspect downloaded assets or runtime data. Stronger confidentiality would require a separately scoped and approved architecture decision.
