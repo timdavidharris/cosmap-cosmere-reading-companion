@@ -13,7 +13,7 @@ export function formatPublicationDate(book) {
 
 export function renderPublicationInfo(book, completedWorkIds = [], publications = PUBLICATIONS) {
   const inclusions = getVisiblePublicationInclusions(book, completedWorkIds, publications);
-  const formats = getRecordedPublicationFormats(book.id, publications);
+  const formats = getRecordedPublicationFormats(book.id, publications, completedWorkIds);
   if (inclusions.length === 0 && formats.length === 0) return "";
 
   const inclusionHtml = inclusions.length > 0
