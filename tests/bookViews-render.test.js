@@ -125,13 +125,14 @@ describe("publication info rendering", () => {
 
   it("renders approved containment, formats, access media, and scoped measurements safely", () => {
     const work = BOOKS.find((item) => getStatus(item, []) === "unlocked");
+    const otherWork = BOOKS.find((item) => item.id !== work.id);
     const publication = {
       id: "synthetic-publication",
       title: approved("Synthetic <Collection>"),
       kind: approved("collection"),
       formats: approved(["paperback"]),
       accessMedia: approved(["physical", "digital"]),
-      workIds: [approved(work.id)],
+      workIds: [approved(work.id), approved(otherWork.id)],
       measurements: [approved({
         workId: work.id,
         type: "print_pages",
@@ -145,6 +146,8 @@ describe("publication info rendering", () => {
     const html = renderPublicationInfo(work, [], [publication]);
     expect(html).toContain("Also included in:");
     expect(html).toContain("Synthetic &lt;Collection&gt;");
+    expect(html).toContain("contains:");
+    expect(html).toContain(getWorkMetadataValue(otherWork, "title", []));
     expect(html).toContain("Recorded formats:</strong> paperback");
     expect(html).toContain("Access media:</strong> physical, digital");
     expect(html).toContain("40 pages");
