@@ -40,6 +40,7 @@ vi.mock("../src/lib/catalog.js", () => {
       completed.includes(work.id) ? "completed" : "locked",
     getMissingPrereqs: () => [],
     getVisiblePublicationInclusions: () => [],
+    getVisiblePublicationContentsForWork: () => [],
     getRecordedPublicationFormats: () => [],
     getRecordedAccessMedia: () => [],
     getVisiblePublicationMeasurements: () => [],
