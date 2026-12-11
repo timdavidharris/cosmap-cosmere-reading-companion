@@ -10,6 +10,7 @@ Notable changes to The CosMap are documented here. This file follows a Keep a Ch
 
 ### Added
 
+- Added a validated publication index with stable work containment, visibility-gated collection inclusion, separate format/access-medium metadata, and publication-associated typed measurements.
 - Added a spoiler-safe structural validator for the canonical works/collections model, with synthetic fixtures.
 - Added a shared, completion-independent metadata and relationship visibility policy across catalog access, search, filters, cards, tables, and navigation.
 - Finalized the data-preserving catalog migration, retired the duplicate legacy catalog, and retained spoiler-neutral migration provenance.
