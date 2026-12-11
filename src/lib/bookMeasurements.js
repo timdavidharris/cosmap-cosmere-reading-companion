@@ -52,6 +52,7 @@ export function getBookLengthMeasurements(book, preference = "both") {
   }
   return { pages: availablePages, audio: availableAudio };
 }
+
 export function formatAudiobookRuntime(hours) {
   if (!Number.isFinite(hours) || hours <= 0) return "";
   const totalMinutes = Math.round(hours * 60);
@@ -88,6 +89,7 @@ export function getBookLengthSortMetric(book, preference = "both") {
   if (audio) return { type: "audio", value: audio.hours };
   return pages ? { type: "pages", value: pages.value } : null;
 }
+
 export function compareBookLengths(a, b, preference = "both", direction = 1) {
   const left = getBookLengthSortMetric(a, preference);
   const right = getBookLengthSortMetric(b, preference);
