@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { BOOKS, getStatus, getWorkMetadataValue } from "../src/lib/catalog.js";
+import { BOOKS, getStatus, getWorkMetadataValue, getVisiblePublicationInclusions } from "../src/lib/catalog.js";
 import { renderContent } from "../src/ui/bookViews.js";
 
 const contentArea = { innerHTML: "" };
@@ -68,6 +68,8 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).not.toContain("Why wait?");
     expect(contentArea.innerHTML).toContain("Requires Groundwork From:");
     expect(contentArea.innerHTML).not.toContain("Cosmere connections");
+    expect(contentArea.innerHTML).not.toContain("Also included in:");
+    expect(getVisiblePublicationInclusions(unlockedBook, [])).toEqual([]);
   });
 
   it("hides the why-wait section for completed works", () => {

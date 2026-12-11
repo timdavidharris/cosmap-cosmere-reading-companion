@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import * as catalog from "../src/lib/catalog.js";
 import * as visibility from "../src/lib/visibility.js";
 import { isMetadataVisible } from "../src/lib/visibility.js";
+import { createClaim, normalizePublicationReviewContracts } from "../src/lib/review.js";
 import {
   BOOKS,
   BOOK_MAP,
@@ -9,6 +10,10 @@ import {
   WORK_MAP,
   getMissingPrereqs,
   getProgressSummary,
+  getVisiblePublicationInclusions,
+  getRecordedPublicationFormats,
+  getPublicationMeasurements,
+  getVisiblePublicationMeasurements,
   getRequiredPrerequisiteIds,
   getStatus,
   validatePrerequisiteGraph,
@@ -206,5 +211,79 @@ describe("visibility reference validation", () => {
       completedWorkIds: ["synthetic-work"],
       knownWorkIds: ["synthetic-work"],
     })).toBe(true);
+  });
+});
+
+
+describe("publication catalog access", () => {
+  function approved(value, visibilityRequirement = { type: "always" }) {
+    const claim = createClaim(value);
+    const factual = claim.review.factualVerification;
+    factual.status = "verified";
+    factual.evidence = [{ id: "synthetic-evidence", sourceType: "official" }];
+    factual.reviewedValue = value;
+    factual.reviewedEvidence = factual.evidence;
+    factual.reviewedAt = "2026-12-10";
+    const spoiler = claim.review.spoilerReview;
+    spoiler.status = "approved";
+    spoiler.visibilityRequirement = visibilityRequirement;
+    spoiler.reviewedAt = "2026-12-10";
+    spoiler.reviewedValue = value;
+    spoiler.reviewedContext = null;
+    spoiler.reviewedVisibilityRequirement = visibilityRequirement;
+    return claim;
+  }
+  const fixtures = () => [
+    normalizePublicationReviewContracts({
+      id: "publication-standalone", title: approved("Synthetic Standalone"), kind: approved("standalone"),
+      formats: approved(["paperback", "ebook"]), accessMedia: approved(["physical", "digital"]),
+      workIds: [approved("work-a")],
+      measurements: [
+        approved({ workId: "work-a", type: "print_pages", value: 384, unit: "pages", basis: "edition" }),
+        approved({ workId: "work-a", type: "standard_audiobook_runtime", value: 12.5, unit: "hours", basis: "recording" }),
+      ],
+    }),
+    normalizePublicationReviewContracts({
+      id: "publication-collection", title: approved("Synthetic Collection"), kind: approved("collection"),
+      formats: approved(["paperback"]), accessMedia: approved(["physical"]),
+      workIds: [approved("work-a"), approved("work-b")],
+      measurements: [approved({ workId: "work-a", type: "print_pages", value: 40, unit: "pages", basis: "section", basisLabel: "Synthetic section" })],
+    }),
+    normalizePublicationReviewContracts({
+      id: "publication-hidden", title: approved("Hidden Collection", { type: "after_completion", workId: "work-b" }),
+      kind: approved("collection"), formats: approved(["large-print"]), accessMedia: approved(["physical"]),
+      workIds: [approved("work-a")],
+      measurements: [approved({ workId: "work-a", type: "print_pages", value: 390, unit: "pages", basis: "edition" })],
+    }),
+    normalizePublicationReviewContracts({
+      id: "publication-unreviewed", title: "Unreviewed Collection", kind: "collection", formats: ["ebook"],
+      accessMedia: ["digital"], workIds: ["work-a"],
+    }),
+  ];
+  it("keeps work identity stable across standalone and collection appearances", () => {
+    const publications = fixtures();
+    const workA = { id: "work-a", relationships: [] };
+    expect(getVisiblePublicationInclusions(workA, [], publications)).toEqual(["Synthetic Collection"]);
+    expect(getVisiblePublicationInclusions(workA, ["work-b"], publications)).toEqual(["Synthetic Collection", "Hidden Collection"]);
+    expect(getRecordedPublicationFormats(workA, [], publications)).toEqual(["paperback", "ebook"]);
+    expect(getRecordedPublicationFormats(workA, ["work-b"], publications)).toContain("large-print");
+  });
+  it("keeps measurements associated with both publication and contained work", () => {
+    const publications = fixtures();
+    expect(getPublicationMeasurements("publication-standalone", "work-a", [], publications)).toHaveLength(2);
+    expect(getPublicationMeasurements("publication-collection", "work-b", [], publications)).toEqual([]);
+    expect(getVisiblePublicationMeasurements({ id: "work-a", relationships: [] }, [], publications))
+      .toEqual(expect.arrayContaining([
+        expect.objectContaining({ type: "print_pages", value: 384, publicationTitle: "Synthetic Standalone" }),
+        expect.objectContaining({ type: "standard_audiobook_runtime", value: 12.5 }),
+        expect.objectContaining({ type: "print_pages", value: 40, basis: "section" }),
+      ]));
+  });
+  it("fails closed for unreviewed and not-yet-visible publication claims", () => {
+    const publications = fixtures();
+    expect(getVisiblePublicationInclusions({ id: "work-a", relationships: [] }, [], publications))
+      .not.toContain("Unreviewed Collection");
+    expect(getVisiblePublicationInclusions({ id: "work-a", relationships: [] }, [], publications))
+      .not.toContain("Hidden Collection");
   });
 });

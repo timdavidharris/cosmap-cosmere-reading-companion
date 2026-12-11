@@ -413,10 +413,10 @@ function publicationContainsWork(publication, workId, completedWorkIds = []) {
 }
 
 /** Approved collection titles containing a work; packaging never creates a work identity. */
-export function getVisiblePublicationInclusions(work, completedWorkIds = []) {
+export function getVisiblePublicationInclusions(work, completedWorkIds = [], publications = INTERNAL_PUBLICATIONS) {
   const record = resolveWork(work);
-  if (!record) return [];
-  return INTERNAL_PUBLICATIONS.flatMap((publication) => {
+  if (!record || !Array.isArray(publications)) return [];
+  return publications.flatMap((publication) => {
     if (!publicationContainsWork(publication, record.id, completedWorkIds)) return [];
     if (publicationClaimValue(publication.kind, completedWorkIds, record.id) !== "collection") return [];
     const title = publicationClaimValue(publication.title, completedWorkIds, record.id);
@@ -425,10 +425,10 @@ export function getVisiblePublicationInclusions(work, completedWorkIds = []) {
 }
 
 /** Formats require approved publication identity, containment, and format claims. */
-export function getRecordedPublicationFormats(workOrId, completedWorkIds = []) {
+export function getRecordedPublicationFormats(workOrId, completedWorkIds = [], publications = INTERNAL_PUBLICATIONS) {
   const record = resolveWork(workOrId);
-  if (!record) return [];
-  return [...new Set(INTERNAL_PUBLICATIONS.flatMap((publication) => {
+  if (!record || !Array.isArray(publications)) return [];
+  return [...new Set(publications.flatMap((publication) => {
     if (!publicationContainsWork(publication, record.id, completedWorkIds)) return [];
     const title = publicationClaimValue(publication.title, completedWorkIds, record.id);
     if (typeof title !== "string" || !title.trim()) return [];
@@ -440,8 +440,10 @@ export function getRecordedPublicationFormats(workOrId, completedWorkIds = []) {
 }
 
 /** Measurements are scoped to a publication and the specific contained work. */
-export function getPublicationMeasurements(publicationId, workId, completedWorkIds = []) {
-  const publication = INTERNAL_PUBLICATIONS.find((item) => item.id === publicationId);
+export function getPublicationMeasurements(publicationId, workId, completedWorkIds = [], publications = INTERNAL_PUBLICATIONS) {
+  const publication = Array.isArray(publications)
+    ? publications.find((item) => item.id === publicationId)
+    : undefined;
   if (!publication || !publicationContainsWork(publication, workId, completedWorkIds)) return [];
   const title = publicationClaimValue(publication.title, completedWorkIds, workId);
   if (typeof title !== "string" || !title.trim() || !Array.isArray(publication.measurements)) return [];
@@ -449,6 +451,22 @@ export function getPublicationMeasurements(publicationId, workId, completedWorkI
     if (claim?.value?.workId !== workId) return [];
     const value = publicationClaimValue(claim, completedWorkIds, workId);
     return value && typeof value === "object" ? [value] : [];
+  });
+}
+
+/** Visible measurements paired with the publication title establishing their basis. */
+export function getVisiblePublicationMeasurements(workOrId, completedWorkIds = [], publications = INTERNAL_PUBLICATIONS) {
+  const record = resolveWork(workOrId);
+  if (!record || !Array.isArray(publications)) return [];
+  return publications.flatMap((publication) => {
+    if (!publicationContainsWork(publication, record.id, completedWorkIds)) return [];
+    const title = publicationClaimValue(publication.title, completedWorkIds, record.id);
+    if (typeof title !== "string" || !title.trim() || !Array.isArray(publication.measurements)) return [];
+    return publication.measurements.flatMap((claim) => {
+      if (claim?.value?.workId !== record.id) return [];
+      const value = publicationClaimValue(claim, completedWorkIds, record.id);
+      return value && typeof value === "object" ? [{ ...value, publicationTitle: title }] : [];
+    });
   });
 }
 

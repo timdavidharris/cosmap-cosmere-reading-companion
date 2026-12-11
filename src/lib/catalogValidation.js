@@ -381,6 +381,11 @@ export function validateReviewContracts(works, collections = [], publications = 
     for (const publication of Array.isArray(publications) ? publications : []) {
     if (!isRecord(publication)) continue;
     const id = nonEmptyString(publication.id) ? publication.id : null;
+    for (const field of Object.keys(publication)) {
+      if (!["id", "title", "kind", "formats", "accessMedia", "workIds", "measurements"].includes(field)) {
+        add("unclassified-publication-field", id, field);
+      }
+    }
     for (const field of ["title", "kind", "formats", "accessMedia"]) {
       if (!Object.hasOwn(publication, field)) add("missing-review-envelope", id, field);
       else validateClaimReferences(publication[field], id, `${field}.review`);
