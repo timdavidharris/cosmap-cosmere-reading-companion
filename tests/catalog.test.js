@@ -5,6 +5,11 @@ import {
   WORKS,
   WORK_MAP,
   getMissingPrereqs,
+  getPublicationsForWork,
+  getCollectionPublicationsForWork,
+  getPublicationMeasurements,
+  getRecordedPublicationFormats,
+  getVisiblePublicationInclusions,
   getProgressSummary,
   getRequiredPrerequisiteIds,
   getStatus,
@@ -124,5 +129,79 @@ describe("catalog metadata visibility", () => {
     const result = isMetadataVisible(wrapped("after_completion", { workId: "work-gate" }));
     expect(typeof result).toBe("boolean");
     expect(JSON.stringify(result)).not.toContain(protectedSentinel);
+  });
+});
+
+
+describe("publication access and work identity", () => {
+  const publications = [
+    {
+      id: "publication-standalone",
+      title: "Synthetic Standalone",
+      kind: "standalone",
+      formats: ["paperback", "ebook"],
+      accessMedia: ["physical", "digital"],
+      workIds: ["work-a"],
+      visibility: { type: "always" },
+      measurements: [
+        { workId: "work-a", type: "print_pages", value: 384, unit: "pages", basis: "edition" },
+        { workId: "work-a", type: "standard_audiobook_runtime", value: 12.5, unit: "hours", basis: "recording" },
+      ],
+    },
+    {
+      id: "publication-collection",
+      title: "Synthetic Collection",
+      kind: "collection",
+      formats: ["paperback"],
+      accessMedia: ["physical"],
+      workIds: ["work-a", "work-b"],
+      visibility: { type: "always" },
+      measurements: [
+        { workId: "work-a", type: "print_pages", value: 40, unit: "pages", basis: "section" },
+      ],
+    },
+    {
+      id: "publication-hidden",
+      title: "Hidden Synthetic Collection",
+      kind: "collection",
+      formats: ["ebook"],
+      accessMedia: ["digital"],
+      workIds: ["work-a"],
+      visibility: { type: "after_completion", workId: "work-b" },
+    },
+  ];
+
+  it("resolves multiple publication appearances without creating new work identities", () => {
+    expect(getPublicationsForWork("work-a", publications)).toHaveLength(3);
+    expect(getCollectionPublicationsForWork("work-a", publications).map((item) => item.id))
+      .toEqual(["publication-collection", "publication-hidden"]);
+    expect(getPublicationsForWork("work-b", publications).map((item) => item.id))
+      .toEqual(["publication-collection"]);
+  });
+
+  it("keeps publication measurements associated with the containing work and publication", () => {
+    expect(getPublicationMeasurements("publication-standalone", "work-a", publications))
+      .toHaveLength(2);
+    expect(getPublicationMeasurements("publication-collection", "work-b", publications))
+      .toEqual([]);
+    expect(getRecordedPublicationFormats("work-a", publications))
+      .toEqual(["paperback", "ebook"]);
+  });
+
+  it("applies the shared visibility policy to collection-inclusion titles", () => {
+    const item = { id: "work-a", relationships: [] };
+    expect(getVisiblePublicationInclusions(item, [], publications))
+      .toEqual(["Synthetic Collection"]);
+    expect(getVisiblePublicationInclusions(item, ["work-b"], publications))
+      .toEqual(["Synthetic Collection", "Hidden Synthetic Collection"]);
+  });
+
+  it("does not convert derivation relationships into readiness prerequisites", () => {
+    const item = work("work-c", [
+      { targetId: "work-a", type: "derived_from" },
+    ]);
+    expect(getRequiredPrerequisiteIds(item)).toEqual([]);
+    expect(getStatus(item, [])).toBe("unlocked");
+    expect(getMissingPrereqs(item, [])).toEqual([]);
   });
 });
