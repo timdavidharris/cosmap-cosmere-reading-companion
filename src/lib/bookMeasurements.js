@@ -65,7 +65,7 @@ export function getBookLengthDisplay(book, preference = "both") {
   }
   if (audio) {
     const section = audio.basis === "contained_section" ? " (anthology section)" : "";
-    parts.push(`${formatAudiobookRuntime(audio.hours)} audio${section}`);
+    parts.push(`${formatAudiobookRuntime(audio.hours)} audiobook${section}`);
     details.push(audio.recording ?? "Standard audiobook");
   }
   return parts.length ? { text: parts.join(" · "), title: details.join("; ") } : null;
