@@ -256,7 +256,7 @@ describe("publication catalog validation", () => {
   });
 
   it("accepts standalone and collection publications with work-scoped typed measurements", () => {
-    const works = [validWork("work-a"), validWork("work-b")];
+    const works = [validWork("work-a", { series: "Synthetic Series" }), validWork("work-b")];
     const publications = [
       publication("publication-a"),
       publication("collection-a", {
