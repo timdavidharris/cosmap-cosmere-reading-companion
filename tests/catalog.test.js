@@ -39,9 +39,10 @@ describe("unified catalog access", () => {
     expect(getRequiredPrerequisiteIds(item)).toEqual(["work-a"]);
   });
 
-  it("keeps optional relationships from blocking readiness", () => {
+  it("keeps optional and derivation relationships from blocking readiness", () => {
     const item = work("work-c", [
       { targetId: "work-a", type: "related_work" },
+      { targetId: "work-b", type: "derived_from" },
     ]);
     expect(getStatus(item, [])).toBe("unlocked");
     expect(getMissingPrereqs(item, [])).toEqual([]);
