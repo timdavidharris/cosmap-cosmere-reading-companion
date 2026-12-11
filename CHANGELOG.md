@@ -4,6 +4,10 @@ Notable changes to The CosMap are documented here. This file follows a Keep a Ch
 
 ## [Unreleased]
 
+### Added
+
+- Defined a review-aware publication and work-containment contract for Issue #35; the publication index remains empty pending approved evidence.
+
 ### Changed
 
 - Suppressed the short book-card blurb surface as a conservative spoiler-reduction measure.
@@ -23,14 +27,14 @@ Notable changes to The CosMap are documented here. This file follows a Keep a Ch
 
 ### Changed
 
-- Reorganized the README to introduce The CosMap and its reader-facing capabilities before contributor and technical setup information.
+- Reorganized the README to introduce The CosMap and its reader-facing capability set before contributor and technical setup information.
 - Updated application package metadata to version 0.1.2.
 
 ## [0.1.1] - 2026-12-05
 
 ### Added
 
-- Root agent guidance and focused project documentation covering product context, architecture, development, testing, GitHub workflow, project status, data verification, versioning, and decisions.
+- Root agent guidance and focused project documentation covering product context, architecture, development, testing, GitHub workflow, data verification, and release practices.
 - Explicit spoiler-safety and Cosmere data-verification standards.
 - Issue-first planning, main-based branching, PR review, and maintainer-controlled merge/release practices.
 - A feature catalog documenting the existing MVP as the v0.1.0 rollout baseline.
@@ -42,4 +46,4 @@ Notable changes to The CosMap are documented here. This file follows a Keep a Ch
 
 ## [0.1.0] - MVP rollout baseline
 
-The existing MVP capability set is recorded as the 0.1.0 baseline. This entry does not imply that each capability was individually introduced in a historical tagged release.
+The existing application capability set is recorded as the 0.1.0 baseline. This entry does not imply that each capability was individually introduced in a historical tagged release.
