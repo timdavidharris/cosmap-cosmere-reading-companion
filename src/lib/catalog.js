@@ -28,6 +28,10 @@ export const WORK_MAP = Object.freeze(
 export const BOOKS = WORKS;
 export const BOOK_MAP = WORK_MAP;
 
+export function getWorkMeasurements(work, completedWorkIds = []) {
+  return getWorkMetadataValue(work, "measurements", completedWorkIds) ?? {};
+}
+
 export function getWorkById(id) {
   return WORK_MAP[id];
 }
