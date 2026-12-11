@@ -73,4 +73,3 @@ Keep `formats` and `accessMedia` separate. Neither asserts actual acquisition av
 ## Implementation boundary
 
 `publications.json` starts empty because no real publication claims are approved for this implementation. Synthetic tests exercise schema, access, visibility, and rendering without inventing real collection contents, publication identities, measurements, or catalog corrections. Existing work IDs and progress behavior remain unchanged.
-```
