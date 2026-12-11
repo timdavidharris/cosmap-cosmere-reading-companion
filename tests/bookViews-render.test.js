@@ -145,7 +145,7 @@ describe("book view rendering", () => {
 
     renderContent(createState("cards"), publications);
     expect(contentArea.innerHTML).not.toContain("Hidden Synthetic Collection");
-    expect(contentArea.innerHTML).toContain("Recorded formats:");
+    expect(contentArea.innerHTML).not.toContain("Recorded formats:");
   });
 
 });
