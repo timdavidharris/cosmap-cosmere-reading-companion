@@ -157,7 +157,7 @@ function validateVisibility(record, recordId, workIds, add) {
     if (!isRecord(value) || value.visibility === undefined) continue;
     const visibility = value.visibility;
     const path = `${field}.visibility`;
-    if (!isRecord(visibility) || !VISIBILITY_TYPES.has(visibility.type)) {
+    if (!isRecord(visibility) || !PUBLICATION_VISIBILITY_TYPES.has(visibility.type)) {
       add("invalid-visibility-policy", recordId, path);
       continue;
     }
@@ -292,6 +292,7 @@ const PUBLICATION_MEASUREMENT_TYPES = new Set([
 ]);
 const MEASUREMENT_BASES = new Set(["edition", "recording", "section"]);
 const ACCESS_MEDIA = new Set(["physical", "digital"]);
+const PUBLICATION_VISIBILITY_TYPES = new Set(["always", "after_prerequisites_or_completion", "after_completion"]);
 
 function validatePublications(publications, works, collections, add) {
   if (!Array.isArray(publications)) {
@@ -351,7 +352,7 @@ function validatePublications(publications, works, collections, add) {
     const visibility = publication.visibility;
     if (!isRecord(visibility) || !VISIBILITY_TYPES.has(visibility.type)) {
       add("invalid-visibility-policy", id, "visibility");
-    } else if (visibility.type === "after_completion") {
+    } else if (visibility.type === "after_completion" || visibility.type === "after_prerequisites_or_completion") {
       if (!nonEmptyString(visibility.workId)) {
         add("missing-visibility-work-id", id, "visibility.workId");
       } else if (!workIds.has(visibility.workId)) {
@@ -386,7 +387,10 @@ function validatePublications(publications, works, collections, add) {
         || (measurement.type === "print_pages" && !Number.isInteger(measurement.value))) {
         add("invalid-publication-measurement-value", id, `${path}.value`);
       }
-      if (!MEASUREMENT_BASES.has(measurement.basis)) {
+      const validBases = measurement.type === "print_pages"
+        ? new Set(["edition", "section"])
+        : new Set(["recording", "section"]);
+      if (!MEASUREMENT_BASES.has(measurement.basis) || !validBases.has(measurement.basis)) {
         add("invalid-publication-measurement-basis", id, `${path}.basis`);
       }
       if (measurement.basisLabel !== undefined && !nonEmptyString(measurement.basisLabel)) {
