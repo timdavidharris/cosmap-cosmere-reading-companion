@@ -9,4 +9,5 @@ export const state = {
   worldFilter: "ALL",
   searchQuery: "",
   viewMode: "cards",
+  bookLengthDisplay: "both",
 };
