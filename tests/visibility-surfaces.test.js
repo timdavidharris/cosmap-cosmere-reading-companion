@@ -9,7 +9,7 @@ const work = {
   title: "Synthetic title",
   series: "Synthetic series",
   world: "Synthetic world",
-  length: "Synthetic length",
+  measurements: { pages: [{ value: 180, verificationStatus: "verified" }] },
   publicationDate: "2000-01-01",
   moods: ["Synthetic mood"],
   unlockHints: ["Synthetic safe hint"],
