@@ -30,14 +30,18 @@ Do not begin implementation of a new feature/fix until the plan is agreed and an
 - Keep the document boundaries distinct: `ROADMAP.md` is forward-looking, `FEATURES.md` catalogs accepted and released capabilities, and `CHANGELOG.md` records release changes.
 - Do not add delivery dates, release promises, or unapproved proposals to the roadmap. Keep all content spoiler-safe.
 
-## Implementation and branch selection
+## Branch strategy
 
-1. Start from the latest `main` and create a dedicated, focused branch from it unless the active issue explicitly authorizes a coordinated integration-branch exception.
-2. Use the issue number in the branch name and commit/PR context (for example, `feature/123-short-description` or `docs/123-short-description`).
-3. Keep commits scoped and spoiler-safe. Do not mix unrelated work.
-4. Keep pending release notes under `## [Unreleased]` throughout planning, implementation, and PR review. Do not assign a release date based on an anticipated merge or deployment.
-5. Run the relevant tests and build; report exact outcomes.
-6. Open a pull request targeting the branch named by the active issue, link the issue, summarize changes, and include test results. Do not include spoilers or sensitive source explanations.
+- `main` is the sole active integration branch and source of truth for current development.
+- Create every active work branch from the latest `main`. Use focused, short-lived branches and include the issue number in the branch name and commit/PR context (for example, `feature/123-short-description` or `docs/123-short-description`).
+- Open every pull request against `main`. Do not use a long-lived feature or integration branch as a PR target.
+- `reference/*` branches are frozen, read-only snapshots retained for historical context and selective reuse. Never commit to a reference branch, branch new work from one, or target a PR to one.
+- When useful work exists only on a reference branch, inspect its history and implementation, then selectively extract or reimplement the needed change on a fresh branch based on `main`. Do not merge a frozen reference branch wholesale.
+- Do not preserve work solely because it already exists. Prefer a clean reimplementation when extracting it would carry unnecessary coupling or complexity.
+- Keep commits scoped and spoiler-safe. Do not mix unrelated work.
+- Keep pending release notes under `## [Unreleased]` throughout planning, implementation, and PR review. Do not assign a release date based on an anticipated merge or deployment.
+- Run the relevant tests and build; report exact outcomes.
+- Link the active issue in the PR, summarize changes, and include test results. Do not include spoilers or sensitive source explanations.
 
 ## Incremental feature delivery
 
@@ -46,27 +50,13 @@ Do not begin implementation of a new feature/fix until the plan is agreed and an
 - Independently safe work may ship when its own scope, dependencies, evidence/provenance, and relevant safety checks are complete. Partial catalog coverage is acceptable; unresolved information stays omitted/hidden.
 - Apply stronger gates proportionate to the boundary changed: individual review for sensitive claims, edge-level review for real relationships, broad cross-surface regressions for shared access-boundary changes, and migration/cutover validation plus explicit approval for bulk candidate activation.
 - Research once and record a practical disposition. Do not require repeated audits or exhaustive corroboration unless a material conflict or defect warrants it.
-- Do not merge a large integration branch wholesale merely because its checks pass. Identify dependencies and promote focused, reviewed changes.
+- Promote focused, reviewed changes rather than waiting for a broad feature to be complete.
 - A policy requirement is never relaxed to accelerate delivery.
-
-## Coordinated integration-branch exceptions
-
-A maintainer-approved issue may explicitly authorize a coordinated integration branch when multiple interdependent phases genuinely require it. The issue must name the integration branch, phase branch base, PR target, and final approval gate.
-
-- Create each focused phase branch from the named integration branch and target its PR there.
-- Keep phase PRs independently reviewable, tested, and scoped.
-- Do not treat phase completion or integration-branch checks as authorization to release or merge to `main`.
-- Reassess whether unrelated, independently safe work can be promoted separately; the existence of an integration branch does not make it a universal release gate.
-- Do not merge the integration branch wholesale without explicit maintainer approval.
-- The final PR to `main` requires explicit maintainer approval.
-
-This is an issue-specific exception, not the default workflow for unrelated work.
 
 ## Pull request assignment
 
 - Assign every pull request opened by the agent to the maintainer's GitHub account, `timdavidharris`, in addition to any other explicitly requested assignees. This makes agent-authored PRs visible in the maintainer's assigned PR list, including in the GitHub mobile app.
 - Do not assign agent-authored PRs to the agent account as a substitute for assigning the maintainer.
-- Apply this to all PRs, including phase PRs targeting an integration branch and final PRs targeting `main`.
 
 ## Review and merge
 
