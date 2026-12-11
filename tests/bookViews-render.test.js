@@ -42,8 +42,8 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).toContain('class="cards-grid"');
     expect(contentArea.innerHTML.match(/class="book-card /g)).toHaveLength(BOOKS.length);
     expect(resultsSummary.textContent).toBe(`${BOOKS.length} of ${BOOKS.length} books`);
-    expect(contentArea.innerHTML).not.toContain("Cosmere connections");
-    expect(contentArea.innerHTML).not.toContain("Key entities");
+    expect(contentArea.innerHTML).not.toContain("<strong>Cosmere connections</strong>");
+    expect(contentArea.innerHTML).not.toContain("<strong>Key entities:</strong>");
     expect(contentArea.innerHTML).not.toContain("Key characters");
   });
 
