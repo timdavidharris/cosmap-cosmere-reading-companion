@@ -58,7 +58,7 @@ describe("book view rendering", () => {
     stubDocument();
     renderContent({ ...createState("cards"), bookLengthDisplay: "audiobook" });
     expect(contentArea.innerHTML).toContain("audiobook");
-    const combo = contentArea.innerHTML.match(/<article class="book-card [^"]+" id="book-elsecaller-lopen">([\\s\\S]*?)<\\/article>/);
+    const combo = contentArea.innerHTML.match(/<article class="book-card [^"]+" id="book-elsecaller-lopen">([\s\S]*?)<\/article>/);
     expect(combo?.[1]).toContain("144 pages");
   });
 
