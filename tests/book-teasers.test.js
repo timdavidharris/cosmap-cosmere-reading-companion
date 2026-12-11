@@ -49,13 +49,14 @@ function renderSynthetic(candidate, viewMode, completed = []) {
 describe("approved book teasers", () => {
   it("renders approved teaser copy in cards and table rows at every reading stage", () => {
     const candidate = work(teaser());
+    candidate.relationships = [{ targetId: "warbreaker", type: "required_prerequisite" }];
     candidate.world = "Synthetic World";
     candidate.length = "Synthetic length";
     candidate.series = "Synthetic Series";
     candidate.publicationDate = "2000-01-01";
     candidate.moods = [];
     candidate.browseOrder = 1;
-    for (const completed of [[], ["synthetic-prerequisite"], ["synthetic-work"]]) {
+    for (const completed of [[], ["warbreaker"], ["synthetic-work"]]) {
       const card = renderSynthetic(candidate, "cards", completed);
       expect(card).toContain('<p class="book-teaser">Synthetic reading experience.</p>');
       const table = renderSynthetic(candidate, "list", completed);
