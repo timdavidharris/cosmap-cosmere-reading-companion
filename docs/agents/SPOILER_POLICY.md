@@ -1,6 +1,6 @@
 # CosMap spoiler-protection policy
 
-**Status: Approved by the maintainer on 2026-12-08; canonical policy for coordinated implementation and release.**  
+**Status: Approved by the maintainer on 2026-12-08; canonical policy and standing acceptance requirement for all releases.**  
 **Scope:** Canonical product, data, and engineering policy for accidental-spoiler protection.  
 **Machine-readable companion:** [SPOILER_VISIBILITY_MATRIX.json](SPOILER_VISIBILITY_MATRIX.json)  
 **Decision authority:** Maintainer approval is required for changes to this policy, its visibility vocabulary, and its exceptions.
@@ -217,13 +217,22 @@ Automated tests must cover the policy vocabulary, classification defaults, safe-
 
 Every confirmed leak fix requires a targeted synthetic regression test. Every new or changed field, relationship type, policy rule, access path, or reader-facing feature requires relevant spoiler tests. CI must fail if a protected sentinel appears through an unauthorized path.
 
-Treat the protection system as one coordinated user-facing release, implemented through small independently reviewable phase PRs on the approved integration branch. Do not ship partial changes that imply comprehensive protection or expose a partially classified catalog.
+Treat spoiler protection as a standing acceptance requirement, not a blanket release train for every catalog improvement. Independently safe features may ship when their own acceptance criteria and the policy checks relevant to their data and disclosure surfaces pass. They do not need to wait for unrelated audits or completion of the entire candidate catalog migration. Do not weaken any policy requirement or expose unreviewed information to accelerate delivery.
+
+Apply stronger gates in proportion to the protection boundary changed:
+- Low-risk metadata still requires appropriate factual provenance, explicit classification/review state, correct visibility, and relevant surface tests.
+- Character and cross-work disclosures require individual factual and spoiler approvals and the applicable completion/visibility authorization.
+- Relationship changes require relevant edge-level review and must preserve the separation between readiness and disclosure.
+- Shared access-boundary or policy changes require broad regression coverage, including indirect and derived disclosure paths.
+- Bulk candidate migration or activation requires migration validation, fail-closed treatment of unresolved records, cross-surface verification, and explicit maintainer approval.
+
+Do not merge a large integration branch wholesale merely because its checks pass. Identify dependencies and promote only scoped, reviewed changes. The candidate baseline remains inactive until a separately reviewed cutover decision. Any merge to `main`, candidate activation, production deployment, or release still requires the applicable explicit maintainer approval.
 
 ## 12. Review, confidence, and maintenance
 
 Use assistant-led first-pass review for content classification, following the project's data-verification guidance. Uncertain, disputed, or insufficiently supported content stays hidden. The maintainer approves policy, process, and risk tolerance; the maintainer is not expected to perform lore-level classification.
 
-The maintainer approved this prose policy and its companion matrix together on 2026-12-08, as recorded in umbrella issue #48. That approval authorized the coordinated implementation phases; it did not authorize a partial release. The remaining coordinated release gates are:
+The maintainer approved this prose policy and its companion matrix together on 2026-12-08, as recorded in issue #48. The policy and matrix remain authoritative. Completion of the entire implementation/candidate rollout is not a prerequisite for unrelated independently safe features. Release approval is scoped to the change being shipped. The remaining protection-system work and stronger gates are:
 1. Every current catalog field and relationship type has a documented classification rule or remains hidden by default.
 2. The structural catalog/access-path audit is complete, with confirmed gaps assigned focused follow-up work (the read-only audit was integrated in PR #61).
 3. The central access boundary and its fail-closed behavior are implemented and verified through the focused phase work.
