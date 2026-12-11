@@ -4,6 +4,10 @@ Notable changes to The CosMap are documented here. This file follows a Keep a Ch
 
 ## [Unreleased]
 
+### Added
+
+- Defined a review-aware publication and work-containment contract for Issue #35; the publication index remains empty pending approved evidence.
+
 ### Changed
 
 - Suppressed the short book-card blurb surface as a conservative spoiler-reduction measure.

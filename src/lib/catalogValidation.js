@@ -231,7 +231,7 @@ const SAFE_AS_IS_WORK_FIELDS = new Set([
  * Existing catalog validation remains backward-compatible until #66 migrates
  * the legacy values; policy-controlled raw values are never exposed meanwhile.
  */
-export function validateReviewContracts(works, collections = []) {
+export function validateReviewContracts(works, collections = [], publications = []) {
   const findings = [];
   const add = (code, recordId, path) => findings.push({ code, recordId, path });
 
@@ -241,6 +241,7 @@ export function validateReviewContracts(works, collections = []) {
   }
 
   const workIds = new Set(works.filter(isRecord).map((work) => work.id).filter(nonEmptyString));
+  const workById = new Map(works.filter(isRecord).map((work) => [work.id, work]));
   const validateClaimReferences = (claim, recordId, path, owningWork = null) => {
     if (!validateReviewEnvelope(claim)) {
       add("invalid-review-envelope", recordId, path);
@@ -378,14 +379,54 @@ export function validateReviewContracts(works, collections = []) {
     });
   }
 
+    for (const publication of Array.isArray(publications) ? publications : []) {
+    if (!isRecord(publication)) continue;
+    const id = nonEmptyString(publication.id) ? publication.id : null;
+    for (const field of Object.keys(publication)) {
+      if (!["id", "title", "kind", "formats", "accessMedia", "workIds", "measurements"].includes(field)) {
+        add("unclassified-publication-field", id, field);
+      }
+    }
+    for (const field of ["title", "kind", "formats", "accessMedia"]) {
+      if (!Object.hasOwn(publication, field)) add("missing-review-envelope", id, field);
+      else validateClaimReferences(publication[field], id, `${field}.review`);
+    }
+    if (!Array.isArray(publication.workIds)) {
+      add("missing-review-envelope", id, "workIds");
+    } else {
+      publication.workIds.forEach((edge, index) => {
+        const path = `workIds[${index}]`;
+        if (!isRecord(edge) || !Object.hasOwn(edge, "review")) {
+          add("missing-review-envelope", id, `${path}.review`);
+        } else {
+          validateClaimReferences(edge, id, `${path}.review`, workById.get(edge.value));
+        }
+      });
+    }
+    if (publication.measurements !== undefined && !Array.isArray(publication.measurements)) {
+      add("invalid-array", id, "measurements");
+    } else {
+      (publication.measurements || []).forEach((claim, index) => {
+        const path = `measurements[${index}]`;
+        if (!isRecord(claim) || !Object.hasOwn(claim, "review")) add("missing-review-envelope", id, `${path}.review`);
+        else validateClaimReferences(claim, id, `${path}.review`, workById.get(claim.value?.workId));
+      });
+    }
+  }
+
   return findings;
 }
 
 /**
- * Validate the proposed works.json and optional collections.json structures.
+ * Validate the proposed works.json, collections.json, and publications.json structures.
  * Findings contain identifiers, field paths, and codes only—never catalog prose.
  */
-export function validateWorksCatalog(works, collections = [], { requireReviewContracts = false } = {}) {
+export function validateWorksCatalog(
+  works,
+  collections = [],
+  { requireReviewContracts = false } = {},
+  publications = [],
+) {
   const findings = [];
   const add = (code, recordId = null, path = "") => findings.push({ code, recordId, path });
   if (!Array.isArray(works)) {
@@ -499,7 +540,8 @@ export function validateWorksCatalog(works, collections = [], { requireReviewCon
       }
     }
   }
-  if (requireReviewContracts) findings.push(...validateReviewContracts(works, collections));
+  validatePublications(publications, works, collections, add);
+  if (requireReviewContracts) findings.push(...validateReviewContracts(works, collections, publications));
   return findings;
 }
 
@@ -507,6 +549,107 @@ function validateVisibilityForWorks(works, workIds, add) {
   for (const work of works) {
     if (isRecord(work)) {
       validateVisibility(work, nonEmptyString(work.id) ? work.id : null, workIds, add);
+    }
+  }
+}
+
+
+const PUBLICATION_KINDS = new Set(["standalone", "collection"]);
+const PUBLICATION_MEASUREMENT_TYPES = new Set([
+  "print_pages", "standard_audiobook_runtime", "dramatized_audio_runtime",
+]);
+const PUBLICATION_MEASUREMENT_BASES = new Set(["edition", "recording", "section"]);
+const PUBLICATION_ACCESS_MEDIA = new Set(["physical", "digital"]);
+
+function claimValue(candidate) {
+  return isRecord(candidate) && Object.hasOwn(candidate, "value") ? candidate.value : candidate;
+}
+
+function validatePublications(publications, works, collections, add) {
+  if (!Array.isArray(publications)) {
+    add("invalid-array", null, "publications");
+    return;
+  }
+  const workIds = new Set(works.filter(isRecord).map((work) => work.id).filter(nonEmptyString));
+  const usedIds = new Set([
+    ...workIds,
+    ...collections.filter(isRecord).map((item) => item.id).filter(nonEmptyString),
+  ]);
+  const publicationIds = new Set();
+  for (const publication of publications) {
+    if (!isRecord(publication)) {
+      add("invalid-object", null, "publications");
+      continue;
+    }
+    const id = nonEmptyString(publication.id) ? publication.id : null;
+    if (!id) add("missing-id", null, "publications.id");
+    if (id && (usedIds.has(id) || publicationIds.has(id))) add("duplicate-or-colliding-id", id, "id");
+    if (id) publicationIds.add(id);
+    const title = claimValue(publication.title);
+    const kind = claimValue(publication.kind);
+    const formats = claimValue(publication.formats);
+    const accessMedia = claimValue(publication.accessMedia);
+    if (!nonEmptyString(title)) add("missing-title", id, "title.value");
+    if (!PUBLICATION_KINDS.has(kind)) add("invalid-publication-kind", id, "kind.value");
+    if (!Array.isArray(formats) || formats.length === 0 || formats.some((v) => !nonEmptyString(v))) {
+      add("invalid-publication-formats", id, "formats.value");
+    }
+    if (!Array.isArray(accessMedia) || accessMedia.length === 0
+      || accessMedia.some((v) => !PUBLICATION_ACCESS_MEDIA.has(v))) {
+      add("invalid-access-media", id, "accessMedia.value");
+    }
+    if (!Array.isArray(publication.workIds) || publication.workIds.length === 0) {
+      add("invalid-publication-work-ids", id, "workIds");
+    } else {
+      const seen = new Set();
+      const contained = publication.workIds.map(claimValue);
+      for (const [index, workId] of contained.entries()) {
+        const path = `workIds[${index}].value`;
+        if (!nonEmptyString(workId)) add("invalid-reference-id", id, path);
+        else if (!workIds.has(workId)) add("missing-work-reference", id, path);
+        if (seen.has(workId)) add("duplicate-work-reference", id, path);
+        seen.add(workId);
+      }
+      if (kind === "standalone" && contained.length !== 1) {
+        add("standalone-publication-work-count", id, "workIds");
+      }
+    }
+    if (publication.measurements !== undefined && !Array.isArray(publication.measurements)) {
+      add("invalid-array", id, "measurements");
+      continue;
+    }
+    const seenClaims = new Set();
+    for (const [index, claim] of (publication.measurements || []).entries()) {
+      const path = `measurements[${index}].value`;
+      const measurement = claimValue(claim);
+      if (!isRecord(measurement)) {
+        add("invalid-object", id, path);
+        continue;
+      }
+      if (!nonEmptyString(measurement.workId)) add("invalid-reference-id", id, `${path}.workId`);
+      else if (!Array.isArray(publication.workIds)
+        || !publication.workIds.some((edge) => claimValue(edge) === measurement.workId)) {
+        add("measurement-work-not-contained", id, `${path}.workId`);
+      }
+      if (!PUBLICATION_MEASUREMENT_TYPES.has(measurement.type)) add("invalid-publication-measurement-type", id, `${path}.type`);
+      const unit = measurement.type === "print_pages" ? "pages" : "hours";
+      if (measurement.unit !== unit) add("invalid-publication-measurement-unit", id, `${path}.unit`);
+      if (!Number.isFinite(measurement.value) || measurement.value <= 0
+        || (measurement.type === "print_pages" && !Number.isInteger(measurement.value))) {
+        add("invalid-publication-measurement-value", id, `${path}.value`);
+      }
+      const validBases = measurement.type === "print_pages"
+        ? new Set(["edition", "section"])
+        : new Set(["recording", "section"]);
+      if (!PUBLICATION_MEASUREMENT_BASES.has(measurement.basis) || !validBases.has(measurement.basis)) {
+        add("invalid-publication-measurement-basis", id, `${path}.basis`);
+      }
+      if (measurement.basis === "section" && !nonEmptyString(measurement.basisLabel)) {
+        add("missing-publication-measurement-basis-label", id, `${path}.basisLabel`);
+      }
+      const key = `${measurement.workId}|${measurement.type}`;
+      if (seenClaims.has(key)) add("duplicate-publication-measurement", id, path);
+      seenClaims.add(key);
     }
   }
 }

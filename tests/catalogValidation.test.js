@@ -344,3 +344,79 @@ describe("target catalog validation", () => {
   });
 
 });
+
+
+describe("publication catalog validation", () => {
+  const publication = (overrides = {}) => ({
+    id: "publication-a",
+    title: createClaim("Synthetic publication"),
+    kind: createClaim("collection"),
+    formats: createClaim(["paperback", "ebook"]),
+    accessMedia: createClaim(["physical", "digital"]),
+    workIds: [createClaim("work-a"), createClaim("work-b")],
+    measurements: [
+      createClaim({ workId: "work-a", type: "print_pages", value: 42, unit: "pages", basis: "section", basisLabel: "Synthetic section" }),
+      createClaim({ workId: "work-a", type: "standard_audiobook_runtime", value: 1.5, unit: "hours", basis: "section", basisLabel: "Synthetic section" }),
+      createClaim({ workId: "work-b", type: "dramatized_audio_runtime", value: 2, unit: "hours", basis: "recording" }),
+    ],
+    ...overrides,
+  });
+  it("accepts publication containment and typed work-scoped measurements", () => {
+    expect(validateWorksCatalog([validWork("work-a"), validWork("work-b")], [], { requireReviewContracts: true }, [publication()])).toEqual([]);
+  });
+  it("rejects invalid publication identifiers, references, measurement bases, and duplicates", () => {
+    const item = publication({
+      id: "work-a",
+      kind: createClaim("standalone"),
+      workIds: [createClaim("missing-work"), createClaim("work-b")],
+      measurements: [
+        createClaim({ workId: "work-b", type: "print_pages", value: 42.5, unit: "pages", basis: "section" }),
+        createClaim({ workId: "work-b", type: "print_pages", value: 43, unit: "pages", basis: "section", basisLabel: "Second section" }),
+      ],
+    });
+    const findings = validateWorksCatalog([validWork("work-a"), validWork("work-b")], [], {}, [item]);
+    expect(findings.map((finding) => finding.code)).toEqual(expect.arrayContaining([
+      "duplicate-or-colliding-id", "missing-work-reference", "standalone-publication-work-count",
+      "invalid-publication-measurement-value", "missing-publication-measurement-basis-label",
+      "duplicate-publication-measurement",
+    ]));
+    expect(JSON.stringify(findings)).not.toContain("Synthetic publication");
+  });
+  it("requires review envelopes on publication disclosure claims and containment edges", () => {
+    const item = publication({ title: "Unwrapped title", workIds: ["work-a"] });
+    const findings = validateWorksCatalog([validWork("work-a")], [], { requireReviewContracts: true }, [item]);
+    expect(findings.map((finding) => finding.code)).toContain("missing-review-envelope");
+  });
+});
+
+
+describe("publication boundaries", () => {
+  it("keeps series membership and acquisition availability outside publication containment", () => {
+    const publication = {
+      id: "publication-a",
+      title: createClaim("Synthetic publication"),
+      kind: createClaim("collection"),
+      formats: createClaim(["paperback"]),
+      accessMedia: createClaim(["physical"]),
+      workIds: [createClaim("work-a")],
+      series: createClaim("Synthetic Series"),
+      acquisitionAvailability: createClaim("Synthetic availability"),
+    };
+    const findings = validateWorksCatalog(
+      [validWork("work-a")],
+      [],
+      { requireReviewContracts: true },
+      [publication],
+    );
+    expect(findings).toContainEqual({
+      code: "unclassified-publication-field",
+      recordId: "publication-a",
+      path: "series",
+    });
+    expect(findings).toContainEqual({
+      code: "unclassified-publication-field",
+      recordId: "publication-a",
+      path: "acquisitionAvailability",
+    });
+  });
+});

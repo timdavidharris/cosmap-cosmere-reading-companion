@@ -1,4 +1,13 @@
-import { getStatus, getMissingPrereqs, getWorkMetadataValue, BOOKS } from "../lib/catalog.js";
+import {
+  getStatus,
+  getMissingPrereqs,
+  getWorkMetadataValue,
+  getVisiblePublicationContentsForWork,
+  getRecordedPublicationFormats,
+  getRecordedAccessMedia,
+  getVisiblePublicationMeasurements,
+  BOOKS,
+} from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 
@@ -12,6 +21,39 @@ export function formatPublicationDate(book, completedWorkIds = []) {
     ? { month: "long", year: "numeric", timeZone: "UTC" }
     : { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" };
   return new Intl.DateTimeFormat("en", options).format(date);
+}
+
+export function renderPublicationInfo(book, completedWorkIds = [], publications) {
+  const inclusions = getVisiblePublicationContentsForWork(book, completedWorkIds, publications);
+  const formats = getRecordedPublicationFormats(book, completedWorkIds, publications);
+  const accessMedia = getRecordedAccessMedia(book, completedWorkIds, publications);
+  const measurements = getVisiblePublicationMeasurements(book, completedWorkIds, publications);
+  if (inclusions.length === 0 && formats.length === 0 && accessMedia.length === 0 && measurements.length === 0) return "";
+  const inclusionHtml = inclusions.length
+    ? '<div><strong>Also included in:</strong> ' + inclusions.map((item) => {
+      const contents = Array.isArray(item.contents)
+        ? ' <span>(contains: ' + item.contents.map(escapeHtml).join(", ") + ')</span>'
+        : "";
+      return escapeHtml(item.title) + contents;
+    }).join("; ") + '</div>'
+    : "";
+  const formatHtml = formats.length
+    ? `<div><strong>Recorded formats:</strong> ${formats.map(escapeHtml).join(", ")}</div>`
+    : "";
+  const accessHtml = accessMedia.length
+    ? `<div><strong>Access media:</strong> ${accessMedia.map(escapeHtml).join(", ")}</div>`
+    : "";
+  const labels = {
+    print_pages: "Print length",
+    standard_audiobook_runtime: "Audiobook",
+    dramatized_audio_runtime: "Dramatized audio",
+  };
+  const measurementHtml = measurements.map((item) => {
+    const value = item.type === "print_pages" ? `${item.value} pages` : `${item.value} hours`;
+    const basis = item.basis === "section" ? `section: ${item.basisLabel}` : item.basis;
+    return `<div><strong>${escapeHtml(labels[item.type] ?? "Measurement")}:</strong> ${escapeHtml(value)} <span>— ${escapeHtml(item.publicationTitle)} (${escapeHtml(basis)})</span></div>`;
+  }).join("");
+  return `<div class="publication-info">${inclusionHtml}${formatHtml}${accessHtml}${measurementHtml}</div>`;
 }
 
 export function getBookAccessibleLabel(book, completedWorkIds = []) {
@@ -119,6 +161,7 @@ export function renderContent(state) {
           <td>${statusLabel(book, status, state)}${shelfActions(book, status, state)}</td>
           <td>${escapeHtml(getWorkMetadataValue(book, "world", state.completed) ?? "")}</td>
           <td>${escapeHtml(getWorkMetadataValue(book, "length", state.completed) ?? "")}</td>
+          <td>${renderPublicationInfo(book, state.completed)}</td>
           <td>${formatPublicationDate(book, state.completed)}</td>
           <td>${prereqHtml}</td>
           <td class="tie-in-cell">${renderListTieInsCell(book, status, state.completed)}</td>
@@ -129,7 +172,7 @@ export function renderContent(state) {
     container.innerHTML = `
       <div class="list-table-wrap">
         <table>
-          <thead><tr><th>Read</th><th>Book</th><th>Status</th><th>World</th><th>Length</th><th>Published</th><th>Prerequisites</th><th>Connections / Why wait?</th></tr></thead>
+          <thead><tr><th>Read</th><th>Book</th><th>Status</th><th>World</th><th>Length</th><th>Publications</th><th>Published</th><th>Prerequisites</th><th>Connections / Why wait?</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
@@ -166,6 +209,7 @@ export function renderContent(state) {
           <summary>Book details <span aria-hidden="true">＋</span></summary>
           <div class="book-details-content">
             <div class="mood-tags">${(getWorkMetadataValue(book, "moods", state.completed) ?? []).map((mood) => `<span class="mood-tag">${escapeHtml(mood)}</span>`).join("")}</div>
+            ${renderPublicationInfo(book, state.completed)}
             ${loreSection}
           </div>
         </details>

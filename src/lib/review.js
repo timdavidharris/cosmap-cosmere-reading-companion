@@ -308,3 +308,28 @@ export function normalizeCollectionReviewContracts(collection) {
   }
   return normalized;
 }
+
+
+/** Normalize publication claims into the shared default-deny review contract. */
+export function normalizePublicationReviewContracts(publication) {
+  if (!isRecord(publication)) return publication;
+  const normalized = { ...publication };
+  for (const field of ["title", "kind", "formats", "accessMedia"]) {
+    if (Object.hasOwn(publication, field) && !isClaimEnvelope(publication[field])) {
+      normalized[field] = createClaim(publication[field]);
+    }
+  }
+  if (Array.isArray(publication.workIds)) {
+    normalized.workIds = publication.workIds.map((entry) => {
+      if (isClaimEnvelope(entry)) return entry;
+      const value = isRecord(entry) ? entry.value ?? entry.workId : entry;
+      return createClaim(value, isRecord(entry) ? entry.context ?? null : null);
+    });
+  }
+  if (Array.isArray(publication.measurements)) {
+    normalized.measurements = publication.measurements.map((entry) => (
+      isClaimEnvelope(entry) ? entry : createClaim(entry)
+    ));
+  }
+  return normalized;
+}

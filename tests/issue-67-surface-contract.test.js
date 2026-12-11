@@ -48,6 +48,11 @@ vi.mock("../src/lib/catalog.js", () => ({
   getWorkRelationships: () => [],
   getWorkById: () => ({ id: "synthetic-work", title: "Synthetic safe title" }),
   getCollectionMetadataValue: () => undefined,
+    getVisiblePublicationInclusions: () => [],
+  getVisiblePublicationContentsForWork: () => [],
+    getRecordedPublicationFormats: () => [],
+    getRecordedAccessMedia: () => [],
+    getVisiblePublicationMeasurements: () => [],
 }));
 
 import { getBookSearchText, getFilteredAndSortedBooks } from "../src/lib/filters.js";
