@@ -1395,11 +1395,6 @@ button,select,input {
   font-size:.74rem;
   margin-top:2px;
 }
-.tie-in-cell {
-  max-width:300px;
-  font-size:.78rem;
-  color:#596259;
-}
 .ready-note {
   color:var(--green);
   font-size:.76rem;
