@@ -33,7 +33,8 @@ describe("unified catalog access", () => {
     expect(whiteSand.pages[0].value).toBe(496);
     expect(whiteSand.audio.find((entry) => entry.type === "standard_audiobook")).toBeUndefined();
     expect(whiteSand.audio.find((entry) => entry.type === "dramatized_adaptation")).toBeDefined();
-    expect(BOOK_MAP["elsecaller-lopen"].measurements).toBeUndefined();
+    expect(BOOK_MAP["elsecaller-lopen"].measurements.pages[0].value).toBe(144);
+    expect(BOOK_MAP["elsecaller-lopen"].measurements.audio).toBeUndefined();
   });
 
   it("resolves required prerequisites from typed relationships only", () => {
