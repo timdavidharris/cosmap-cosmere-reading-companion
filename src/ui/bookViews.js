@@ -1,4 +1,4 @@
-import { getStatus, getMissingPrereqs, getWorkMetadataValue, BOOKS } from "../lib/catalog.js";
+import { getStatus, getMissingPrereqs, getWorkMetadataValue, getVisiblePublicationInclusions, getRecordedPublicationFormats, BOOKS } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 
@@ -8,6 +8,21 @@ export function formatPublicationDate(book) {
     ? { month: "long", year: "numeric", timeZone: "UTC" }
     : { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" };
   return new Intl.DateTimeFormat("en", options).format(date);
+}
+
+
+export function renderPublicationInfo(book, completedWorkIds = []) {
+  const inclusions = getVisiblePublicationInclusions(book, completedWorkIds);
+  const formats = getRecordedPublicationFormats(book.id);
+  if (inclusions.length === 0 && formats.length === 0) return "";
+
+  const inclusionHtml = inclusions.length > 0
+    ? `<div class="publication-inclusions"><strong>Also included in:</strong> ${inclusions.map(escapeHtml).join(", ")}</div>`
+    : "";
+  const formatHtml = formats.length > 0
+    ? `<div class="publication-formats"><strong>Recorded formats:</strong> ${formats.map(escapeHtml).join(", ")}</div>`
+    : "";
+  return `<div class="publication-info">${inclusionHtml}${formatHtml}</div>`;
 }
 
 export function getBookAccessibleLabel(book, completedWorkIds = []) {
@@ -114,6 +129,7 @@ export function renderContent(state) {
           <td>${statusLabel(book, status, state)}${shelfActions(book, status, state)}</td>
           <td>${escapeHtml(book.world)}</td>
           <td>${escapeHtml(book.length)}</td>
+          <td>${renderPublicationInfo(book, state.completed)}</td>
           <td>${formatPublicationDate(book)}</td>
           <td>${prereqHtml}</td>
           <td class="tie-in-cell">${renderListTieInsCell(book, status, state.completed)}</td>
@@ -124,7 +140,7 @@ export function renderContent(state) {
     container.innerHTML = `
       <div class="list-table-wrap">
         <table>
-          <thead><tr><th>Read</th><th>Book</th><th>Status</th><th>World</th><th>Length</th><th>Published</th><th>Prerequisites</th><th>Connections / Why wait?</th></tr></thead>
+          <thead><tr><th>Read</th><th>Book</th><th>Status</th><th>World</th><th>Length</th><th>Publications</th><th>Published</th><th>Prerequisites</th><th>Connections / Why wait?</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
@@ -161,6 +177,7 @@ export function renderContent(state) {
           <summary>Book details <span aria-hidden="true">＋</span></summary>
           <div class="book-details-content">
             <div class="mood-tags">${(getWorkMetadataValue(book, "moods", state.completed) ?? []).map((mood) => `<span class="mood-tag">${escapeHtml(mood)}</span>`).join("")}</div>
+            ${renderPublicationInfo(book, state.completed)}
             ${loreSection}
           </div>
         </details>
