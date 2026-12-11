@@ -103,4 +103,49 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML.match(/<tr id="book-/g)).toHaveLength(BOOKS.length);
     expect(contentArea.innerHTML).not.toContain("Prerequisite details appear after this work is read.");
   });
+
+  it("renders spoiler-policy-approved collection inclusion and recorded formats", () => {
+    stubDocument();
+    const book = BOOKS.find((item) => getStatus(item, []) === "unlocked");
+    const publications = [{
+      id: "synthetic-collection",
+      title: "Synthetic <Collection>",
+      kind: "collection",
+      formats: ["paperback", "ebook"],
+      accessMedia: ["physical", "digital"],
+      workIds: [book.id],
+      visibility: { type: "always" },
+      measurements: [],
+    }];
+
+    renderContent(createState("cards"), publications);
+    expect(contentArea.innerHTML).toContain("Also included in:");
+    expect(contentArea.innerHTML).toContain("Synthetic &lt;Collection&gt;");
+    expect(contentArea.innerHTML).toContain("Recorded formats:");
+    expect(contentArea.innerHTML).toContain("paperback, ebook");
+
+    renderContent(createState("list"), publications);
+    expect(contentArea.innerHTML).toContain("Synthetic &lt;Collection&gt;");
+    expect(contentArea.innerHTML).toContain("<th>Publications</th>");
+  });
+
+  it("does not render collection inclusion when its title is not visible", () => {
+    stubDocument();
+    const book = BOOKS.find((item) => getStatus(item, []) === "unlocked");
+    const publications = [{
+      id: "synthetic-hidden-collection",
+      title: "Hidden Synthetic Collection",
+      kind: "collection",
+      formats: ["ebook"],
+      accessMedia: ["digital"],
+      workIds: [book.id],
+      visibility: { type: "after_completion", workId: "different-work" },
+      measurements: [],
+    }];
+
+    renderContent(createState("cards"), publications);
+    expect(contentArea.innerHTML).not.toContain("Hidden Synthetic Collection");
+    expect(contentArea.innerHTML).toContain("Recorded formats:");
+  });
+
 });
