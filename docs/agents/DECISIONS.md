@@ -1,3 +1,11 @@
+## 2026-12-10 — Practical representative measurements for Issue #108
+
+- **Decision:** For Issue #108 and its page-length/audio-runtime handoffs to #35 and #36, select one reasonable, identifiable English-language print/graphic publication and one reasonable, identifiable English-language standard audiobook recording for each applicable work. One credible, attributable source per measurement is sufficient. Prefer official publisher/producer sources when readily available; reputable booksellers, retailers, libraries, and bibliographic catalogues are acceptable.
+- **Decision:** Do not require a global maximum across editions, independent corroboration, exhaustive edition comparison, or resolution of minor pagination/runtime differences. Record material edition/recording conflicts and source qualifications. A complete, attributable anthology section may supply a section-level measurement when clearly labeled; never assign a collection's full measurement to each contained work.
+- **Decision:** Where a reasonable measurement cannot be found without disproportionate effort, or a format does not apply, record unavailable/not applicable with a concise reason. Keep standard audiobook runtimes distinct from dramatized adaptations.
+- **Boundaries:** This scoped convention applies only to the practical page-length and standard-audiobook measurements in #108 and their #35/#36 handoffs. It does not change publication-date rules, other #25 factual-verification standards, #65's independent factual/spoiler review lifecycle, provenance requirements, or maintainer approval. Research findings are not authorization to change catalog values.
+- **Rationale:** The goal is useful, reasonably sourced reading metadata without turning the measurement pass into an exhaustive bibliographic project. One attributable representative measurement is adequate for the stated product need; material uncertainty remains visible.
+
 # Decision log
 
 Record durable product and technical decisions here. Keep entries concise, spoiler-safe, and focused on the decision and its rationale. Add new decisions at the top.
