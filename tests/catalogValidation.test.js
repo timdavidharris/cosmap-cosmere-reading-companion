@@ -237,3 +237,101 @@ describe("target catalog validation", () => {
     ]));
   });
 });
+
+
+describe("publication catalog validation", () => {
+  const publication = (id, overrides = {}) => ({
+    id,
+    title: "Synthetic Publication",
+    kind: "standalone",
+    formats: ["paperback", "ebook"],
+    accessMedia: ["physical", "digital"],
+    workIds: ["work-a"],
+    visibility: { type: "always" },
+    measurements: [
+      { workId: "work-a", type: "print_pages", value: 384, unit: "pages", basis: "edition" },
+      { workId: "work-a", type: "standard_audiobook_runtime", value: 12.5, unit: "hours", basis: "recording" },
+    ],
+    ...overrides,
+  });
+
+  it("accepts standalone and collection publications with work-scoped typed measurements", () => {
+    const works = [validWork("work-a"), validWork("work-b")];
+    const publications = [
+      publication("publication-a"),
+      publication("collection-a", {
+        kind: "collection",
+        title: "Synthetic Collection",
+        formats: ["paperback"],
+        accessMedia: ["physical"],
+        workIds: ["work-a", "work-b"],
+        measurements: [
+          { workId: "work-a", type: "print_pages", value: 40, unit: "pages", basis: "section" },
+          { workId: "work-b", type: "dramatized_audio_runtime", value: 2.25, unit: "hours", basis: "section" },
+        ],
+      }),
+    ];
+    expect(validateWorksCatalog(works, [], publications)).toEqual([]);
+  });
+
+  it("rejects invalid publication identity, format, containment, visibility, and measurement claims", () => {
+    const invalid = publication("work-a", {
+      kind: "standalone",
+      formats: [],
+      accessMedia: ["unknown"],
+      workIds: ["missing-work", "work-a", "work-a", "work-b"],
+      visibility: { type: "after_completion", workId: "missing-work" },
+      measurements: [
+        { workId: "work-b", type: "print_pages", value: 0, unit: "hours", basis: "recording" },
+        { workId: "work-a", type: "unsupported", value: 1, unit: "hours", basis: "unknown" },
+      ],
+    });
+    const findings = validateWorksCatalog(
+      [validWork("work-a"), validWork("work-b")],
+      [],
+      [invalid],
+    );
+    expect(findings.map((finding) => finding.code)).toEqual(expect.arrayContaining([
+      "duplicate-or-colliding-id",
+      "invalid-publication-formats",
+      "invalid-access-media",
+      "missing-work-reference",
+      "duplicate-work-reference",
+      "standalone-publication-work-count",
+      "missing-visibility-work-reference",
+      "measurement-work-not-contained",
+      "invalid-publication-measurement-type",
+      "invalid-publication-measurement-unit",
+      "invalid-publication-measurement-value",
+      "invalid-publication-measurement-basis",
+    ]));
+  });
+
+  it("keeps measurement units and work associations explicit and prevents duplicate claims", () => {
+    const item = publication("publication-a", {
+      measurements: [
+        { workId: "work-a", type: "print_pages", value: 384, unit: "pages", basis: "edition" },
+        { workId: "work-a", type: "print_pages", value: 400, unit: "pages", basis: "edition" },
+      ],
+    });
+    const findings = validateWorksCatalog([validWork("work-a")], [], [item]);
+    expect(findings).toContainEqual({
+      code: "duplicate-publication-measurement",
+      recordId: "publication-a",
+      path: "measurements[1]",
+    });
+  });
+
+  it("allows collection IDs only when distinct from work and legacy collection IDs", () => {
+    const findings = validateWorksCatalog(
+      [validWork("work-a")],
+      [{ id: "legacy-collection", title: "Legacy", workIds: [] }],
+      [publication("legacy-collection")],
+    );
+    expect(findings).toContainEqual({
+      code: "duplicate-or-colliding-id",
+      recordId: "legacy-collection",
+      path: "id",
+    });
+  });
+});
