@@ -39,7 +39,7 @@ describe("locked search metadata", () => {
     series: "Visible Series",
     world: "Visible World",
     vibe: "Visible summary",
-    length: "Short",
+    measurements: { pages: [{ value: 180, verificationStatus: "verified" }] },
     publicationDate: "2001-01-01",
     moods: ["Visible Mood"],
     id: "synthetic-work",
@@ -54,7 +54,7 @@ describe("locked search metadata", () => {
     expect(text).toContain("visible title");
     expect(text).toContain("visible series");
     expect(text).toContain("visible world");
-    expect(text).toContain("short");
+    expect(text).toContain("180 pages");
     expect(text).toContain("visible summary");
     expect(text).toContain("visible mood");
     expect(text).not.toContain("protected entity token");
