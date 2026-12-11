@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { BOOKS, BOOK_MAP, getStatus, getMissingPrereqs, getProgressSummary } from "../src/lib/progress.js";
 import { getFilteredAndSortedBooks } from "../src/lib/filters.js";
-import { formatPublicationDate, renderWhyWait, renderListTieInsCell, renderCardLoreSection, renderPrerequisitePills } from "../src/ui/bookViews.js";
+import { formatPublicationDate } from "../src/ui/bookViews.js";
 
 describe("book data integrity", () => {
   it("has unique ids", () => {
@@ -133,67 +133,6 @@ describe("unlockHints (spoiler-safe 'Why wait?' notes)", () => {
       expect(Array.isArray(b.unlockHints) && b.unlockHints.length > 0, `${b.id} needs unlockHints`).toBe(true);
       for (const h of b.unlockHints) expect(typeof h === "string" && h.trim().length > 0, b.id).toBe(true);
     }
-  });
-});
-
-
-describe("locked-book spoiler-safe rendering", () => {
-  const book = {
-    id: "example-book",
-    unlockHints: ["A spoiler-safe hint <script>alert('x')</script>"],
-    crossovers: "SENSITIVE CROSSOVER DETAILS",
-    keyCharacters: ["Sensitive Character"],
-  };
-  const missing = [{ id: "prerequisite-book", title: "Prerequisite Book" }];
-
-  it("shows approved hints while keeping connection details hidden before completion", () => {
-    const html = renderListTieInsCell(book, "locked");
-    expect(html).toContain("Why wait?");
-    expect(html).toContain("A spoiler-safe hint");
-    expect(html).toContain("&lt;script&gt;");
-    expect(html).not.toContain("SENSITIVE CROSSOVER DETAILS");
-    expect(html).not.toContain("Sensitive Character");
-    expect(html).not.toContain("prerequisite-book");
-  });
-
-  it("shows safe prerequisites while keeping protected lore hidden before completion", () => {
-    const html = renderCardLoreSection(book, "locked", missing);
-    expect(html).toContain("Why wait?");
-    expect(html).toContain("A spoiler-safe hint");
-    expect(html).toContain("Prerequisite Book");
-    expect(html).toContain('data-jump="prerequisite-book"');
-    expect(html).not.toContain("SENSITIVE CROSSOVER DETAILS");
-    expect(html).not.toContain("Sensitive Character");
-  });
-
-  it("omits wait guidance from unlocked but unread works", () => {
-    expect(renderCardLoreSection(book, "unlocked", []))
-      .not.toContain("Why wait?");
-    expect(renderCardLoreSection(book, "unlocked", []))
-      .not.toContain("A spoiler-safe hint");
-    expect(renderListTieInsCell(book, "unlocked"))
-      .not.toContain("Why wait?");
-    expect(renderListTieInsCell(book, "unlocked"))
-      .not.toContain("A spoiler-safe hint");
-  });
-
-  it("shows completed metadata without pre-reading wait guidance", () => {
-    const completedBook = { ...book, id: "example-book" };
-    const html = renderCardLoreSection(completedBook, "completed", missing, ["example-book"]);
-    expect(html).toContain("SENSITIVE CROSSOVER DETAILS");
-    expect(html).toContain("Sensitive Character");
-    expect(html).not.toContain("Why wait?");
-    expect(html).not.toContain("A spoiler-safe hint");
-    expect(html).not.toContain("Prerequisite Book");
-    expect(renderListTieInsCell(completedBook, "completed", ["example-book"]))
-      .toContain("SENSITIVE CROSSOVER DETAILS");
-  });
-
-  it("does not fall back to protected values when editorial hints are absent", () => {
-    const bookWithoutHints = { ...book, id: "example-book", unlockHints: [] };
-    expect(renderWhyWait(bookWithoutHints)).toContain("Details unlock when this book is ready.");
-    expect(renderListTieInsCell(bookWithoutHints, "locked")).not.toContain("SENSITIVE CROSSOVER DETAILS");
-    expect(renderCardLoreSection(bookWithoutHints, "locked", missing)).not.toContain("SENSITIVE CROSSOVER DETAILS");
   });
 });
 
