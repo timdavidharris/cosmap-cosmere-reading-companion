@@ -96,11 +96,11 @@ function statusLabel(book, status, state) {
   return '<span class="badge badge-unlocked">Ready to read</span>';
 }
 
-export function renderContent(state) {
+export function renderContent(state, books = BOOKS) {
   const container = document.getElementById("content-area");
-  const list = getFilteredAndSortedBooks(state);
+  const list = getFilteredAndSortedBooks(state, books);
   const summary = document.getElementById("results-summary");
-  if (summary) summary.textContent = `${list.length} of ${BOOKS.length} books`;
+  if (summary) summary.textContent = `${list.length} of ${books.length} books`;
 
   if (list.length === 0) {
     container.innerHTML = `<div class="empty-state"><strong>No books found</strong><p>Try another search, switch reading-status tabs, or adjust your filters.</p></div>`;
