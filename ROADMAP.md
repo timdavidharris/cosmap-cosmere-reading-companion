@@ -1,38 +1,49 @@
 # Product roadmap
 
-This roadmap summarizes agreed priorities and a small number of exploratory directions. It is intentionally high-level: GitHub issues remain the source of truth for scope, acceptance criteria, status, and implementation handoff. No delivery dates or release commitments are implied.
+This roadmap summarizes agreed priorities and a small number of exploratory directions. GitHub issues remain the source of truth for scope, acceptance criteria, status, and implementation handoff. No delivery dates or release commitments are implied.
 
-## Now — coordinated spoiler-safety and canonical-baseline rollout
+## Now — reader-focused catalog, delivered incrementally
 
-[#48 — Implement and release CosMap's canonical spoiler-protection policy](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/48) is the umbrella for the coordinated rollout. The policy, machine-readable visibility matrix, independent review lifecycle, and read-only structural catalog/access-path audit are complete on `feature/48-spoiler-policy`. Runtime implementation, end-to-end verification, and final release gates remain. No partial behavior should reach `main`.
+[#120 — Deliver the reader-focused Cosmere catalog incrementally](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/120) coordinates the product outcome. Work is organized around useful reader-facing capabilities, not one all-or-nothing catalog release.
 
-Follow the focused dependency sequence below. Every implementation PR in this rollout targets `feature/48-spoiler-policy`; the final integration PR to `main` waits for all gates and explicit maintainer approval.
+### Evidence and factual review
 
-1. [#65 — Implement claim-level review metadata and fail-closed catalog access enforcement](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/65): establish the shared claim/edge review contract, validator, and authoritative access boundary.
-2. [#32 — Migrate readiness to explicit required-prerequisite relationships](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/32) and [#33 — Add recommended-context and related-work relationships](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/33): consume the shared edge contract for readiness and non-gating behavior respectively. These are separate runtime responsibilities; coordinate their shared schema and do not duplicate #65.
-3. [#66 — Rebuild the canonical catalog content baseline under the approved review policy](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/66): create and validate the candidate baseline using the #65 contract and the relationship responsibilities in #32/#33. #66 owns per-edge content disposition and migration, not their runtime behavior.
-4. [#67 — Add end-to-end synthetic verification for spoiler visibility and disclosure surfaces](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/67): add tests incrementally with implementation, then own the final cross-surface matrix verification after the schema, relationship behavior, and candidate baseline are integrated.
+[#25 — Coordinate practical evidence review for the Cosmere catalog](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/25) coordinates focused evidence handoffs:
 
-**Parallel evidence stream:** [#25 — Audit Cosmere catalog data against named sources](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/25) is open for the remaining factual research and evidence reconciliation. Its former pause for #48 policy approval and structural audit is resolved. #25 remains the sole owner of factual research; its evidence feeds #66 and #36. Resuming research does not authorize catalog corrections or reader-facing reclassification.
+- [#107 — Relationship-edge evidence](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/107) feeds required-prerequisite and non-gating relationship decisions.
+- [#108 — Page-length and audiobook-runtime evidence](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/108) uses one reasonably credible source per applicable measurement; exhaustive edition comparisons and universal maxima are not required.
+- [#109 — Chronology, era, world, and work classifications](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/109) feeds classification and work-identity decisions.
+- [#110 — Character and cross-work claim evidence](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/110) feeds claim-level provenance and spoiler review.
+- [#111 — Editorial metadata review](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/111) reviews descriptions, hints, mood, and editorial taxonomy.
 
-These follow-ups derive from the finalized [#59 baseline plan](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/59), merged in PR #64. The independent factual-verification and spoiler-review lifecycle in [#57](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/57) is complete and closed.
+Evidence work proceeds by focused handoff. The entire #25 audit is not a prerequisite for unrelated safe features. Unknown or unresolved claims remain omitted/hidden.
 
-## Next — publication, provenance, and measurement improvements
+### Canonical catalog implementation
 
-These issues build on the normalized catalog and should follow the coordinated #48 rollout unless a separately approved, non-conflicting implementation is identified.
+[#104 — Coordinate implementation of the canonical catalog model](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/104) coordinates:
 
-1. [#35 — Model publications and work containment](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/35): establish publication/containment and typed measurement semantics. Use synthetic structures first; populate real records only from reviewed #25 evidence.
-2. [#36 — Add provenance records and apply approved source-audit corrections](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/36): consume #65's review lifecycle, own detailed evidence/provenance payloads, and apply only maintainer-approved #25 findings. Do not duplicate review-state schema or research.
-3. [#42 — Apply audited publication-date corrections with explicit precision](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/42): apply only approved date dispositions, coordinating multi-publication cases with #35 and provenance with #36. Preserve year-, month-, and day-level precision.
-4. [#52 — Add a user preference for displaying pages, audiobook runtime, or both](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/52): add the Pages / Audiobook / Both preference after #35 establishes typed measurement semantics. The UI should handle partial data and keep standard audiobook and dramatized-adaptation runtimes distinct.
+- [#32 — Required-prerequisite readiness](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/32).
+- [#33 — Recommended-context and related-work relationships](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/33).
+- [#35 — Publications, containment, and typed measurements](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/35).
+- [#36 — Provenance and approved corrections](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/36), including [#42 — Publication-date corrections](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/42).
 
-## Independent documentation and maintenance
+[#52 — Pages / Audiobook / Both preference](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/52) is a reader-facing feature that consumes the typed measurement contract and supports partial data.
 
-These items do not block the coordinated catalog rollout:
+### Spoiler-safety is a standing requirement, not a blanket release train
 
-- [#41 — Update agent reference tools and clarify spoiler-data review policy](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/41): update reference-resource guidance and align duplicated agent guidance with the now-approved #48 source of truth.
+[#48 — Maintain CosMap's canonical spoiler policy and scoped release gates](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/48) remains the authoritative policy and protection initiative. Every feature meets the policy requirements relevant to its data and disclosure surfaces. Independently safe features may ship when their own acceptance criteria and scoped safety checks pass; they do not wait for unrelated audits or full candidate migration.
+
+Shared access-boundary changes, sensitive claim disclosures, relationship changes, and bulk candidate activation retain appropriately stronger verification and explicit maintainer approval. The policy is not weakened to permit incremental releases.
+
+Do not merge the 249-commit `feature/48-spoiler-policy` integration branch wholesale. Promote only scoped changes after dependency and regression review. The candidate baseline remains inactive until an explicit cutover decision.
+
+## Independent maintenance
+
+These issues do not block catalog releases:
+
 - [#37 — Harden local progress persistence and account lifecycle coverage](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/37)
 - [#39 — Use npm ci for deterministic GitHub Actions installs](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/39)
+- [#41 — Update agent reference tools and clarify spoiler-data review policy](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/41)
 
 ## Later
 
