@@ -2,7 +2,7 @@ import {
   getStatus,
   getMissingPrereqs,
   getWorkMetadataValue,
-  getVisiblePublicationInclusions,
+  getVisiblePublicationContentsForWork,
   getRecordedPublicationFormats,
   getRecordedAccessMedia,
   getVisiblePublicationMeasurements,
@@ -24,13 +24,18 @@ export function formatPublicationDate(book, completedWorkIds = []) {
 }
 
 export function renderPublicationInfo(book, completedWorkIds = [], publications) {
-  const inclusions = getVisiblePublicationInclusions(book, completedWorkIds, publications);
+  const inclusions = getVisiblePublicationContentsForWork(book, completedWorkIds, publications);
   const formats = getRecordedPublicationFormats(book, completedWorkIds, publications);
   const accessMedia = getRecordedAccessMedia(book, completedWorkIds, publications);
   const measurements = getVisiblePublicationMeasurements(book, completedWorkIds, publications);
   if (inclusions.length === 0 && formats.length === 0 && accessMedia.length === 0 && measurements.length === 0) return "";
   const inclusionHtml = inclusions.length
-    ? `<div><strong>Also included in:</strong> ${inclusions.map(escapeHtml).join(", ")}</div>`
+    ? '<div><strong>Also included in:</strong> ' + inclusions.map((item) => {
+      const contents = Array.isArray(item.contents)
+        ? ' <span>(contains: ' + item.contents.map(escapeHtml).join(", ") + ')</span>'
+        : "";
+      return escapeHtml(item.title) + contents;
+    }).join("; ") + '</div>'
     : "";
   const formatHtml = formats.length
     ? `<div><strong>Recorded formats:</strong> ${formats.map(escapeHtml).join(", ")}</div>`
