@@ -12,6 +12,7 @@ import {
   getProgressSummary,
   getVisiblePublicationInclusions,
   getRecordedPublicationFormats,
+  getRecordedAccessMedia,
   getPublicationMeasurements,
   getVisiblePublicationMeasurements,
   getRequiredPrerequisiteIds,
@@ -267,6 +268,7 @@ describe("publication catalog access", () => {
     expect(getVisiblePublicationInclusions(workA, [], publications)).toEqual(["Synthetic Collection"]);
     expect(getVisiblePublicationInclusions(workA, ["work-b"], publications)).toEqual(["Synthetic Collection", "Hidden Collection"]);
     expect(getRecordedPublicationFormats(workA, [], publications)).toEqual(["paperback", "ebook"]);
+    expect(getRecordedAccessMedia(workA, [], publications)).toEqual(["physical", "digital"]);
     expect(getRecordedPublicationFormats(workA, ["work-b"], publications)).toContain("large-print");
   });
   it("keeps measurements associated with both publication and contained work", () => {
