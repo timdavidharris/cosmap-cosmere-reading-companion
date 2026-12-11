@@ -5,9 +5,9 @@ import { renderContent } from "../src/ui/bookViews.js";
 const contentArea = { innerHTML: "" };
 const resultsSummary = { textContent: "" };
 
-function createState(viewMode) {
+function createState(viewMode, completed = []) {
   return {
-    completed: [],
+    completed,
     readingIds: [],
     upNextIds: [],
     activeTab: "all",
@@ -36,71 +36,58 @@ describe("book view rendering", () => {
     });
   }
 
-  it("renders all catalog works as cards without runtime errors", () => {
+  it("renders all catalog works as cards without retired connection or entity sections", () => {
     stubDocument();
-
     expect(() => renderContent(createState("cards"))).not.toThrow();
     expect(contentArea.innerHTML).toContain('class="cards-grid"');
     expect(contentArea.innerHTML.match(/class="book-card /g)).toHaveLength(BOOKS.length);
     expect(resultsSummary.textContent).toBe(`${BOOKS.length} of ${BOOKS.length} books`);
+    expect(contentArea.innerHTML).not.toContain("<strong>Cosmere connections</strong>");
+    expect(contentArea.innerHTML).not.toContain("<strong>Key entities:</strong>");
+    expect(contentArea.innerHTML).not.toContain("Key characters");
   });
 
-  it("keeps safe details visible while withholding protected lore before completion", () => {
+  it("retains prerequisite guidance for locked cards without empty sections elsewhere", () => {
     stubDocument();
-
-    expect(() => renderContent(createState("cards"))).not.toThrow();
-
-    const unlockedBook = BOOKS.find((book) => getStatus(book, []) === "unlocked");
-    const lockedBook = BOOKS.find((book) => getStatus(book, []) === "locked");
-
-    expect(unlockedBook).toBeDefined();
-    expect(lockedBook).toBeDefined();
-    expect(getWorkMetadataValue(unlockedBook, "vibe", [])).toBe(unlockedBook.vibe);
-    expect(getWorkMetadataValue(unlockedBook, "moods", [])).toEqual(unlockedBook.moods);
-    expect(getWorkMetadataValue(lockedBook, "vibe", [])).toBe(lockedBook.vibe);
-    expect(getWorkMetadataValue(lockedBook, "moods", [])).toEqual(lockedBook.moods);
-
-    expect(contentArea.innerHTML).not.toContain('class="vibe-text"');
-    const expectedMoodTags = BOOKS.reduce((total, book) => total + book.moods.length, 0);
-    expect(contentArea.innerHTML.match(/class="mood-tag"/g)).toHaveLength(expectedMoodTags);
-    expect(contentArea.innerHTML.match(/class="lore-box"/g)).toHaveLength(BOOKS.length);
+    renderContent(createState("cards"));
+    const lockedCount = BOOKS.filter((book) => getStatus(book, []) === "locked").length;
+    expect(contentArea.innerHTML.match(/class="lore-box"/g) ?? []).toHaveLength(lockedCount);
     expect(contentArea.innerHTML).toContain("Why wait?");
     expect(contentArea.innerHTML).toContain("Requires Groundwork From:");
-
-    for (const book of BOOKS) {
-      const locked = getStatus(book, []) === "locked";
-      expect(getWorkMetadataValue(book, "crossovers", []) === undefined).toBe(locked);
-      expect(getWorkMetadataValue(book, "keyCharacters", []) === undefined).toBe(locked);
-    }
+    const unlockedBook = BOOKS.find((book) => getStatus(book, []) === "unlocked");
+    expect(getWorkMetadataValue(unlockedBook, "moods", [])).toEqual(unlockedBook.moods);
   });
 
-
-  it("hides the why-wait section for completed works", () => {
+  it("removes connection columns and values from list view", () => {
     stubDocument();
+    renderContent(createState("list"));
+    expect(contentArea.innerHTML).toContain('class="list-table-wrap"');
+    expect(contentArea.innerHTML.match(/<tr id="book-/g)).toHaveLength(BOOKS.length);
+    expect(contentArea.innerHTML).toContain("<th>Prerequisites</th>");
+    expect(contentArea.innerHTML).not.toContain("Connections / Why wait?");
+    expect(contentArea.innerHTML).not.toContain("tie-in-cell");
+    expect(contentArea.innerHTML).not.toContain("Why wait?");
+    expect(contentArea.innerHTML).not.toContain("Cosmere connections");
+    expect(contentArea.innerHTML).not.toContain("Key entities");
+  });
 
+  it("does not restore retired sections for completed works", () => {
+    stubDocument();
     const completedBook = BOOKS[0];
-    const state = createState("cards");
-    state.completed = [completedBook.id];
-
-    renderContent(state);
-
+    renderContent(createState("cards", [completedBook.id]));
     const article = contentArea.innerHTML.match(
       new RegExp(`<article class="book-card [^"]+" id="book-${completedBook.id}">([\\s\\S]*?)</article>`),
     );
-
     expect(article).not.toBeNull();
-    expect(article[1]).not.toContain("Why wait?");
-    expect(article[1]).not.toContain("why-list");
-    expect(article[1]).toContain('class="lore-box"');
-    expect(article[1]).toContain("Cosmere connections");
+    expect(article[1]).not.toContain("Cosmere connections");
+    expect(article[1]).not.toContain("Key entities");
+    expect(article[1]).not.toContain("lore-box");
   });
 
-  it("renders all catalog works in the table without runtime errors", () => {
-    stubDocument();
-
-    expect(() => renderContent(createState("list"))).not.toThrow();
-    expect(contentArea.innerHTML).toContain('class="list-table-wrap"');
-    expect(contentArea.innerHTML.match(/<tr id="book-/g)).toHaveLength(BOOKS.length);
-    expect(contentArea.innerHTML).not.toContain("Prerequisite details appear after this work is read.");
+  it("removes both retired fields from every active catalog record", () => {
+    for (const book of BOOKS) {
+      expect(Object.hasOwn(book, "crossovers")).toBe(false);
+      expect(Object.hasOwn(book, "keyCharacters")).toBe(false);
+    }
   });
 });

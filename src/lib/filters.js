@@ -2,7 +2,6 @@ import { BOOKS, getStatus, getWorkMetadataValue } from "./catalog.js";
 import { getMoodGroups } from "./moods.js";
 
 // Search indexes only fields approved by the same policy used by rendering.
-// The access layer preserves the legacy rule: connection metadata is searchable once prerequisites are complete.
 export function getBookSearchText(book, completedWorkIds = []) {
   const visibleFields = [
     "title",
@@ -12,8 +11,6 @@ export function getBookSearchText(book, completedWorkIds = []) {
     "publicationDate",
     "vibe",
     "moods",
-    "keyCharacters",
-    "crossovers",
   ].flatMap((field) => {
     const value = getWorkMetadataValue(book, field, completedWorkIds);
     return Array.isArray(value) ? value : [value];

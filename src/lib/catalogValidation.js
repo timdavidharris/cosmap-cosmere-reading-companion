@@ -221,10 +221,10 @@ export function validateWorksCatalog(works, collections = []) {
     }
     // These mapped legacy fields remain optional until migration settles their semantics.
     // Validate only their basic shapes; do not impose controlled vocabularies or reinterpret values.
-    for (const field of ["series", "era", "format", "crossovers", "recommendationGroup", "vibe"]) {
+    for (const field of ["series", "era", "format", "recommendationGroup", "vibe"]) {
       validateOptionalField(work, field, "string", id, add);
     }
-    for (const field of ["moods", "keyCharacters", "unlockHints"]) {
+    for (const field of ["moods", "unlockHints"]) {
       validateOptionalField(work, field, "array", id, add);
     }
     validateDate(work, id, add);

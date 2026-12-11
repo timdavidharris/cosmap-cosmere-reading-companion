@@ -33,13 +33,6 @@ export function renderWhyWait(book, completedWorkIds = []) {
     .join("")}</ul></div>`;
 }
 
-export function renderListTieInsCell(book, status, completedWorkIds = []) {
-  const crossovers = getWorkMetadataValue(book, "crossovers", completedWorkIds);
-  return status === "locked"
-    ? renderWhyWait(book, completedWorkIds)
-    : (crossovers === undefined ? "" : escapeHtml(crossovers));
-}
-
 export function renderPrerequisitePills(missing, visible = true) {
   if (!visible) {
     return '<span class="why-empty">Prerequisite details appear after this work is read.</span>';
@@ -55,25 +48,14 @@ export function renderPrerequisitePills(missing, visible = true) {
   return `<div class="prereq-pills">${pills}</div>`;
 }
 
-export function renderCardLoreSection(book, status, missing, completedWorkIds = []) {
-  if (status === "locked") {
-    return `
-      <div class="lore-box">
-        <strong>Requires Groundwork From:</strong>
-        ${renderPrerequisitePills(missing)}
-        ${renderWhyWait(book, completedWorkIds)}
-      </div>
-    `;
-  }
-
-  const crossovers = getWorkMetadataValue(book, "crossovers", completedWorkIds);
-  const keyCharacters = getWorkMetadataValue(book, "keyCharacters", completedWorkIds);
+export function renderCardPrerequisiteSection(book, status, missing, completedWorkIds = []) {
+  if (status !== "locked") return "";
 
   return `
     <div class="lore-box">
-      <strong>Cosmere connections</strong>
-      <div>${escapeHtml(crossovers ?? "")}</div>
-      <div class="chars-line"><strong>Key entities:</strong> ${(Array.isArray(keyCharacters) ? keyCharacters : []).map(escapeHtml).join(", ")}</div>
+      <strong>Requires Groundwork From:</strong>
+      ${renderPrerequisitePills(missing)}
+      ${renderWhyWait(book, completedWorkIds)}
     </div>
   `;
 }
@@ -123,7 +105,6 @@ export function renderContent(state, books = BOOKS) {
           <td>${escapeHtml(book.length)}</td>
           <td>${formatPublicationDate(book)}</td>
           <td>${prereqHtml}</td>
-          <td class="tie-in-cell">${renderListTieInsCell(book, status, state.completed)}</td>
         </tr>
       `;
     }).join("");
@@ -131,7 +112,7 @@ export function renderContent(state, books = BOOKS) {
     container.innerHTML = `
       <div class="list-table-wrap">
         <table>
-          <thead><tr><th>Read</th><th>Book</th><th>Teaser</th><th>Status</th><th>World</th><th>Length</th><th>Published</th><th>Prerequisites</th><th>Connections / Why wait?</th></tr></thead>
+          <thead><tr><th>Read</th><th>Book</th><th>Teaser</th><th>Status</th><th>World</th><th>Length</th><th>Published</th><th>Prerequisites</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
@@ -145,7 +126,7 @@ export function renderContent(state, books = BOOKS) {
     const isReading = status !== "completed" && state.readingIds.includes(book.id);
     const isUpNext = status !== "completed" && state.upNextIds.includes(book.id);
     const cardClass = isReading ? "status-reading" : isUpNext ? "status-upnext" : `status-${status}`;
-    const loreSection = renderCardLoreSection(book, status, missing, state.completed);
+    const prerequisiteSection = renderCardPrerequisiteSection(book, status, missing, state.completed);
 
     return `
       <article class="book-card ${cardClass}" id="book-${book.id}">
@@ -169,7 +150,7 @@ export function renderContent(state, books = BOOKS) {
           <summary>Book details <span aria-hidden="true">＋</span></summary>
           <div class="book-details-content">
             <div class="mood-tags">${(getWorkMetadataValue(book, "moods", state.completed) ?? []).map((mood) => `<span class="mood-tag">${escapeHtml(mood)}</span>`).join("")}</div>
-            ${loreSection}
+            ${prerequisiteSection}
           </div>
         </details>
       </article>

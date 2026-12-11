@@ -1395,11 +1395,6 @@ button,select,input {
   font-size:.74rem;
   margin-top:2px;
 }
-.tie-in-cell {
-  max-width:300px;
-  font-size:.78rem;
-  color:#596259;
-}
 .ready-note {
   color:var(--green);
   font-size:.76rem;
@@ -1964,7 +1959,7 @@ button,select,input {
 :root[data-theme="dark"] .book-card.status-locked {
   background:#0b0d0c;
 }
-:root[data-theme="dark"] .book-card .vibe-text, :root[data-theme="dark"] .vibe-text, :root[data-theme="dark"] .tie-in-cell {
+:root[data-theme="dark"] .book-card .vibe-text, :root[data-theme="dark"] .vibe-text {
   color:#c5cec6;
 }
 :root[data-theme="dark"] .journey-progress, :root[data-theme="dark"] .journey-progress-value, :root[data-theme="dark"] .journey-stat strong {

@@ -62,12 +62,12 @@ describe("locked search metadata", () => {
     expect(text).not.toContain("approved hint is not part of search");
   });
 
-  it("indexes connection metadata once required prerequisites are complete", () => {
+  it("never indexes retired connection or entity fields, even after prerequisites are complete", () => {
     const text = getBookSearchText(synthetic, ["synthetic-prerequisite"]);
     expect(text).toContain("visible summary");
     expect(text).toContain("visible mood");
-    expect(text).toContain("protected entity token");
-    expect(text).toContain("protected connection token");
+    expect(text).not.toContain("protected entity token");
+    expect(text).not.toContain("protected connection token");
     expect(text).not.toContain("approved hint is not part of search");
   });
 });

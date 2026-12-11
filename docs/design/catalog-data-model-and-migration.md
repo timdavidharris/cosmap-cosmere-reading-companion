@@ -70,7 +70,7 @@ The inventory below was taken from `src/data/books.json` at the baseline commit 
 
 All 35 records contain 19 common fields. `publicationDatePrecision` is the only optional current field. These counts do not establish factual correctness.
 
-Current field inventory: `browseOrder`, `chronoOrder`, `crossovers`, `era`, `format`, `hours`, `id`, `keyCharacters`, `length`, `moods`, `prereqs`, `publicationDate`, `publicationDatePrecision`, `recommendationGroup`, `series`, `startingPathOrder`, `title`, `unlockHints`, `vibe`, `world`.
+Current field inventory: `browseOrder`, `chronoOrder`, `era`, `format`, `hours`, `id`, `length`, `moods`, `prereqs`, `publicationDate`, `publicationDatePrecision`, `recommendationGroup`, `series`, `startingPathOrder`, `title`, `unlockHints`, `vibe`, `world`.
 
 ## 4. Work record design
 
