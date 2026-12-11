@@ -47,6 +47,27 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).not.toContain("Key characters");
   });
 
+  it("shows only print page counts in Pages mode", () => {
+    stubDocument();
+    renderContent({ ...createState("cards"), bookLengthDisplay: "pages" });
+    expect(contentArea.innerHTML).toContain("pages");
+    expect(contentArea.innerHTML).not.toContain("audiobook");
+  });
+
+  it("shows only standard audiobook runtimes in Audiobook runtime mode", () => {
+    stubDocument();
+    renderContent({ ...createState("cards"), bookLengthDisplay: "audiobook" });
+    expect(contentArea.innerHTML).toContain("audiobook");
+    expect(contentArea.innerHTML).not.toContain(" pages");
+  });
+
+  it("shows both available measurements in Both mode and in table view", () => {
+    stubDocument();
+    renderContent({ ...createState("list"), bookLengthDisplay: "both" });
+    expect(contentArea.innerHTML).toContain("pages");
+    expect(contentArea.innerHTML).toContain("audiobook");
+  });
+
   it("retains prerequisite guidance for locked cards without empty sections elsewhere", () => {
     stubDocument();
     renderContent(createState("cards"));
