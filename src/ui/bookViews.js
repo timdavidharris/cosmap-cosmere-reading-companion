@@ -4,6 +4,7 @@ import {
   getWorkMetadataValue,
   getVisiblePublicationInclusions,
   getRecordedPublicationFormats,
+  getRecordedAccessMedia,
   getVisiblePublicationMeasurements,
   BOOKS,
 } from "../lib/catalog.js";
@@ -22,16 +23,20 @@ export function formatPublicationDate(book, completedWorkIds = []) {
   return new Intl.DateTimeFormat("en", options).format(date);
 }
 
-export function renderPublicationInfo(book, completedWorkIds = []) {
-  const inclusions = getVisiblePublicationInclusions(book, completedWorkIds);
-  const formats = getRecordedPublicationFormats(book, completedWorkIds);
-  const measurements = getVisiblePublicationMeasurements(book, completedWorkIds);
-  if (inclusions.length === 0 && formats.length === 0 && measurements.length === 0) return "";
+export function renderPublicationInfo(book, completedWorkIds = [], publications) {
+  const inclusions = getVisiblePublicationInclusions(book, completedWorkIds, publications);
+  const formats = getRecordedPublicationFormats(book, completedWorkIds, publications);
+  const accessMedia = getRecordedAccessMedia(book, completedWorkIds, publications);
+  const measurements = getVisiblePublicationMeasurements(book, completedWorkIds, publications);
+  if (inclusions.length === 0 && formats.length === 0 && accessMedia.length === 0 && measurements.length === 0) return "";
   const inclusionHtml = inclusions.length
     ? `<div><strong>Also included in:</strong> ${inclusions.map(escapeHtml).join(", ")}</div>`
     : "";
   const formatHtml = formats.length
     ? `<div><strong>Recorded formats:</strong> ${formats.map(escapeHtml).join(", ")}</div>`
+    : "";
+  const accessHtml = accessMedia.length
+    ? `<div><strong>Access media:</strong> ${accessMedia.map(escapeHtml).join(", ")}</div>`
     : "";
   const labels = {
     print_pages: "Print length",
@@ -43,7 +48,7 @@ export function renderPublicationInfo(book, completedWorkIds = []) {
     const basis = item.basis === "section" ? `section: ${item.basisLabel}` : item.basis;
     return `<div><strong>${escapeHtml(labels[item.type] ?? "Measurement")}:</strong> ${escapeHtml(value)} <span>— ${escapeHtml(item.publicationTitle)} (${escapeHtml(basis)})</span></div>`;
   }).join("");
-  return `<div class="publication-info">${inclusionHtml}${formatHtml}${measurementHtml}</div>`;
+  return `<div class="publication-info">${inclusionHtml}${formatHtml}${accessHtml}${measurementHtml}</div>`;
 }
 
 export function getBookAccessibleLabel(book, completedWorkIds = []) {
