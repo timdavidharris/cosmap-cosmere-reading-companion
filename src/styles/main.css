@@ -1964,7 +1964,7 @@ button,select,input {
 :root[data-theme="dark"] .book-card.status-locked {
   background:#0b0d0c;
 }
-:root[data-theme="dark"] .book-card .vibe-text, :root[data-theme="dark"] .vibe-text, :root[data-theme="dark"] .tie-in-cell {
+:root[data-theme="dark"] .book-card .vibe-text, :root[data-theme="dark"] .vibe-text {
   color:#c5cec6;
 }
 :root[data-theme="dark"] .journey-progress, :root[data-theme="dark"] .journey-progress-value, :root[data-theme="dark"] .journey-stat strong {
