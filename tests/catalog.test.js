@@ -252,7 +252,7 @@ describe("publication catalog access", () => {
       measurements: [approved({ workId: "work-a", type: "print_pages", value: 40, unit: "pages", basis: "section", basisLabel: "Synthetic section" })],
     }),
     normalizePublicationReviewContracts({
-      id: "publication-hidden", title: approved("Hidden Collection", { type: "after_completion", workId: "work-b" }),
+      id: "publication-hidden", title: approved("Hidden Collection", { type: "after_completion", workId: WORKS[0].id }),
       kind: approved("collection"), formats: approved(["large-print"]), accessMedia: approved(["physical"]),
       workIds: [approved("work-a")],
       measurements: [approved({ workId: "work-a", type: "print_pages", value: 390, unit: "pages", basis: "edition" })],
@@ -266,10 +266,10 @@ describe("publication catalog access", () => {
     const publications = fixtures();
     const workA = { id: "work-a", relationships: [] };
     expect(getVisiblePublicationInclusions(workA, [], publications)).toEqual(["Synthetic Collection"]);
-    expect(getVisiblePublicationInclusions(workA, ["work-b"], publications)).toEqual(["Synthetic Collection", "Hidden Collection"]);
+    expect(getVisiblePublicationInclusions(workA, [WORKS[0].id], publications)).toEqual(["Synthetic Collection", "Hidden Collection"]);
     expect(getRecordedPublicationFormats(workA, [], publications)).toEqual(["paperback", "ebook"]);
     expect(getRecordedAccessMedia(workA, [], publications)).toEqual(["physical", "digital"]);
-    expect(getRecordedPublicationFormats(workA, ["work-b"], publications)).toContain("large-print");
+    expect(getRecordedPublicationFormats(workA, [WORKS[0].id], publications)).toContain("large-print");
   });
   it("keeps measurements associated with both publication and contained work", () => {
     const publications = fixtures();
