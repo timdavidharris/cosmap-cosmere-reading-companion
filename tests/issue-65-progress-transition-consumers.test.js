@@ -32,6 +32,7 @@ vi.mock("../src/lib/catalog.js", () => {
       completed.includes("synthetic-work-a") ? "completed" : "unlocked",
     getMissingPrereqs: () => [],
     getVisiblePublicationInclusions: () => [],
+    getVisiblePublicationContentsForWork: () => [],
     getRecordedPublicationFormats: () => [],
     getRecordedAccessMedia: () => [],
     getVisiblePublicationMeasurements: () => [],
