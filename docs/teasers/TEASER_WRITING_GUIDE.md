@@ -53,12 +53,12 @@ Do not assume a name is safe because it appears in a work title, catalog field, 
 
 ## Verification and approval lifecycle
 
-Each draft records:
-- `factualVerification: "pending"` — the teaser's experiential claims still need source/factual review.
-- `spoilerReview: "pending"` — the draft has not yet received maintainer spoiler review.
-- `approval: "pending"` — the draft is not approved for reader-facing use.
+Each draft records three independent review states:
+- `factualVerification` — remains `"pending"` until the teaser's experiential claims have been checked against safe, appropriate source material; use `"approved"` only when that verification is complete.
+- `spoilerReview` — use `"approved"` only after the complete teaser text has been checked against the hard content restrictions and prohibited-content list in this guide.
+- `approval` — records the maintainer's editorial acceptance of the copy; it does not substitute for factual verification or spoiler review.
 
-Only an explicitly approved teaser may be integrated for display. Draft, missing, malformed, disputed, or unapproved content must remain unpublished. No teaser in the current batch is approved.
+A teaser is eligible for reader-facing display only when all three states are `"approved"`. Missing, malformed, disputed, draft, or partially reviewed content must remain unpublished. The current 34 populated teasers have maintainer editorial approval and spoiler-review sign-off; factual verification remains pending, so none is yet eligible for display.
 
 ## Review checklist
 
