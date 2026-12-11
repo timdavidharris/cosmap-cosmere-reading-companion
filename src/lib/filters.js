@@ -1,5 +1,6 @@
 import { BOOKS, getStatus, getWorkMetadataValue } from "./catalog.js";
 import { getMoodGroups } from "./moods.js";
+import { compareBookLengths, getBookLengthDisplay } from "./bookMeasurements.js";
 
 // Search indexes only fields approved by the same policy used by rendering.
 export function getBookSearchText(book, completedWorkIds = []) {
@@ -7,7 +8,6 @@ export function getBookSearchText(book, completedWorkIds = []) {
     "title",
     "series",
     "world",
-    "length",
     "publicationDate",
     "vibe",
     "moods",
@@ -15,7 +15,9 @@ export function getBookSearchText(book, completedWorkIds = []) {
     const value = getWorkMetadataValue(book, field, completedWorkIds);
     return Array.isArray(value) ? value : [value];
   });
-  return visibleFields
+  const measurements = getWorkMetadataValue(book, "measurements", completedWorkIds) ?? {};
+  const measurementText = getBookLengthDisplay({ measurements }, "both")?.text ?? "";
+  return [...visibleFields, measurementText]
     .filter((value) => typeof value === "string")
     .join(" ")
     .toLowerCase();
@@ -67,8 +69,8 @@ export function getFilteredAndSortedBooks(state, books = BOOKS) {
     if (state.sortBy === "chronological") return a.chronoOrder - b.chronoOrder;
     if (state.sortBy === "publication-oldest") return a.publicationDate.localeCompare(b.publicationDate) || a.browseOrder - b.browseOrder;
     if (state.sortBy === "publication-newest") return b.publicationDate.localeCompare(a.publicationDate) || a.browseOrder - b.browseOrder;
-    if (state.sortBy === "shortest") return a.hours - b.hours || a.browseOrder - b.browseOrder;
-    if (state.sortBy === "longest") return b.hours - a.hours || a.browseOrder - b.browseOrder;
+    if (state.sortBy === "shortest") return compareBookLengths(a, b, state.bookLengthDisplay, 1) || a.browseOrder - b.browseOrder;
+    if (state.sortBy === "longest") return compareBookLengths(a, b, state.bookLengthDisplay, -1) || a.browseOrder - b.browseOrder;
     return a.browseOrder - b.browseOrder;
   });
 }
