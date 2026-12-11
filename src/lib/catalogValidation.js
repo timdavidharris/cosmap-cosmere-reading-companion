@@ -241,6 +241,7 @@ export function validateReviewContracts(works, collections = [], publications = 
   }
 
   const workIds = new Set(works.filter(isRecord).map((work) => work.id).filter(nonEmptyString));
+  const workById = new Map(works.filter(isRecord).map((work) => [work.id, work]));
   const validateClaimReferences = (claim, recordId, path, owningWork = null) => {
     if (!validateReviewEnvelope(claim)) {
       add("invalid-review-envelope", recordId, path);
@@ -395,8 +396,11 @@ export function validateReviewContracts(works, collections = [], publications = 
     } else {
       publication.workIds.forEach((edge, index) => {
         const path = `workIds[${index}]`;
-        if (!isRecord(edge) || !Object.hasOwn(edge, "review")) add("missing-review-envelope", id, `${path}.review`);
-        else validateClaimReferences(edge, id, `${path}.review`);
+        if (!isRecord(edge) || !Object.hasOwn(edge, "review")) {
+          add("missing-review-envelope", id, `${path}.review`);
+        } else {
+          validateClaimReferences(edge, id, `${path}.review`, workById.get(edge.value));
+        }
       });
     }
     if (publication.measurements !== undefined && !Array.isArray(publication.measurements)) {
@@ -405,12 +409,12 @@ export function validateReviewContracts(works, collections = [], publications = 
       (publication.measurements || []).forEach((claim, index) => {
         const path = `measurements[${index}]`;
         if (!isRecord(claim) || !Object.hasOwn(claim, "review")) add("missing-review-envelope", id, `${path}.review`);
-        else validateClaimReferences(claim, id, `${path}.review`);
+        else validateClaimReferences(claim, id, `${path}.review`, workById.get(claim.value?.workId));
       });
     }
   }
 
-return findings;
+  return findings;
 }
 
 /**
