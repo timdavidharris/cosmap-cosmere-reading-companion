@@ -16,6 +16,7 @@ import {
   getRecordedAccessMedia,
   getPublicationMeasurements,
   getVisiblePublicationMeasurements,
+  getWorkMetadataValue,
   getRequiredPrerequisiteIds,
   getStatus,
   validatePrerequisiteGraph,
