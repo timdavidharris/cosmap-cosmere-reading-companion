@@ -39,6 +39,11 @@ vi.mock("../src/lib/catalog.js", () => {
     getStatus: (_work, completed = []) =>
       completed.includes(work.id) ? "completed" : "locked",
     getMissingPrereqs: () => [],
+    getVisiblePublicationInclusions: () => [],
+    getRecordedPublicationFormats: () => [],
+    getRecordedAccessMedia: () => [],
+    getVisiblePublicationMeasurements: () => [],
+
     getWorkMetadataValue: (_work, field, completed = []) => {
       if (field === "title") return work.title;
       if (field === "world") return work.world;
