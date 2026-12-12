@@ -1395,6 +1395,16 @@ button,select,input {
   font-size:.74rem;
   margin-top:2px;
 }
+.why-wait-cell {
+  min-width:220px;
+  max-width:300px;
+}
+.why-wait-cell .chars-line {
+  margin-top:0;
+}
+.why-wait-cell .why-list {
+  margin-top:0;
+}
 .ready-note {
   color:var(--green);
   font-size:.76rem;

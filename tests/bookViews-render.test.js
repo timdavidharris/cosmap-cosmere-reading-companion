@@ -128,7 +128,7 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).toContain("<th>Prerequisites</th>");
     expect(contentArea.innerHTML).not.toContain("Connections / Why wait?");
     expect(contentArea.innerHTML).not.toContain("tie-in-cell");
-    expect(contentArea.innerHTML).not.toContain("Why wait?");
+    expect(contentArea.innerHTML).toContain("<th>Why wait?</th>");
     expect(contentArea.innerHTML).not.toContain("Cosmere connections");
     expect(contentArea.innerHTML).not.toContain("Key entities");
   });

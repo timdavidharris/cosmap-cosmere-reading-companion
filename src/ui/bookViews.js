@@ -1,4 +1,4 @@
-import { getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getApprovedTeaser, hasMainCharacterRoster, BOOKS } from "../lib/catalog.js";
+import { getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getWhyWaitOptions, getApprovedTeaser, hasMainCharacterRoster, BOOKS } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 import { getBookLengthDisplay } from "../lib/bookMeasurements.js";
@@ -62,13 +62,14 @@ export function renderMainCharacters(book, completedWorkIds = []) {
 }
 
 // Keep the legacy copy and placement for locked work details.
-export function renderWhyWait(book, completedWorkIds = []) {
-  const hints = getWorkMetadataValue(book, "unlockHints", completedWorkIds);
+export function renderWhyWait(book, completedWorkIds = [], { includeHeading = true } = {}) {
+  const hints = getWhyWaitOptions(book, completedWorkIds);
   if (!Array.isArray(hints) || hints.length === 0) {
     return '<p class="why-empty">Details unlock when this book is ready.</p>';
   }
 
-  return `<div class="chars-line"><strong>Why wait?</strong><ul class="why-list">${hints
+  const heading = includeHeading ? "<strong>Why wait?</strong>" : "";
+  return `<div class="chars-line">${heading}<ul class="why-list">${hints
     .map((hint) => `<li>${escapeHtml(hint)}</li>`)
     .join("")}</ul></div>`;
 }
@@ -92,7 +93,7 @@ export function renderCardPrerequisiteSection(book, status, missing, completedWo
   if (status !== "locked") return "";
 
   const hasMissingPrerequisites = Array.isArray(missing) && missing.length > 0;
-  const hints = getWorkMetadataValue(book, "unlockHints", completedWorkIds);
+  const hints = getWhyWaitOptions(book, completedWorkIds);
   const hasWhyWaitGuidance = Array.isArray(hints) && hints.length > 0;
   if (!hasMissingPrerequisites && !hasWhyWaitGuidance) return "";
 
@@ -146,6 +147,9 @@ export function renderContent(state, books = BOOKS) {
       const status = getStatus(book, state.completed);
       const missing = getMissingPrereqs(book, state.completed);
       const prereqHtml = renderPrerequisitePills(missing);
+      const whyWaitHtml = status === "locked"
+        ? renderWhyWait(book, state.completed, { includeHeading: false })
+        : "";
 
       return `
         <tr id="book-${book.id}" class="${status === "completed" ? "row-completed" : ""}">
@@ -158,6 +162,7 @@ export function renderContent(state, books = BOOKS) {
           <td>${formatPublicationDate(book)}</td>
           <td>${renderBrowseCategories(book, state.completed)}</td>
           <td>${prereqHtml}</td>
+          <td class="why-wait-cell">${whyWaitHtml}</td>
           <td>${renderMainCharacters(book, state.completed)}</td>
         </tr>
       `;
@@ -166,7 +171,7 @@ export function renderContent(state, books = BOOKS) {
     container.innerHTML = `
       <div class="list-table-wrap">
         <table>
-          <thead><tr><th>Read</th><th>Book</th><th>Teaser</th><th>Status</th><th>World</th><th>Length</th><th>Published</th><th>Browse categories</th><th>Prerequisites</th><th>Main characters</th></tr></thead>
+          <thead><tr><th>Read</th><th>Book</th><th>Teaser</th><th>Status</th><th>World</th><th>Length</th><th>Published</th><th>Browse categories</th><th>Prerequisites</th><th>Why wait?</th><th>Main characters</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>

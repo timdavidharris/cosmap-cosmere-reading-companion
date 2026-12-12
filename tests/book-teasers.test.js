@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { getApprovedTeaser } from "../src/lib/catalog.js";
 import { validateWorksCatalog } from "../src/lib/catalogValidation.js";
 import { renderContent, renderTeaser } from "../src/ui/bookViews.js";
+import { WHY_WAIT_OPTIONS } from "../src/lib/whyWaitGuidance.js";
 
 const approvedReview = {
   factualVerification: "approved",
@@ -23,6 +24,7 @@ const work = (teaserValue) => ({
   publicationDate: "2000-01-01",
   browseCategories: [],
   browseOrder: 1,
+  unlockHints: ["setting-magic"],
   ...(teaserValue === undefined ? {} : { teaser: teaserValue }),
 });
 
@@ -53,6 +55,24 @@ function renderSynthetic(candidate, viewMode, completed = []) {
 }
 
 describe("approved book teasers", () => {
+  it("renders Why wait guidance in a dedicated table column for locked works only", () => {
+    const candidate = work();
+    candidate.relationships = [{ targetId: "warbreaker", type: "required_prerequisite" }];
+
+    const lockedTable = renderSynthetic(candidate, "list");
+    expect(lockedTable).toContain("<th>Why wait?</th>");
+    expect(lockedTable).toContain(WHY_WAIT_OPTIONS["setting-magic"]);
+    expect(lockedTable).not.toContain("setting-magic");
+
+    const readyTable = renderSynthetic(candidate, "list", ["warbreaker"]);
+    expect(readyTable).toContain('<td class="why-wait-cell"></td>');
+    expect(readyTable).not.toContain(WHY_WAIT_OPTIONS["setting-magic"]);
+
+    const completedTable = renderSynthetic(candidate, "list", ["synthetic-work"]);
+    expect(completedTable).toContain('<td class="why-wait-cell"></td>');
+    expect(completedTable).not.toContain(WHY_WAIT_OPTIONS["setting-magic"]);
+  });
+
   it("renders approved teaser copy in cards and table rows at every reading stage", () => {
     const candidate = work(teaser());
     candidate.relationships = [{ targetId: "warbreaker", type: "required_prerequisite" }];

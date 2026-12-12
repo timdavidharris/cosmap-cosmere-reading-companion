@@ -1,6 +1,8 @@
 import { BROWSE_CATEGORIES } from "./browseCategoryTaxonomy.js";
+import { WHY_WAIT_OPTION_IDS } from "./whyWaitGuidance.js";
 
 const BROWSE_CATEGORY_SET = new Set(BROWSE_CATEGORIES);
+const WHY_WAIT_OPTION_SET = new Set(WHY_WAIT_OPTION_IDS);
 const RELATIONSHIP_TYPES = new Set([
   "required_prerequisite",
   "recommended_context",
@@ -79,6 +81,37 @@ function validateDate(record, recordId, add) {
       add("month-precision-requires-first-day", recordId, "publicationDate");
     }
   }
+}
+
+function validateWhyWaitOptions(work, recordId, add) {
+  if (!Object.hasOwn(work, "unlockHints")) {
+    add("missing-why-wait-options", recordId, "unlockHints");
+    return;
+  }
+  if (!Array.isArray(work.unlockHints)) {
+    add("invalid-why-wait-options", recordId, "unlockHints");
+    return;
+  }
+  if (work.unlockHints.length === 0) {
+    add("empty-why-wait-options", recordId, "unlockHints");
+    return;
+  }
+
+  const seen = new Set();
+  work.unlockHints.forEach((optionId, index) => {
+    const path = `unlockHints[${index}]`;
+    if (!nonEmptyString(optionId)) {
+      add("invalid-why-wait-option", recordId, path);
+      return;
+    }
+    if (!WHY_WAIT_OPTION_SET.has(optionId)) {
+      add("unknown-why-wait-option", recordId, path);
+    }
+    if (seen.has(optionId)) {
+      add("duplicate-why-wait-option", recordId, path);
+    }
+    seen.add(optionId);
+  });
 }
 
 function validateTeaser(work, recordId, add) {
@@ -264,7 +297,7 @@ export function validateWorksCatalog(works, collections = []) {
         seenCategories.add(category);
       });
     }
-    validateOptionalField(work, "unlockHints", "array", id, add);
+    validateWhyWaitOptions(work, id, add);
     validateDate(work, id, add);
     validateTeaser(work, id, add);
     for (const field of ["chronoOrder", "browseOrder"]) {
