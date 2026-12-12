@@ -59,3 +59,12 @@ Dedicated internal research artifacts in this repository may contain full Cosmer
 ## Typed book measurements
 
 Keep print page counts in `measurements.pages` and audio durations in `measurements.audio`. Every audio entry must identify its type; a dramatized adaptation is never a standard audiobook. Retain the narrow edition/recording basis, source reference, evidence ID, confidence, source type, and audit date where available. Use `contained_section` only for an attributable anthology section and make that basis explicit in display. Do not reuse legacy untyped duration values, assign collection totals to contained works, or fill unresolved measurements by inference.
+
+
+## Approved “Why wait?” guidance
+
+- The catalog's `unlockHints` field stores option IDs, not free-form reader-facing prose.
+- The complete approved vocabulary and its reader-facing labels live in `src/lib/whyWaitGuidance.js`; validation and rendering must use that shared source.
+- Assign each work only options that accurately apply. Every work must have at least one option, and duplicate assignments are not allowed.
+- Keep labels broad and safe before the reader completes the work. Explain the value of groundwork without naming plot outcomes, protected identities, specific connections, or future-story payoffs.
+- Do not add work-specific variants to preserve nuance. If a legacy explanation cannot be represented safely and accurately by an existing option, omit that detail and flag the coverage question for maintainer review.
