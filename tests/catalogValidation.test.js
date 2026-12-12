@@ -7,6 +7,7 @@ const validWork = (id, overrides = {}) => ({
   id,
   title: "Synthetic Work",
   relationships: [],
+  browseCategories: [],
   ...overrides,
 });
 
