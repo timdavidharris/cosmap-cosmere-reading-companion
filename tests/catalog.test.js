@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import APPROVED_MAIN_CHARACTERS from "../src/data/main-characters-v2.json";
 import {
   BOOKS,
   BOOK_MAP,
@@ -10,6 +11,8 @@ import {
   getStatus,
   getVisibleMetadataValue,
   isMetadataVisible,
+  hasMainCharacterRoster,
+  getWorkMetadataValue,
   validatePrerequisiteGraph,
 } from "../src/lib/catalog.js";
 
@@ -22,6 +25,15 @@ describe("unified catalog access", () => {
     expect(new Set(WORKS.map((item) => item.id)).size).toBe(35);
     expect(BOOKS).toBe(WORKS);
     expect(BOOK_MAP).toBe(WORK_MAP);
+  });
+
+  it("maps every approved character roster to its canonical work and omits empty lists", () => {
+    expect(APPROVED_MAIN_CHARACTERS.works).toHaveLength(WORKS.length);
+    expect(APPROVED_MAIN_CHARACTERS.works.every((entry) => (
+      WORKS.filter((item) => item.title === entry.book).length === 1
+    ))).toBe(true);
+    expect(APPROVED_MAIN_CHARACTERS.works.filter((entry) => entry.main_characters.length > 0)).toHaveLength(29);
+    expect(WORKS.filter(hasMainCharacterRoster)).toHaveLength(29);
   });
 
   it("uses separate typed page and audio measurements instead of legacy combined fields", () => {
@@ -70,6 +82,18 @@ describe("unified catalog access", () => {
       .toEqual(getRequiredPrerequisiteIds(item));
     expect(getStatus(item, getRequiredPrerequisiteIds(item))).toBe("unlocked");
     expect(getStatus(item, [item.id])).toBe("completed");
+  });
+
+  it("reveals main-character metadata only after explicit completion of its owning work", () => {
+    const item = WORKS.find((work) => (
+      hasMainCharacterRoster(work) && getRequiredPrerequisiteIds(work).length > 0
+    ));
+    const prerequisites = getRequiredPrerequisiteIds(item);
+
+    expect(getWorkMetadataValue(item, "mainCharacters", [])).toBeUndefined();
+    expect(getWorkMetadataValue(item, "mainCharacters", prerequisites)).toBeUndefined();
+    expect(Array.isArray(getWorkMetadataValue(item, "mainCharacters", [item.id]))).toBe(true);
+    expect(getWorkMetadataValue(item, "mainCharacters", [])).toBeUndefined();
   });
 
   it("retains progress summary totals", () => {
