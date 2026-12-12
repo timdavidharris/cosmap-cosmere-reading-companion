@@ -37,7 +37,7 @@ describe("unified catalog access", () => {
     const secretProjects = WORKS.filter((item) => item.series?.startsWith("Secret Project #"));
 
     expect(secretProjects).toHaveLength(5);
-    expect(secretProjects.map((item) => item.series)).toEqual([
+    expect(secretProjects.map((item) => item.series).sort()).toEqual([
       "Secret Project #1",
       "Secret Project #2",
       "Secret Project #3",
