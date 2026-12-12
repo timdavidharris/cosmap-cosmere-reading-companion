@@ -1,6 +1,6 @@
 import { state } from "../state.js";
 import { BOOKS, getStatus } from "../lib/catalog.js";
-import { BROWSE_CATEGORIES } from "../lib/moods.js";
+import { BROWSE_CATEGORIES } from "../lib/browseCategories.js";
 import { setCompleted, toggleReading, toggleUpNext, clearProgress } from "../lib/actions.js";
 import { saveProgress } from "../lib/storage.js";
 import { refreshAll, renderContent } from "./render.js";
