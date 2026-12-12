@@ -13,7 +13,7 @@ CosMap is a browser application built with vanilla JavaScript ES modules and Vit
 - `src/lib/catalogValidation.js`: spoiler-neutral structural validator for the canonical catalog model.
 - `src/lib/progress.js`: catalog access, prerequisite-based status, missing prerequisites, and progress summaries.
 - `src/lib/actions.js`: normalized progress transitions and mutually exclusive reading shelves.
-- `src/lib/filters.js`, `src/lib/moods.js`: filtering, sorting, and mood grouping.
+- `src/lib/filters.js`, `src/lib/moods.js`: filtering, sorting, and canonical browse-category access.
 - `src/lib/storage.js`: local-first persistence and per-user cloud progress synchronization.
 - `src/lib/supabase.js`, `src/lib/auth.js`: optional Supabase client configuration and Google OAuth/session handling.
 - `src/ui/`: DOM rendering, controls, header/progress summary, quick shelf, navigation, and feedback form.
@@ -36,6 +36,6 @@ CosMap is a browser application built with vanilla JavaScript ES modules and Vit
 
 The catalog access layer owns a single field- and relationship-level visibility policy. Metadata thresholds are evaluated from completed work IDs, independently of the target work's ready/locked status. Unknown fields and missing or malformed policy definitions fail closed. Rendering, search indexing, mood filtering, relationship labels, and jump targets must obtain later-threshold values through this boundary; they must not read protected catalog fields directly.
 
-The current policy explicitly treats title, series, world, typed book measurements, and publication date as baseline-safe. Editorial vibe copy, mood tags, unlock hints, key-entity metadata, cross-work connections, and relationship labels use an after-completion threshold. This is intentionally conservative: readiness alone does not reveal them.
+Browse categories (`browseCategories`) are spoiler-safe discovery metadata and are always visible on every work, regardless of reading progress, prerequisites, or completion status. They are not completion-gated and may be used by rendering, search, and category filtering for all works. This explicit exception does not change the visibility requirements for other metadata or relationships.
 
 Spoiler gating in this browser-only architecture is an accidental-disclosure safeguard, not a confidentiality or access-control boundary. The complete catalog is shipped to the client, so a determined user can inspect downloaded assets or runtime data regardless of presentation rules. Search and rendering must still avoid surfacing protected fields through normal app interactions. Stronger protection would require separating gated metadata from the public client payload (for example, server-mediated data delivery); that architecture change is deferred until a separately scoped decision justifies its operational and product trade-offs.
