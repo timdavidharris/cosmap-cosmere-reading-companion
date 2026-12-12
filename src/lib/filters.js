@@ -1,5 +1,5 @@
 import { BOOKS, getStatus, getWorkMetadataValue } from "./catalog.js";
-import { getBrowseCategories } from "./moods.js";
+import { getBrowseCategories } from "./browseCategories.js";
 import { compareBookLengths, getBookLengthDisplay } from "./bookMeasurements.js";
 
 // Search indexes only fields approved by the same policy used by rendering.
