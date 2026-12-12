@@ -2,6 +2,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { BOOKS, getStatus } from "../src/lib/catalog.js";
 import { getFilteredAndSortedBooks } from "../src/lib/filters.js";
 import { renderContent, START_HERE_BOOK_IDS } from "../src/ui/bookViews.js";
+import { bindStartGuide } from "../src/ui/startGuide.js";
+
+vi.mock("../src/ui/jump.js", () => ({ jumpToBook: vi.fn() }));
+import { jumpToBook } from "../src/ui/jump.js";
 
 const contentArea = { innerHTML: "" };
 const resultsSummary = { textContent: "" };
@@ -62,6 +66,67 @@ describe("starting-point guide presentation", () => {
     expect(sorted.slice(0, 3).map((book) => getStatus(book, []))).toEqual([
       "unlocked", "unlocked", "locked",
     ]);
+  });
+
+  it("opens only on request, focuses the close control, and routes recommendations through jumpToBook", () => {
+    const makeElement = (extra = {}) => ({
+      listeners: {},
+      addEventListener(type, callback) { this.listeners[type] = callback; },
+      focus: vi.fn(),
+      ...extra,
+    });
+    const trigger = makeElement();
+    const closeButton = makeElement();
+    const exploreButton = makeElement();
+    const recommendation = { dataset: { startBook: "warbreaker" } };
+    const dialog = makeElement({ showModal: vi.fn(), close: vi.fn() });
+    const elements = {
+      "start-guide-trigger": trigger,
+      "start-guide-modal": dialog,
+      "start-guide-close": closeButton,
+      "start-guide-explore": exploreButton,
+    };
+    vi.stubGlobal("document", { getElementById: (id) => elements[id] });
+
+    bindStartGuide();
+    expect(dialog.showModal).not.toHaveBeenCalled();
+
+    trigger.listeners.click();
+    expect(dialog.showModal).toHaveBeenCalledOnce();
+    expect(closeButton.focus).toHaveBeenCalledOnce();
+
+    dialog.listeners.click({
+      target: { closest: (selector) => selector === "[data-start-book]" ? recommendation : null },
+    });
+    expect(dialog.close).toHaveBeenCalledOnce();
+    expect(jumpToBook).toHaveBeenCalledWith("warbreaker");
+
+    dialog.listeners.close();
+    expect(trigger.focus).not.toHaveBeenCalled();
+  });
+
+  it("closes the guide without navigating when Explore the Map is selected", () => {
+    const makeElement = (extra = {}) => ({
+      listeners: {},
+      addEventListener(type, callback) { this.listeners[type] = callback; },
+      focus: vi.fn(),
+      ...extra,
+    });
+    const trigger = makeElement();
+    const dialog = makeElement({ showModal: vi.fn(), close: vi.fn() });
+    const exploreButton = makeElement();
+    const elements = {
+      "start-guide-trigger": trigger,
+      "start-guide-modal": dialog,
+      "start-guide-close": makeElement(),
+      "start-guide-explore": exploreButton,
+    };
+    vi.stubGlobal("document", { getElementById: (id) => elements[id] });
+
+    bindStartGuide();
+    exploreButton.listeners.click();
+    expect(dialog.close).toHaveBeenCalledOnce();
+    expect(jumpToBook).not.toHaveBeenCalled();
   });
 
   it("preserves normal readiness ordering when saved progress exists", () => {
