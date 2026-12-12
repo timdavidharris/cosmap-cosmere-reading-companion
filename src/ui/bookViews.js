@@ -91,6 +91,11 @@ export function renderPrerequisitePills(missing, visible = true) {
 export function renderCardPrerequisiteSection(book, status, missing, completedWorkIds = []) {
   if (status !== "locked") return "";
 
+  const hasMissingPrerequisites = Array.isArray(missing) && missing.length > 0;
+  const hints = getWorkMetadataValue(book, "unlockHints", completedWorkIds);
+  const hasWhyWaitGuidance = Array.isArray(hints) && hints.length > 0;
+  if (!hasMissingPrerequisites && !hasWhyWaitGuidance) return "";
+
   return `
     <div class="lore-box">
       <strong>Requires Groundwork From:</strong>
@@ -176,6 +181,16 @@ export function renderContent(state, books = BOOKS) {
     const isUpNext = status !== "completed" && state.upNextIds.includes(book.id);
     const cardClass = isReading ? "status-reading" : isUpNext ? "status-upnext" : `status-${status}`;
     const prerequisiteSection = renderCardPrerequisiteSection(book, status, missing, state.completed);
+    const mainCharacters = renderMainCharacters(book, state.completed);
+    const detailsSection = prerequisiteSection || mainCharacters
+      ? `<details class="book-details">
+          <summary>Book details <span aria-hidden="true">＋</span></summary>
+          <div class="book-details-content">
+            ${prerequisiteSection}
+            ${mainCharacters}
+          </div>
+        </details>`
+      : "";
 
     return `
       <article class="book-card ${cardClass}" id="book-${book.id}">
@@ -196,13 +211,7 @@ export function renderContent(state, books = BOOKS) {
           ${renderTeaser(book)}
           ${shelfActions(book, status, state)}
         </div>
-        <details class="book-details">
-          <summary>Book details <span aria-hidden="true">＋</span></summary>
-          <div class="book-details-content">
-            ${prerequisiteSection}
-            ${renderMainCharacters(book, state.completed)}
-          </div>
-        </details>
+        ${detailsSection}
       </article>
     `;
   }).join("");
