@@ -16,7 +16,7 @@
     },
     "unlockHints": [
       "setting-magic",
-      "cosmere-context"
+      "cosmere-lore"
     ],
     "vibe": "Vibrant palace-intrigue fantasy with a color-based magic system, witty banter, and a sentient sword.",
     "publicationDate": "2009-06-09",
@@ -87,7 +87,7 @@
     },
     "unlockHints": [
       "setting-magic",
-      "cosmere-context"
+      "cosmere-lore"
     ],
     "vibe": "Monumental high fantasy following bridge crews, shardbearers, and ancient oaths on a storm-ravaged world.",
     "publicationDate": "2010-08-31",
@@ -157,8 +157,8 @@
     },
     "unlockHints": [
       "series-continuity",
-      "cosmere-context",
-      "cosmere-concepts"
+      "cosmere-lore",
+      "cosmere-mechanics"
     ],
     "vibe": "High-stakes duels, creeping assassin dread, and the first major Cosmere crossovers bursting onto Roshar.",
     "publicationDate": "2014-03-04",
@@ -236,7 +236,7 @@
     },
     "unlockHints": [
       "setting-magic",
-      "cosmere-context"
+      "cosmere-lore"
     ],
     "vibe": "Ocean's Eleven meets gritty gothic rebellion in a world of ash falls and metal-burning magic.",
     "publicationDate": "2006-07-17",
@@ -310,8 +310,8 @@
     },
     "unlockHints": [
       "series-continuity",
-      "cosmere-concepts",
-      "cosmere-context"
+      "cosmere-mechanics",
+      "cosmere-lore"
     ],
     "vibe": "Tense siege warfare, impostor paranoia, and ancient prophecies twisted by hidden forces.",
     "publicationDate": "2007-08-21",
@@ -390,8 +390,8 @@
     },
     "unlockHints": [
       "series-continuity",
-      "timeline-context",
-      "cosmere-context"
+      "timeline-placement",
+      "cosmere-lore"
     ],
     "vibe": "Cataclysmic finale tying together every breadcrumb from Era 1 into a massive Cosmere revelation.",
     "publicationDate": "2008-10-14",
@@ -469,8 +469,8 @@
     },
     "unlockHints": [
       "series-continuity",
-      "cosmere-concepts",
-      "cosmere-context"
+      "cosmere-mechanics",
+      "cosmere-lore"
     ],
     "vibe": "Behind-the-scenes Cognitive Realm romp revealing what Kelsier was doing behind the curtain of Era 1.",
     "publicationDate": "2016-01-30",
@@ -547,7 +547,7 @@
     },
     "unlockHints": [
       "series-continuity",
-      "timeline-context"
+      "timeline-placement"
     ],
     "vibe": "Quick, gritty prequel vignette showing Kelsier's early Allomantic training right after the Pits of Hathsin.",
     "publicationDate": "2011-12-15",
@@ -617,8 +617,8 @@
       }
     },
     "unlockHints": [
-      "cosmere-concepts",
-      "cosmere-context"
+      "cosmere-mechanics",
+      "cosmere-lore"
     ],
     "vibe": "Scholarly planetary dossier written by worldhopper Khriss analyzing Scadrial's Investiture and Shards.",
     "publicationDate": "2016-11-22",
@@ -670,7 +670,7 @@
     },
     "unlockHints": [
       "setting-magic",
-      "cosmere-context"
+      "cosmere-lore"
     ],
     "vibe": "Quick primer on the tidally locked desert world of Taldain and the Shard Autonomy.",
     "publicationDate": "2016-11-22",
@@ -717,8 +717,8 @@
     },
     "unlockHints": [
       "setting-magic",
-      "timeline-context",
-      "cosmere-context"
+      "timeline-placement",
+      "cosmere-lore"
     ],
     "vibe": "Dune-esque sand-mastery trials and political survival on a scorching, sun-baked world.",
     "publicationDate": "2016-06-28",
@@ -787,7 +787,7 @@
     },
     "unlockHints": [
       "setting-magic",
-      "cosmere-context"
+      "cosmere-lore"
     ],
     "vibe": "Cursed fallen gods, religious political chess, and decoding a broken rune-based magic system.",
     "publicationDate": "2005-04-21",
@@ -927,8 +927,8 @@
       }
     },
     "unlockHints": [
-      "cosmere-concepts",
-      "cosmere-context"
+      "cosmere-mechanics",
+      "cosmere-lore"
     ],
     "vibe": "Explains why Sel's Cognitive Realm (the Dor) is a deadly storm of splintered Shard power.",
     "publicationDate": "2016-11-22",
@@ -980,8 +980,8 @@
     },
     "unlockHints": [
       "setting-magic",
-      "cosmere-concepts",
-      "cosmere-context"
+      "cosmere-mechanics",
+      "cosmere-lore"
     ],
     "vibe": "Hugo-winning locked-room masterpiece about a master magical forger racing to rewrite an Emperor's soul.",
     "publicationDate": "2012-10-10",
@@ -1049,7 +1049,7 @@
     },
     "unlockHints": [
       "setting-magic",
-      "cosmere-context"
+      "cosmere-lore"
     ],
     "vibe": "Chilling overview of a world scarred by Odium's ancient clash with the Shard Ambition.",
     "publicationDate": "2016-11-22",
@@ -1096,7 +1096,7 @@
     },
     "unlockHints": [
       "setting-magic",
-      "cosmere-context"
+      "cosmere-lore"
     ],
     "vibe": "Tense frontier thriller where lighting a fire, drawing blood, or running at night summons lethal Shades.",
     "publicationDate": "2013-12-03",
@@ -1151,8 +1151,8 @@
       }
     },
     "unlockHints": [
-      "cosmere-concepts",
-      "cosmere-context"
+      "cosmere-mechanics",
+      "cosmere-lore"
     ],
     "vibe": "Khriss's breakdown of Roshar, Braize, Ashyn, and the three Shards locked in the system.",
     "publicationDate": "2016-11-22",
@@ -1204,7 +1204,7 @@
     },
     "unlockHints": [
       "series-continuity",
-      "cosmere-concepts"
+      "cosmere-mechanics"
     ],
     "vibe": "Jasnah navigating Shadesmar after her assassination attempt, paired with Lopen's classic humor.",
     "publicationDate": "2026-07-21",
@@ -1261,7 +1261,7 @@
     },
     "unlockHints": [
       "series-continuity",
-      "cosmere-context"
+      "cosmere-lore"
     ],
     "vibe": "Fast-paced, funny, and surprisingly poignant novella following Lift in Yeddaw.",
     "publicationDate": "2016-11-22",
@@ -1334,8 +1334,8 @@
     },
     "unlockHints": [
       "series-continuity",
-      "cosmere-concepts",
-      "cosmere-context"
+      "cosmere-mechanics",
+      "cosmere-lore"
     ],
     "vibe": "Dalinar's dark past collides with a global war and an extended journey through Shadesmar.",
     "publicationDate": "2017-11-14",
@@ -1420,8 +1420,8 @@
     },
     "unlockHints": [
       "series-continuity",
-      "cosmere-concepts",
-      "cosmere-context"
+      "cosmere-mechanics",
+      "cosmere-lore"
     ],
     "vibe": "Nautical expedition to the cursed island of Aimia that uncovers one of the four primal weapons of the Cosmere.",
     "publicationDate": "2020-11-05",
@@ -1495,8 +1495,8 @@
     },
     "unlockHints": [
       "series-continuity",
-      "cosmere-concepts",
-      "cosmere-context"
+      "cosmere-mechanics",
+      "cosmere-lore"
     ],
     "vibe": "Die Hard in Urithiru mixed with deep Investiture science, anti-light discoveries, and Cosmere politics.",
     "publicationDate": "2020-11-17",
@@ -1588,8 +1588,8 @@
     },
     "unlockHints": [
       "series-continuity",
-      "timeline-context",
-      "cosmere-context"
+      "timeline-placement",
+      "cosmere-lore"
     ],
     "vibe": "Ten-day countdown to the Contest of Champions that reshapes Roshar and the wider Cosmere forever.",
     "publicationDate": "2024-12-06",
@@ -1667,8 +1667,8 @@
       }
     },
     "unlockHints": [
-      "timeline-context",
-      "cosmere-concepts"
+      "timeline-placement",
+      "cosmere-mechanics"
     ],
     "vibe": "Snappy western-steampunk detective buddy comedy set 300 years after Mistborn Era 1.",
     "publicationDate": "2011-11-08",
@@ -1814,7 +1814,7 @@
     },
     "unlockHints": [
       "series-continuity",
-      "cosmere-concepts"
+      "cosmere-mechanics"
     ],
     "vibe": "Gritty serial-killer thriller probing the emotional cost of Harmony's stewardship.",
     "publicationDate": "2015-10-06",
@@ -1889,8 +1889,8 @@
     },
     "unlockHints": [
       "series-continuity",
-      "timeline-context",
-      "cosmere-context"
+      "timeline-placement",
+      "cosmere-lore"
     ],
     "vibe": "Train heists, airships, and a race to find the Lord Ruler's mythical metalminds.",
     "publicationDate": "2016-01-26",
@@ -1970,8 +1970,8 @@
     },
     "unlockHints": [
       "series-continuity",
-      "cosmere-context",
-      "cosmere-concepts"
+      "cosmere-lore",
+      "cosmere-mechanics"
     ],
     "vibe": "Full-throttle Cosmere Avengers crossover as Scadrial's Ghostbloods defend their planet from Autonomy.",
     "publicationDate": "2022-11-15",
@@ -2062,8 +2062,8 @@
     },
     "unlockHints": [
       "setting-magic",
-      "cosmere-context",
-      "timeline-context"
+      "cosmere-lore",
+      "timeline-placement"
     ],
     "vibe": "Princess Bride-style fairytale narrated by Hoid on a planet with oceans made of deadly magic spores.",
     "publicationDate": "2023-01-01",
@@ -2161,8 +2161,8 @@
     },
     "unlockHints": [
       "setting-magic",
-      "cosmere-context",
-      "cosmere-concepts"
+      "cosmere-lore",
+      "cosmere-mechanics"
     ],
     "vibe": "Your Name-inspired body-swap romance blending Japanese/Korean aesthetics with a dark mystery.",
     "publicationDate": "2023-07-01",
@@ -2241,8 +2241,8 @@
     "chronoOrder": 21.5,
     "format": "Book / Audiobook",
     "unlockHints": [
-      "timeline-context",
-      "cosmere-context"
+      "timeline-placement",
+      "cosmere-lore"
     ],
     "vibe": "Fourth entry in Hoid's personal Cosmere travelogue series.",
     "publicationDate": "2026-10-06",
@@ -2318,8 +2318,8 @@
     },
     "unlockHints": [
       "setting-magic",
-      "cosmere-context",
-      "timeline-context"
+      "cosmere-lore",
+      "timeline-placement"
     ],
     "vibe": "Relentless Mad Max-style sci-fi survival chase on a planet where sunrise vaporizes everything.",
     "publicationDate": "2023-10-01",
@@ -2406,8 +2406,8 @@
     },
     "unlockHints": [
       "setting-magic",
-      "cosmere-context",
-      "timeline-context"
+      "cosmere-lore",
+      "timeline-placement"
     ],
     "vibe": "Khriss's dossier on First of the Sun, its deadly islands, and telepathic Aviar birds.",
     "publicationDate": "2016-11-22",
@@ -2453,8 +2453,8 @@
       }
     },
     "unlockHints": [
-      "cosmere-context",
-      "timeline-context",
+      "cosmere-lore",
+      "timeline-placement",
       "series-continuity"
     ],
     "vibe": "Dual-POV Space Age epic pitting indigenous Aviar trappers and a Cosmere dragon against galactic superpowers.",

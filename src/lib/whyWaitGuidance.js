@@ -1,13 +1,13 @@
 /**
  * Canonical reader-facing explanations for the locked-work "Why wait?" section.
- * Keep this vocabulary small, general, and safe before a reader completes the work.
+ * Keep this vocabulary small, consistent in perspective, and safe before a reader completes the work.
  */
 export const WHY_WAIT_OPTIONS = Object.freeze({
-  "setting-magic": "Introduces a distinct setting or magic system.",
-  "series-continuity": "Continues a story or character journey established in earlier works.",
-  "cosmere-concepts": "Explores ideas and mechanics that appear across the Cosmere.",
-  "cosmere-context": "Adds broader context for the Cosmere beyond a single world or series.",
-  "timeline-context": "Helps place the work within the wider Cosmere timeline.",
+  "series-continuity": "Continues an established story or character journey.",
+  "setting-magic": "Builds on a world or magic system introduced earlier.",
+  "cosmere-mechanics": "Relies on shared rules of Cosmere magic.",
+  "cosmere-lore": "Draws on wider Cosmere history and connections.",
+  "timeline-placement": "Builds on earlier events in the Cosmere timeline.",
 });
 
 export const WHY_WAIT_OPTION_IDS = Object.freeze(Object.keys(WHY_WAIT_OPTIONS));

@@ -6,9 +6,15 @@ import { renderWhyWait } from "../src/ui/bookViews.js";
 import { validateWorksCatalog } from "../src/lib/catalogValidation.js";
 
 describe("canonical Why wait guidance", () => {
-  it("uses a small shared pool of five concise options", () => {
+  it("uses the approved concise, perspective-aligned copy", () => {
+    expect(WHY_WAIT_OPTIONS).toEqual({
+      "series-continuity": "Continues an established story or character journey.",
+      "setting-magic": "Builds on a world or magic system introduced earlier.",
+      "cosmere-mechanics": "Relies on shared rules of Cosmere magic.",
+      "cosmere-lore": "Draws on wider Cosmere history and connections.",
+      "timeline-placement": "Builds on earlier events in the Cosmere timeline.",
+    });
     expect(WHY_WAIT_OPTION_IDS).toHaveLength(5);
-    expect(Object.values(WHY_WAIT_OPTIONS).every((label) => label.trim().length > 0)).toBe(true);
   });
 
   it("assigns every catalog work one or more known, non-duplicated options", () => {
@@ -31,9 +37,9 @@ describe("canonical Why wait guidance", () => {
     const work = BOOKS.find((item) => item.id === "warbreaker");
     const html = renderWhyWait(work, []);
     expect(html).toContain(WHY_WAIT_OPTIONS["setting-magic"]);
-    expect(html).toContain(WHY_WAIT_OPTIONS["cosmere-context"]);
+    expect(html).toContain(WHY_WAIT_OPTIONS["cosmere-lore"]);
     expect(html).not.toContain("setting-magic");
-    expect(html).not.toContain("cosmere-context");
+    expect(html).not.toContain("cosmere-lore");
   });
 
   it("keeps approved high-level guidance available regardless of completion state", () => {
