@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BOOKS, getStatus } from "../src/lib/catalog.js";
 import { getFilteredAndSortedBooks } from "../src/lib/filters.js";
-import { renderContent, START_HERE_BOOK_IDS } from "../src/ui/bookViews.js";
+import { renderContent, START_HERE_BOOK_IDS, START_HERE_BOOK_LABELS } from "../src/ui/bookViews.js";
 import { bindStartGuide } from "../src/ui/startGuide.js";
 
 vi.mock("../src/ui/jump.js", () => ({ jumpToBook: vi.fn() }));
@@ -36,8 +36,13 @@ describe("starting-point guide presentation", () => {
     resultsSummary.textContent = "";
   });
 
-  it("limits the Start Here designation to the three guide recommendations", () => {
+  it("assigns a distinct starter label to each guide recommendation", () => {
     expect(START_HERE_BOOK_IDS).toEqual(["warbreaker", "final-empire", "way-of-kings"]);
+    expect(START_HERE_BOOK_LABELS).toEqual({
+      warbreaker: "Starter · Standalone",
+      "final-empire": "Starter · Trilogy",
+      "way-of-kings": "Starter · 5-Book Epic",
+    });
     const recommendedBooks = BOOKS
       .filter((book) => START_HERE_BOOK_IDS.includes(book.id))
       .sort((a, b) => START_HERE_BOOK_IDS.indexOf(a.id) - START_HERE_BOOK_IDS.indexOf(b.id));
@@ -47,20 +52,24 @@ describe("starting-point guide presentation", () => {
     expect(BOOKS.filter((book) => book.recommendationGroup === "starting-path").length).toBeGreaterThan(3);
   });
 
-  it("shows the Start Here pill on exactly the recommended cards", () => {
+  it("shows each distinct starter pill on exactly the recommended cards", () => {
     stubDocument();
     renderContent(createState("cards"));
     expect(contentArea.innerHTML.match(/badge-start-here/g)).toHaveLength(3);
-    for (const id of START_HERE_BOOK_IDS) expect(contentArea.innerHTML).toContain(`id="book-${id}"`);
+    for (const [id, label] of Object.entries(START_HERE_BOOK_LABELS)) {
+      const card = contentArea.innerHTML.match(new RegExp(`<article class="book-card[^"]*" id="book-${id}"[\\s\\S]*?<\\/article>`))?.[0];
+      expect(card).toContain(label);
+    }
   });
 
-  it("shows the Start Here pill in table rows and nowhere else", () => {
+  it("shows each distinct starter pill in table rows and nowhere else", () => {
     stubDocument();
     renderContent(createState("list"));
     expect(contentArea.innerHTML.match(/badge-start-here/g)).toHaveLength(3);
-    for (const id of START_HERE_BOOK_IDS) {
+    for (const [id, label] of Object.entries(START_HERE_BOOK_LABELS)) {
       const row = contentArea.innerHTML.match(new RegExp(`<tr id="book-${id}"[\\s\\S]*?<\\/tr>`))?.[0];
       expect(row).toContain("badge-start-here");
+      expect(row).toContain(label);
     }
   });
 
