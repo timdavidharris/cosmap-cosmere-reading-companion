@@ -254,12 +254,20 @@ export function validateWorksCatalog(works, collections = []) {
       validateOptionalField(work, field, "string", id, add);
     }
     if (Object.hasOwn(work, "moods")) add("legacy-field", id, "moods");
+    if (!Object.hasOwn(work, "browseCategories")) {
+      add("missing-browse-categories", id, "browseCategories");
+    }
     validateOptionalField(work, "browseCategories", "array", id, add);
     if (Array.isArray(work.browseCategories)) {
+      const seenCategories = new Set();
       work.browseCategories.forEach((category, index) => {
         if (!BROWSE_CATEGORIES.has(category)) {
           add("invalid-browse-category", id, `browseCategories[${index}]`);
         }
+        if (seenCategories.has(category)) {
+          add("duplicate-browse-category", id, `browseCategories[${index}]`);
+        }
+        seenCategories.add(category);
       });
     }
     validateOptionalField(work, "unlockHints", "array", id, add);
