@@ -1,0 +1,382 @@
+{
+  "works": [
+    {
+      "book": "Warbreaker",
+      "main_characters": [
+        "Vivenna",
+        "Siri",
+        "Lightsong",
+        "Vasher",
+        "Susebron",
+        "Denth",
+        "Tonk Fah",
+        "Bluefingers",
+        "Llarimar"
+      ]
+    },
+    {
+      "book": "The Way of Kings",
+      "main_characters": [
+        "Kaladin",
+        "Shallan Davar",
+        "Dalinar Kholin",
+        "Adolin Kholin",
+        "Szeth",
+        "Jasnah Kholin",
+        "Navani Kholin",
+        "Sadeas",
+        "Sylphrena"
+      ]
+    },
+    {
+      "book": "Words of Radiance",
+      "main_characters": [
+        "Kaladin",
+        "Shallan Davar",
+        "Dalinar Kholin",
+        "Adolin Kholin",
+        "Eshonai",
+        "Szeth",
+        "Jasnah Kholin",
+        "Navani Kholin"
+      ]
+    },
+    {
+      "book": "Mistborn: The Final Empire",
+      "main_characters": [
+        "Vin",
+        "Kelsier",
+        "Elend Venture",
+        "Sazed",
+        "Breeze",
+        "Ham",
+        "Dockson",
+        "Clubs",
+        "Spook",
+        "Marsh",
+        "The Lord Ruler (Rashek)"
+      ]
+    },
+    {
+      "book": "The Well of Ascension",
+      "main_characters": [
+        "Vin",
+        "Elend Venture",
+        "Sazed",
+        "Tindwyl",
+        "OreSeur (TenSoon)",
+        "Zane",
+        "Straff Venture",
+        "Breeze",
+        "Ham",
+        "Clubs",
+        "Spook"
+      ]
+    },
+    {
+      "book": "The Hero of Ages",
+      "main_characters": [
+        "Vin",
+        "Elend Venture",
+        "Sazed",
+        "Spook",
+        "TenSoon",
+        "Marsh",
+        "Breeze",
+        "Allrianne",
+        "Ruin (Ati)",
+        "Preservation (Leras)"
+      ]
+    },
+    {
+      "book": "Mistborn: Secret History",
+      "main_characters": [
+        "Kelsier",
+        "Preservation (Leras)",
+        "Ruin (Ati)",
+        "Vin",
+        "Elend Venture",
+        "Sazed",
+        "Spook",
+        "Hoid (Drifter)"
+      ]
+    },
+    {
+      "book": "The Eleventh Metal",
+      "main_characters": [
+        "Kelsier",
+        "Gemmel",
+        "Mare",
+        "Shezler"
+      ]
+    },
+    {
+      "book": "The Scadrian System Essay",
+      "main_characters": []
+    },
+    {
+      "book": "The Taldain System Essay",
+      "main_characters": []
+    },
+    {
+      "book": "White Sand (Vols. 1–3 / Omnibus)",
+      "main_characters": [
+        "Kenton",
+        "Khrissalla (Khriss)",
+        "Baon",
+        "Ais",
+        "Aarik",
+        "Drile",
+        "Vey"
+      ]
+    },
+    {
+      "book": "Elantris",
+      "main_characters": [
+        "Raoden",
+        "Sarene",
+        "Hrathen",
+        "Galladon",
+        "Karata",
+        "Dilaf",
+        "Kiin",
+        "Eventeo"
+      ]
+    },
+    {
+      "book": "The Hope of Elantris",
+      "main_characters": [
+        "Matisse",
+        "Daora",
+        "Raoden",
+        "Sarene"
+      ]
+    },
+    {
+      "book": "The Selish System Essay",
+      "main_characters": []
+    },
+    {
+      "book": "The Emperor's Soul",
+      "main_characters": [
+        "Wan ShaiLu (Shai)",
+        "Gaotona",
+        "Frava",
+        "Ashravan",
+        "Zu"
+      ]
+    },
+    {
+      "book": "The Threnodite System Essay",
+      "main_characters": []
+    },
+    {
+      "book": "Shadows for Silence in the Forests of Hell",
+      "main_characters": [
+        "Silence Montane",
+        "William Ann Montane",
+        "Sebruki",
+        "Chesterton Divide",
+        "The White Fox"
+      ]
+    },
+    {
+      "book": "The Rosharan System Essay",
+      "main_characters": []
+    },
+    {
+      "book": "Elsecaller & King Lopen the First of Alethkar",
+      "main_characters": [
+        "Jasnah Kholin",
+        "Ivory",
+        "Lopen",
+        "Rua"
+      ]
+    },
+    {
+      "book": "Edgedancer",
+      "main_characters": [
+        "Lift",
+        "Wyndle",
+        "Nale",
+        "Szeth",
+        "Stump",
+        "Gawx (Yanagawn)"
+      ]
+    },
+    {
+      "book": "Oathbringer",
+      "main_characters": [
+        "Dalinar Kholin",
+        "Kaladin",
+        "Shallan Davar",
+        "Adolin Kholin",
+        "Venli",
+        "Szeth",
+        "Navani Kholin",
+        "Jasnah Kholin",
+        "Elhokar Kholin",
+        "Taravangian",
+        "Odium"
+      ]
+    },
+    {
+      "book": "Dawnshard",
+      "main_characters": [
+        "Rysn",
+        "Lopen",
+        "Huio",
+        "Cord",
+        "Rushu",
+        "Nikli",
+        "Chiri-Chiri"
+      ]
+    },
+    {
+      "book": "Rhythm of War",
+      "main_characters": [
+        "Kaladin",
+        "Shallan Davar",
+        "Navani Kholin",
+        "Venli",
+        "Eshonai",
+        "Dalinar Kholin",
+        "Adolin Kholin",
+        "Raboniel",
+        "Taravangian",
+        "Moash (Vyre)"
+      ]
+    },
+    {
+      "book": "Wind and Truth",
+      "main_characters": [
+        "Kaladin",
+        "Szeth",
+        "Shallan Davar",
+        "Dalinar Kholin",
+        "Navani Kholin",
+        "Adolin Kholin",
+        "Renarin Kholin",
+        "Rlain",
+        "Venli",
+        "Sigzil",
+        "Jasnah Kholin",
+        "Taravangian (Odium)"
+      ]
+    },
+    {
+      "book": "The Alloy of Law",
+      "main_characters": [
+        "Waxillium Ladrian",
+        "Wayne",
+        "Marasi Colms",
+        "Steris Harms",
+        "Miles Dagouter",
+        "Edwarn Ladrian",
+        "Ranette"
+      ]
+    },
+    {
+      "book": "Allomancer Jak and the Pits of Eltania",
+      "main_characters": [
+        "Jak",
+        "Handerwym",
+        "Elizandra"
+      ]
+    },
+    {
+      "book": "Shadows of Self",
+      "main_characters": [
+        "Waxillium Ladrian",
+        "Wayne",
+        "Marasi Colms",
+        "Steris Harms",
+        "MeLaan",
+        "Paalm (Bleeder)",
+        "Harmony (Sazed)"
+      ]
+    },
+    {
+      "book": "The Bands of Mourning",
+      "main_characters": [
+        "Waxillium Ladrian",
+        "Wayne",
+        "Marasi Colms",
+        "Steris Harms",
+        "MeLaan",
+        "Allik Neverfar",
+        "Edwarn Ladrian",
+        "Telsin Ladrian"
+      ]
+    },
+    {
+      "book": "The Lost Metal",
+      "main_characters": [
+        "Waxillium Ladrian",
+        "Wayne",
+        "Marasi Colms",
+        "Steris Harms",
+        "Telsin Ladrian",
+        "Harmony (Sazed)",
+        "Kelsier",
+        "Marsh"
+      ]
+    },
+    {
+      "book": "Tress of the Emerald Sea",
+      "main_characters": [
+        "Tress",
+        "Charlie",
+        "Hoid",
+        "Captain Crow",
+        "Salay",
+        "Fort",
+        "Ann",
+        "Ulaam",
+        "Xisisrefliel"
+      ]
+    },
+    {
+      "book": "Yumi and the Nightmare Painter",
+      "main_characters": [
+        "Yumi",
+        "Nikaro (Painter)",
+        "Design",
+        "Hoid",
+        "Liyun",
+        "Akane",
+        "Tojin"
+      ]
+    },
+    {
+      "book": "Fires of December",
+      "main_characters": [
+        "December"
+      ]
+    },
+    {
+      "book": "The Sunlit Man",
+      "main_characters": [
+        "Nomad (Sigzil)",
+        "Auxiliary",
+        "Rebeke",
+        "Elegy",
+        "Contemplation",
+        "The Cinder King"
+      ]
+    },
+    {
+      "book": "The Drominad System Essay",
+      "main_characters": []
+    },
+    {
+      "book": "Isles of the Emberdark",
+      "main_characters": [
+        "Sixth of the Dusk",
+        "Starling",
+        "Vathi",
+        "Dajer"
+      ]
+    }
+  ]
+}
