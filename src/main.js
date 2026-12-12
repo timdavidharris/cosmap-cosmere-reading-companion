@@ -1,5 +1,4 @@
 import "./styles/main.css";
-import packageJson from "../package.json";
 import { state } from "./state.js";
 import { loadProgress, syncProgressForUser } from "./lib/storage.js";
 import { loadBookLengthPreference } from "./lib/bookMeasurements.js";
@@ -17,8 +16,6 @@ if (saved) {
   state.upNextIds = saved.upNextIds;
   normalize(state);
 }
-
-document.getElementById("app-version").textContent = `v${packageJson.version}`;
 
 populateFilterOptions();
 refreshAll();

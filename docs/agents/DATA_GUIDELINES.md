@@ -32,9 +32,9 @@ Keep source notes out of public-facing fields unless those fields are explicitly
 
 ## Research workflow and ledger
 
-Substantial research must be recorded in the working Git branch so it survives session changes and can be resumed without relying on conversation history. Use the reusable [research ledger template](../templates/research-ledger.json) as the starting point for structured investigations.
+For substantial research with a defined inventory or a meaningful need to resume work across sessions, record findings in the working Git branch rather than relying on conversation history. Use the reusable [research ledger template](../templates/research-ledger.json) when a structured ledger will materially improve coverage or auditability. Small factual checks and routine implementation do not require a ledger.
 
-1. **Define the inventory first.** Enumerate every expected subject/work before researching. Create one ledger record per subject and initialize its status to `not_started`. The inventory is the denominator for coverage and prevents omissions.
+1. **When using a ledger, define the inventory first.** Enumerate expected subjects before researching. Create one record per subject and initialize its status to `not_started`. The inventory is the denominator for coverage and prevents omissions.
 2. **Research and record one subject at a time.** Record the actual findings (not merely the source), source URL, specific section/locator, access date, disposition, and uncertainty. Save the ledger as soon as a subject is completed.
 3. **Use explicit statuses.** The standard statuses are:
    - `not_started`: no research attempt has been made.
@@ -45,10 +45,10 @@ Substantial research must be recorded in the working Git branch so it survives s
    - `needs_review`: evidence is ambiguous, conflicting, incomplete, or awaiting a decision.
    - `not_applicable`: the subject is explicitly outside the research scope, with a reason recorded.
 4. **Preserve provenance and uncertainty.** Each finding must be traceable to its source and date. Distinguish an accepted result from a candidate, a negative finding, and an unresolved question. Do not silently convert missing data into an empty/negative result.
-5. **Checkpoint incrementally.** Save after each subject or small batch, and commit meaningful completed batches to the active research branch. Update the audit report at checkpoints. A new session must inspect the ledger before doing more research and must not repeat completed work without a documented reason.
-6. **Maintain a human-readable audit.** For substantial investigations, create an accompanying Markdown audit that explains scope, source/method, status definitions, aggregate coverage, exceptions, decisions, and handoff. The audit should summarize the ledger, not become a competing source of truth.
+5. **Checkpoint incrementally.** For ledger-based work, save after each subject or small batch and commit meaningful completed batches. Update any companion audit at checkpoints. A new session should inspect the ledger before continuing and avoid repeating completed work without a documented reason.
+6. **Use an audit when it adds value.** For broad investigations, create a concise Markdown audit explaining scope, method, coverage, exceptions, decisions, and handoff. It should summarize the ledger, not become a competing source of truth.
 7. **Validate completeness before handoff.** Compare ledger subjects against the initial inventory; verify every subject has an explicit disposition, accepted findings have provenance, and unresolved items are clearly identified. Report counts by status and explain any missing or excluded subjects.
-8. **Separate research from implementation.** Treat the ledger as the research source of truth. Derive implementation data from accepted findings rather than reconstructing results from chat, source tabs, or audit prose. Validate the implementation against the ledger and preserve unresolved items as unresolved.
+8. **Separate research from implementation.** When a ledger exists, treat it as the research source of truth. Derive implementation data from accepted findings and validate the result against the ledger. Preserve unresolved items as unresolved.
 
 A work with `no_usable_result` is a completed research outcome, not an unfinished task. A work with `not_started` or `in_progress` is not complete. Never infer one state from an absent record.
 

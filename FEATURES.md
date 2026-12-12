@@ -1,10 +1,6 @@
 # Feature catalog
 
-This catalog records user-facing capabilities and the release baseline at which they are recognized as part of the product. It is a capability history, not a duplicate of the detailed change log.
-
-## v0.1.0 — MVP rollout baseline
-
-The following capabilities are part of the existing MVP baseline. The version is a baseline designation; it does not assert that each feature was individually introduced in a historical tagged release.
+This catalog describes user-facing capabilities currently included in The CosMap. It is a snapshot of the shipped product, not a chronological change history.
 
 | Area | Capability | Description |
 | --- | --- | --- |
@@ -26,4 +22,4 @@ The following capabilities are part of the existing MVP baseline. The version is
 
 ## Future additions
 
-Add capabilities here only when they are accepted and released. Do not list proposals as shipped features. For each addition, record the release baseline and keep the description spoiler-safe.
+Add capabilities here when they are implemented and available to readers. Do not list proposals or unreleased work as shipped features. Keep every description spoiler-safe.

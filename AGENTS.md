@@ -1,8 +1,10 @@
 # Agent guidance
 
-Start with the project context below before changing code or data. Follow the spoiler policy: reader-facing and ordinary coordination artifacts stay spoiler-safe, while dedicated research artifacts may contain full spoilers as authorized by the maintainer.
+Start with the project context relevant to the task. CosMap is spoiler-conscious: reader-facing and ordinary coordination artifacts stay spoiler-safe, while dedicated research artifacts may contain full spoilers as authorized by the maintainer.
 
-## Required reading
+## Project context
+
+Read these core guides before making changes:
 
 - [Product context](docs/agents/PRODUCT.md)
 - [Spoiler policy](docs/agents/SPOILER_POLICY.md)
@@ -11,23 +13,22 @@ Start with the project context below before changing code or data. Follow the sp
 - [Testing](docs/agents/TESTING.md)
 - [GitHub workflow](docs/agents/GITHUB_WORKFLOW.md)
 - [Project status](docs/agents/PROJECT_STATUS.md)
-- [Cosmere data guidelines](docs/agents/DATA_GUIDELINES.md)
-- [Versioning and releases](docs/agents/VERSIONING.md)
-- [Decision log](docs/agents/DECISIONS.md)
-- [Research ledger template](docs/templates/research-ledger.json)
 
-## Non-negotiables
+Consult specialized guidance when the task involves it:
 
-1. Read the active issue, relevant repository history/issues, and affected implementation before planning changes.
-2. Use the issue-first planning and handoff process in [GITHUB_WORKFLOW.md](docs/agents/GITHUB_WORKFLOW.md).
-3. Cut every active work branch from the latest `main`; open every pull request against `main`. `main` is the sole active integration branch.
-4. Treat `reference/*` branches as frozen, read-only historical snapshots. Never commit to them, create work branches from them, or target pull requests to them. Reuse their contents only by selectively extracting or reimplementing work on a branch based on `main`.
-5. Never merge without explicit maintainer approval.
-6. Keep pending release notes under `## [Unreleased]` throughout planning, implementation, and PR review. Never assign a release date based on an anticipated merge or deployment.
-7. Only move release notes to a versioned changelog heading and add the actual production deployment date after a successful production deployment has been confirmed. If deployment is delayed or fails, leave the notes under `[Unreleased]` and do not mark the release as dated/released.
-8. Apply [SPOILER_POLICY.md](docs/agents/SPOILER_POLICY.md) to research, code, tests, data, docs, commits, PRs, and conversation.
-9. Do not guess about canon, prerequisites, chronology, or technical behavior. Verify consequential claims and record uncertainty.
-10. Keep changes scoped, test them, and update release records when appropriate.
-11. Assign every pull request you open to the maintainer's GitHub account, `timdavidharris`, so it appears in the maintainer's assigned PR list. Do not assign it to the agent account.
+- [Cosmere data guidelines](docs/agents/DATA_GUIDELINES.md) when researching or changing catalog data.
+- [Decision log](docs/agents/DECISIONS.md) when a prior product or technical decision may apply, or when recording a durable new decision.
+- [Research ledger template](docs/templates/research-ledger.json) for substantial research that needs a persistent, auditable record.
+
+## Working requirements
+
+1. Read the active issue, relevant history, and affected implementation before planning changes. When asked to implement an existing issue, treat its agreed scope and acceptance criteria as the handoff.
+2. Create work branches from the latest `main` and open pull requests against `main`. The `main` branch is the sole active integration branch.
+3. Treat `reference/*` branches as frozen, read-only historical snapshots. Never commit to them, branch new work from them, or target pull requests to them.
+4. Never merge without explicit maintainer approval.
+5. Apply [SPOILER_POLICY.md](docs/agents/SPOILER_POLICY.md) to research, code, tests, data, documentation, commits, pull requests, and conversation.
+6. Do not guess about canon, prerequisites, chronology, or technical behavior. Verify consequential claims and record uncertainty where relevant.
+7. Keep changes scoped, run appropriate tests, and report exact outcomes. Do not claim a check passed unless it was actually run.
+8. Assign every pull request you open to the maintainer's GitHub account, `timdavidharris`, so it appears in the maintainer's assigned PR list. Do not assign it to the agent account.
 
 When instructions conflict, follow the stricter applicable spoiler-safety requirement and ask the maintainer when product intent is unclear.

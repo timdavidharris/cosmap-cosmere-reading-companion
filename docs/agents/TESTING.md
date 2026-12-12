@@ -16,7 +16,7 @@ CI currently runs `npm test` on pushes to `main`, pull requests targeting `main`
 ## Expectations
 
 - Run the full test suite after changes, not only the tests nearest the edited code.
-- Run the production build for changes that affect runtime modules, configuration, imports, or release metadata.
+- Run the production build for changes that affect runtime modules, configuration, imports, or package metadata.
 - Add or update unit tests for business rules, progress transitions, sorting/filtering, storage behavior, and URL/configuration helpers as appropriate.
 - For UI changes, manually verify the relevant flows in both light and dark themes and at narrow/mobile and desktop widths.
 - For persistence/auth changes, verify local-only operation, sign-in/sign-out behavior when configured, per-account isolation, and error/fallback behavior.
