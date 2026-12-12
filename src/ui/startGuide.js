@@ -7,7 +7,9 @@ export function bindStartGuide() {
   const exploreButton = document.getElementById("start-guide-explore");
   if (!trigger || !dialog || !closeButton || !exploreButton) return;
 
+  let restoreTriggerFocus = true;
   trigger.addEventListener("click", () => {
+    restoreTriggerFocus = true;
     dialog.showModal();
     closeButton.focus();
   });
@@ -23,5 +25,8 @@ export function bindStartGuide() {
   });
 
   // Native dialog handling closes on Escape and restores focus to its opener.
-  dialog.addEventListener("close", () => trigger.focus());
+  dialog.addEventListener("close", () => {
+    if (restoreTriggerFocus) trigger.focus();
+    restoreTriggerFocus = true;
+  });
 }
