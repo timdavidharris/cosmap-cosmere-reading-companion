@@ -1,4 +1,5 @@
 import { jumpToBook } from "./jump.js";
+import { BOOKS, getApprovedTeaser } from "../lib/catalog.js";
 
 export function bindStartGuide() {
   const trigger = document.getElementById("start-guide-trigger");
@@ -6,6 +7,12 @@ export function bindStartGuide() {
   const closeButton = document.getElementById("start-guide-close");
   const exploreButton = document.getElementById("start-guide-explore");
   if (!trigger || !dialog || !closeButton || !exploreButton) return;
+
+  const booksById = new Map(BOOKS.map((book) => [book.id, book]));
+  for (const teaserElement of document.querySelectorAll?.("[data-start-teaser]") ?? []) {
+    const teaser = getApprovedTeaser(booksById.get(teaserElement.dataset.startTeaser));
+    teaserElement.textContent = teaser ?? "";
+  }
 
   let restoreTriggerFocus = true;
   trigger.addEventListener("click", () => {
