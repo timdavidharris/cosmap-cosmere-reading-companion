@@ -26,6 +26,13 @@ describe("unified catalog access", () => {
     expect(BOOK_MAP).toBe(WORK_MAP);
   });
 
+  it("uses one canonical series subtitle for all Arcanum Unbounded works", () => {
+    const anthologyWorks = WORKS.filter((item) => item.series?.startsWith("Arcanum Unbounded"));
+
+    expect(anthologyWorks).toHaveLength(12);
+    expect(anthologyWorks.every((item) => item.series === "Arcanum Unbounded")).toBe(true);
+  });
+
   it("maps every approved character roster to its canonical work and omits empty lists", () => {
     expect(WORKS.every((item) => Array.isArray(item.mainCharacters))).toBe(true);
     expect(WORKS.filter(hasMainCharacterRoster)).toHaveLength(29);
