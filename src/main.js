@@ -1,4 +1,5 @@
 import "./styles/main.css";
+import "./styles/startGuide.css";
 import { state } from "./state.js";
 import { loadProgress, syncProgressForUser } from "./lib/storage.js";
 import { loadBookLengthPreference } from "./lib/bookMeasurements.js";
