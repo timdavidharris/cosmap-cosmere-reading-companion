@@ -20,8 +20,8 @@ export function getBookAccessibleLabel(book, completedWorkIds = []) {
 export function renderBrowseCategories(book, completedWorkIds = []) {
   const categories = getWorkMetadataValue(book, "browseCategories", completedWorkIds);
   if (!Array.isArray(categories) || categories.length === 0) return "";
-  return `<div class="mood-tags" aria-label="Browse categories">${categories
-    .map((category) => `<span class="mood-tag">${escapeHtml(category)}</span>`)
+  return `<div class="browse-category-tags" aria-label="Browse categories">${categories
+    .map((category) => `<span class="browse-category-tag">${escapeHtml(category)}</span>`)
     .join("")}</div>`;
 }
 
