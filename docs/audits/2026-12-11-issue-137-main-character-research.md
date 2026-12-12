@@ -67,10 +67,10 @@ For source rows, use **Found**, **Reviewed**, **Insufficient**, or **Superseded*
 | Catalog work ID | Work | Status | Next action |
 |---|---|---|---|
 | `way-of-kings` | The Way of Kings | Verified | Direct author material distinguishes the novel's core narrative cast from brief/interlude viewpoints; no further broad discovery needed. |
-| `words-of-radiance` | Words of Radiance | Partial | Find direct work-specific evidence beyond the available first-arc focus-plan context. |
+| `words-of-radiance` | Words of Radiance | Partial | Determine whether direct author material can bound the complete principal ensemble beyond the known focus-plan context; do not infer a complete roster from publisher synopsis alone. |
 | `oathbringer` | Oathbringer | Verified | The official author-site, volume-specific introduction establishes the central narrative ensemble; the author interview supplies additional volume-focus context. Keep separately packaged companion fiction out of this novel's roster. |
 | `rhythm-of-war` | Rhythm of War | Verified | Direct author Q&A explicitly identifies the work's main-character grouping; do not expand it based solely on additional viewpoint appearances. |
-| `wind-and-truth` | Wind and Truth | Partial | Corroborate the volume-specific focus/ensemble using the narrowest non-plot-bearing evidence available. |
+| `wind-and-truth` | Wind and Truth | Partial | Determine whether direct author material can bound the complete principal ensemble beyond the known flashback-focus and interview context; do not infer a complete roster from synopsis alone. |
 
 ### Source register — review each source once
 
@@ -98,11 +98,11 @@ This matrix records applicability, not approval. "Reviewed" means the source has
 
 | Work ID | Official/work-specific | Author interview/Q&A | Publisher context | Secondary corroboration | Overall |
 |---|---|---|---|---|---|
-| `way-of-kings` | S-B02, S-B12 reviewed; S-B01 found | S-B04, S-B11 reviewed | S-B03 reviewed | S-B09, S-B10 found | Verified |
+| `way-of-kings` | S-B01, S-B02, S-B12 reviewed | S-B04, S-B11 reviewed | S-B03 reviewed | S-B09, S-B10 found | Verified |
 | `words-of-radiance` | S-B01 reviewed (work-specific author introduction) | S-B04 reviewed (series-level only); S-B05 reviewed (focus-plan context) | S-B03, S-B13 reviewed | S-B09 found | Partial |
 | `oathbringer` | S-B01 reviewed (work-specific author introduction) | S-B04 reviewed (series-level only); S-B06 reviewed (volume-focus context) | S-B03 reviewed | S-B09 found | Verified |
-| `rhythm-of-war` | S-B01 found | S-B04 reviewed (series-level only); S-B07 reviewed (direct work-specific main-character grouping) | S-B03 reviewed | S-B09 found | Verified |
-| `wind-and-truth` | S-B01 found | S-B04 reviewed (series-level only); S-B08 reviewed narrowly | S-B03 reviewed | S-B09 found | Partial |
+| `rhythm-of-war` | S-B01 reviewed | S-B04 reviewed (series-level only); S-B07 reviewed (direct work-specific main-character grouping) | S-B03 reviewed | S-B09 found | Verified |
+| `wind-and-truth` | S-B01 reviewed | S-B04 reviewed (series-level only); S-B08 reviewed narrowly | S-B03 reviewed | S-B09 found | Partial |
 
 ### Evidence interpretation
 
