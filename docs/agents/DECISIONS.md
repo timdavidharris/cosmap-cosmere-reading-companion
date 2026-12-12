@@ -62,8 +62,8 @@ Record durable product and technical decisions here. Keep entries concise, spoil
 
 ## 2026-12-05 — Spoiler-safe development
 
-- **Decision:** Apply spoiler avoidance to source research, data, tests, documentation, GitHub artifacts, and user-facing communication.
-- **Rationale:** The app is intended to guide readers who may not have completed the collection; development must not undermine that experience.
+- **Decision:** Apply spoiler protections to ordinary research communication, data presentation, tests, documentation, GitHub artifacts, and user-facing communication. Dedicated internal research artifacts are governed by the later 2026-12-12 decision permitting full spoilers in the repository.
+- **Rationale:** The app is intended to guide readers who may not have completed the collection; development must not undermine that experience. The later decision clarifies that preserving actual findings in designated research files is compatible with keeping ordinary project surfaces spoiler-safe.
 
 ## 2026-12-05 — MVP baseline and release numbering
 
