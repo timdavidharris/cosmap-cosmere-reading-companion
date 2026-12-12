@@ -1,4 +1,4 @@
-import { getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getApprovedTeaser, hasMainCharacterRoster, BOOKS } from "../lib/catalog.js";
+import { getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getWhyWaitOptions, getApprovedTeaser, hasMainCharacterRoster, BOOKS } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 import { getBookLengthDisplay } from "../lib/bookMeasurements.js";
@@ -63,7 +63,7 @@ export function renderMainCharacters(book, completedWorkIds = []) {
 
 // Keep the legacy copy and placement for locked work details.
 export function renderWhyWait(book, completedWorkIds = []) {
-  const hints = getWorkMetadataValue(book, "unlockHints", completedWorkIds);
+  const hints = getWhyWaitOptions(book, completedWorkIds);
   if (!Array.isArray(hints) || hints.length === 0) {
     return '<p class="why-empty">Details unlock when this book is ready.</p>';
   }
