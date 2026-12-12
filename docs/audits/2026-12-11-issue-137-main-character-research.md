@@ -137,12 +137,39 @@ This matrix records applicability, not approval. "Reviewed" means the source has
 - POV statistics and secondary reference pages are corroboration/discovery aids, not sole approval criteria.
 - The initial scan found differing evidence strength by volume. The next pass should close the specific gaps in the work register rather than repeat broad searches.
 
+## Batch C — Standalone short-fiction pilot
+
+**Scope:** A deliberately small pilot for a standalone short work already present in the canonical catalog. Related short fiction and novellas remain separate candidates; do not infer shared casts or transfer evidence between them.
+
+### Work register
+
+| Catalog work ID | Work | Status | Next action |
+|---|---|---|---|
+| `emperors-soul` | The Emperor's Soul | Partial | The official author introduction provides a concise premise and confirms this is a shorter standalone work, but it does not define the complete principal ensemble. Seek a safe, work-specific source that explicitly bounds the ensemble; do not expand from premise wording alone. |
+
+### Source register
+
+| Source ID | Source | Type | Intended use | Review state / date | Re-open only if |
+|---|---|---|---|---|---|
+| S-C01 | [Brandon Sanderson — Hello! My name's Brandon](https://www.brandonsanderson.com/pages/hello-my-names-brandon) | Official author site | Narrow premise and format context for the short-work pilot; not a complete-roster authority. | Reviewed narrowly; 2026-12-11 | Re-open only if a specific scope question remains unresolved. |
+
+### Work-to-source coverage
+
+| Work ID | Official/work-specific | Author interview/Q&A | Publisher context | Secondary corroboration | Overall |
+|---|---|---|---|---|---|
+| `emperors-soul` | S-C01 reviewed narrowly | None reviewed for this work-level question | None reviewed | None reviewed | Partial |
+
+### Pass-learning note
+
+Search-result snippets can themselves expose plot-sensitive material, even when the query is narrowly framed. In this pass, discovery surfaced spoiler-bearing excerpts; inspection stopped rather than following or repeating them. For future short-fiction work, prioritize official author/publisher pages with minimal premise-level inspection, and abandon a result immediately if its preview crosses the spoiler boundary. A source that establishes premise or format is not evidence of a complete principal ensemble.
+
 ## Session log
 
 Append one compact entry per research session. Record what changed and what should happen next; do not duplicate the source register.
 
 | Date | Batch/work(s) | New source IDs reviewed | Existing sources reused | Outcome | Next handoff |
-|---|---|---|---|---|---|
+|---|---|---|---|---|---|| 2026-12-11 | Batch C pilot: The Emperor's Soul | S-C01 reviewed narrowly | None | Began a separate short-fiction batch with one catalog-confirmed standalone work. The official author introduction supplies premise/format context only; it does not bound the complete principal ensemble, so the work remains Partial. Search previews surfaced spoiler-bearing material; inspection stopped and those results were not used as evidence. No catalog data changed. Learning: snippets are a spoiler surface too; prefer premise-level official sources and stop immediately at the first unsafe preview. | Seek one safe, direct, work-specific completeness statement for this work. Keep other short fiction in separate work-level assessments; do not transfer cast evidence. |
+
 | 2026-12-11 | Stormlight Archive first arc; Mistborn Era 1 discovery/review pass | S-A01–S-A04 reviewed; S-B11–S-B14 reviewed; S-B01 reviewed for volume-specific introductions | S-B02, S-B04, S-B06, S-B07, S-B03, S-B05, S-B08 | Stormlight: The Way of Kings, Oathbringer, and Rhythm of War meet the conservative work-level evidence standard; Words of Radiance and Wind and Truth remain Partial. Mistborn: all three novels moved from Not started to Partial after official author and publisher descriptions were reviewed; those sources do not alone bound complete principal-character rosters. No public character names or plot-bearing rationale recorded; no catalog data changed. | Continue targeted direct-author research for the partial Stormlight works and Mistborn trilogy; avoid broad repeat searches and preserve unresolved candidates as excluded. |
 | 2026-12-11 | Words of Radiance targeted follow-up | S-B14 reviewed | S-B01, S-B03, S-B04, S-B05, S-B13 | Official author FAQ adds a useful structural distinction between the core volume and its interlude short stories, but does not establish a complete main-character set. Words of Radiance remains Partial; no catalog data changed. Broad discovery was not repeated. | Continue only if a direct work-specific source can bound the complete principal ensemble; otherwise retain unresolved candidates as excluded and move to the next open work. |
 | 2026-12-11 | Wind and Truth / Mistborn Era 1 targeted evidence pass | S-A05–S-A07 reviewed narrowly | S-A01–S-A04; S-B01, S-B03, S-B04, S-B08, S-B09 | The author annotations add useful work-specific role and viewpoint distinctions for the Mistborn trilogy, strongest for distinguishing the main ensemble from viewpoint coverage, but do not by themselves establish complete rosters for all three books. Wind and Truth's already-reviewed interview still establishes focus context rather than a complete ensemble; no newly discovered source closed that gap. All four works remain Partial; no catalog data changed. Spoiler-bearing passages were not copied into the ledger. | Continue only with precise work-specific evidence gaps; prioritize a direct source that explicitly defines principal membership for the remaining partial works. Do not repeat broad searches or use viewpoint counts as a substitute. |
