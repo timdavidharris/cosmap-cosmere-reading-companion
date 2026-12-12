@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BOOKS, getWorkMetadataValue } from "../src/lib/catalog.js";
+import { WHY_WAIT_OPTIONS } from "../src/lib/whyWaitGuidance.js";
 import { getBookSearchText } from "../src/lib/filters.js";
 import { renderCardPrerequisiteSection, renderWhyWait } from "../src/ui/bookViews.js";
 
@@ -12,7 +13,7 @@ const work = {
   measurements: { pages: [{ value: 180, verificationStatus: "verified" }] },
   publicationDate: "2000-01-01",
   browseCategories: ["Adventure & Action"],
-  unlockHints: ["Synthetic safe hint"],
+  unlockHints: ["setting-magic"],
   keyCharacters: [SENTINEL],
   crossovers: SENTINEL,
   relationships: [],
@@ -44,11 +45,11 @@ describe("retired connection metadata", () => {
   });
 
   it("keeps approved locked-work guidance without rendering retired content", () => {
-    expect(renderWhyWait(work)).toContain("Synthetic safe hint");
+    expect(renderWhyWait(work)).toContain(WHY_WAIT_OPTIONS["setting-magic"]);
     expect(renderWhyWait(work)).not.toContain(SENTINEL);
     const html = renderCardPrerequisiteSection(work, "locked", [{ id: "prereq", title: "Prerequisite" }]);
     expect(html).toContain("Requires Groundwork From:");
-    expect(html).toContain("Synthetic safe hint");
+    expect(html).toContain(WHY_WAIT_OPTIONS["setting-magic"]);
     expect(html).not.toContain(SENTINEL);
   });
 });
