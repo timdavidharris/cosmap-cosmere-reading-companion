@@ -49,7 +49,7 @@ describe("target catalog validation", () => {
       series: "Synthetic Series",
       era: "Synthetic Era",
       format: "Synthetic Format",
-      moods: ["Synthetic Mood"],
+      browseCategories: ["Adventure & Action"],
       unlockHints: ["Synthetic Hint"],
       vibe: {
         value: "Synthetic tone",
@@ -66,7 +66,8 @@ describe("target catalog validation", () => {
         series: 42,
         era: null,
         format: {},
-        moods: "not-an-array",
+        browseCategories: "not-an-array",
+        moods: ["Legacy mood field"],
         unlockHints: [false],
         vibe: { value: ["not-a-string"] },
         recommendationGroup: "",
@@ -80,7 +81,7 @@ describe("target catalog validation", () => {
       "series",
       "era",
       "format",
-      "moods",
+      "browseCategories",
       "unlockHints",
       "vibe.value",
       "recommendationGroup",
@@ -95,9 +96,20 @@ describe("target catalog validation", () => {
         series: "Unclassified series label",
         era: "Unclassified era label",
         format: "Unclassified format label",
-        moods: [],
+        browseCategories: [],
       }),
     ])).toEqual([]);
+  });
+
+  it("rejects legacy mood fields and browse categories outside the canonical vocabulary", () => {
+    const findings = validateWorksCatalog([
+      validWork("work-a", {
+        moods: ["Legacy tag"],
+        browseCategories: ["Adventure & Action", "Unrecognized category"],
+      }),
+    ]);
+    expect(findings).toContainEqual({ code: "legacy-field", recordId: "work-a", path: "moods" });
+    expect(findings).toContainEqual({ code: "invalid-browse-category", recordId: "work-a", path: "browseCategories[1]" });
   });
 
   it("rejects duplicate work identifiers", () => {
