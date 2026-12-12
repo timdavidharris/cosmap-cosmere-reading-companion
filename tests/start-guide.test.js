@@ -30,6 +30,7 @@ function createState(viewMode, overrides = {}) {
 
 describe("starting-point guide presentation", () => {
   afterEach(() => {
+    vi.clearAllMocks();
     vi.unstubAllGlobals();
     contentArea.innerHTML = "";
     resultsSummary.textContent = "";
