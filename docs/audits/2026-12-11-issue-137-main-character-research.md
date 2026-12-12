@@ -1,76 +1,138 @@
-# Main-character research audit (#137)
+# Main-character research ledger (#137)
 
 _Last updated: 2026-12-11_
 
-## Purpose and handling
+## Purpose and spoiler handling
 
-This is the durable research log for issue [#137](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/137). It records scope, source provenance, verification status, and safe handoff notes.
+This is the durable handoff and source-of-truth ledger for research under [issue #137](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/137). Update it as research happens so a new session can resume from the next open item rather than repeat completed work.
 
-**Spoiler handling:** This repository and its Git history are not a private research store. Do not put character names, plot explanations, quotations, or spoiler-bearing attribution rationale in this audit, issue comments, commits, or pull-request text. Keep this log spoiler-neutral. If a future implementation needs the accepted names, place them only in the approved catalog field behind the existing completion policy, and keep ordinary discussion and review artifacts name-free. Do not treat client-side gating as secrecy.
+**Keep this repository spoiler-neutral.** Do not record character names, plot explanations, quotations, or spoiler-bearing attribution rationale in this file, issue comments, commits, pull requests, or ordinary conversation. This ledger tracks source coverage and workflow state, not the sensitive attribution payload. Do not treat client-side gating as secrecy.
+
+## Operating rules
+
+1. **Read before researching.** Start each session by reading this ledger on the active research branch, checking its latest commit, and identifying the next open work/source pair below.
+2. **One source review, many scoped uses.** Give each source a stable ID. Review its content once, record the date and safe description here, then link that ID to each relevant work in the coverage matrix. Do not re-open/re-summarize it unless the work-specific question is still unanswered, the source changed, or new evidence makes a re-check worthwhile.
+3. **Separate discovery from review.** A discovered URL is not a reviewed source. A reviewed source is not automatically evidence for every work.
+4. **Record dispositions immediately.** After reviewing a source or resolving a work question, update the relevant row and session log before moving on.
+5. **Prefer targeted gaps.** Search only for a missing evidence type or unresolved question. Avoid repeating broad searches and avoid collecting redundant sources that do not change confidence.
+6. **Keep each work independent.** Series-level information, viewpoint statistics, and a volume's flashback/focus anchor are leads, not automatic proof of its full principal-character set.
+7. **No guessing.** Distinguish direct author/official statements, publisher material, secondary corroboration, and editorial inference. Preserve uncertainty; exclude unresolved attributions.
+8. **No catalog edits from this public ledger alone.** Add only independently validated entries through the issue's approved canonical catalog/access-boundary workflow, keeping sensitive names out of public notes.
+
+## Status vocabulary
+
+Use these exact status values to make handoffs easy to scan:
+
+- **Not started** — no work-specific review performed.
+- **Discovery** — possible sources identified; not yet inspected for the question.
+- **In review** — relevant evidence being assessed.
+- **Partial** — some evidence is useful, but the work's decision is not complete.
+- **Verified** — the work-level research meets the agreed evidence standard; unresolved candidates remain excluded.
+- **Blocked** — source access, ambiguity, or conflict prevents a sound decision.
+- **Not applicable** — source does not address that work/question.
+
+For source rows, use **Found**, **Reviewed**, **Insufficient**, or **Superseded**. "Reviewed" means actually inspected for the stated purpose, not merely opened or listed.
 
 ## Research standard
 
-- Use official Brandon Sanderson / publisher sources first where they directly support a work-level attribution.
-- Use Coppermind as a secondary lore reference and a candidate-discovery/corroboration aid, not as sole authority for every attribution.
+- Prefer official Brandon Sanderson sources and direct author statements when they directly support a work-level attribution.
+- Use publisher sources for bibliographic/marketing context; they may not establish a full principal-character roster.
+- Use Coppermind as a detailed secondary reference and candidate-discovery/corroboration aid, not as sole authority for every attribution.
 - Distinguish principal characters from supporting roles, narrators, cameos, and incidental mentions.
 - Assess each work independently; series-level importance does not automatically qualify a character for every volume.
 - Use POV distribution only as a signal, not as a definition of "main character."
 - Exclude unresolved attributions rather than guessing.
-- Record a verification date and source references for every accepted attribution in the appropriate internal data/provenance location, without reproducing plot rationale in public notes.
+- Record verification dates and source references for accepted attributions in the appropriate approved data/provenance location, without putting sensitive rationale in this public ledger.
 
 ## Batch A — Mistborn Era 1
 
 **Scope:** The Final Empire, The Well of Ascension, The Hero of Ages.
 
-**Status:** Prior conversational discovery pass completed; repository audit/provenance not yet reconstructed. No character attribution from that conversation is considered formally accepted by this audit because the individual source references and per-work dispositions were not transferred here. Re-run the narrow source checks before catalog entry. Do not infer approval from the earlier conversational summary.
+**Status:** Discovery/review provenance from an earlier conversation was not transferred into the repository. Treat all three works as **Not started** for auditable research until their source checks are reconstructed. Nothing from the earlier conversational pass is formally accepted.
 
-**Handoff:** Treat all three works as independent attribution decisions. Recover and record per-work official/secondary source references and verification dates. No catalog changes have been made under this batch.
+| Catalog work ID | Work | Status | Next action |
+|---|---|---|---|
+| `final-empire` | The Final Empire | Not started | Reconstruct narrow official and secondary source references; record reviewed sources and disposition. |
+| `well-of-ascension` | The Well of Ascension | Not started | Reconstruct narrow official and secondary source references; assess independently. |
+| `hero-of-ages` | The Hero of Ages | Not started | Reconstruct narrow official and secondary source references; assess independently. |
 
 ## Batch B — The Stormlight Archive, first arc
 
-**Scope:** The Way of Kings, Words of Radiance, Oathbringer, Rhythm of War, Wind and Truth. The novellas and short fiction (including Edgedancer, Dawnshard, and later companion works) are intentionally deferred to a separate pass so the five main novels can be reviewed consistently first.
+**Scope:** The Way of Kings, Words of Radiance, Oathbringer, Rhythm of War, Wind and Truth. Novellas and short fiction (including Edgedancer, Dawnshard, and later companion works) are deferred to a separate batch.
 
-**Status:** Work-level source scan advanced on 2026-12-11. No names or attributions have been accepted in this public audit or added to the catalog. The scan found several direct author statements and interview records that help establish narrative focus, plus per-work viewpoint statistics for discovery/corroboration. Evidence strength varies by volume; a series-level role or a flashback anchor is not, by itself, a complete principal-character list.
+**Batch status:** Partial. Work-level discovery and a first source scan were performed on 2026-12-11. No names or attributions are approved in this public ledger; no canonical catalog data has been changed.
 
-### Source register
+### Work register
 
-| Source | Use | Limit |
-|---|---|---|
-| [Brandon Sanderson — The Stormlight Archive series](https://www.brandonsanderson.com/pages/the-stormlight-archive-series) | Official series/work context and primary-source starting point. | Book descriptions are spoiler-rich; inspect only the minimum work-specific material needed. |
-| [Brandon Sanderson — The Way of Kings](https://www.brandonsanderson.com/pages/wok) | Official author page; contains the author's own framing of the first novel's central narrative and ensemble. | Supports narrative focus, but should not be stretched into a full roster based on incidental mentions. |
-| [Macmillan — The Stormlight Archive series](https://us.macmillan.com/series/thestormlightarchive) | Publisher confirmation of the five main novels and series identity. | Bibliographic/series context, not sufficient by itself to determine principal characters. |
-| [Fantasy Faction interview with Brandon Sanderson, preserved by Arcanum](https://wob.coppermind.net/events/340-fantasy-faction-interview/) | Direct author interview record that identifies the broader series' main cast. | Series-level only; it does not establish that every named character is principal in every volume. |
-| [Words of Radiance San Francisco signing, preserved by Arcanum](https://wob.coppermind.net/events/224-words-of-radiance-san-francisco-signing/) | Direct author Q&A record about the first arc's volume-focus plan. | A planned flashback/focus character is a useful lead, not a complete per-volume cast determination. |
-| [Deseret News — Brandon Sanderson interview (2017)](https://www.deseret.com/2017/11/10/20636072/q-a-brandon-sanderson-on-the-importance-of-fiction-and-how-writing-influences-his-lds-faith/) | Direct interview with the author discussing the third novel's volume-specific narrative/backstory focus. | Supports the focus anchor only; it does not establish the full principal ensemble. |
-| [Rhythm of War Preview Q&As, preserved by Arcanum](https://wob.coppermind.net/events/445-rhythm-of-war-preview-qas/) | Direct author Q&A transcript that explicitly discusses the book's main-character grouping and qualifies the definition. | The author notes that the boundary depends on what is meant by "main character"; corroborate against the work's narrative structure. |
-| [Esquire — Brandon Sanderson on Wind and Truth](https://www.esquire.com/entertainment/books/a63071459/brandon-sanderson-wind-and-truth-interview/) | Direct interview with the author discussing the fifth novel's flashback focus and ensemble. | Spoiler-rich article; use only the narrowest author-attributed statements required and do not copy synopsis or plot context. |
-| [Coppermind — The Stormlight Archive statistical analysis](https://coppermind.net/wiki/The_Stormlight_Archive/Statistical_analysis) | Secondary discovery aid for per-work viewpoint distribution and relative narrative focus. | POV share is not equivalent to principal-character status; do not use as sole authority. |
-| [Coppermind — The Way of Kings](https://coppermind.net/wiki/The_Way_of_Kings) | Secondary per-work corroboration lead for the first novel. | Spoiler-rich; use only the narrowest character-role evidence required. |
-
-### Per-work status
-
-| Catalog work ID | Work | Status | Evidence disposition / next step |
+| Catalog work ID | Work | Status | Next action |
 |---|---|---|---|
-| `way-of-kings` | The Way of Kings | Focus evidence located; roster not finalized | Official author framing supports a central narrative and an ensemble. Compare only the narrowest per-work secondary evidence; do not convert incidental POVs or series-level importance into principal status. |
-| `words-of-radiance` | Words of Radiance | Partial focus evidence located; roster not finalized | Author statements establish useful first-arc focus context, but the available statement is not a complete volume-specific roster. Seek narrower direct evidence before accepting entries. |
-| `oathbringer` | Oathbringer | Partial focus evidence located; roster not finalized | A direct author interview supports the volume-specific narrative/backstory focus. Additional evidence is required to validate the wider principal ensemble independently. |
-| `rhythm-of-war` | Rhythm of War | Strongest explicit grouping evidence located; roster not finalized | The author directly discusses a main-character grouping while noting the definition is subjective. Validate the boundary against per-work narrative prominence; do not simply import every viewpoint. |
-| `wind-and-truth` | Wind and Truth | Focus/ensemble evidence located; roster not finalized | A direct author interview supports the volume's focus and broader ensemble, but spoiler-rich context must be excluded. Corroborate the final work-specific boundary narrowly. |
+| `way-of-kings` | The Way of Kings | Partial | Check whether existing official focus evidence plus narrow work-specific corroboration is sufficient; avoid treating incidental POVs as principal. |
+| `words-of-radiance` | Words of Radiance | Partial | Find direct work-specific evidence beyond the available first-arc focus-plan context. |
+| `oathbringer` | Oathbringer | Partial | Corroborate the volume-specific focus and determine whether further direct evidence is needed for the ensemble. |
+| `rhythm-of-war` | Rhythm of War | Partial | Resolve the boundary of the author's explicitly discussed grouping against work-level narrative prominence. |
+| `wind-and-truth` | Wind and Truth | Partial | Corroborate the volume-specific focus/ensemble using the narrowest non-plot-bearing evidence available. |
+
+### Source register — review each source once
+
+Source IDs are stable within this ledger. The **review state** distinguishes inspected material from leads that still need a narrow review.
+
+| Source ID | Source | Type | Intended use | Review state / date | Re-open only if |
+|---|---|---|---|---|---|
+| S-B01 | [Brandon Sanderson — The Stormlight Archive series](https://www.brandonsanderson.com/pages/the-stormlight-archive-series) | Official author site | Series/work context; locate official work-level material. | Found; 2026-12-11 | A specific work-level question remains unanswered. |
+| S-B02 | [Brandon Sanderson — The Way of Kings](https://www.brandonsanderson.com/pages/wok) | Official author site | Author framing of the first novel's narrative focus. | Reviewed; 2026-12-11 | Need to verify a narrower claim not established by the initial review. |
+| S-B03 | [Macmillan — The Stormlight Archive series](https://us.macmillan.com/series/thestormlightarchive) | Publisher | Confirm series identity and five main novels. | Reviewed; 2026-12-11 | Bibliographic scope changes or a title/edition question arises. |
+| S-B04 | [Fantasy Faction interview with Brandon Sanderson, preserved by Arcanum](https://wob.coppermind.net/events/340-fantasy-faction-interview/) | Direct author interview transcript | Series-level main-cast context; discovery only for individual novels. | Reviewed; 2026-12-11 | A specific series-level ambiguity remains; not as proof of per-volume inclusion. |
+| S-B05 | [Words of Radiance San Francisco signing, preserved by Arcanum](https://wob.coppermind.net/events/224-words-of-radiance-san-francisco-signing/) | Direct author Q&A transcript | First-arc volume-focus plan. | Reviewed; 2026-12-11 | A precise Words of Radiance attribution question remains. |
+| S-B06 | [Deseret News — Brandon Sanderson interview (2017)](https://www.deseret.com/2017/11/10/20636072/q-a-brandon-sanderson-on-the-importance-of-fiction-and-how-writing-influences-his-lds-faith/) | Direct author interview | Oathbringer-specific narrative/backstory focus context. | Reviewed; 2026-12-11 | The precise Oathbringer focus question remains unresolved. |
+| S-B07 | [Rhythm of War Preview Q&As, preserved by Arcanum](https://wob.coppermind.net/events/445-rhythm-of-war-preview-qas/) | Direct author Q&A transcript | Explicit discussion of the book's main-character grouping and definition. | Reviewed; 2026-12-11 | The grouping boundary still needs a specific work-level resolution. |
+| S-B08 | [Esquire — Brandon Sanderson on Wind and Truth](https://www.esquire.com/entertainment/books/a63071459/brandon-sanderson-wind-and-truth-interview/) | Direct author interview | Wind and Truth focus/ensemble context. | Reviewed narrowly; 2026-12-11 | A precise work-level question remains; do not re-read unrelated synopsis material. |
+| S-B09 | [Coppermind — The Stormlight Archive statistical analysis](https://coppermind.net/wiki/The_Stormlight_Archive/Statistical_analysis) | Secondary reference | Per-work viewpoint distribution as a discovery/corroboration signal. | Found; 2026-12-11 | A specific per-work POV comparison is needed; POV share is never sufficient alone. |
+| S-B10 | [Coppermind — The Way of Kings](https://coppermind.net/wiki/The_Way_of_Kings) | Secondary reference | Narrow first-novel corroboration lead. | Found; 2026-12-11 | Official framing leaves a specific first-novel role question open. |
+
+### Work-to-source coverage matrix
+
+This matrix records applicability, not approval. "Reviewed" means the source has been checked for the work-specific question; it does not mean it proves a character attribution.
+
+| Work ID | Official/work-specific | Author interview/Q&A | Publisher context | Secondary corroboration | Overall |
+|---|---|---|---|---|---|
+| `way-of-kings` | S-B02 reviewed; S-B01 found | S-B04 reviewed (series-level only) | S-B03 reviewed | S-B09 found; S-B10 found | Partial |
+| `words-of-radiance` | S-B01 found | S-B04 reviewed (series-level only); S-B05 reviewed (focus-plan context) | S-B03 reviewed | S-B09 found | Partial |
+| `oathbringer` | S-B01 found | S-B04 reviewed (series-level only); S-B06 reviewed (focus context) | S-B03 reviewed | S-B09 found | Partial |
+| `rhythm-of-war` | S-B01 found | S-B04 reviewed (series-level only); S-B07 reviewed (explicit grouping, boundary needs resolution) | S-B03 reviewed | S-B09 found | Partial |
+| `wind-and-truth` | S-B01 found | S-B04 reviewed (series-level only); S-B08 reviewed narrowly | S-B03 reviewed | S-B09 found | Partial |
+
+### Evidence interpretation
+
+- Direct author statements are the strongest available evidence when they address the specific work and the specific meaning of "main character."
+- A series-level cast statement is context only; it must not be propagated across all volumes.
+- A volume's flashback/focus anchor is evidence of narrative focus, not a complete ensemble.
+- Publisher series pages establish bibliographic context, not necessarily a principal-character roster.
+- POV statistics and secondary reference pages are corroboration/discovery aids, not sole approval criteria.
+- The initial scan found differing evidence strength by volume. The next pass should close the specific gaps in the work register rather than repeat broad searches.
+
+## Session log
+
+Append one compact entry per research session. Record what changed and what should happen next; do not duplicate the source register.
+
+| Date | Batch/work(s) | New source IDs reviewed | Existing sources reused | Outcome | Next handoff |
+|---|---|---|---|---|---|
+| 2026-12-11 | Stormlight Archive, five main novels | S-B02–S-B08 (reviewed); S-B01, S-B09, S-B10 identified | None recorded in this ledger before this pass | First source scan logged; all five works remain Partial; no attributions approved. | Resolve the five work-specific gaps in the work register; inspect S-B09/S-B10 only where they answer a defined question. |
 
 ## Decisions and exclusions
 
-- No character names are recorded in this public repository audit.
+- No character names are recorded in this public research ledger.
 - No candidate is approved solely because they appear in a series-level "major characters" list, have a flashback sequence, or have a POV.
-- A work-specific author statement is stronger than a series-level cast list, but still must support the exact attribution being recorded.
+- A source may support more than one work, but each work/source relationship must be assessed independently.
 - Novellas and short fiction are excluded from Batch B and must not be silently folded into a novel's character list.
 - No canonical catalog data has been changed.
-- The prior Mistborn Era 1 conversational pass is not treated as source-complete until its provenance is re-established here.
+- The earlier Mistborn Era 1 conversational pass is not source-complete until its provenance is reconstructed.
 
-## Handoff checklist
+## Session-start checklist
 
-- [ ] Re-validate Mistborn Era 1 source provenance before any catalog entry.
-- [ ] Resolve the remaining per-work evidence gaps for the five Stormlight novels.
-- [ ] Record per-work verification dates and source references for every accepted entry.
-- [ ] Keep uncertain/supporting/incidental cases excluded.
-- [ ] Add only validated data through the canonical catalog and existing catalog-access boundary under issue #137.
-- [ ] Keep all names and plot-bearing rationale out of ordinary GitHub artifacts and conversation.
+- [ ] Read this ledger and inspect the latest commit on the active research branch.
+- [ ] Select the first unresolved work-specific question in the relevant work register.
+- [ ] Reuse reviewed source IDs; do not repeat broad searches.
+- [ ] Search only for the missing evidence needed to resolve that question.
+- [ ] Update source state, work status, coverage matrix, and session log in the same session.
+- [ ] Keep names and plot-bearing rationale out of public GitHub artifacts and conversation.
+- [ ] Make no catalog change until the issue's evidence and access-boundary requirements are satisfied.
