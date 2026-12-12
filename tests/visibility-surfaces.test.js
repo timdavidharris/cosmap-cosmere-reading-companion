@@ -11,12 +11,21 @@ const work = {
   world: "Synthetic world",
   measurements: { pages: [{ value: 180, verificationStatus: "verified" }] },
   publicationDate: "2000-01-01",
-  moods: ["Synthetic mood"],
+  browseCategories: ["Adventure & Action"],
   unlockHints: ["Synthetic safe hint"],
   keyCharacters: [SENTINEL],
   crossovers: SENTINEL,
   relationships: [],
 };
+
+describe("always-visible browse categories", () => {
+  it("keeps categories available on incomplete and completed works and in search", () => {
+    for (const completedWorkIds of [[], ["synthetic-work"]]) {
+      expect(getWorkMetadataValue(work, "browseCategories", completedWorkIds)).toEqual(["Adventure & Action"]);
+      expect(getBookSearchText(work, completedWorkIds)).toContain("adventure & action");
+    }
+  });
+});
 
 describe("retired connection metadata", () => {
   it("is absent from every active catalog record", () => {

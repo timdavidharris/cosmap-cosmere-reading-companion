@@ -41,7 +41,7 @@ describe("locked search metadata", () => {
     vibe: "Visible summary",
     measurements: { pages: [{ value: 180, verificationStatus: "verified" }] },
     publicationDate: "2001-01-01",
-    moods: ["Visible Mood"],
+    browseCategories: ["Adventure & Action"],
     id: "synthetic-work",
     relationships: [{ targetId: "synthetic-prerequisite", type: "required_prerequisite" }],
     unlockHints: ["Approved hint is not part of search"],
@@ -56,7 +56,7 @@ describe("locked search metadata", () => {
     expect(text).toContain("visible world");
     expect(text).toContain("180 pages");
     expect(text).toContain("visible summary");
-    expect(text).toContain("visible mood");
+    expect(text).toContain("adventure & action");
     expect(text).not.toContain("protected entity token");
     expect(text).not.toContain("protected connection token");
     expect(text).not.toContain("approved hint is not part of search");
@@ -65,7 +65,7 @@ describe("locked search metadata", () => {
   it("never indexes retired connection or entity fields, even after prerequisites are complete", () => {
     const text = getBookSearchText(synthetic, ["synthetic-prerequisite"]);
     expect(text).toContain("visible summary");
-    expect(text).toContain("visible mood");
+    expect(text).toContain("adventure & action");
     expect(text).not.toContain("protected entity token");
     expect(text).not.toContain("protected connection token");
     expect(text).not.toContain("approved hint is not part of search");

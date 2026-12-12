@@ -21,7 +21,7 @@ const work = (teaserValue) => ({
   length: "Synthetic length",
   series: "Synthetic Series",
   publicationDate: "2000-01-01",
-  moods: [],
+  browseCategories: [],
   browseOrder: 1,
   ...(teaserValue === undefined ? {} : { teaser: teaserValue }),
 });
@@ -36,7 +36,7 @@ afterEach(() => {
 function syntheticState(viewMode, completed = []) {
   return {
     completed, readingIds: [], upNextIds: [], activeTab: "all",
-    moodFilter: "ALL", worldFilter: "ALL", searchQuery: "",
+    browseCategoryFilter: "ALL", worldFilter: "ALL", searchQuery: "",
     sortBy: "readiness", viewMode,
   };
 }

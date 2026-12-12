@@ -14,11 +14,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Political Intrigue",
-      "Colorful Magic",
-      "Standalone"
-    ],
     "unlockHints": [
       "Standalone world and magic system",
       "Character histories that carry into later books",
@@ -70,6 +65,10 @@
       "Tonk Fah",
       "Bluefingers",
       "Llarimar"
+    ],
+    "browseCategories": [
+      "Mystery & Intrigue",
+      "Magic & Worldbuilding"
     ]
   },
   {
@@ -87,10 +86,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Epic Worldbuilding",
-      "Stormlight Mainline"
-    ],
     "unlockHints": [
       "Foundation of the main Stormlight storyline",
       "Subtle off-world traveler appearances",
@@ -142,6 +137,9 @@
       "Navani Kholin",
       "Sadeas",
       "Sylphrena"
+    ],
+    "browseCategories": [
+      "Magic & Worldbuilding"
     ]
   },
   {
@@ -159,10 +157,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Epic Worldbuilding",
-      "Stormlight Mainline"
-    ],
     "unlockHints": [
       "Key crossover characters",
       "Familiarity with other magic systems",
@@ -223,6 +217,9 @@
       "Szeth",
       "Jasnah Kholin",
       "Navani Kholin"
+    ],
+    "browseCategories": [
+      "Magic & Worldbuilding"
     ]
   },
   {
@@ -240,10 +237,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Heist / Rebellion",
-      "Hard Magic"
-    ],
     "unlockHints": [
       "Core Scadrian magic systems",
       "Foundational characters for later eras",
@@ -298,6 +291,10 @@
       "Spook",
       "Marsh",
       "The Lord Ruler (Rashek)"
+    ],
+    "browseCategories": [
+      "Adventure & Action",
+      "Magic & Worldbuilding"
     ]
   },
   {
@@ -315,10 +312,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Political Intrigue",
-      "Siege / Survival"
-    ],
     "unlockHints": [
       "Continuation of Era 1 character arcs",
       "Expanded magic mechanics",
@@ -378,6 +371,10 @@
       "Ham",
       "Clubs",
       "Spook"
+    ],
+    "browseCategories": [
+      "Mystery & Intrigue",
+      "Adventure & Action"
     ]
   },
   {
@@ -395,10 +392,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Apocalyptic Stakes",
-      "Cosmere Lore Deep-Dive"
-    ],
     "unlockHints": [
       "Payoff to Era 1 mysteries",
       "Major shifts in the Cosmere landscape",
@@ -457,6 +450,10 @@
       "Allrianne",
       "Ruin (Ati)",
       "Preservation (Leras)"
+    ],
+    "browseCategories": [
+      "Dark & Intense",
+      "Magic & Worldbuilding"
     ]
   },
   {
@@ -474,10 +471,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Cosmere Lore Deep-Dive",
-      "Short Palate Cleanser"
-    ],
     "unlockHints": [
       "Parallel perspective on familiar events",
       "Deep Realmatic and afterlife mechanics",
@@ -535,6 +528,10 @@
       "Sazed",
       "Spook",
       "Hoid (Drifter)"
+    ],
+    "browseCategories": [
+      "Magic & Worldbuilding",
+      "Short Reads"
     ]
   },
   {
@@ -552,10 +549,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Short Palate Cleanser",
-      "Origin Story"
-    ],
     "unlockHints": [
       "Early backstory for an Era 1 figure",
       "Subtle hints of larger forces at play"
@@ -607,6 +600,9 @@
       "Gemmel",
       "Mare",
       "Shezler"
+    ],
+    "browseCategories": [
+      "Short Reads"
     ]
   },
   {
@@ -624,10 +620,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Cosmere Lore Deep-Dive",
-      "Short Palate Cleanser"
-    ],
     "unlockHints": [
       "In-universe worldhopper reference notes",
       "Cosmere-wide framing of Scadrial's magic"
@@ -659,7 +651,11 @@
         }
       ]
     },
-    "mainCharacters": []
+    "mainCharacters": [],
+    "browseCategories": [
+      "Magic & Worldbuilding",
+      "Short Reads"
+    ]
   },
   {
     "id": "taldain-essay",
@@ -676,10 +672,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Cosmere Lore Deep-Dive",
-      "Short Palate Cleanser"
-    ],
     "unlockHints": [
       "Quick planetary and Shard overview",
       "Background context for wider Cosmere politics"
@@ -706,7 +698,11 @@
         }
       ]
     },
-    "mainCharacters": []
+    "mainCharacters": [],
+    "browseCategories": [
+      "Magic & Worldbuilding",
+      "Short Reads"
+    ]
   },
   {
     "id": "white-sand",
@@ -723,10 +719,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Desert / Sea Adventure",
-      "Origin Story"
-    ],
     "unlockHints": [
       "Early origins of recurring Cosmere travelers",
       "Distinct magic system and desert setting",
@@ -777,6 +769,9 @@
       "Aarik",
       "Drile",
       "Vey"
+    ],
+    "browseCategories": [
+      "Adventure & Action"
     ]
   },
   {
@@ -794,11 +789,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Political Intrigue",
-      "Mystery / Noir",
-      "Standalone"
-    ],
     "unlockHints": [
       "Standalone world and magic mechanics",
       "Cross-world artifacts and travelers",
@@ -849,6 +839,9 @@
       "Dilaf",
       "Kiin",
       "Eventeo"
+    ],
+    "browseCategories": [
+      "Mystery & Intrigue"
     ]
   },
   {
@@ -866,9 +859,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Short Palate Cleanser"
-    ],
     "unlockHints": [
       "Companion perspective on Elantris events",
       "Quick side story with familiar setting"
@@ -922,6 +912,9 @@
       "Daora",
       "Raoden",
       "Sarene"
+    ],
+    "browseCategories": [
+      "Short Reads"
     ]
   },
   {
@@ -939,10 +932,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Cosmere Lore Deep-Dive",
-      "Short Palate Cleanser"
-    ],
     "unlockHints": [
       "Realmatic explanation of Sel's magic",
       "Context for why off-worlders care about Sel"
@@ -974,7 +963,11 @@
         }
       ]
     },
-    "mainCharacters": []
+    "mainCharacters": [],
+    "browseCategories": [
+      "Magic & Worldbuilding",
+      "Short Reads"
+    ]
   },
   {
     "id": "emperors-soul",
@@ -991,11 +984,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Short Palate Cleanser",
-      "Character Study",
-      "Hard Magic"
-    ],
     "unlockHints": [
       "Self-contained character-driven story",
       "Distinct magic system with future crossovers",
@@ -1043,6 +1031,11 @@
       "Frava",
       "Ashravan",
       "Zu"
+    ],
+    "browseCategories": [
+      "Short Reads",
+      "Character-Driven",
+      "Magic & Worldbuilding"
     ]
   },
   {
@@ -1060,10 +1053,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Cosmere Lore Deep-Dive",
-      "Short Palate Cleanser"
-    ],
     "unlockHints": [
       "Overview of a perilous Cosmere system",
       "Background for threats seen in other stories"
@@ -1090,7 +1079,11 @@
         }
       ]
     },
-    "mainCharacters": []
+    "mainCharacters": [],
+    "browseCategories": [
+      "Magic & Worldbuilding",
+      "Short Reads"
+    ]
   },
   {
     "id": "shadows-for-silence",
@@ -1107,11 +1100,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Dark / Thriller",
-      "Short Palate Cleanser",
-      "Standalone"
-    ],
     "unlockHints": [
       "Standalone survival thriller",
       "Lore on supernatural hazards that recur later",
@@ -1148,6 +1136,10 @@
       "Sebruki",
       "Chesterton Divide",
       "The White Fox"
+    ],
+    "browseCategories": [
+      "Dark & Intense",
+      "Short Reads"
     ]
   },
   {
@@ -1165,10 +1157,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Cosmere Lore Deep-Dive",
-      "Short Palate Cleanser"
-    ],
     "unlockHints": [
       "System-level lore refresher",
       "Wider context for Roshar's Shards and worlds"
@@ -1200,7 +1188,11 @@
         }
       ]
     },
-    "mainCharacters": []
+    "mainCharacters": [],
+    "browseCategories": [
+      "Magic & Worldbuilding",
+      "Short Reads"
+    ]
   },
   {
     "id": "elsecaller-lopen",
@@ -1217,10 +1209,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Short Palate Cleanser",
-      "Stormlight Mainline"
-    ],
     "unlockHints": [
       "Between-book Stormlight character moments",
       "More perspective on the Cognitive Realm"
@@ -1258,6 +1246,9 @@
       "Ivory",
       "Lopen",
       "Rua"
+    ],
+    "browseCategories": [
+      "Short Reads"
     ]
   },
   {
@@ -1275,11 +1266,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Stormlight Mainline",
-      "Character Study",
-      "Short Palate Cleanser"
-    ],
     "unlockHints": [
       "Important character growth before Book 3",
       "Broader look at Rosharan factions"
@@ -1332,6 +1318,10 @@
       "Szeth",
       "Stump",
       "Gawx (Yanagawn)"
+    ],
+    "browseCategories": [
+      "Character-Driven",
+      "Short Reads"
     ]
   },
   {
@@ -1349,11 +1339,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Epic Worldbuilding",
-      "Stormlight Mainline",
-      "Cosmere Lore Deep-Dive"
-    ],
     "unlockHints": [
       "Cross-world character payoffs",
       "Deeper look at the Cognitive Realm",
@@ -1420,6 +1405,9 @@
       "Elhokar Kholin",
       "Taravangian",
       "Odium"
+    ],
+    "browseCategories": [
+      "Magic & Worldbuilding"
     ]
   },
   {
@@ -1437,11 +1425,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Stormlight Mainline",
-      "Cosmere Lore Deep-Dive",
-      "Desert / Sea Adventure"
-    ],
     "unlockHints": [
       "Deep Cosmere lore with major future impact",
       "Side-character spotlight with lasting consequences"
@@ -1495,6 +1478,10 @@
       "Rushu",
       "Nikli",
       "Chiri-Chiri"
+    ],
+    "browseCategories": [
+      "Magic & Worldbuilding",
+      "Adventure & Action"
     ]
   },
   {
@@ -1512,11 +1499,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Stormlight Mainline",
-      "Hard Magic",
-      "Cosmere Lore Deep-Dive"
-    ],
     "unlockHints": [
       "Major off-world faction and character payoffs",
       "Deep Investiture science and mechanics",
@@ -1590,6 +1572,9 @@
       "Raboniel",
       "Taravangian",
       "Moash (Vyre)"
+    ],
+    "browseCategories": [
+      "Magic & Worldbuilding"
     ]
   },
   {
@@ -1607,11 +1592,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Stormlight Mainline",
-      "Apocalyptic Stakes",
-      "Cosmere Lore Deep-Dive"
-    ],
     "unlockHints": [
       "Culmination of Stormlight's first arc",
       "Cosmere-shifting developments",
@@ -1671,6 +1651,10 @@
       "Sigzil",
       "Jasnah Kholin",
       "Taravangian (Odium)"
+    ],
+    "browseCategories": [
+      "Dark & Intense",
+      "Magic & Worldbuilding"
     ]
   },
   {
@@ -1688,11 +1672,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Mystery / Noir",
-      "Short Palate Cleanser",
-      "Hard Magic"
-    ],
     "unlockHints": [
       "A later Scadrian era and magic evolution",
       "Timeline alignment with wider Cosmere events",
@@ -1747,6 +1726,11 @@
       "Miles Dagouter",
       "Edwarn Ladrian",
       "Ranette"
+    ],
+    "browseCategories": [
+      "Mystery & Intrigue",
+      "Short Reads",
+      "Magic & Worldbuilding"
     ]
   },
   {
@@ -1764,10 +1748,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Short Palate Cleanser",
-      "Comedy"
-    ],
     "unlockHints": [
       "Lighthearted Era 2 worldbuilding flavor",
       "Quick comedic detour"
@@ -1819,6 +1799,10 @@
       "Jak",
       "Handerwym",
       "Elizandra"
+    ],
+    "browseCategories": [
+      "Short Reads",
+      "Light & Heartwarming"
     ]
   },
   {
@@ -1836,10 +1820,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Mystery / Noir",
-      "Dark / Thriller"
-    ],
     "unlockHints": [
       "Continuing Era 2 character and mystery arcs",
       "Deeper look at Scadrian supernatural elements"
@@ -1894,6 +1874,10 @@
       "MeLaan",
       "Paalm (Bleeder)",
       "Harmony (Sazed)"
+    ],
+    "browseCategories": [
+      "Mystery & Intrigue",
+      "Dark & Intense"
     ]
   },
   {
@@ -1911,10 +1895,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Desert / Sea Adventure",
-      "Cosmere Lore Deep-Dive"
-    ],
     "unlockHints": [
       "Major Era 1 and Realmatic payoffs",
       "Expanded Scadrian groups and history",
@@ -1975,6 +1955,10 @@
       "Allik Neverfar",
       "Edwarn Ladrian",
       "Telsin Ladrian"
+    ],
+    "browseCategories": [
+      "Adventure & Action",
+      "Magic & Worldbuilding"
     ]
   },
   {
@@ -1992,10 +1976,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Apocalyptic Stakes",
-      "Cosmere Lore Deep-Dive"
-    ],
     "unlockHints": [
       "Cross-series characters and magic collisions",
       "Major faction clashes with Cosmere-wide stakes",
@@ -2067,6 +2047,10 @@
       "Harmony (Sazed)",
       "Kelsier",
       "Marsh"
+    ],
+    "browseCategories": [
+      "Dark & Intense",
+      "Magic & Worldbuilding"
     ]
   },
   {
@@ -2084,11 +2068,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Whimsical / Cozy",
-      "Standalone",
-      "Cosmere Lore Deep-Dive"
-    ],
     "unlockHints": [
       "Space Age Cosmere references and tech",
       "Familiar magic and beings in a new setting",
@@ -2167,6 +2146,10 @@
       "Ann",
       "Ulaam",
       "Xisisrefliel"
+    ],
+    "browseCategories": [
+      "Light & Heartwarming",
+      "Magic & Worldbuilding"
     ]
   },
   {
@@ -2184,11 +2167,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Romantic / Heartwarming",
-      "Standalone",
-      "Cosmere Lore Deep-Dive"
-    ],
     "unlockHints": [
       "Familiar Cosmere concepts in a fresh world",
       "Subtle links to other worlds and magic",
@@ -2257,6 +2235,10 @@
       "Liyun",
       "Akane",
       "Tojin"
+    ],
+    "browseCategories": [
+      "Light & Heartwarming",
+      "Magic & Worldbuilding"
     ]
   },
   {
@@ -2266,10 +2248,6 @@
     "era": "Space Age Cosmere",
     "chronoOrder": 21.5,
     "format": "Book / Audiobook",
-    "moods": [
-      "Cosmere Lore Deep-Dive",
-      "Standalone"
-    ],
     "unlockHints": [
       "Space Age framing from earlier entries",
       "Deeper Cosmere travelogue context"
@@ -2326,6 +2304,9 @@
     },
     "mainCharacters": [
       "December"
+    ],
+    "browseCategories": [
+      "Magic & Worldbuilding"
     ]
   },
   {
@@ -2343,11 +2324,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Dark / Thriller",
-      "Apocalyptic Stakes",
-      "Cosmere Lore Deep-Dive"
-    ],
     "unlockHints": [
       "Heavy Space Age and cross-world lore",
       "Major payoffs for earlier Cosmere mysteries",
@@ -2415,6 +2391,10 @@
       "Elegy",
       "Contemplation",
       "The Cinder King"
+    ],
+    "browseCategories": [
+      "Dark & Intense",
+      "Magic & Worldbuilding"
     ]
   },
   {
@@ -2432,10 +2412,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Cosmere Lore Deep-Dive",
-      "Short Palate Cleanser"
-    ],
     "unlockHints": [
       "Background on a key Cosmere system",
       "Lore that sets up late-timeline stories"
@@ -2462,7 +2438,11 @@
         }
       ]
     },
-    "mainCharacters": []
+    "mainCharacters": [],
+    "browseCategories": [
+      "Magic & Worldbuilding",
+      "Short Reads"
+    ]
   },
   {
     "id": "isles-of-emberdark",
@@ -2479,11 +2459,6 @@
         "approval": "approved"
       }
     },
-    "moods": [
-      "Cosmere Lore Deep-Dive",
-      "Sci-Fi / Space Age",
-      "Desert / Sea Adventure"
-    ],
     "unlockHints": [
       "Far-future Space Age Cosmere convergence",
       "Payoffs from multiple eras and worlds",
@@ -2549,6 +2524,10 @@
       "Starling",
       "Vathi",
       "Dajer"
+    ],
+    "browseCategories": [
+      "Magic & Worldbuilding",
+      "Adventure & Action"
     ]
   }
 ]

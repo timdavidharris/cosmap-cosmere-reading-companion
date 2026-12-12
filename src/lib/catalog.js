@@ -153,9 +153,10 @@ const METADATA_VISIBILITY = Object.freeze({
   chronoOrder: "always",
   startingPathOrder: "always",
   browseOrder: "always",
-  // Preserve the legacy presentation thresholds while resolving values through this boundary.
+  // Browse categories are spoiler-safe discovery metadata for every work.
+  browseCategories: "always",
+  // Preserve existing presentation thresholds while resolving values through this boundary.
   vibe: "always",
-  moods: "always",
   // Approved high-level reading guidance remains available to locked-work details.
   unlockHints: "always",
   mainCharacters: "after_completion",

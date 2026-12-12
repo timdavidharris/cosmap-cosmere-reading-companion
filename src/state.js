@@ -5,7 +5,7 @@ export const state = {
   upNextIds: [],
   activeTab: "unlocked",
   sortBy: "readiness",
-  moodFilter: "ALL",
+  browseCategoryFilter: "ALL",
   worldFilter: "ALL",
   searchQuery: "",
   viewMode: "cards",

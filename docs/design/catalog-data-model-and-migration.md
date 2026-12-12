@@ -423,3 +423,22 @@ The active canonical `works.json` catalog now represents print pagination and au
 - Reader preference controls only presentation. It is stored locally and does not enter progress synchronization.
 
 This activation consumes the spoiler-neutral #108 evidence handoff; it does not repeat research or alter stable work IDs, prerequisite edges, or reading progress.
+
+
+## 9. Subsequent decision — canonical browse categories (Issue #145)
+
+The original migration design above records the earlier decision to preserve mood labels unchanged during structural migration. That decision was superseded for the mood field by the maintainer-approved implementation in [Issue #145](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/145).
+
+The current catalog uses `browseCategories` as its canonical field. Existing granular labels are normalized using the established seven-category mapping, with duplicate categories removed per work. The only allowed values are:
+
+- Adventure & Action
+- Mystery & Intrigue
+- Dark & Intense
+- Magic & Worldbuilding
+- Light & Heartwarming
+- Character-Driven
+- Short Reads
+
+The legacy labels `Standalone`, `Stormlight Mainline`, `Origin Story`, and `Sci-Fi / Space Age` were not mapped because they are not mood/browse-category values; they were removed from this field rather than promoted into new categories. Other metadata fields were not changed by this migration.
+
+Browse categories are spoiler-safe and always visible on every work, independent of reading progress, prerequisites, or completion. They are available to card/table presentation, search, and category filtering for all works.

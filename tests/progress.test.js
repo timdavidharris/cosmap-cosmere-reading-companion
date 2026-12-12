@@ -47,7 +47,7 @@ describe("publication date sorting", () => {
     readingIds: [],
     upNextIds: [],
     activeTab: "all",
-    moodFilter: "ALL",
+    browseCategoryFilter: "ALL",
     worldFilter: "ALL",
     searchQuery: "",
   };

@@ -17,6 +17,14 @@ export function getBookAccessibleLabel(book, completedWorkIds = []) {
 }
 
 /** Shared, escaped teaser presentation for cards and the list/table view. */
+export function renderBrowseCategories(book, completedWorkIds = []) {
+  const categories = getWorkMetadataValue(book, "browseCategories", completedWorkIds);
+  if (!Array.isArray(categories) || categories.length === 0) return "";
+  return `<div class="browse-category-tags" aria-label="Browse categories">${categories
+    .map((category) => `<span class="browse-category-tag">${escapeHtml(category)}</span>`)
+    .join("")}</div>`;
+}
+
 export function renderTeaser(book) {
   const teaser = getApprovedTeaser(book);
   return teaser ? `<p class="book-teaser">${escapeHtml(teaser)}</p>` : "";
@@ -129,6 +137,7 @@ export function renderContent(state, books = BOOKS) {
           <td>${escapeHtml(book.world)}</td>
           <td>${renderBookLength(book, state)}</td>
           <td>${formatPublicationDate(book)}</td>
+          <td>${renderBrowseCategories(book, state.completed)}</td>
           <td>${prereqHtml}</td>
           <td>${renderMainCharacters(book, state.completed)}</td>
         </tr>
@@ -138,7 +147,7 @@ export function renderContent(state, books = BOOKS) {
     container.innerHTML = `
       <div class="list-table-wrap">
         <table>
-          <thead><tr><th>Read</th><th>Book</th><th>Teaser</th><th>Status</th><th>World</th><th>Length</th><th>Published</th><th>Prerequisites</th><th>Main characters</th></tr></thead>
+          <thead><tr><th>Read</th><th>Book</th><th>Teaser</th><th>Status</th><th>World</th><th>Length</th><th>Published</th><th>Browse categories</th><th>Prerequisites</th><th>Main characters</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
@@ -169,13 +178,13 @@ export function renderContent(state, books = BOOKS) {
             </label>
           </div>
           <div class="meta-line">${renderBookLength(book, state)}<span>Published ${formatPublicationDate(book)}</span></div>
+          ${renderBrowseCategories(book, state.completed)}
           ${renderTeaser(book)}
           ${shelfActions(book, status, state)}
         </div>
         <details class="book-details">
           <summary>Book details <span aria-hidden="true">＋</span></summary>
           <div class="book-details-content">
-            <div class="mood-tags">${(getWorkMetadataValue(book, "moods", state.completed) ?? []).map((mood) => `<span class="mood-tag">${escapeHtml(mood)}</span>`).join("")}</div>
             ${prerequisiteSection}
             ${renderMainCharacters(book, state.completed)}
           </div>

@@ -1,3 +1,6 @@
+import { BROWSE_CATEGORIES } from "./browseCategoryTaxonomy.js";
+
+const BROWSE_CATEGORY_SET = new Set(BROWSE_CATEGORIES);
 const RELATIONSHIP_TYPES = new Set([
   "required_prerequisite",
   "recommended_context",
@@ -244,9 +247,24 @@ export function validateWorksCatalog(works, collections = []) {
     for (const field of ["series", "era", "format", "recommendationGroup", "vibe"]) {
       validateOptionalField(work, field, "string", id, add);
     }
-    for (const field of ["moods", "unlockHints"]) {
-      validateOptionalField(work, field, "array", id, add);
+    if (Object.hasOwn(work, "moods")) add("legacy-field", id, "moods");
+    if (!Object.hasOwn(work, "browseCategories")) {
+      add("missing-browse-categories", id, "browseCategories");
     }
+    validateOptionalField(work, "browseCategories", "array", id, add);
+    if (Array.isArray(work.browseCategories)) {
+      const seenCategories = new Set();
+      work.browseCategories.forEach((category, index) => {
+        if (!BROWSE_CATEGORY_SET.has(category)) {
+          add("invalid-browse-category", id, `browseCategories[${index}]`);
+        }
+        if (seenCategories.has(category)) {
+          add("duplicate-browse-category", id, `browseCategories[${index}]`);
+        }
+        seenCategories.add(category);
+      });
+    }
+    validateOptionalField(work, "unlockHints", "array", id, add);
     validateDate(work, id, add);
     validateTeaser(work, id, add);
     for (const field of ["chronoOrder", "browseOrder"]) {

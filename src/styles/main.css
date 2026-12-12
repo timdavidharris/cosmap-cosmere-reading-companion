@@ -406,12 +406,12 @@ select:focus, input[type="text"]:focus {
   font-size: 0.88rem;
   color: #d6deeb;
 }
-.mood-tags {
+.browse-category-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
 }
-.mood-tag {
+.browse-category-tag {
   font-size: 0.74rem;
   background: var(--bg);
   border: 1px solid var(--border);
@@ -877,7 +877,7 @@ select:focus,input[type="text"]:focus {
 .vibe-text {
   color:#555f56;
 }
-.mood-tag {
+.browse-category-tag {
   background:#f7f3eb;
   border-color:#e2d9ca;
   color:#697168;
@@ -1939,7 +1939,7 @@ button,select,input {
 :root[data-theme="dark"] .title-block h1, :root[data-theme="dark"] .section-heading h2, :root[data-theme="dark"] .results-heading h2, :root[data-theme="dark"] .quick-shelf-header h3, :root[data-theme="dark"] .journey-pick strong, :root[data-theme="dark"] .book-title, :root[data-theme="dark"] .account-menu-title, :root[data-theme="dark"] .empty-state strong {
   color:#edf0eb;
 }
-:root[data-theme="dark"] .progress-box, :root[data-theme="dark"] .journey-stat, :root[data-theme="dark"] .journey-pick, :root[data-theme="dark"] .journey-empty, :root[data-theme="dark"] .search-field, :root[data-theme="dark"] select, :root[data-theme="dark"] input[type="text"], :root[data-theme="dark"] .check-label, :root[data-theme="dark"] .shelf-pill, :root[data-theme="dark"] .tab-btn, :root[data-theme="dark"] .view-toggle, :root[data-theme="dark"] .prereq-pill, :root[data-theme="dark"] .mini-btn, :root[data-theme="dark"] .mood-tag, :root[data-theme="dark"] .lore-box, :root[data-theme="dark"] .book-card.status-locked, :root[data-theme="dark"] .journey-pick, :root[data-theme="dark"] .journey-empty {
+:root[data-theme="dark"] .progress-box, :root[data-theme="dark"] .journey-stat, :root[data-theme="dark"] .journey-pick, :root[data-theme="dark"] .journey-empty, :root[data-theme="dark"] .search-field, :root[data-theme="dark"] select, :root[data-theme="dark"] input[type="text"], :root[data-theme="dark"] .check-label, :root[data-theme="dark"] .shelf-pill, :root[data-theme="dark"] .tab-btn, :root[data-theme="dark"] .view-toggle, :root[data-theme="dark"] .prereq-pill, :root[data-theme="dark"] .mini-btn, :root[data-theme="dark"] .browse-category-tag, :root[data-theme="dark"] .lore-box, :root[data-theme="dark"] .book-card.status-locked, :root[data-theme="dark"] .journey-pick, :root[data-theme="dark"] .journey-empty {
   background:var(--surface-2);
   color:var(--text);
   border-color:var(--border);

@@ -1,5 +1,5 @@
 import { BOOKS, getStatus, getWorkMetadataValue } from "./catalog.js";
-import { getMoodGroups } from "./moods.js";
+import { getBrowseCategories } from "./browseCategories.js";
 import { compareBookLengths, getBookLengthDisplay } from "./bookMeasurements.js";
 
 // Search indexes only fields approved by the same policy used by rendering.
@@ -10,7 +10,7 @@ export function getBookSearchText(book, completedWorkIds = []) {
     "world",
     "publicationDate",
     "vibe",
-    "moods",
+    "browseCategories",
     "mainCharacters",
   ].flatMap((field) => {
     const value = getWorkMetadataValue(book, field, completedWorkIds);
@@ -34,7 +34,7 @@ export function getFilteredAndSortedBooks(state, books = BOOKS) {
     if (state.activeTab === "locked" && st !== "locked") return false;
     if (state.activeTab === "completed" && st !== "completed") return false;
 
-    if (state.moodFilter !== "ALL" && !getMoodGroups(b, state.completed).includes(state.moodFilter)) return false;
+    if (state.browseCategoryFilter !== "ALL" && !getBrowseCategories(b, state.completed).includes(state.browseCategoryFilter)) return false;
     if (state.worldFilter !== "ALL" && b.world !== state.worldFilter) return false;
 
     if (q && !getBookSearchText(b, state.completed).includes(q)) return false;

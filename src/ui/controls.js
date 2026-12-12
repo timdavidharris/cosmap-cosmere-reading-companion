@@ -1,6 +1,6 @@
 import { state } from "../state.js";
 import { BOOKS, getStatus } from "../lib/catalog.js";
-import { MOOD_GROUPS } from "../lib/moods.js";
+import { BROWSE_CATEGORIES } from "../lib/browseCategories.js";
 import { setCompleted, toggleReading, toggleUpNext, clearProgress } from "../lib/actions.js";
 import { saveProgress } from "../lib/storage.js";
 import { refreshAll, renderContent } from "./render.js";
@@ -9,14 +9,14 @@ import { bindFeedbackForm } from "./feedback.js";
 import { saveBookLengthPreference } from "../lib/bookMeasurements.js";
 
 export function populateFilterOptions() {
-  const moodSelect = document.getElementById("mood-select");
+  const browseCategorySelect = document.getElementById("browse-category-select");
   const worldSelect = document.getElementById("world-select");
 
-  Object.keys(MOOD_GROUPS).forEach((group) => {
+  BROWSE_CATEGORIES.forEach((category) => {
     const opt = document.createElement("option");
-    opt.value = group;
-    opt.textContent = group;
-    moodSelect.appendChild(opt);
+    opt.value = category;
+    opt.textContent = category;
+    browseCategorySelect.appendChild(opt);
   });
 
   const worlds = Array.from(new Set(BOOKS.map((book) => book.world))).sort();
@@ -51,8 +51,8 @@ export function bindControls() {
     renderContent();
   });
 
-  document.getElementById("mood-select").addEventListener("change", (event) => {
-    state.moodFilter = event.target.value;
+  document.getElementById("browse-category-select").addEventListener("change", (event) => {
+    state.browseCategoryFilter = event.target.value;
     renderContent();
   });
 
