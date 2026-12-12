@@ -1,6 +1,6 @@
 import { state } from "../state.js";
 import { BOOKS, getStatus } from "../lib/catalog.js";
-import { MOOD_GROUPS } from "../lib/moods.js";
+import { BROWSE_CATEGORIES } from "../lib/moods.js";
 import { setCompleted, toggleReading, toggleUpNext, clearProgress } from "../lib/actions.js";
 import { saveProgress } from "../lib/storage.js";
 import { refreshAll, renderContent } from "./render.js";
@@ -12,10 +12,10 @@ export function populateFilterOptions() {
   const moodSelect = document.getElementById("mood-select");
   const worldSelect = document.getElementById("world-select");
 
-  Object.keys(MOOD_GROUPS).forEach((group) => {
+  BROWSE_CATEGORIES.forEach((category) => {
     const opt = document.createElement("option");
-    opt.value = group;
-    opt.textContent = group;
+    opt.value = category;
+    opt.textContent = category;
     moodSelect.appendChild(opt);
   });
 
