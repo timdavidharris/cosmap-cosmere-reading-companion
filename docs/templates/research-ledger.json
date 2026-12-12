@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "issue": null,
+  "research_type": "replace-with-research-topic",
+  "title": "Replace with a concise research title",
+  "created": "YYYY-MM-DD",
+  "last_updated": "YYYY-MM-DD",
+  "source_policy": "Describe the accepted source hierarchy and inclusion rules.",
+  "inventory": {
+    "expected_subject_count": 0,
+    "notes": "Describe how the research inventory was established."
+  },
+  "status_definitions": {
+    "not_started": "No research attempt has been made.",
+    "in_progress": "Research has started but has no final disposition.",
+    "verified": "The finding meets the task's source and acceptance rules.",
+    "no_usable_result": "Research is complete but produced no usable result.",
+    "not_found": "The expected source or subject could not be located.",
+    "needs_review": "Evidence is ambiguous, conflicting, incomplete, or awaiting a decision.",
+    "not_applicable": "The subject is explicitly outside scope; explain why."
+  },
+  "subjects": [
+    {
+      "subject_id": "stable-catalog-or-domain-id",
+      "subject_label": "Human-readable subject label",
+      "status": "not_started",
+      "findings": [],
+      "sources": [
+        {
+          "url": "https://example.com/source",
+          "title": "Source title",
+          "locator": "Section, heading, table, or other precise locator",
+          "accessed": "YYYY-MM-DD",
+          "source_type": "official|secondary|primary_data|other"
+        }
+      ],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "YYYY-MM-DD"
+    }
+  ],
+  "audit": {
+    "report_path": "docs/audits/YYYY-MM-DD-issue-NNN-topic.md",
+    "methodology": "Summarize the research procedure.",
+    "exceptions": [],
+    "handoff": "pending"
+  }
+}
