@@ -1,5 +1,6 @@
 import RAW_WORKS from "../data/works.json";
 import { getVisibleMetadataValue, isMetadataVisible } from "./visibility.js";
+import { resolveWhyWaitOptions } from "./whyWaitGuidance.js";
 
 function requiredPrerequisiteIds(work) {
   if (Array.isArray(work?.relationships)) {
@@ -33,6 +34,11 @@ export function hasMainCharacterRoster(work) {
 // Compatibility aliases for modules not yet migrated to work terminology.
 export const BOOKS = WORKS;
 export const BOOK_MAP = WORK_MAP;
+
+export function getWhyWaitOptions(work, completedWorkIds = []) {
+  const optionIds = getWorkMetadataValue(work, "unlockHints", completedWorkIds);
+  return resolveWhyWaitOptions(optionIds);
+}
 
 export function getWorkMeasurements(work, completedWorkIds = []) {
   return getWorkMetadataValue(work, "measurements", completedWorkIds) ?? {};
