@@ -64,3 +64,14 @@ A direct inspection was attempted using the Coppermind work-page URLs and the wi
 No character names or plot-bearing content were retrieved or recorded. No roster was accepted and no catalog metadata was added. This attempt confirms a tooling/access limitation; it does not establish whether any of the 11 pages contain the required section.
 
 **Disposition remains unchanged:** leave all 11 works without character metadata until a source-access path permits the narrowly scoped inspection.
+
+
+## Fourth attempt: alternate indexed-page retrieval
+
+_Date: 2026-12-11_
+
+I tried a different retrieval path: direct Coppermind page URLs through the web reader, then the alternate search index with page-specific **Main Characters** queries. The direct page reader still rejected the Coppermind URLs. The alternate index returned an indexed copy of one work page, but its exposed portion did not include a **Main Characters** section; its page-level find operation also failed because the underlying URL remained inaccessible. For the other works, the queries returned unrelated results, summaries, or Arcanum material rather than the required work-page section.
+
+The indexed copy contains spoiler-bearing material outside the requested section. Per the repository spoiler policy, that material was not inspected further or used. No roster was accepted, no names were copied, and no catalog metadata was changed.
+
+**Disposition unchanged:** all 11 works remain unresolved. The alternate retrieval route did not provide heading-level access or a verifiable work-specific roster.
