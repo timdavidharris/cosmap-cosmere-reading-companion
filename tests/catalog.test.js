@@ -33,6 +33,19 @@ describe("unified catalog access", () => {
     expect(anthologyWorks.every((item) => item.series === "Arcanum Unbounded")).toBe(true);
   });
 
+  it("uses one numbered Secret Project series for all five project works", () => {
+    const secretProjects = WORKS.filter((item) => item.series?.startsWith("Secret Project #"));
+
+    expect(secretProjects).toHaveLength(5);
+    expect(secretProjects.map((item) => item.series)).toEqual([
+      "Secret Project #1",
+      "Secret Project #2",
+      "Secret Project #3",
+      "Secret Project #4",
+      "Secret Project #5",
+    ]);
+  });
+
   it("maps every approved character roster to its canonical work and omits empty lists", () => {
     expect(WORKS.every((item) => Array.isArray(item.mainCharacters))).toBe(true);
     expect(WORKS.filter(hasMainCharacterRoster)).toHaveLength(29);
