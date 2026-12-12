@@ -21,7 +21,7 @@ const work = (teaserValue) => ({
   length: "Synthetic length",
   series: "Synthetic Series",
   publicationDate: "2000-01-01",
-  moods: [],
+  browseCategories: [],
   browseOrder: 1,
   ...(teaserValue === undefined ? {} : { teaser: teaserValue }),
 });
