@@ -13,7 +13,7 @@ CosMap is a browser application built with vanilla JavaScript ES modules and Vit
 - `src/lib/catalogValidation.js`: spoiler-neutral structural validator for the canonical catalog model.
 - `src/lib/progress.js`: catalog access, prerequisite-based status, missing prerequisites, and progress summaries.
 - `src/lib/actions.js`: normalized progress transitions and mutually exclusive reading shelves.
-- `src/lib/filters.js`, `src/lib/browseCategories.js`: filtering, sorting, and canonical browse-category access.
+- `src/lib/filters.js`, `src/lib/browseCategories.js`, `src/lib/browseCategoryTaxonomy.js`: filtering, sorting, and canonical browse-category access.
 - `src/lib/storage.js`: local-first persistence and per-user cloud progress synchronization.
 - `src/lib/supabase.js`, `src/lib/auth.js`: optional Supabase client configuration and Google OAuth/session handling.
 - `src/ui/`: DOM rendering, controls, header/progress summary, quick shelf, navigation, and feedback form.
