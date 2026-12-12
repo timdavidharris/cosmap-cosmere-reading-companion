@@ -7,6 +7,7 @@ import { initializeAuth } from "./lib/auth.js";
 import { normalize } from "./lib/actions.js";
 import { populateFilterOptions, bindControls } from "./ui/controls.js";
 import { refreshAll } from "./ui/render.js";
+import { bindStartGuide } from "./ui/startGuide.js";
 
 state.bookLengthDisplay = loadBookLengthPreference();
 
@@ -16,11 +17,21 @@ if (saved) {
   state.readingIds = saved.readingIds;
   state.upNextIds = saved.upNextIds;
   normalize(state);
+} else {
+  state.activeTab = "all";
+  state.prioritizeStartHere = true;
 }
+
+document.querySelectorAll(".tab-btn").forEach((button) => {
+  const active = button.dataset.tab === state.activeTab;
+  button.classList.toggle("active", active);
+  button.setAttribute("aria-pressed", String(active));
+});
 
 populateFilterOptions();
 refreshAll();
 bindControls();
+bindStartGuide();
 
 await initializeAuth((user) => syncProgressForUser(user, state, normalize, refreshAll));
 
