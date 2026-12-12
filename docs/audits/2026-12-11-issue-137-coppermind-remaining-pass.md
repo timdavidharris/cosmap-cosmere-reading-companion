@@ -40,3 +40,16 @@ No character names were copied into this note. No catalog data was changed. The 
 - [x] System essays remain excluded from the applicable-work count.
 - [x] No independent corroboration or roster inference performed.
 - [x] No canonical catalog changes made.
+
+
+## Second targeted lookup attempt
+
+_Date: 2026-12-11_
+
+A second pass used both exact Coppermind URL/title searches and exact-title-plus-**Main Characters** searches, with a different search index. This improved discovery of some Coppermind work pages, but it still did not expose a work-page **Main Characters** section for any of the 11 unresolved works.
+
+- For two titles, the index primarily surfaced chapter-by-chapter summary pages. Their per-chapter character lists are explicitly not the work-level **Main Characters** list required by this issue, so they were not used.
+- For one title, the actual Coppermind work page was surfaced, but the indexed excerpt did not establish whether a **Main Characters** section exists or provide that section. The page lead is not enough to accept a roster.
+- For the remaining titles, results were absent or pointed to unrelated Arcanum/search pages rather than the required work-page section.
+
+**Disposition unchanged:** no roster was accepted and no catalog metadata was added. This is still a search-index discovery limitation, not proof that the wiki pages lack the section. A direct, heading-only inspection of each Coppermind work page (without reading or copying the roster contents into public artifacts) would be needed to settle the remaining uncertainty.
