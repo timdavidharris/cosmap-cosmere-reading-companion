@@ -33,6 +33,13 @@ describe("unified catalog access", () => {
     expect(anthologyWorks.every((item) => item.series === "Arcanum Unbounded")).toBe(true);
   });
 
+  it("keeps Warbreaker standalone while retaining its world metadata separately", () => {
+    const warbreaker = WORKS.find((item) => item.id === "warbreaker");
+
+    expect(warbreaker.series).toBe("Standalone");
+    expect(warbreaker.legacyWorld).toBe("Nalthis");
+  });
+
   it("uses one numbered Secret Project series for all five project works", () => {
     const secretProjects = WORKS.filter((item) => item.series?.startsWith("Secret Project #"));
 
