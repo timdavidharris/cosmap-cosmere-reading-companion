@@ -38,7 +38,10 @@ describe("starting-point guide presentation", () => {
 
   it("limits the Start Here designation to the three guide recommendations", () => {
     expect(START_HERE_BOOK_IDS).toEqual(["warbreaker", "final-empire", "way-of-kings"]);
-    expect(BOOKS.filter((book) => START_HERE_BOOK_IDS.includes(book.id)).map((book) => book.title)).toEqual([
+    const recommendedBooks = BOOKS
+      .filter((book) => START_HERE_BOOK_IDS.includes(book.id))
+      .sort((a, b) => START_HERE_BOOK_IDS.indexOf(a.id) - START_HERE_BOOK_IDS.indexOf(b.id));
+    expect(recommendedBooks.map((book) => book.title)).toEqual([
       "Warbreaker", "Mistborn: The Final Empire", "The Way of Kings",
     ]);
     expect(BOOKS.filter((book) => book.recommendationGroup === "starting-path").length).toBeGreaterThan(3);
