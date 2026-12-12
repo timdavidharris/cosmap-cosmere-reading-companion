@@ -26,6 +26,33 @@ describe("unified catalog access", () => {
     expect(BOOK_MAP).toBe(WORK_MAP);
   });
 
+  it("uses one canonical series subtitle for all Arcanum Unbounded works", () => {
+    const anthologyWorks = WORKS.filter((item) => item.series?.startsWith("Arcanum Unbounded"));
+
+    expect(anthologyWorks).toHaveLength(12);
+    expect(anthologyWorks.every((item) => item.series === "Arcanum Unbounded")).toBe(true);
+  });
+
+  it("keeps Warbreaker standalone while retaining its world metadata separately", () => {
+    const warbreaker = WORKS.find((item) => item.id === "warbreaker");
+
+    expect(warbreaker.series).toBe("Standalone");
+    expect(warbreaker.legacyWorld).toBe("Nalthis");
+  });
+
+  it("uses one numbered Secret Project series for all five project works", () => {
+    const secretProjects = WORKS.filter((item) => item.series?.startsWith("Secret Project #"));
+
+    expect(secretProjects).toHaveLength(5);
+    expect(secretProjects.map((item) => item.series).sort()).toEqual([
+      "Secret Project #1",
+      "Secret Project #2",
+      "Secret Project #3",
+      "Secret Project #4",
+      "Secret Project #5",
+    ]);
+  });
+
   it("maps every approved character roster to its canonical work and omits empty lists", () => {
     expect(WORKS.every((item) => Array.isArray(item.mainCharacters))).toBe(true);
     expect(WORKS.filter(hasMainCharacterRoster)).toHaveLength(29);

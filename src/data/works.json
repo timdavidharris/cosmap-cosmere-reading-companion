@@ -2,7 +2,7 @@
   {
     "id": "warbreaker",
     "title": "Warbreaker",
-    "series": "Standalone (Nalthis)",
+    "series": "Standalone",
     "era": "Classical Cosmere",
     "chronoOrder": 7,
     "format": "Book / Audiobook",
@@ -462,7 +462,7 @@
   {
     "id": "secret-history",
     "title": "Mistborn: Secret History",
-    "series": "Arcanum Unbounded (Scadrial)",
+    "series": "Arcanum Unbounded",
     "era": "Classical Cosmere",
     "chronoOrder": 10.5,
     "format": "Book / Audiobook",
@@ -540,7 +540,7 @@
   {
     "id": "eleventh-metal",
     "title": "The Eleventh Metal",
-    "series": "Arcanum Unbounded (Scadrial)",
+    "series": "Arcanum Unbounded",
     "era": "Classical Cosmere",
     "chronoOrder": 7.5,
     "format": "Book / Audiobook",
@@ -854,7 +854,7 @@
   {
     "id": "hope-of-elantris",
     "title": "The Hope of Elantris",
-    "series": "Arcanum Unbounded (Sel)",
+    "series": "Arcanum Unbounded",
     "era": "Early Cosmere",
     "chronoOrder": 3,
     "format": "Book / Audiobook",
@@ -979,7 +979,7 @@
   {
     "id": "emperors-soul",
     "title": "The Emperor's Soul",
-    "series": "Arcanum Unbounded (Sel)",
+    "series": "Arcanum Unbounded",
     "era": "Early Cosmere",
     "chronoOrder": 4,
     "format": "Book / Audiobook",
@@ -1095,7 +1095,7 @@
   {
     "id": "shadows-for-silence",
     "title": "Shadows for Silence in the Forests of Hell",
-    "series": "Arcanum Unbounded (Threnody)",
+    "series": "Arcanum Unbounded",
     "era": "Mid Cosmere",
     "chronoOrder": 5,
     "format": "Book / Audiobook",
@@ -1752,7 +1752,7 @@
   {
     "id": "allomancer-jak",
     "title": "Allomancer Jak and the Pits of Eltania",
-    "series": "Arcanum Unbounded (Mistborn Era 2)",
+    "series": "Arcanum Unbounded",
     "era": "Industrial Era",
     "chronoOrder": 16.5,
     "format": "Book / Audiobook",
@@ -2072,7 +2072,7 @@
   {
     "id": "tress",
     "title": "Tress of the Emerald Sea",
-    "series": "Hoid's Travails #1",
+    "series": "Secret Project #1",
     "era": "Space Age Cosmere",
     "chronoOrder": 20,
     "format": "Book / Audiobook",
@@ -2172,7 +2172,7 @@
   {
     "id": "yumi",
     "title": "Yumi and the Nightmare Painter",
-    "series": "Hoid's Travails #2",
+    "series": "Secret Project #2",
     "era": "Space Age Cosmere",
     "chronoOrder": 21,
     "format": "Book / Audiobook",
@@ -2262,7 +2262,7 @@
   {
     "id": "fires-of-december",
     "title": "Fires of December",
-    "series": "Hoid's Travails #4",
+    "series": "Secret Project #4",
     "era": "Space Age Cosmere",
     "chronoOrder": 21.5,
     "format": "Book / Audiobook",
@@ -2331,7 +2331,7 @@
   {
     "id": "sunlit-man",
     "title": "The Sunlit Man",
-    "series": "Hoid's Travails #3",
+    "series": "Secret Project #3",
     "era": "Space Age Cosmere",
     "chronoOrder": 22,
     "format": "Book / Audiobook",
@@ -2467,7 +2467,7 @@
   {
     "id": "isles-of-emberdark",
     "title": "Isles of the Emberdark",
-    "series": "Secret Project #5 (incorporates Sixth of the Dusk)",
+    "series": "Secret Project #5",
     "era": "Far Future Space Age",
     "chronoOrder": 23,
     "format": "Book / Audiobook",
