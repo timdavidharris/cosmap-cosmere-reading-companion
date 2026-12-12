@@ -52,9 +52,9 @@ For source rows, use **Found**, **Reviewed**, **Insufficient**, or **Superseded*
 
 | Catalog work ID | Work | Status | Next action |
 |---|---|---|---|
-| `final-empire` | The Final Empire | Partial | Official author and publisher descriptions reviewed; seek direct author material or a narrowly scoped secondary cross-check to distinguish principal crew members from supporting roles. |
-| `well-of-ascension` | The Well of Ascension | Partial | Official author and publisher descriptions reviewed; assess the ensemble independently and resolve central-versus-supporting boundaries. |
-| `hero-of-ages` | The Hero of Ages | Partial | Official author and publisher descriptions reviewed; assess the ensemble independently and resolve central-versus-supporting boundaries. |
+| `final-empire` | The Final Empire | Partial | Official author and publisher descriptions plus a narrow review of the author's book-wrap-up/annotation material establish narrative and viewpoint context, but do not provide a complete, explicit principal-ensemble roster. Seek a work-specific source that directly bounds the crew's principal membership; do not treat every crew member or viewpoint as automatically principal. |
+| `well-of-ascension` | The Well of Ascension | Partial | A narrow review of the author's annotations clarifies the book's viewpoint structure and individual character focus, but does not establish an exhaustive principal ensemble. Seek a direct work-specific statement distinguishing the central ensemble from supporting and temporary viewpoint roles. |
+| `hero-of-ages` | The Hero of Ages | Partial | The author's annotations explicitly distinguish the main crew from characters receiving viewpoint coverage and explain selective viewpoint allocation. This is strong role-boundary evidence, but not a complete named roster in this spoiler-neutral ledger; retain only individually supported candidates and resolve the remaining boundary before marking the work Verified. |
 
 ### Source register — Batch A
 
@@ -64,6 +64,9 @@ For source rows, use **Found**, **Reviewed**, **Insufficient**, or **Superseded*
 | S-A02 | [Macmillan — Mistborn: The Final Empire](https://us.macmillan.com/books/9781427206374/mistborn/) | Publisher, work-specific | Bibliographic and narrative-context corroboration for the first novel. | Reviewed; 2026-12-11 | Re-open only for a specific central-versus-supporting distinction. |
 | S-A03 | [Macmillan — The Well of Ascension](https://us.macmillan.com/books/9781427206381/thewellofascension/) | Publisher, work-specific | Narrative-context corroboration for the second novel. | Reviewed; 2026-12-11 | Re-open only for a specific central-versus-supporting distinction. |
 | S-A04 | [Macmillan — The Hero of Ages](https://us.macmillan.com/books/9780765316899/theheroofages/) | Publisher, work-specific | Narrative-context corroboration for the third novel. | Reviewed; 2026-12-11 | Re-open only for a specific central-versus-supporting distinction. |
+| S-A05 | [Brandon Sanderson — The Final Empire annotation book wrap-up](https://www.brandonsanderson.com/blogs/blog/annotation-mistborn-book-wrap-up) | Official author annotations | Narrow author commentary on the novel's character work and narrative construction; not a complete roster authority. | Reviewed narrowly; 2026-12-11 | Re-open only for a precise unresolved role distinction; annotations are chapter-contextual and spoiler-rich. |
+| S-A06 | [Brandon Sanderson — The Well of Ascension annotations](https://www.brandonsanderson.com/blogs/blog/annotation-mistborn-2-part-four-wrap-up) | Official author annotations | Narrow author commentary on volume structure and viewpoint focus; not a complete roster authority. | Reviewed narrowly; 2026-12-11 | Re-open only for a precise unresolved role distinction; avoid chapter-level material. |
+| S-A07 | [Brandon Sanderson — The Hero of Ages annotations](https://www.brandonsanderson.com/blogs/blog/annotation-mistborn-3-part-one-wrap-up) | Official author annotations | Narrow author commentary on viewpoint selection and the distinction between the main crew and characters receiving viewpoint chapters. | Reviewed narrowly; 2026-12-11 | Re-open only for a precise unresolved role distinction; annotations are spoiler-rich. |
 
 ### Work-to-source coverage — Batch A
 
@@ -71,9 +74,9 @@ Applicability is not approval. Publisher descriptions help identify narrative fo
 
 | Work ID | Official/work-specific | Publisher context | Author interview/Q&A | Overall |
 |---|---|---|---|---|
-| `final-empire` | S-A01 reviewed | S-A02 reviewed | No work-specific interview reviewed | Partial |
-| `well-of-ascension` | S-A01 reviewed | S-A03 reviewed | No work-specific interview reviewed | Partial |
-| `hero-of-ages` | S-A01 reviewed | S-A04 reviewed | No work-specific interview reviewed | Partial |
+| `final-empire` | S-A01, S-A05 reviewed narrowly | S-A02 reviewed | No work-specific interview reviewed | Partial |
+| `well-of-ascension` | S-A01, S-A06 reviewed narrowly | S-A03 reviewed | No work-specific interview reviewed | Partial |
+| `hero-of-ages` | S-A01, S-A07 reviewed narrowly | S-A04 reviewed | No work-specific interview reviewed | Partial |
 
 ## Batch B — The Stormlight Archive, first arc
 
@@ -89,7 +92,7 @@ Applicability is not approval. Publisher descriptions help identify narrative fo
 | `words-of-radiance` | Words of Radiance | Partial | Direct author FAQ review clarifies that the volume includes separately structured interlude stories and distinguishes their viewpoints from the core novel; this does not establish a complete principal-character roster. Seek only a source that directly bounds the volume's full central ensemble. |
 | `oathbringer` | Oathbringer | Verified | The official author-site, volume-specific introduction establishes the central narrative ensemble; the author interview supplies additional volume-focus context. Keep separately packaged companion fiction out of this novel's roster. |
 | `rhythm-of-war` | Rhythm of War | Verified | Direct author Q&A explicitly identifies the work's main-character grouping; do not expand it based solely on additional viewpoint appearances. |
-| `wind-and-truth` | Wind and Truth | Partial | Determine whether direct author material can bound the complete principal ensemble beyond the known flashback-focus and interview context; do not infer a complete roster from synopsis alone. |
+| `wind-and-truth` | Wind and Truth | Partial | The already-reviewed author interview supports the volume's designated flashback-focus context, but neither it nor the series-level sources bounds the complete principal ensemble. No new source found in this pass directly answers that missing question; retain Partial rather than repeat broad discovery or infer a roster from synopsis/POV. |
 
 ### Source register — review each source once
 
@@ -141,6 +144,7 @@ Append one compact entry per research session. Record what changed and what shou
 |---|---|---|---|---|---|
 | 2026-12-11 | Stormlight Archive first arc; Mistborn Era 1 discovery/review pass | S-A01–S-A04 reviewed; S-B11–S-B14 reviewed; S-B01 reviewed for volume-specific introductions | S-B02, S-B04, S-B06, S-B07, S-B03, S-B05, S-B08 | Stormlight: The Way of Kings, Oathbringer, and Rhythm of War meet the conservative work-level evidence standard; Words of Radiance and Wind and Truth remain Partial. Mistborn: all three novels moved from Not started to Partial after official author and publisher descriptions were reviewed; those sources do not alone bound complete principal-character rosters. No public character names or plot-bearing rationale recorded; no catalog data changed. | Continue targeted direct-author research for the partial Stormlight works and Mistborn trilogy; avoid broad repeat searches and preserve unresolved candidates as excluded. |
 | 2026-12-11 | Words of Radiance targeted follow-up | S-B14 reviewed | S-B01, S-B03, S-B04, S-B05, S-B13 | Official author FAQ adds a useful structural distinction between the core volume and its interlude short stories, but does not establish a complete main-character set. Words of Radiance remains Partial; no catalog data changed. Broad discovery was not repeated. | Continue only if a direct work-specific source can bound the complete principal ensemble; otherwise retain unresolved candidates as excluded and move to the next open work. |
+| 2026-12-11 | Wind and Truth / Mistborn Era 1 targeted evidence pass | S-A05–S-A07 reviewed narrowly | S-A01–S-A04; S-B01, S-B03, S-B04, S-B08, S-B09 | The author annotations add useful work-specific role and viewpoint distinctions for the Mistborn trilogy, strongest for distinguishing the main ensemble from viewpoint coverage, but do not by themselves establish complete rosters for all three books. Wind and Truth's already-reviewed interview still establishes focus context rather than a complete ensemble; no newly discovered source closed that gap. All four works remain Partial; no catalog data changed. Spoiler-bearing passages were not copied into the ledger. | Continue only with precise work-specific evidence gaps; prioritize a direct source that explicitly defines principal membership for the remaining partial works. Do not repeat broad searches or use viewpoint counts as a substitute. |
 
 ## Decisions and exclusions
 
