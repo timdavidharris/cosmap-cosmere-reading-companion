@@ -6,10 +6,10 @@ export function jumpToBook(bookId) {
   let el = document.getElementById(`book-${bookId}`);
   if (!el) {
     state.activeTab = "all";
-    state.moodFilter = "ALL";
+    state.browseCategoryFilter = "ALL";
     state.worldFilter = "ALL";
     state.searchQuery = "";
-    document.getElementById("mood-select").value = "ALL";
+    document.getElementById("browse-category-select").value = "ALL";
     document.getElementById("world-select").value = "ALL";
     document.getElementById("search-input").value = "";
     document.querySelectorAll(".tab-btn").forEach((btn) => {
