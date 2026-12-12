@@ -35,7 +35,7 @@ export function renderMainCharacters(book, completedWorkIds = []) {
 
   return `<section class="main-characters chars-line">
     <strong>Main characters</strong>
-    <ul class="why-list">${characters.map((name) => `<li>${escapeHtml(name)}</li>`).join("")}</ul>
+    <p class="main-character-list">${characters.map(escapeHtml).join(", ")}</p>
   </section>`;
 }
 
