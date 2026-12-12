@@ -145,23 +145,24 @@ This matrix records applicability, not approval. "Reviewed" means the source has
 
 | Catalog work ID | Work | Status | Next action |
 |---|---|---|---|
-| `emperors-soul` | The Emperor's Soul | Partial | The official author introduction provides a concise premise and confirms this is a shorter standalone work, but it does not define the complete principal ensemble. Seek a safe, work-specific source that explicitly bounds the ensemble; do not expand from premise wording alone. |
+| `emperors-soul` | The Emperor's Soul | Partial | A focused search of official author FAQ material did not surface a safe statement defining the complete principal ensemble. The relevant FAQ results provide only premise, format, or creative-origin context; none closes the roster question. Stop repeating this query family and retain Partial unless a genuinely new source explicitly bounds the ensemble. |
 
 ### Source register
 
 | Source ID | Source | Type | Intended use | Review state / date | Re-open only if |
 |---|---|---|---|---|---|
 | S-C01 | [Brandon Sanderson — Hello! My name's Brandon](https://www.brandonsanderson.com/pages/hello-my-names-brandon) | Official author site | Narrow premise and format context for the short-work pilot; not a complete-roster authority. | Reviewed narrowly; 2026-12-11 | Re-open only if a specific scope question remains unresolved. |
+| No new source ID | Official author FAQ search results | Discovery only; not accepted as reviewed evidence | Exact-work FAQ discovery was attempted for a direct cast/ensemble statement. Returned FAQ material concerned background context rather than complete-roster scope; no new source qualified for the register. | Not promoted to Reviewed; 2026-12-11 | Do not repeat this query family absent a new lead. |
 
 ### Work-to-source coverage
 
 | Work ID | Official/work-specific | Author interview/Q&A | Publisher context | Secondary corroboration | Overall |
 |---|---|---|---|---|---|
-| `emperors-soul` | S-C01 reviewed narrowly | None reviewed for this work-level question | None reviewed | None reviewed | Partial |
+| `emperors-soul` | S-C01 reviewed narrowly; official FAQ discovery insufficient | None qualifying | None reviewed | None reviewed | Partial |
 
 ### Pass-learning note
 
-Search-result snippets can themselves expose plot-sensitive material, even when the query is narrowly framed. In this pass, discovery surfaced spoiler-bearing excerpts; inspection stopped rather than following or repeating them. For future short-fiction work, prioritize official author/publisher pages with minimal premise-level inspection, and abandon a result immediately if its preview crosses the spoiler boundary. A source that establishes premise or format is not evidence of a complete principal ensemble.
+Search-result snippets can themselves expose plot-sensitive material, even when the query is narrowly framed. In this pass, an exact cast-focused query returned no results; a broader official-author FAQ query surfaced background-only material plus an excerpt preview that crossed the spoiler boundary. Inspection stopped immediately; the unsafe result was not opened or used. Learning: use one exact query, then at most one carefully broadened official-source query; if neither produces an explicitly scoped, spoiler-safe ensemble statement, stop and move on. A source that establishes premise, format, or creative origin is not evidence of a complete principal ensemble.
 
 ## Session log
 
@@ -169,7 +170,7 @@ Append one compact entry per research session. Record what changed and what shou
 
 | Date | Batch/work(s) | New source IDs reviewed | Existing sources reused | Outcome | Next handoff |
 |---|---|---|---|---|---|
-| 2026-12-11 | Batch C pilot: The Emperor's Soul | S-C01 reviewed narrowly | None | Began a separate short-fiction batch with one catalog-confirmed standalone work. The official author introduction supplies premise/format context only; it does not bound the complete principal ensemble, so the work remains Partial. Search previews surfaced spoiler-bearing material; inspection stopped and those results were not used as evidence. No catalog data changed. Learning: snippets are a spoiler surface too; prefer premise-level official sources and stop immediately at the first unsafe preview. | Seek one safe, direct, work-specific completeness statement for this work. Keep other short fiction in separate work-level assessments; do not transfer cast evidence. |
+| 2026-12-11 | Batch C focused source check: The Emperor's Soul | No new source IDs; official FAQ results were discovery-only | S-C01 | The exact cast-focused query returned no results. One carefully broadened official-author query surfaced background-only FAQ material and an excerpt preview that crossed the spoiler boundary; inspection stopped and the unsafe result was not opened or used. No source established a complete principal ensemble, so the work remains Partial. No catalog data changed. Learning: cap this query family at one exact and one carefully broadened official-source search, then stop if no explicitly scoped, spoiler-safe statement appears. | Do not repeat this query family. Retain Partial unless a genuinely new safe source explicitly bounds the ensemble; continue with a different independently scoped short work. |
 
 | 2026-12-11 | Stormlight Archive first arc; Mistborn Era 1 discovery/review pass | S-A01–S-A04 reviewed; S-B11–S-B14 reviewed; S-B01 reviewed for volume-specific introductions | S-B02, S-B04, S-B06, S-B07, S-B03, S-B05, S-B08 | Stormlight: The Way of Kings, Oathbringer, and Rhythm of War meet the conservative work-level evidence standard; Words of Radiance and Wind and Truth remain Partial. Mistborn: all three novels moved from Not started to Partial after official author and publisher descriptions were reviewed; those sources do not alone bound complete principal-character rosters. No public character names or plot-bearing rationale recorded; no catalog data changed. | Continue targeted direct-author research for the partial Stormlight works and Mistborn trilogy; avoid broad repeat searches and preserve unresolved candidates as excluded. |
 | 2026-12-11 | Words of Radiance targeted follow-up | S-B14 reviewed | S-B01, S-B03, S-B04, S-B05, S-B13 | Official author FAQ adds a useful structural distinction between the core volume and its interlude short stories, but does not establish a complete main-character set. Words of Radiance remains Partial; no catalog data changed. Broad discovery was not repeated. | Continue only if a direct work-specific source can bound the complete principal ensemble; otherwise retain unresolved candidates as excluded and move to the next open work. |
