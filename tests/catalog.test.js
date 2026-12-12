@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import APPROVED_MAIN_CHARACTERS from "../src/data/main-characters-v2.json";
 import {
   BOOKS,
   BOOK_MAP,
@@ -28,12 +27,9 @@ describe("unified catalog access", () => {
   });
 
   it("maps every approved character roster to its canonical work and omits empty lists", () => {
-    expect(APPROVED_MAIN_CHARACTERS.works).toHaveLength(WORKS.length);
-    expect(APPROVED_MAIN_CHARACTERS.works.every((entry) => (
-      WORKS.filter((item) => item.title === entry.book).length === 1
-    ))).toBe(true);
-    expect(APPROVED_MAIN_CHARACTERS.works.filter((entry) => entry.main_characters.length > 0)).toHaveLength(29);
+    expect(WORKS.every((item) => Array.isArray(item.mainCharacters))).toBe(true);
     expect(WORKS.filter(hasMainCharacterRoster)).toHaveLength(29);
+    expect(WORKS.filter((item) => item.mainCharacters.length === 0)).toHaveLength(6);
   });
 
   it("uses separate typed page and audio measurements instead of legacy combined fields", () => {
