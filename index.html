@@ -66,6 +66,14 @@
     </div>
   </header>
 
+  <section class="start-guide-entry" aria-labelledby="start-guide-entry-title">
+    <div class="start-guide-entry-copy">
+      <p class="section-kicker">A guide for new readers</p>
+      <h2 id="start-guide-entry-title">New to the Cosmere?</h2>
+    </div>
+    <button type="button" class="start-guide-trigger" id="start-guide-trigger" aria-haspopup="dialog" aria-controls="start-guide-modal">Start Here</button>
+  </section>
+
   <section class="quick-shelf journey-panel" id="quick-shelf" aria-labelledby="journey-title">
     <div class="section-heading journey-heading">
       <div>
@@ -210,6 +218,39 @@
       referrerpolicy="strict-origin-when-cross-origin"
     ></iframe>
     <p class="feedback-form-fallback">Having trouble with the embedded form? <a id="feedback-form-link" href="#" target="_blank" rel="noopener noreferrer">Open it in a new tab</a>.</p>
+  </div>
+</dialog>
+<dialog class="start-guide-modal" id="start-guide-modal" aria-labelledby="start-guide-title" aria-describedby="start-guide-subtitle">
+  <div class="start-guide-content">
+    <div class="start-guide-header">
+      <div>
+        <p class="section-kicker">A place to begin</p>
+        <h2 id="start-guide-title">New to the Cosmere? Start Here.</h2>
+        <p id="start-guide-subtitle">Brandon Sanderson’s interconnected universe has no single “right” starting point. Pick the entry point that matches how you like to read.</p>
+      </div>
+      <button type="button" class="start-guide-close" id="start-guide-close" aria-label="Close starting-point guide">×</button>
+    </div>
+    <div class="start-guide-recommendations">
+      <article class="start-guide-card">
+        <p class="start-guide-card-kicker">The Standalone Sampler</p>
+        <h3><button type="button" class="start-guide-book-link" data-start-book="warbreaker">Warbreaker</button></h3>
+        <p class="book-teaser" data-start-teaser="warbreaker"></p>
+      </article>
+      <article class="start-guide-card">
+        <p class="start-guide-card-kicker">The Classic Series Starter</p>
+        <h3><button type="button" class="start-guide-book-link" data-start-book="final-empire">Mistborn: The Final Empire</button></h3>
+        <p class="book-teaser" data-start-teaser="final-empire"></p>
+      </article>
+      <article class="start-guide-card">
+        <p class="start-guide-card-kicker">The Deep-End Epic</p>
+        <h3><button type="button" class="start-guide-book-link" data-start-book="way-of-kings">The Way of Kings</button></h3>
+        <p class="book-teaser" data-start-teaser="way-of-kings"></p>
+      </article>
+    </div>
+    <p class="start-guide-alternative"><strong>Another possible starting point:</strong> Elantris was Brandon Sanderson’s first published novel. It’s a standalone fantasy and a perfectly valid place to begin, though Warbreaker and Mistborn may offer smoother introductions for some readers.</p>
+    <div class="start-guide-actions">
+      <button type="button" class="start-guide-explore" id="start-guide-explore">Explore the Map</button>
+    </div>
   </div>
 </dialog>
 <script type="module" src="/src/main.js"></script>

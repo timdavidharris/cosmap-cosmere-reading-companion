@@ -1,4 +1,5 @@
 import "./styles/main.css";
+import "./styles/startGuide.css";
 import { state } from "./state.js";
 import { loadProgress, syncProgressForUser } from "./lib/storage.js";
 import { loadBookLengthPreference } from "./lib/bookMeasurements.js";
@@ -6,6 +7,7 @@ import { initializeAuth } from "./lib/auth.js";
 import { normalize } from "./lib/actions.js";
 import { populateFilterOptions, bindControls } from "./ui/controls.js";
 import { refreshAll } from "./ui/render.js";
+import { bindStartGuide } from "./ui/startGuide.js";
 
 state.bookLengthDisplay = loadBookLengthPreference();
 
@@ -15,13 +17,29 @@ if (saved) {
   state.readingIds = saved.readingIds;
   state.upNextIds = saved.upNextIds;
   normalize(state);
+} else {
+  state.activeTab = "all";
+  state.prioritizeStartHere = true;
 }
+
+document.querySelectorAll(".tab-btn").forEach((button) => {
+  const active = button.dataset.tab === state.activeTab;
+  button.classList.toggle("active", active);
+  button.setAttribute("aria-pressed", String(active));
+});
 
 populateFilterOptions();
 refreshAll();
 bindControls();
+bindStartGuide();
 
-await initializeAuth((user) => syncProgressForUser(user, state, normalize, refreshAll));
+await initializeAuth(async (user) => {
+  await syncProgressForUser(user, state, normalize, refreshAll);
+  if (state.completed.length || state.readingIds.length || state.upNextIds.length) {
+    state.prioritizeStartHere = false;
+    refreshAll();
+  }
+});
 
 // Expand the brand header at the top of the page and collapse it on scroll.
 const appHeader = document.querySelector(".app-header");
