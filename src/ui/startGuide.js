@@ -20,6 +20,7 @@ export function bindStartGuide() {
   dialog.addEventListener("click", (event) => {
     const recommendation = event.target.closest("[data-start-book]");
     if (!recommendation) return;
+    restoreTriggerFocus = false;
     dialog.close();
     jumpToBook(recommendation.dataset.startBook);
   });
