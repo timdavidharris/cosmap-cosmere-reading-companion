@@ -31,7 +31,7 @@ Do not reveal, repeat, summarize, hint at, or unnecessarily inspect plot-sensiti
 
 ## GitHub and communication
 
-Apply spoiler protections to issue titles and bodies, comments, branch names, commit messages, PR titles and descriptions, review comments, release notes, screenshots, test output, and user-facing responses. These artifacts should describe research scope and implementation without reproducing findings unless the maintainer explicitly requests a spoiler-bearing discussion in that context.
+Apply spoiler protections to issue titles and bodies, comments, branch names, commit messages, PR titles and descriptions, review comments, screenshots, test output, and user-facing responses. These artifacts should describe research scope and implementation without reproducing findings unless the maintainer explicitly requests a spoiler-bearing discussion in that context.
 
 Use broad descriptions such as “gated connection metadata” or “prerequisite validation.” Do not explain the plot reason behind a dependency in ordinary project coordination.
 

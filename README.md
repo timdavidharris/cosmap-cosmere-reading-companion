@@ -17,9 +17,7 @@ The CosMap favors reader choice, transparent guidance, and spoiler safety. Its s
 
 ## Project status
 
-The current application version is **v0.1.2** (maintenance and product-polish increment).
-
-See the [project roadmap](ROADMAP.md) for forward-looking priorities, the [changelog](CHANGELOG.md) for release history and updates, and the [feature catalog](FEATURES.md) for capabilities included in the MVP baseline.
+See the [feature catalog](FEATURES.md) for the capabilities currently included in The CosMap. Project priorities and planned work are tracked in the [Roadmap GitHub issue](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/133) and its linked issues.
 
 ## For contributors
 

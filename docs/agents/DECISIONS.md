@@ -2,6 +2,13 @@
 
 Record durable product and technical decisions here. Keep entries concise, spoiler-safe, and focused on the decision and its rationale. Add new decisions at the top.
 
+## 2026-12-12 — Simplify project maintenance
+
+- **Decision:** Do not maintain numbered application releases, a changelog, or a separate roadmap document. Git history, pull requests, and issues provide the change record; the Roadmap GitHub issue and its linked issues provide planning context.
+- **Decision:** Maintain `FEATURES.md` as a concise description of capabilities currently shipped, without release numbering or chronology.
+- **Rationale:** These artifacts and workflows duplicated information already available in GitHub and added maintenance overhead without enough ongoing value. This supersedes the 2026-12-05 decision below to use numbered release baselines. Approved by the maintainer on 2026-12-12.
+
+
 ## 2026-12-12 — Preserve authorized spoiler-bearing research artifacts
 
 - **Decision:** Dedicated internal research artifacts in this repository may contain full Cosmere spoilers when they are within the agreed research scope. The maintainer has explicitly authorized this repository-wide practice; agents do not need to request permission again solely because a finding is spoiler-bearing.
@@ -65,7 +72,7 @@ Record durable product and technical decisions here. Keep entries concise, spoil
 - **Decision:** Apply spoiler protections to ordinary research communication, data presentation, tests, documentation, GitHub artifacts, and user-facing communication. Dedicated internal research artifacts are governed by the later 2026-12-12 decision permitting full spoilers in the repository.
 - **Rationale:** The app is intended to guide readers who may not have completed the collection; development must not undermine that experience. The later decision clarifies that preserving actual findings in designated research files is compatible with keeping ordinary project surfaces spoiler-safe.
 
-## 2026-12-05 — MVP baseline and release numbering
+## 2026-12-05 — MVP baseline and release numbering (superseded 2026-12-12)
 
 - **Decision:** Treat the existing MVP capability set as the `0.1.0` rollout baseline and ship the agent/workflow foundation as `0.1.1`.
 - **Rationale:** Preserve a clear release history without fabricating individual historical introduction dates.
