@@ -1,12 +1,6 @@
-const BROWSE_CATEGORIES = new Set([
-  "Adventure & Action",
-  "Mystery & Intrigue",
-  "Dark & Intense",
-  "Magic & Worldbuilding",
-  "Light & Heartwarming",
-  "Character-Driven",
-  "Short Reads",
-]);
+import { BROWSE_CATEGORIES } from "./browseCategoryTaxonomy.js";
+
+const BROWSE_CATEGORY_SET = new Set(BROWSE_CATEGORIES);
 const RELATIONSHIP_TYPES = new Set([
   "required_prerequisite",
   "recommended_context",
@@ -261,7 +255,7 @@ export function validateWorksCatalog(works, collections = []) {
     if (Array.isArray(work.browseCategories)) {
       const seenCategories = new Set();
       work.browseCategories.forEach((category, index) => {
-        if (!BROWSE_CATEGORIES.has(category)) {
+        if (!BROWSE_CATEGORY_SET.has(category)) {
           add("invalid-browse-category", id, `browseCategories[${index}]`);
         }
         if (seenCategories.has(category)) {
