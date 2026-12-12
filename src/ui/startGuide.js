@@ -1,0 +1,27 @@
+import { jumpToBook } from "./jump.js";
+
+export function bindStartGuide() {
+  const trigger = document.getElementById("start-guide-trigger");
+  const dialog = document.getElementById("start-guide-modal");
+  const closeButton = document.getElementById("start-guide-close");
+  const exploreButton = document.getElementById("start-guide-explore");
+  if (!trigger || !dialog || !closeButton || !exploreButton) return;
+
+  trigger.addEventListener("click", () => {
+    dialog.showModal();
+    closeButton.focus();
+  });
+
+  closeButton.addEventListener("click", () => dialog.close());
+  exploreButton.addEventListener("click", () => dialog.close());
+
+  dialog.addEventListener("click", (event) => {
+    const recommendation = event.target.closest("[data-start-book]");
+    if (!recommendation) return;
+    dialog.close();
+    jumpToBook(recommendation.dataset.startBook);
+  });
+
+  // Native dialog handling closes on Escape and restores focus to its opener.
+  dialog.addEventListener("close", () => trigger.focus());
+}
