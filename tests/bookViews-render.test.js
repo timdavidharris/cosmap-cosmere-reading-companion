@@ -70,15 +70,37 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).toContain("audiobook");
   });
 
-  it("retains prerequisite guidance for locked cards without empty sections elsewhere", () => {
+  it("retains prerequisite guidance and renders details only for cards with meaningful content", () => {
     stubDocument();
     renderContent(createState("cards"));
     const lockedCount = BOOKS.filter((book) => getStatus(book, []) === "locked").length;
+    const detailsCount = BOOKS.filter((book) => getStatus(book, []) === "locked" || hasMainCharacterRoster(book)).length;
     expect(contentArea.innerHTML.match(/class="lore-box"/g) ?? []).toHaveLength(lockedCount);
+    expect(contentArea.innerHTML.match(/<details class="book-details">/g) ?? []).toHaveLength(detailsCount);
     expect(contentArea.innerHTML).toContain("Why wait?");
     expect(contentArea.innerHTML).toContain("Requires Groundwork From:");
     const unlockedBook = BOOKS.find((book) => getStatus(book, []) === "unlocked");
     expect(getWorkMetadataValue(unlockedBook, "browseCategories", [])).toEqual(unlockedBook.browseCategories);
+  });
+
+  it("omits the expandable details section when a card has no prerequisite guidance or approved roster", () => {
+    stubDocument();
+    const bookWithoutDetails = {
+      id: "synthetic-no-details",
+      title: "Synthetic title",
+      series: "Synthetic series",
+      world: "Synthetic world",
+      publicationDate: "2000-01-01",
+      publicationDatePrecision: "day",
+      measurements: {},
+      browseCategories: [],
+      relationships: [],
+    };
+
+    renderContent(createState("cards"), [bookWithoutDetails]);
+    expect(contentArea.innerHTML).toContain('id="book-synthetic-no-details"');
+    expect(contentArea.innerHTML).not.toContain('<details class="book-details">');
+    expect(contentArea.innerHTML).not.toContain("Book details");
   });
 
   it("renders browse categories visibly on locked cards and in table rows", () => {
@@ -91,7 +113,7 @@ describe("book view rendering", () => {
     const card = contentArea.innerHTML;
     expect(card).toContain('aria-label="Browse categories"');
     for (const category of categories) expect(card).toContain(category.replaceAll("&", "&amp;"));
-    expect(card.indexOf("Browse categories")).toBeLessThan(card.indexOf("<details class=\"book-details\">"));
+    expect(card.indexOf("Browse categories")).toBeLessThan(card.indexOf("<details class=\\"book-details\\">"));
 
     renderContent(createState("list"), [lockedBook]);
     expect(contentArea.innerHTML).toContain("<th>Browse categories</th>");
@@ -137,6 +159,7 @@ describe("book view rendering", () => {
 
     stubDocument();
     renderContent(createState("cards"), [book]);
+    expect(contentArea.innerHTML).toContain("<details class=\\"book-details\\">");
     expect(contentArea.innerHTML).toContain("<strong>Characters hidden</strong>");
     expect(characters.every((name) => !contentArea.innerHTML.includes(name))).toBe(true);
 
