@@ -1,3 +1,12 @@
+const BROWSE_CATEGORIES = new Set([
+  "Adventure & Action",
+  "Mystery & Intrigue",
+  "Dark & Intense",
+  "Magic & Worldbuilding",
+  "Light & Heartwarming",
+  "Character-Driven",
+  "Short Reads",
+]);
 const RELATIONSHIP_TYPES = new Set([
   "required_prerequisite",
   "recommended_context",
@@ -244,9 +253,16 @@ export function validateWorksCatalog(works, collections = []) {
     for (const field of ["series", "era", "format", "recommendationGroup", "vibe"]) {
       validateOptionalField(work, field, "string", id, add);
     }
-    for (const field of ["moods", "unlockHints"]) {
-      validateOptionalField(work, field, "array", id, add);
+    if (Object.hasOwn(work, "moods")) add("legacy-field", id, "moods");
+    validateOptionalField(work, "browseCategories", "array", id, add);
+    if (Array.isArray(work.browseCategories)) {
+      work.browseCategories.forEach((category, index) => {
+        if (!BROWSE_CATEGORIES.has(category)) {
+          add("invalid-browse-category", id, `browseCategories[${index}]`);
+        }
+      });
     }
+    validateOptionalField(work, "unlockHints", "array", id, add);
     validateDate(work, id, add);
     validateTeaser(work, id, add);
     for (const field of ["chronoOrder", "browseOrder"]) {
