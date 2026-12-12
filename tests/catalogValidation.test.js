@@ -8,6 +8,7 @@ const validWork = (id, overrides = {}) => ({
   title: "Synthetic Work",
   relationships: [],
   browseCategories: [],
+  unlockHints: ["setting-magic"],
   ...overrides,
 });
 
@@ -51,7 +52,7 @@ describe("target catalog validation", () => {
       era: "Synthetic Era",
       format: "Synthetic Format",
       browseCategories: ["Adventure & Action"],
-      unlockHints: ["Synthetic Hint"],
+      unlockHints: ["setting-magic"],
       vibe: {
         value: "Synthetic tone",
         visibility: { type: "always" },
@@ -83,10 +84,10 @@ describe("target catalog validation", () => {
       "era",
       "format",
       "browseCategories",
-      "unlockHints",
       "vibe.value",
       "recommendationGroup",
     ]));
+    expect(findings).toContainEqual({ code: "invalid-why-wait-option", recordId: "work-a", path: "unlockHints[0]" });
     expect(JSON.stringify(findings)).not.toContain("not-an-array");
     expect(JSON.stringify(findings)).not.toContain("not-a-string");
   });
@@ -115,6 +116,27 @@ describe("target catalog validation", () => {
       .toContainEqual({ code: "duplicate-browse-category", recordId: "work-b", path: "browseCategories[1]" });
     expect(validateWorksCatalog([{ id: "work-c", title: "Synthetic Work", relationships: [] }]))
       .toContainEqual({ code: "missing-browse-categories", recordId: "work-c", path: "browseCategories" });
+  });
+
+  it("requires non-empty, unique option IDs from the canonical Why wait vocabulary", () => {
+    const findings = validateWorksCatalog([
+      validWork("unknown-option", { unlockHints: ["unapproved-option"] }),
+      validWork("duplicate-option", { unlockHints: ["setting-magic", "setting-magic"] }),
+      validWork("empty-options", { unlockHints: [] }),
+      validWork("malformed-option", { unlockHints: [null] }),
+      validWork("malformed-array", { unlockHints: "setting-magic" }),
+      validWork("missing-options", { unlockHints: undefined }),
+    ]);
+
+    expect(findings.map((finding) => finding.code)).toEqual(expect.arrayContaining([
+      "unknown-why-wait-option",
+      "duplicate-why-wait-option",
+      "empty-why-wait-options",
+      "invalid-why-wait-option",
+      "invalid-why-wait-options",
+      "missing-why-wait-options",
+    ]));
+    expect(JSON.stringify(findings)).not.toContain("unapproved-option");
   });
 
   it("rejects duplicate work identifiers", () => {
