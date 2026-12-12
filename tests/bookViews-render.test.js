@@ -12,7 +12,7 @@ function createState(viewMode, completed = []) {
     readingIds: [],
     upNextIds: [],
     activeTab: "all",
-    moodFilter: "ALL",
+    browseCategoryFilter: "ALL",
     worldFilter: "ALL",
     searchQuery: "",
     sortBy: "readiness",
@@ -78,7 +78,24 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).toContain("Why wait?");
     expect(contentArea.innerHTML).toContain("Requires Groundwork From:");
     const unlockedBook = BOOKS.find((book) => getStatus(book, []) === "unlocked");
-    expect(getWorkMetadataValue(unlockedBook, "moods", [])).toEqual(unlockedBook.moods);
+    expect(getWorkMetadataValue(unlockedBook, "browseCategories", [])).toEqual(unlockedBook.browseCategories);
+  });
+
+  it("renders browse categories visibly on locked cards and in table rows", () => {
+    const lockedBook = BOOKS.find((book) => getStatus(book, []) === "locked");
+    const categories = lockedBook.browseCategories;
+    expect(getWorkMetadataValue(lockedBook, "browseCategories", [])).toEqual(categories);
+
+    stubDocument();
+    renderContent(createState("cards"), [lockedBook]);
+    const card = contentArea.innerHTML;
+    expect(card).toContain('aria-label="Browse categories"');
+    for (const category of categories) expect(card).toContain(category);
+    expect(card.indexOf("Browse categories")).toBeLessThan(card.indexOf("<details class=\"book-details\">"));
+
+    renderContent(createState("list"), [lockedBook]);
+    expect(contentArea.innerHTML).toContain("<th>Browse categories</th>");
+    for (const category of categories) expect(contentArea.innerHTML).toContain(category);
   });
 
   it("removes connection columns and values from list view", () => {
