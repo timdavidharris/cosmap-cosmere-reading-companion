@@ -113,7 +113,7 @@ describe("book view rendering", () => {
     const card = contentArea.innerHTML;
     expect(card).toContain('aria-label="Browse categories"');
     for (const category of categories) expect(card).toContain(category.replaceAll("&", "&amp;"));
-    expect(card.indexOf("Browse categories")).toBeLessThan(card.indexOf("<details class=\\"book-details\\">"));
+    expect(card.indexOf("Browse categories")).toBeLessThan(card.indexOf('<details class="book-details">'));
 
     renderContent(createState("list"), [lockedBook]);
     expect(contentArea.innerHTML).toContain("<th>Browse categories</th>");
@@ -159,7 +159,7 @@ describe("book view rendering", () => {
 
     stubDocument();
     renderContent(createState("cards"), [book]);
-    expect(contentArea.innerHTML).toContain("<details class=\\"book-details\\">");
+    expect(contentArea.innerHTML).toContain('<details class="book-details">');
     expect(contentArea.innerHTML).toContain("<strong>Characters hidden</strong>");
     expect(characters.every((name) => !contentArea.innerHTML.includes(name))).toBe(true);
 
