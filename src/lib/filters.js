@@ -34,7 +34,7 @@ export function getFilteredAndSortedBooks(state, books = BOOKS) {
     if (state.activeTab === "locked" && st !== "locked") return false;
     if (state.activeTab === "completed" && st !== "completed") return false;
 
-    if (state.moodFilter !== "ALL" && !getBrowseCategories(b, state.completed).includes(state.moodFilter)) return false;
+    if (state.browseCategoryFilter !== "ALL" && !getBrowseCategories(b, state.completed).includes(state.browseCategoryFilter)) return false;
     if (state.worldFilter !== "ALL" && b.world !== state.worldFilter) return false;
 
     if (q && !getBookSearchText(b, state.completed).includes(q)) return false;
