@@ -30,6 +30,8 @@ describe("unified catalog access", () => {
     expect(WORKS.every((item) => Array.isArray(item.mainCharacters))).toBe(true);
     expect(WORKS.filter(hasMainCharacterRoster)).toHaveLength(29);
     expect(WORKS.filter((item) => item.mainCharacters.length === 0)).toHaveLength(6);
+    const canonicalWork = WORKS.find(hasMainCharacterRoster);
+    expect(getWorkMetadataValue({ ...canonicalWork }, "mainCharacters", [canonicalWork.id])).toBeUndefined();
   });
 
   it("uses separate typed page and audio measurements instead of legacy combined fields", () => {
