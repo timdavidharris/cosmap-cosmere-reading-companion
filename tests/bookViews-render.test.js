@@ -130,10 +130,12 @@ describe("book view rendering", () => {
 
     renderContent(createState("cards", [book.id]), [book]);
     expect(contentArea.innerHTML).toContain("<strong>Main characters</strong>");
-    expect(characters.every((name) => contentArea.innerHTML.includes(name))).toBe(true);
+    expect(contentArea.innerHTML).toContain(characters.join(", "));
+    expect(contentArea.innerHTML).not.toContain("<li>");
 
     renderContent(createState("list", [book.id]), [book]);
-    expect(characters.every((name) => contentArea.innerHTML.includes(name))).toBe(true);
+    expect(contentArea.innerHTML).toContain(characters.join(", "));
+    expect(contentArea.innerHTML).not.toContain("<li>");
   });
 
   it("omits the main-character section when the approved roster is empty", () => {
