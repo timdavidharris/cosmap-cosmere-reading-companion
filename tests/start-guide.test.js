@@ -62,10 +62,22 @@ describe("starting-point guide presentation", () => {
   });
 
   it("prioritizes the guide books on a fresh install regardless of readiness", () => {
-    const sorted = getFilteredAndSortedBooks(createState("cards", { prioritizeStartHere: true }));
-    expect(sorted.slice(0, 3).map((book) => book.id)).toEqual(START_HERE_BOOK_IDS);
-    expect(sorted.slice(0, 3).map((book) => getStatus(book, []))).toEqual([
-      "unlocked", "unlocked", "locked",
+    const candidates = [...START_HERE_BOOK_IDS].reverse().map((id) => {
+      const book = BOOKS.find((item) => item.id === id);
+      return {
+        ...book,
+        relationships: id === "final-empire"
+          ? []
+          : [{ type: "required_prerequisite", targetId: "uncompleted-prerequisite" }],
+      };
+    });
+    const sorted = getFilteredAndSortedBooks(
+      createState("cards", { prioritizeStartHere: true }),
+      candidates,
+    );
+    expect(sorted.map((book) => book.id)).toEqual(START_HERE_BOOK_IDS);
+    expect(sorted.map((book) => getStatus(book, []))).toEqual([
+      "locked", "unlocked", "locked",
     ]);
   });
 
