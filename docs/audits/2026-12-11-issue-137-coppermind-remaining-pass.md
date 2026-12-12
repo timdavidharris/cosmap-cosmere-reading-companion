@@ -53,3 +53,14 @@ A second pass used both exact Coppermind URL/title searches and exact-title-plus
 - For the remaining titles, results were absent or pointed to unrelated Arcanum/search pages rather than the required work-page section.
 
 **Disposition unchanged:** no roster was accepted and no catalog metadata was added. This is still a search-index discovery limitation, not proof that the wiki pages lack the section. A direct, heading-only inspection of each Coppermind work page (without reading or copying the roster contents into public artifacts) would be needed to settle the remaining uncertainty.
+
+
+## Third attempt: direct page-structure inspection
+
+_Date: 2026-12-11_
+
+A direct inspection was attempted using the Coppermind work-page URLs and the wiki's MediaWiki Action API endpoint. The intent was to request page section headings only, then retrieve only the required **Main Characters** section if present. The available browser retrieval service returned an inaccessible-page error for both the work pages and the API requests, so no page headings or roster contents could be inspected.
+
+No character names or plot-bearing content were retrieved or recorded. No roster was accepted and no catalog metadata was added. This attempt confirms a tooling/access limitation; it does not establish whether any of the 11 pages contain the required section.
+
+**Disposition remains unchanged:** leave all 11 works without character metadata until a source-access path permits the narrowly scoped inspection.
