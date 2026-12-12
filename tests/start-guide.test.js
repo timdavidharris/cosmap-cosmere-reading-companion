@@ -93,6 +93,26 @@ describe("starting-point guide presentation", () => {
     ]);
   });
 
+  it("uses the same approved teaser copy as the book cards in the guide", () => {
+    const teaserElements = START_HERE_BOOK_IDS.map((id) => ({ dataset: { startTeaser: id }, textContent: "" }));
+    const elements = {
+      "start-guide-trigger": { addEventListener() {} },
+      "start-guide-modal": { addEventListener() {} },
+      "start-guide-close": { addEventListener() {} },
+      "start-guide-explore": { addEventListener() {} },
+    };
+    vi.stubGlobal("document", {
+      getElementById: (id) => elements[id],
+      querySelectorAll: (selector) => selector === "[data-start-teaser]" ? teaserElements : [],
+    });
+
+    bindStartGuide();
+    for (const element of teaserElements) {
+      const book = BOOKS.find((item) => item.id === element.dataset.startTeaser);
+      expect(element.textContent).toBe(book.teaser.text);
+    }
+  });
+
   it("opens only on request, focuses the close control, and routes recommendations through jumpToBook", () => {
     const makeElement = (extra = {}) => ({
       listeners: {},
