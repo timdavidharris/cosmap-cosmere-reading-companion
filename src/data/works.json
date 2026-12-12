@@ -462,7 +462,7 @@
   {
     "id": "secret-history",
     "title": "Mistborn: Secret History",
-    "series": "Arcanum Unbounded (Scadrial)",
+    "series": "Arcanum Unbounded",
     "era": "Classical Cosmere",
     "chronoOrder": 10.5,
     "format": "Book / Audiobook",
@@ -540,7 +540,7 @@
   {
     "id": "eleventh-metal",
     "title": "The Eleventh Metal",
-    "series": "Arcanum Unbounded (Scadrial)",
+    "series": "Arcanum Unbounded",
     "era": "Classical Cosmere",
     "chronoOrder": 7.5,
     "format": "Book / Audiobook",
@@ -854,7 +854,7 @@
   {
     "id": "hope-of-elantris",
     "title": "The Hope of Elantris",
-    "series": "Arcanum Unbounded (Sel)",
+    "series": "Arcanum Unbounded",
     "era": "Early Cosmere",
     "chronoOrder": 3,
     "format": "Book / Audiobook",
@@ -979,7 +979,7 @@
   {
     "id": "emperors-soul",
     "title": "The Emperor's Soul",
-    "series": "Arcanum Unbounded (Sel)",
+    "series": "Arcanum Unbounded",
     "era": "Early Cosmere",
     "chronoOrder": 4,
     "format": "Book / Audiobook",
@@ -1095,7 +1095,7 @@
   {
     "id": "shadows-for-silence",
     "title": "Shadows for Silence in the Forests of Hell",
-    "series": "Arcanum Unbounded (Threnody)",
+    "series": "Arcanum Unbounded",
     "era": "Mid Cosmere",
     "chronoOrder": 5,
     "format": "Book / Audiobook",
@@ -1752,7 +1752,7 @@
   {
     "id": "allomancer-jak",
     "title": "Allomancer Jak and the Pits of Eltania",
-    "series": "Arcanum Unbounded (Mistborn Era 2)",
+    "series": "Arcanum Unbounded",
     "era": "Industrial Era",
     "chronoOrder": 16.5,
     "format": "Book / Audiobook",
