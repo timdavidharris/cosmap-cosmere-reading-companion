@@ -59,8 +59,9 @@ describe("starting-point guide presentation", () => {
   it("prioritizes the guide books on a fresh install regardless of readiness", () => {
     const sorted = getFilteredAndSortedBooks(createState("cards", { prioritizeStartHere: true }));
     expect(sorted.slice(0, 3).map((book) => book.id)).toEqual(START_HERE_BOOK_IDS);
-    expect(getStatus(sorted[1], [])).toBe("locked");
-    expect(getStatus(sorted[2], [])).toBe("locked");
+    expect(sorted.slice(0, 3).map((book) => getStatus(book, []))).toEqual([
+      "unlocked", "unlocked", "locked",
+    ]);
   });
 
   it("preserves normal readiness ordering when saved progress exists", () => {
