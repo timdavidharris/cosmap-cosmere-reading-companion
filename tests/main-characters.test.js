@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import APPROVED_ROSTERS from "../src/data/main-characters-v2.json";
 import {
   BOOKS,
@@ -27,7 +27,7 @@ function createState(viewMode, completed = [], searchQuery = "") {
   };
 }
 
-function stubDocument(vi) {
+function stubDocument() {
   vi.stubGlobal("document", {
     getElementById(id) {
       if (id === "content-area") return contentArea;
@@ -38,6 +38,11 @@ function stubDocument(vi) {
 }
 
 describe("approved main-character metadata", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    contentArea.innerHTML = "";
+    resultsSummary.textContent = "";
+  });
   it("maps every approved roster record to exactly one canonical work title", () => {
     expect(APPROVED_ROSTERS.works).toHaveLength(WORKS.length);
     expect(APPROVED_ROSTERS.works.every((entry) => (
@@ -73,13 +78,11 @@ describe("approved main-character metadata", () => {
     expect(characters.every((name) => unlockedSearch.includes(name.toLowerCase()))).toBe(true);
   });
 
-  it("uses the same neutral placeholder and completion gate in cards and table rows", async () => {
+  it("uses the same neutral placeholder and completion gate in cards and table rows", () => {
     const work = BOOKS.find(hasMainCharacterRoster);
     const characters = getWorkMetadataValue(work, "mainCharacters", [work.id]);
 
-    const { vi } = await import("vitest");
-    stubDocument({ stubGlobal: vi.stubGlobal.bind(vi) });
-    // The helper accepts Vitest's vi object; no real roster values are asserted.
+    stubDocument();
     renderContent(createState("cards"), [work]);
     expect(contentArea.innerHTML).toContain("<strong>Characters hidden</strong>");
     expect(contentArea.innerHTML).toContain("Mark this book as read to reveal its main characters.");
