@@ -1,0 +1,42 @@
+# Issue #137 — remaining Coppermind roster lookup
+
+_Date: 2026-12-11_
+
+## Decision applied
+
+Per the maintainer-approved research decision, use only a work-specific **Main Characters** section on the corresponding Coppermind work page. Do not infer entries from summaries, viewpoint lists, series pages, categories, or other sources. If no usable section is located, the work receives no character metadata for this pass.
+
+Character names and plot-bearing source content are intentionally excluded from this public audit note.
+
+## Focused lookup results
+
+The following 11 applicable catalog works were the unresolved items from the initial catalogue inventory. Each received a focused Coppermind lookup for its own work page and the exact **Main Characters** section. The lookup did not surface a usable section for any of them.
+
+| Catalog work ID | Work | Disposition |
+|---|---|---|
+| `words-of-radiance` | Words of Radiance | No usable work-specific section located; leave character metadata empty. |
+| `secret-history` | Mistborn: Secret History | No usable work-specific section located; leave character metadata empty. |
+| `edgedancer` | Edgedancer | No usable work-specific section located; leave character metadata empty. |
+| `oathbringer` | Oathbringer | No usable work-specific section located; leave character metadata empty. |
+| `dawnshard` | Dawnshard | No usable work-specific section located; leave character metadata empty. |
+| `rhythm-of-war` | Rhythm of War | No usable work-specific section located; leave character metadata empty. |
+| `wind-and-truth` | Wind and Truth | No usable work-specific section located; leave character metadata empty. |
+| `allomancer-jak` | Allomancer Jak and the Pits of Eltania | No usable work-specific section located; leave character metadata empty. |
+| `shadows-of-self` | Shadows of Self | No usable work-specific section located; leave character metadata empty. |
+| `bands-of-mourning` | The Bands of Mourning | No usable work-specific section located; leave character metadata empty. |
+| `lost-metal` | The Lost Metal | No usable work-specific section located; leave character metadata empty. |
+
+## Lookup limitations
+
+Coppermind's page content was not directly retrievable in the browser lookup. Search-indexed work-page results and focused title-plus-section searches were used instead. Search results sometimes surfaced chapter-summary pages or general work-page excerpts, but those are not substitutes for the requested work-page section. Accordingly, these dispositions mean **no usable section was located in this pass**, not that the pages have been proven never to contain such a section.
+
+No character names were copied into this note. No catalog data was changed. The 11 works should remain without character metadata unless a future pass can directly inspect a usable work-specific **Main Characters** section.
+
+## Completion
+
+- [x] Focused lookup attempted for all 11 unresolved works.
+- [x] No usable work-specific **Main Characters** section located.
+- [x] Empty dispositions recorded for all 11 works.
+- [x] System essays remain excluded from the applicable-work count.
+- [x] No independent corroboration or roster inference performed.
+- [x] No canonical catalog changes made.
