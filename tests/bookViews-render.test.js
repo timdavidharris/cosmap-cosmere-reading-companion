@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { BOOKS, getStatus, getWorkMetadataValue } from "../src/lib/catalog.js";
-import { renderContent } from "../src/ui/bookViews.js";
+import { BOOKS, getStatus, getWorkMetadataValue, hasMainCharacterRoster } from "../src/lib/catalog.js";
+import { getBookSearchText } from "../src/lib/filters.js";
+import { getBookAccessibleLabel, renderContent, renderMainCharacters } from "../src/ui/bookViews.js";
 
 const contentArea = { innerHTML: "" };
 const resultsSummary = { textContent: "" };
@@ -104,6 +105,43 @@ describe("book view rendering", () => {
     expect(article[1]).not.toContain("Cosmere connections");
     expect(article[1]).not.toContain("Key entities");
     expect(article[1]).not.toContain("lore-box");
+  });
+
+  it("gates card, table, accessibility, and search output behind owning-work completion", () => {
+    const book = BOOKS.find(hasMainCharacterRoster);
+    const characters = getWorkMetadataValue(book, "mainCharacters", [book.id]);
+
+    expect(renderMainCharacters(book, [])).toContain("<strong>Characters hidden</strong>");
+    expect(renderMainCharacters(book, [])).toContain("Mark this book as read to reveal its main characters.");
+    expect(characters.every((name) => !renderMainCharacters(book, []).includes(name))).toBe(true);
+    expect(characters.every((name) => !getBookSearchText(book, []).includes(name.toLowerCase()))).toBe(true);
+    expect(characters.every((name) => getBookSearchText(book, [book.id]).includes(name.toLowerCase()))).toBe(true);
+    expect(characters.every((name) => !getBookAccessibleLabel(book, []).includes(name))).toBe(true);
+
+    stubDocument();
+    renderContent(createState("cards"), [book]);
+    expect(contentArea.innerHTML).toContain("<strong>Characters hidden</strong>");
+    expect(characters.every((name) => !contentArea.innerHTML.includes(name))).toBe(true);
+
+    renderContent(createState("list"), [book]);
+    expect(contentArea.innerHTML).toContain("<th>Main characters</th>");
+    expect(contentArea.innerHTML).toContain("<strong>Characters hidden</strong>");
+    expect(characters.every((name) => !contentArea.innerHTML.includes(name))).toBe(true);
+
+    renderContent(createState("cards", [book.id]), [book]);
+    expect(contentArea.innerHTML).toContain("<strong>Main characters</strong>");
+    expect(contentArea.innerHTML).toContain(characters.join(", "));
+    expect(contentArea.innerHTML).not.toContain("<li>");
+
+    renderContent(createState("list", [book.id]), [book]);
+    expect(contentArea.innerHTML).toContain(characters.join(", "));
+    expect(contentArea.innerHTML).not.toContain("<li>");
+  });
+
+  it("omits the main-character section when the approved roster is empty", () => {
+    const book = BOOKS.find((item) => item.title === "The Scadrian System Essay");
+    expect(hasMainCharacterRoster(book)).toBe(false);
+    expect(renderMainCharacters(book, [book.id])).toBe("");
   });
 
   it("removes both retired fields from every active catalog record", () => {

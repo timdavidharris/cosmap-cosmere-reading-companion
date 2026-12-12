@@ -59,7 +59,18 @@
           "auditDate": "2026-12-10"
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Vivenna",
+      "Siri",
+      "Lightsong",
+      "Vasher",
+      "Susebron",
+      "Denth",
+      "Tonk Fah",
+      "Bluefingers",
+      "Llarimar"
+    ]
   },
   {
     "id": "way-of-kings",
@@ -120,7 +131,18 @@
           "auditDate": "2026-12-10"
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Kaladin",
+      "Shallan Davar",
+      "Dalinar Kholin",
+      "Adolin Kholin",
+      "Szeth",
+      "Jasnah Kholin",
+      "Navani Kholin",
+      "Sadeas",
+      "Sylphrena"
+    ]
   },
   {
     "id": "words-of-radiance",
@@ -191,7 +213,17 @@
           "auditDate": "2026-12-10"
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Kaladin",
+      "Shallan Davar",
+      "Dalinar Kholin",
+      "Adolin Kholin",
+      "Eshonai",
+      "Szeth",
+      "Jasnah Kholin",
+      "Navani Kholin"
+    ]
   },
   {
     "id": "final-empire",
@@ -253,7 +285,20 @@
           "notes": "The audit's selected 24h59 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Vin",
+      "Kelsier",
+      "Elend Venture",
+      "Sazed",
+      "Breeze",
+      "Ham",
+      "Dockson",
+      "Clubs",
+      "Spook",
+      "Marsh",
+      "The Lord Ruler (Rashek)"
+    ]
   },
   {
     "id": "well-of-ascension",
@@ -320,7 +365,20 @@
           "notes": "The selected 29h17 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Vin",
+      "Elend Venture",
+      "Sazed",
+      "Tindwyl",
+      "OreSeur (TenSoon)",
+      "Zane",
+      "Straff Venture",
+      "Breeze",
+      "Ham",
+      "Clubs",
+      "Spook"
+    ]
   },
   {
     "id": "hero-of-ages",
@@ -387,7 +445,19 @@
           "notes": "The selected 27h45 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Vin",
+      "Elend Venture",
+      "Sazed",
+      "Spook",
+      "TenSoon",
+      "Marsh",
+      "Breeze",
+      "Allrianne",
+      "Ruin (Ati)",
+      "Preservation (Leras)"
+    ]
   },
   {
     "id": "secret-history",
@@ -455,7 +525,17 @@
           "notes": "Maintainer-supplied anthology section transcription totals 5h58m02s including postscript; the unexplained legacy duration is not retained as an alternative verified measurement."
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Kelsier",
+      "Preservation (Leras)",
+      "Ruin (Ati)",
+      "Vin",
+      "Elend Venture",
+      "Sazed",
+      "Spook",
+      "Hoid (Drifter)"
+    ]
   },
   {
     "id": "eleventh-metal",
@@ -521,7 +601,13 @@
           "transcriptionDate": "2026-12-07"
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Kelsier",
+      "Gemmel",
+      "Mare",
+      "Shezler"
+    ]
   },
   {
     "id": "scadrial-essay",
@@ -572,7 +658,8 @@
           "auditDate": "2026-12-10"
         }
       ]
-    }
+    },
+    "mainCharacters": []
   },
   {
     "id": "taldain-essay",
@@ -618,7 +705,8 @@
           "auditDate": "2026-12-10"
         }
       ]
-    }
+    },
+    "mainCharacters": []
   },
   {
     "id": "white-sand",
@@ -680,7 +768,16 @@
           "notes": "Official listing describes approximately 15 hours; 15h41 is the secondary-catalogue figure. Not a standard audiobook."
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Kenton",
+      "Khrissalla (Khriss)",
+      "Baon",
+      "Ais",
+      "Aarik",
+      "Drile",
+      "Vey"
+    ]
   },
   {
     "id": "elantris",
@@ -742,7 +839,17 @@
           "auditDate": "2026-12-10"
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Raoden",
+      "Sarene",
+      "Hrathen",
+      "Galladon",
+      "Karata",
+      "Dilaf",
+      "Kiin",
+      "Eventeo"
+    ]
   },
   {
     "id": "hope-of-elantris",
@@ -809,7 +916,13 @@
           "notes": "Maintainer-supplied anthology section transcription totals 48m18s including postscript; the unexplained legacy duration is not retained as an alternative verified measurement."
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Matisse",
+      "Daora",
+      "Raoden",
+      "Sarene"
+    ]
   },
   {
     "id": "selish-essay",
@@ -860,7 +973,8 @@
           "auditDate": "2026-12-10"
         }
       ]
-    }
+    },
+    "mainCharacters": []
   },
   {
     "id": "emperors-soul",
@@ -922,7 +1036,14 @@
           "auditDate": "2026-12-10"
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Wan ShaiLu (Shai)",
+      "Gaotona",
+      "Frava",
+      "Ashravan",
+      "Zu"
+    ]
   },
   {
     "id": "threnodite-essay",
@@ -968,7 +1089,8 @@
           "auditDate": "2026-12-10"
         }
       ]
-    }
+    },
+    "mainCharacters": []
   },
   {
     "id": "shadows-for-silence",
@@ -1019,7 +1141,14 @@
           "notes": "Maintainer-supplied anthology section transcription totals 2h09m33s including postscript; the unexplained legacy duration is not retained as an alternative verified measurement."
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Silence Montane",
+      "William Ann Montane",
+      "Sebruki",
+      "Chesterton Divide",
+      "The White Fox"
+    ]
   },
   {
     "id": "rosharan-essay",
@@ -1070,7 +1199,8 @@
           "auditDate": "2026-12-10"
         }
       ]
-    }
+    },
+    "mainCharacters": []
   },
   {
     "id": "elsecaller-lopen",
@@ -1122,7 +1252,13 @@
           "notes": "Official publisher listing identifies the combined print volume as 144 pages. No standard audiobook runtime was found in the reviewed publisher/provider listings."
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Jasnah Kholin",
+      "Ivory",
+      "Lopen",
+      "Rua"
+    ]
   },
   {
     "id": "edgedancer",
@@ -1188,7 +1324,15 @@
           "auditDate": "2026-12-10"
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Lift",
+      "Wyndle",
+      "Nale",
+      "Szeth",
+      "Stump",
+      "Gawx (Yanagawn)"
+    ]
   },
   {
     "id": "oathbringer",
@@ -1263,7 +1407,20 @@
           "auditDate": "2026-12-10"
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Dalinar Kholin",
+      "Kaladin",
+      "Shallan Davar",
+      "Adolin Kholin",
+      "Venli",
+      "Szeth",
+      "Navani Kholin",
+      "Jasnah Kholin",
+      "Elhokar Kholin",
+      "Taravangian",
+      "Odium"
+    ]
   },
   {
     "id": "dawnshard",
@@ -1329,7 +1486,16 @@
           "auditDate": "2026-12-10"
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Rysn",
+      "Lopen",
+      "Huio",
+      "Cord",
+      "Rushu",
+      "Nikli",
+      "Chiri-Chiri"
+    ]
   },
   {
     "id": "rhythm-of-war",
@@ -1412,7 +1578,19 @@
           "auditDate": "2026-12-10"
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Kaladin",
+      "Shallan Davar",
+      "Navani Kholin",
+      "Venli",
+      "Eshonai",
+      "Dalinar Kholin",
+      "Adolin Kholin",
+      "Raboniel",
+      "Taravangian",
+      "Moash (Vyre)"
+    ]
   },
   {
     "id": "wind-and-truth",
@@ -1479,7 +1657,21 @@
           "auditDate": "2026-12-10"
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Kaladin",
+      "Szeth",
+      "Shallan Davar",
+      "Dalinar Kholin",
+      "Navani Kholin",
+      "Adolin Kholin",
+      "Renarin Kholin",
+      "Rlain",
+      "Venli",
+      "Sigzil",
+      "Jasnah Kholin",
+      "Taravangian (Odium)"
+    ]
   },
   {
     "id": "alloy-of-law",
@@ -1546,7 +1738,16 @@
           "auditDate": "2026-12-10"
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Waxillium Ladrian",
+      "Wayne",
+      "Marasi Colms",
+      "Steris Harms",
+      "Miles Dagouter",
+      "Edwarn Ladrian",
+      "Ranette"
+    ]
   },
   {
     "id": "allomancer-jak",
@@ -1613,7 +1814,12 @@
           "notes": "Maintainer-supplied anthology section transcription totals 48m00s including postscript; the unexplained legacy duration is not retained as an alternative verified measurement."
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Jak",
+      "Handerwym",
+      "Elizandra"
+    ]
   },
   {
     "id": "shadows-of-self",
@@ -1679,7 +1885,16 @@
           "notes": "The selected 12h57 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Waxillium Ladrian",
+      "Wayne",
+      "Marasi Colms",
+      "Steris Harms",
+      "MeLaan",
+      "Paalm (Bleeder)",
+      "Harmony (Sazed)"
+    ]
   },
   {
     "id": "bands-of-mourning",
@@ -1750,7 +1965,17 @@
           "notes": "The selected 15h01 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Waxillium Ladrian",
+      "Wayne",
+      "Marasi Colms",
+      "Steris Harms",
+      "MeLaan",
+      "Allik Neverfar",
+      "Edwarn Ladrian",
+      "Telsin Ladrian"
+    ]
   },
   {
     "id": "lost-metal",
@@ -1832,7 +2057,17 @@
           "auditDate": "2026-12-10"
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Waxillium Ladrian",
+      "Wayne",
+      "Marasi Colms",
+      "Steris Harms",
+      "Telsin Ladrian",
+      "Harmony (Sazed)",
+      "Kelsier",
+      "Marsh"
+    ]
   },
   {
     "id": "tress",
@@ -1921,7 +2156,18 @@
           "notes": "The selected 12h31 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Tress",
+      "Charlie",
+      "Hoid",
+      "Captain Crow",
+      "Salay",
+      "Fort",
+      "Ann",
+      "Ulaam",
+      "Xisisrefliel"
+    ]
   },
   {
     "id": "yumi",
@@ -2002,7 +2248,16 @@
           "notes": "The selected 14h43m24s listing replaces the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Yumi",
+      "Nikaro (Painter)",
+      "Design",
+      "Hoid",
+      "Liyun",
+      "Akane",
+      "Tojin"
+    ]
   },
   {
     "id": "fires-of-december",
@@ -2068,7 +2323,10 @@
           "auditDate": "2026-12-10"
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "December"
+    ]
   },
   {
     "id": "sunlit-man",
@@ -2149,7 +2407,15 @@
           "notes": "The selected 11h11 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Nomad (Sigzil)",
+      "Auxiliary",
+      "Rebeke",
+      "Elegy",
+      "Contemplation",
+      "The Cinder King"
+    ]
   },
   {
     "id": "drominad-essay",
@@ -2195,7 +2461,8 @@
           "auditDate": "2026-12-10"
         }
       ]
-    }
+    },
+    "mainCharacters": []
   },
   {
     "id": "isles-of-emberdark",
@@ -2276,6 +2543,12 @@
           "auditDate": "2026-12-10"
         }
       ]
-    }
+    },
+    "mainCharacters": [
+      "Sixth of the Dusk",
+      "Starling",
+      "Vathi",
+      "Dajer"
+    ]
   }
 ]

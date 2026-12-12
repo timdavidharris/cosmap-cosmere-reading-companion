@@ -24,6 +24,12 @@ export const WORK_MAP = Object.freeze(
   Object.fromEntries(WORKS.map((work) => [work.id, work])),
 );
 
+// Character names live on canonical work records and are protected by the
+// same completion-gated metadata access boundary as other spoiler-sensitive data.
+export function hasMainCharacterRoster(work) {
+  return Array.isArray(work?.mainCharacters) && work.mainCharacters.length > 0;
+}
+
 // Compatibility aliases for modules not yet migrated to work terminology.
 export const BOOKS = WORKS;
 export const BOOK_MAP = WORK_MAP;
@@ -152,6 +158,7 @@ const METADATA_VISIBILITY = Object.freeze({
   moods: "always",
   // Approved high-level reading guidance remains available to locked-work details.
   unlockHints: "always",
+  mainCharacters: "after_completion",
 });
 
 /**
@@ -161,11 +168,15 @@ const METADATA_VISIBILITY = Object.freeze({
 export function getWorkMetadataValue(work, field, completedWorkIds = []) {
   const threshold = METADATA_VISIBILITY[field];
   if (!work || !threshold) return undefined;
+  const value = field === "mainCharacters" && WORK_MAP[work.id] !== work
+    ? undefined
+    : work[field];
+  if (value === undefined) return undefined;
   const visibility = threshold === "after_completion" || threshold === "after_prerequisites_or_completion"
     ? { type: threshold, workId: work.id }
     : { type: threshold };
   return getVisibleMetadataValue(
-    { value: work[field], visibility },
+    { value, visibility },
     {
       completedWorkIds,
       requiredPrerequisiteIds: getRequiredPrerequisiteIds(work),
@@ -216,4 +227,3 @@ export function getApprovedTeaser(work) {
 }
 
 export { getVisibleMetadataValue, isMetadataVisible };
-

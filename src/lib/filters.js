@@ -11,6 +11,7 @@ export function getBookSearchText(book, completedWorkIds = []) {
     "publicationDate",
     "vibe",
     "moods",
+    "mainCharacters",
   ].flatMap((field) => {
     const value = getWorkMetadataValue(book, field, completedWorkIds);
     return Array.isArray(value) ? value : [value];
