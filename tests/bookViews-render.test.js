@@ -90,12 +90,12 @@ describe("book view rendering", () => {
     renderContent(createState("cards"), [lockedBook]);
     const card = contentArea.innerHTML;
     expect(card).toContain('aria-label="Browse categories"');
-    for (const category of categories) expect(card).toContain(category);
+    for (const category of categories) expect(card).toContain(category.replaceAll("&", "&amp;"));
     expect(card.indexOf("Browse categories")).toBeLessThan(card.indexOf("<details class=\"book-details\">"));
 
     renderContent(createState("list"), [lockedBook]);
     expect(contentArea.innerHTML).toContain("<th>Browse categories</th>");
-    for (const category of categories) expect(contentArea.innerHTML).toContain(category);
+    for (const category of categories) expect(contentArea.innerHTML).toContain(category.replaceAll("&", "&amp;"));
   });
 
   it("removes connection columns and values from list view", () => {
