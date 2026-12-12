@@ -29,6 +29,7 @@
         <h1><span aria-hidden="true">✧</span> The CosMap</h1>
         <p>A Guide Through Brandon Sanderson’s Cosmere</p>
       </div>
+      <button type="button" class="start-guide-trigger" id="start-guide-trigger" aria-haspopup="dialog" aria-controls="start-guide-modal">New to the Cosmere? Start Here</button>
       <details class="account-menu" id="account-menu">
         <summary class="account-avatar" aria-label="Open account menu" title="Account">
           <svg class="account-profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -210,6 +211,42 @@
       referrerpolicy="strict-origin-when-cross-origin"
     ></iframe>
     <p class="feedback-form-fallback">Having trouble with the embedded form? <a id="feedback-form-link" href="#" target="_blank" rel="noopener noreferrer">Open it in a new tab</a>.</p>
+  </div>
+</dialog>
+<dialog class="start-guide-modal" id="start-guide-modal" aria-labelledby="start-guide-title" aria-describedby="start-guide-subtitle">
+  <div class="start-guide-content">
+    <div class="start-guide-header">
+      <div>
+        <p class="section-kicker">A place to begin</p>
+        <h2 id="start-guide-title">New to the Cosmere? Start Here.</h2>
+        <p id="start-guide-subtitle">Brandon Sanderson’s interconnected universe has no single “right” starting point. Pick the entry point that matches how you like to read.</p>
+      </div>
+      <button type="button" class="start-guide-close" id="start-guide-close" aria-label="Close starting-point guide">×</button>
+    </div>
+    <div class="start-guide-recommendations">
+      <article class="start-guide-card">
+        <p class="start-guide-card-kicker">The Standalone Sampler</p>
+        <h3><button type="button" class="start-guide-book-link" data-start-book="warbreaker">Warbreaker</button></h3>
+        <p><strong>Best for:</strong> Readers who want to try a self-contained story without committing to a series.</p>
+        <p><strong>Why pick it:</strong> A standalone fantasy featuring an inventive color-based magic system, political intrigue, and a brisk story. A good way to sample Sanderson’s style in one volume.</p>
+      </article>
+      <article class="start-guide-card">
+        <p class="start-guide-card-kicker">The Classic Series Starter</p>
+        <h3><button type="button" class="start-guide-book-link" data-start-book="final-empire">Mistborn: The Final Empire</button></h3>
+        <p><strong>Best for:</strong> Readers who want a complete trilogy with a strong, cinematic hook.</p>
+        <p><strong>Why pick it:</strong> A crew of thieves plots to overthrow an immortal ruler in a world of falling ash. It introduces a clearly defined magic system and begins a trilogy with a satisfying overarching story.</p>
+      </article>
+      <article class="start-guide-card">
+        <p class="start-guide-card-kicker">The Deep-End Epic</p>
+        <h3><button type="button" class="start-guide-book-link" data-start-book="way-of-kings">The Way of Kings</button></h3>
+        <p><strong>Best for:</strong> Experienced epic-fantasy readers ready for extensive worldbuilding.</p>
+        <p><strong>Why pick it:</strong> A sprawling epic set in a storm-ravaged world, with a large cast, complex setting, and a deliberately unfolding story. Its substantial length and slower opening make it a more demanding introduction.</p>
+      </article>
+    </div>
+    <p class="start-guide-alternative"><strong>Another good starting point:</strong> Elantris was Brandon Sanderson’s first published novel. It’s a standalone fantasy and a perfectly valid place to begin, though Warbreaker and Mistborn may offer smoother introductions for some readers.</p>
+    <div class="start-guide-actions">
+      <button type="button" class="start-guide-explore" id="start-guide-explore">Explore the Map</button>
+    </div>
   </div>
 </dialog>
 <script type="module" src="/src/main.js"></script>
