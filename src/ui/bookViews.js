@@ -1,4 +1,4 @@
-import { getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getApprovedTeaser, BOOKS } from "../lib/catalog.js";
+import { getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getApprovedTeaser, hasMainCharacterRoster, BOOKS } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 import { getBookLengthDisplay } from "../lib/bookMeasurements.js";
@@ -20,6 +20,23 @@ export function getBookAccessibleLabel(book, completedWorkIds = []) {
 export function renderTeaser(book) {
   const teaser = getApprovedTeaser(book);
   return teaser ? `<p class="book-teaser">${escapeHtml(teaser)}</p>` : "";
+}
+
+/** Main-character disclosure is owned by the catalog access boundary. */
+export function renderMainCharacters(book, completedWorkIds = []) {
+  if (!hasMainCharacterRoster(book)) return "";
+  const characters = getWorkMetadataValue(book, "mainCharacters", completedWorkIds);
+  if (!Array.isArray(characters) || characters.length === 0) {
+    return `<section class="main-characters chars-line">
+      <strong>Characters hidden</strong>
+      <p>Mark this book as read to reveal its main characters.</p>
+    </section>`;
+  }
+
+  return `<section class="main-characters chars-line">
+    <strong>Main characters</strong>
+    <ul class="why-list">${characters.map((name) => `<li>${escapeHtml(name)}</li>`).join("")}</ul>
+  </section>`;
 }
 
 // Keep the legacy copy and placement for locked work details.
@@ -113,6 +130,7 @@ export function renderContent(state, books = BOOKS) {
           <td>${renderBookLength(book, state)}</td>
           <td>${formatPublicationDate(book)}</td>
           <td>${prereqHtml}</td>
+          <td>${renderMainCharacters(book, state.completed)}</td>
         </tr>
       `;
     }).join("");
@@ -120,7 +138,7 @@ export function renderContent(state, books = BOOKS) {
     container.innerHTML = `
       <div class="list-table-wrap">
         <table>
-          <thead><tr><th>Read</th><th>Book</th><th>Teaser</th><th>Status</th><th>World</th><th>Length</th><th>Published</th><th>Prerequisites</th></tr></thead>
+          <thead><tr><th>Read</th><th>Book</th><th>Teaser</th><th>Status</th><th>World</th><th>Length</th><th>Published</th><th>Prerequisites</th><th>Main characters</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
@@ -159,6 +177,7 @@ export function renderContent(state, books = BOOKS) {
           <div class="book-details-content">
             <div class="mood-tags">${(getWorkMetadataValue(book, "moods", state.completed) ?? []).map((mood) => `<span class="mood-tag">${escapeHtml(mood)}</span>`).join("")}</div>
             ${prerequisiteSection}
+            ${renderMainCharacters(book, state.completed)}
           </div>
         </details>
       </article>
