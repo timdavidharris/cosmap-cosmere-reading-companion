@@ -1,0 +1,147 @@
+{
+  "works": [
+    {
+      "book": "Words of Radiance",
+      "main_characters": [
+        "Kaladin",
+        "Shallan Davar",
+        "Dalinar Kholin",
+        "Adolin Kholin",
+        "Eshonai",
+        "Szeth",
+        "Jasnah Kholin",
+        "Navani Kholin"
+      ]
+    },
+    {
+      "book": "Mistborn: Secret History",
+      "main_characters": [
+        "Kelsier",
+        "Preservation (Leras)",
+        "Ruin (Ati)",
+        "Vin",
+        "Elend Venture",
+        "Sazed",
+        "Spook",
+        "Hoid (Drifter)"
+      ]
+    },
+    {
+      "book": "Edgedancer",
+      "main_characters": [
+        "Lift",
+        "Wyndle",
+        "Nale",
+        "Szeth",
+        "Stump",
+        "Gawx (Yanagawn)"
+      ]
+    },
+    {
+      "book": "Oathbringer",
+      "main_characters": [
+        "Dalinar Kholin",
+        "Kaladin",
+        "Shallan Davar",
+        "Adolin Kholin",
+        "Venli",
+        "Szeth",
+        "Navani Kholin",
+        "Jasnah Kholin",
+        "Elhokar Kholin",
+        "Taravangian",
+        "Odium"
+      ]
+    },
+    {
+      "book": "Dawnshard",
+      "main_characters": [
+        "Rysn",
+        "Lopen",
+        "Huio",
+        "Cord",
+        "Rushu",
+        "Nikli",
+        "Chiri-Chiri"
+      ]
+    },
+    {
+      "book": "Rhythm of War",
+      "main_characters": [
+        "Kaladin",
+        "Shallan Davar",
+        "Navani Kholin",
+        "Venli",
+        "Eshonai",
+        "Dalinar Kholin",
+        "Adolin Kholin",
+        "Raboniel",
+        "Taravangian",
+        "Moash (Vyre)"
+      ]
+    },
+    {
+      "book": "Wind and Truth",
+      "main_characters": [
+        "Kaladin",
+        "Szeth",
+        "Shallan Davar",
+        "Dalinar Kholin",
+        "Navani Kholin",
+        "Adolin Kholin",
+        "Renarin Kholin",
+        "Rlain",
+        "Venli",
+        "Sigzil",
+        "Jasnah Kholin",
+        "Taravangian (Odium)"
+      ]
+    },
+    {
+      "book": "Allomancer Jak and the Pits of Eltania",
+      "main_characters": [
+        "Jak",
+        "Handerwym",
+        "Elizandra"
+      ]
+    },
+    {
+      "book": "Shadows of Self",
+      "main_characters": [
+        "Waxillium Ladrian",
+        "Wayne",
+        "Marasi Colms",
+        "Steris Harms",
+        "MeLaan",
+        "Paalm (Bleeder)",
+        "Harmony (Sazed)"
+      ]
+    },
+    {
+      "book": "The Bands of Mourning",
+      "main_characters": [
+        "Waxillium Ladrian",
+        "Wayne",
+        "Marasi Colms",
+        "Steris Harms",
+        "MeLaan",
+        "Allik Neverfar",
+        "Edwarn Ladrian",
+        "Telsin Ladrian"
+      ]
+    },
+    {
+      "book": "The Lost Metal",
+      "main_characters": [
+        "Waxillium Ladrian",
+        "Wayne",
+        "Marasi Colms",
+        "Steris Harms",
+        "Telsin Ladrian",
+        "Harmony (Sazed)",
+        "Kelsier",
+        "Marsh"
+      ]
+    }
+  ]
+}
