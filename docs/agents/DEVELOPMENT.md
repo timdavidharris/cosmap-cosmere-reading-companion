@@ -28,6 +28,7 @@ The app remains usable with local browser storage when Supabase environment vari
 - Avoid unrelated refactors and user-facing feature additions in maintenance/release tasks.
 - Never add secrets or local environment files to version control.
 - Follow the issue's acceptance criteria and [SPOILER_POLICY.md](SPOILER_POLICY.md) before inspecting or changing book data.
+- For substantial research, use the persistent ledger and audit workflow in [DATA_GUIDELINES.md](DATA_GUIDELINES.md) and [GITHUB_WORKFLOW.md](GITHUB_WORKFLOW.md). Record actual findings and provenance in the working branch; do not rely on chat history or source links alone.
 
 ## Supabase setup
 
