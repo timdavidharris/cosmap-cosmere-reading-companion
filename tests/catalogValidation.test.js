@@ -125,7 +125,7 @@ describe("target catalog validation", () => {
       validWork("empty-options", { unlockHints: [] }),
       validWork("malformed-option", { unlockHints: [null] }),
       validWork("malformed-array", { unlockHints: "setting-magic" }),
-      validWork("missing-options", { unlockHints: undefined }),
+      (() => { const work = validWork("missing-options"); delete work.unlockHints; return work; })(),
     ]);
 
     expect(findings.map((finding) => finding.code)).toEqual(expect.arrayContaining([
