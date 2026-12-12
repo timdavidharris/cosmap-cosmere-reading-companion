@@ -1,5 +1,4 @@
 import RAW_WORKS from "../data/works.json";
-import RAW_MAIN_CHARACTERS from "../data/main-characters-v2.json";
 import { getVisibleMetadataValue, isMetadataVisible } from "./visibility.js";
 
 function requiredPrerequisiteIds(work) {
@@ -25,45 +24,10 @@ export const WORK_MAP = Object.freeze(
   Object.fromEntries(WORKS.map((work) => [work.id, work])),
 );
 
-// The approved roster is kept separate from the canonical work records.
-// Resolve it to stable work IDs here so callers cannot bypass the visibility
-// boundary by reading a protected field directly from a work object.
-function buildMainCharacterRosterMap(records, works) {
-  if (!Array.isArray(records)) return new Map();
-
-  const workIdsByTitle = new Map(works.map((work) => [work.title, work.id]));
-  const recordsByTitle = new Map();
-  const duplicateTitles = new Set();
-
-  for (const record of records) {
-    if (!record || typeof record.book !== "string" || !Array.isArray(record.main_characters)) continue;
-    if (duplicateTitles.has(record.book)) continue;
-    if (recordsByTitle.has(record.book)) {
-      recordsByTitle.delete(record.book);
-      duplicateTitles.add(record.book);
-      continue;
-    }
-    if (!record.main_characters.every((name) => (
-      typeof name === "string" && name.trim().length > 0
-    ))) continue;
-    recordsByTitle.set(record.book, record.main_characters);
-  }
-
-  const byWorkId = new Map();
-  for (const [title, names] of recordsByTitle) {
-    const workId = workIdsByTitle.get(title);
-    if (workId && names.length > 0) byWorkId.set(workId, Object.freeze([...names]));
-  }
-  return byWorkId;
-}
-
-const MAIN_CHARACTERS_BY_WORK_ID = buildMainCharacterRosterMap(
-  RAW_MAIN_CHARACTERS?.works,
-  WORKS,
-);
-
+// Character names live on canonical work records and are protected by the
+// same completion-gated metadata access boundary as other spoiler-sensitive data.
 export function hasMainCharacterRoster(work) {
-  return typeof work?.id === "string" && MAIN_CHARACTERS_BY_WORK_ID.has(work.id);
+  return Array.isArray(work?.mainCharacters) && work.mainCharacters.length > 0;
 }
 
 // Compatibility aliases for modules not yet migrated to work terminology.
@@ -204,9 +168,7 @@ const METADATA_VISIBILITY = Object.freeze({
 export function getWorkMetadataValue(work, field, completedWorkIds = []) {
   const threshold = METADATA_VISIBILITY[field];
   if (!work || !threshold) return undefined;
-  const value = field === "mainCharacters"
-    ? (WORK_MAP[work.id] === work ? MAIN_CHARACTERS_BY_WORK_ID.get(work.id) : undefined)
-    : work[field];
+  const value = work[field];
   if (value === undefined) return undefined;
   const visibility = threshold === "after_completion" || threshold === "after_prerequisites_or_completion"
     ? { type: threshold, workId: work.id }
