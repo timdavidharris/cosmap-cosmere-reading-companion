@@ -36,7 +36,7 @@ afterEach(() => {
 function syntheticState(viewMode, completed = []) {
   return {
     completed, readingIds: [], upNextIds: [], activeTab: "all",
-    moodFilter: "ALL", worldFilter: "ALL", searchQuery: "",
+    browseCategoryFilter: "ALL", worldFilter: "ALL", searchQuery: "",
     sortBy: "readiness", viewMode,
   };
 }
