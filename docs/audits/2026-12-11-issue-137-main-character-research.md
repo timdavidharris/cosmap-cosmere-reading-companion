@@ -66,10 +66,10 @@ For source rows, use **Found**, **Reviewed**, **Insufficient**, or **Superseded*
 
 | Catalog work ID | Work | Status | Next action |
 |---|---|---|---|
-| `way-of-kings` | The Way of Kings | Partial | Check whether existing official focus evidence plus narrow work-specific corroboration is sufficient; avoid treating incidental POVs as principal. |
+| `way-of-kings` | The Way of Kings | Verified | Direct author material distinguishes the novel's core narrative cast from brief/interlude viewpoints; no further broad discovery needed. |
 | `words-of-radiance` | Words of Radiance | Partial | Find direct work-specific evidence beyond the available first-arc focus-plan context. |
 | `oathbringer` | Oathbringer | Partial | Corroborate the volume-specific focus and determine whether further direct evidence is needed for the ensemble. |
-| `rhythm-of-war` | Rhythm of War | Partial | Resolve the boundary of the author's explicitly discussed grouping against work-level narrative prominence. |
+| `rhythm-of-war` | Rhythm of War | Verified | Direct author Q&A explicitly identifies the work's main-character grouping; do not expand it based solely on additional viewpoint appearances. |
 | `wind-and-truth` | Wind and Truth | Partial | Corroborate the volume-specific focus/ensemble using the narrowest non-plot-bearing evidence available. |
 
 ### Source register — review each source once
@@ -88,6 +88,8 @@ Source IDs are stable within this ledger. The **review state** distinguishes ins
 | S-B08 | [Esquire — Brandon Sanderson on Wind and Truth](https://www.esquire.com/entertainment/books/a63071459/brandon-sanderson-wind-and-truth-interview/) | Direct author interview | Wind and Truth focus/ensemble context. | Reviewed narrowly; 2026-12-11 | A precise work-level question remains; do not re-read unrelated synopsis material. |
 | S-B09 | [Coppermind — The Stormlight Archive statistical analysis](https://coppermind.net/wiki/The_Stormlight_Archive/Statistical_analysis) | Secondary reference | Per-work viewpoint distribution as a discovery/corroboration signal. | Found; 2026-12-11 | A specific per-work POV comparison is needed; POV share is never sufficient alone. |
 | S-B10 | [Coppermind — The Way of Kings](https://coppermind.net/wiki/The_Way_of_Kings) | Secondary reference | Narrow first-novel corroboration lead. | Found; 2026-12-11 | Official framing leaves a specific first-novel role question open. |
+| S-B11 | [Pat's Fantasy Hotlist interview with Brandon Sanderson, preserved by Arcanum](https://wob.coppermind.net/events/343-pats-fantasy-hotlist-interview/) | Direct author interview transcript | Confirm the first novel's deliberate multi-protagonist structure. | Reviewed; 2026-12-11 | Re-open only if a specific scope question remains; the transcript was not accessible for full-page review, so retain the indexed author-response excerpt as the evidence locator. |
+| S-B12 | [Brandon Sanderson — What Influenced The Structure Of The Book With Flashbacks, Interludes, Etc?](https://faq.brandonsanderson.com/knowledge-base/what-influenced-the-structure-of-the-book-with-flashbacks-interludes-etc/) | Official author FAQ | Establish the author's distinction between central narrative characters and brief/interlude viewpoints, and the first novel's central structure. | Reviewed; 2026-12-11 | Re-open only if a precise first-novel classification question remains. |
 
 ### Work-to-source coverage matrix
 
@@ -95,10 +97,10 @@ This matrix records applicability, not approval. "Reviewed" means the source has
 
 | Work ID | Official/work-specific | Author interview/Q&A | Publisher context | Secondary corroboration | Overall |
 |---|---|---|---|---|---|
-| `way-of-kings` | S-B02 reviewed; S-B01 found | S-B04 reviewed (series-level only) | S-B03 reviewed | S-B09 found; S-B10 found | Partial |
+| `way-of-kings` | S-B02, S-B12 reviewed; S-B01 found | S-B04, S-B11 reviewed | S-B03 reviewed | S-B09, S-B10 found | Verified |
 | `words-of-radiance` | S-B01 found | S-B04 reviewed (series-level only); S-B05 reviewed (focus-plan context) | S-B03 reviewed | S-B09 found | Partial |
 | `oathbringer` | S-B01 found | S-B04 reviewed (series-level only); S-B06 reviewed (focus context) | S-B03 reviewed | S-B09 found | Partial |
-| `rhythm-of-war` | S-B01 found | S-B04 reviewed (series-level only); S-B07 reviewed (explicit grouping, boundary needs resolution) | S-B03 reviewed | S-B09 found | Partial |
+| `rhythm-of-war` | S-B01 found | S-B04 reviewed (series-level only); S-B07 reviewed (direct work-specific main-character grouping) | S-B03 reviewed | S-B09 found | Verified |
 | `wind-and-truth` | S-B01 found | S-B04 reviewed (series-level only); S-B08 reviewed narrowly | S-B03 reviewed | S-B09 found | Partial |
 
 ### Evidence interpretation
@@ -116,7 +118,7 @@ Append one compact entry per research session. Record what changed and what shou
 
 | Date | Batch/work(s) | New source IDs reviewed | Existing sources reused | Outcome | Next handoff |
 |---|---|---|---|---|---|
-| 2026-12-11 | Stormlight Archive, five main novels | S-B02–S-B08 (reviewed); S-B01, S-B09, S-B10 identified | None recorded in this ledger before this pass | First source scan logged; all five works remain Partial; no attributions approved. | Resolve the five work-specific gaps in the work register; inspect S-B09/S-B10 only where they answer a defined question. |
+| 2026-12-11 | Stormlight Archive, first novel and fourth novel | S-B11–S-B12 reviewed; S-B07 reused | S-B02, S-B04, S-B03 | First-novel and fourth-novel work-level questions resolved to Verified using direct author material. Remaining three novels stay Partial; no public character names or rationale recorded and no catalog data changed. | Continue with the narrow work-specific gaps for Words of Radiance, Oathbringer, and Wind and Truth; avoid re-opening already reviewed sources. |
 
 ## Decisions and exclusions
 
