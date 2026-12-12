@@ -87,7 +87,6 @@
     },
     "unlockHints": [
       "setting-magic",
-      "series-continuity",
       "cosmere-context"
     ],
     "vibe": "Monumental high fantasy following bridge crews, shardbearers, and ancient oaths on a storm-ravaged world.",
@@ -237,7 +236,6 @@
     },
     "unlockHints": [
       "setting-magic",
-      "series-continuity",
       "cosmere-context"
     ],
     "vibe": "Ocean's Eleven meets gritty gothic rebellion in a world of ash falls and metal-burning magic.",
@@ -1669,7 +1667,6 @@
       }
     },
     "unlockHints": [
-      "series-continuity",
       "timeline-context",
       "cosmere-concepts"
     ],
@@ -1745,7 +1742,6 @@
       }
     },
     "unlockHints": [
-      "series-continuity",
       "setting-magic"
     ],
     "vibe": "Hilarious pulp broadsheet adventure with snarky footnotes from Jak's long-suffering Terris steward.",
