@@ -244,16 +244,37 @@ Search-result snippets can themselves expose plot-sensitive material, even when 
 | S-D21 | [The Lost Metal](https://coppermind.net/wiki/The_Lost_Metal) | Work page. | Reviewed narrowly; 2026-12-11 | Page located; retrieved material did not confirm a dedicated complete-roster section. |
 | S-D22 | [The Way of Kings](https://coppermind.net/wiki/The_Way_of_Kings) | Work page; previously discovered as S-B10. | Reused; 2026-12-11 | Do not create a duplicate source ID; retain S-B10. |
 
+### Coppermind list-structure assessment
+
+A narrow structural review of Coppermind's editorial discussion and already identified work pages establishes an important limitation:
+
+- The book-page `Main Characters` section is intended to show prominent characters, not every character appearing in a work. Coppermind's own editorial discussion explicitly distinguishes that curated section from the broader character categories.
+- A work page may subdivide or label its list differently (including separate main/other groupings or an embedded cast label). These labels are not a uniform, formally defined principal-character standard.
+- Character categories are broader discovery indexes and can include characters beyond a work page's curated prominent list. They are useful for finding candidates but do not establish that every categorized character is principal to a particular work.
+- Therefore, neither inclusion nor omission in a Coppermind book-page list is conclusive by itself. Use the list as a high-value candidate seed; assess each candidate's role and work-specific significance separately against the research standard.
+- A search preview crossed the spoiler boundary during this assessment. Further inspection stopped; no character names, descriptions, or plot-bearing material were copied into the audit.
+
+**Result:** No work's status changes on the basis of this structural assessment alone. The existing Coppermind inventory remains a candidate-discovery map, not a validated principal-character dataset. No catalog data changed.
+
+### Source register — structural assessment
+
+| Source ID | Source | Type / scope | Review state / date | Disposition |
+|---|---|---|---|---|
+| S-D23 | [Coppermind editorial discussion of book-page character lists](https://coppermind.net/wiki/User_talk:Chaos2651) | Editorial discussion explaining the intended scope of book-page `Main Characters` sections versus broader categories. | Reviewed structurally; 2026-12-11 | Confirms curated/prominent scope, not an exhaustive character inventory. Treat as guidance about the section's intended purpose, not proof of a particular work's complete principal ensemble. |
+
 ### Pass learning and next steps
 
-This pass confirms Coppermind is a high-value candidate-discovery source and should be a standard first stop for future work-level research. It also confirms that its work pages vary: some provide a clearly labeled `Main Characters` section, some point to broad character categories, and some search results did not surface a work-specific roster. The contents of a `Main Characters` section are not automatically a complete or consistent principal-character standard.
+Coppermind is a high-value candidate-discovery source, but its book-page `Main Characters` section is editorially intended for prominent characters rather than every character in a work. The broader categories serve as a different, more inclusive index. Page layouts also vary, and labels such as cast/main/other do not supply a uniform definition of principal status. A list's inclusion or omission is therefore not conclusive. Use work-page lists as candidate seeds, then assess each candidate's work-specific role independently.
 
-Next pass: use only the work-specific pages already located to assess list structure and completeness, without reopening broad search families. For the remaining works, search only for the missing Coppermind page/section, and stop when the exact page is not surfaced. Keep the existing Verified/Partial decisions unchanged until the candidate lists have been independently assessed.
+A spoiler-bearing search preview was encountered during structural assessment; further inspection stopped. No names or plot-bearing rationale were copied into the ledger. Next pass: do not reopen those page contents. Apply the candidate-seed rule to sources already safely inventoried, and seek only safe, independently scoped evidence where a particular work still needs validation. Keep existing Verified/Partial decisions unchanged until the work-level evidence standard is met.
 
 
 ## Session log
 
 Append one compact entry per research session.
+
+| 2026-12-11 | Batch D structural assessment of Coppermind list conventions | S-D23 reviewed structurally | S-D01, S-D02, S-D10, S-D12, S-D16 | Coppermind's editorial discussion says book-page `Main Characters` sections are curated for prominent characters, not exhaustive character inventories; broader categories serve a different purpose. Work-page list labels/layouts are not a uniform principal-character standard. A search preview crossed the spoiler boundary; further inspection stopped and no sensitive content was copied into the audit. No work status or catalog data changed. | Treat Coppermind lists as candidate seeds only; do not infer principal status from inclusion or omission. Continue only with spoiler-safe, work-specific validation. |
+
 
 | 2026-12-11 | Batch D: Coppermind catalogue-wide inventory (35 catalog entries) | S-D01–S-D21 reviewed narrowly; S-B10 reused | S-A/S-B/S-C records retained | Coppermind's top-level character index, categorization guidance, and individual work pages were checked as a candidate-discovery pass. Work-specific `Main Characters` sections were located for a subset; some entries had only a general page or no work-specific roster surfaced. Six system essays were marked not applicable to a principal-character roster. The combined short-work entry was kept as one catalog row with its two story components treated independently. No names, descriptions, or plot rationale were added to this ledger; no catalog data changed. | Next assess the already located work-specific lists for scope and consistency; only pursue missing page leads with a genuinely new exact-work query. Coppermind remains secondary candidate evidence, not automatic validation. |
  Record what changed and what should happen next; do not duplicate the source register.
