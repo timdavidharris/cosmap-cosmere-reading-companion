@@ -164,9 +164,99 @@ This matrix records applicability, not approval. "Reviewed" means the source has
 
 Search-result snippets can themselves expose plot-sensitive material, even when the query is narrowly framed. In this pass, an exact cast-focused query returned no results; a broader official-author FAQ query surfaced background-only material plus an excerpt preview that crossed the spoiler boundary. Inspection stopped immediately; the unsafe result was not opened or used. Learning: use one exact query, then at most one carefully broadened official-source query; if neither produces an explicitly scoped, spoiler-safe ensemble statement, stop and move on. A source that establishes premise, format, or creative origin is not evidence of a complete principal ensemble.
 
+
+## Batch D — Coppermind catalogue-wide inventory
+
+**Scope:** Initial Coppermind reference pass across all 35 works in `src/data/works.json`. This is a source-availability and candidate-roster inventory, not a validation pass and not approval to change catalog data.
+
+### Interpretation rules
+
+- Coppermind's [Characters category](https://coppermind.net/wiki/Category:Characters) describes itself as a list of characters appearing in Sanderson's books and groups character pages by book/series.
+- Coppermind's [categorization guidance](https://coppermind.net/wiki/Help:Categorization) explains that character subcategories contain individual character pages. This makes the categories useful for candidate discovery, not a definition of principal status.
+- An individual work page's `Main Characters` heading is a more directly scoped roster lead, but remains secondary-source evidence. Do not assume it is complete or authoritative without checking its scope and distinguishing principal roles from supporting entries.
+- A search miss means only that the page/section was not located in this initial pass. It does not establish that Coppermind lacks it.
+- No names, descriptions, plot explanations, or attribution rationale are recorded here. No catalog data changed.
+
+### Catalogue inventory
+
+| Catalog work ID | Work | Coppermind initial-pass result | Research disposition |
+|---|---|---|---|
+| `warbreaker` | Warbreaker | Work page and `Main Characters` section located. | Candidate-roster lead; validate scope separately. |
+| `way-of-kings` | The Way of Kings | Existing S-B10 work-page source reused; page explicitly frames a small main-character group. | Reuse S-B10; no duplicate source ID. |
+| `words-of-radiance` | Words of Radiance | No work-specific Coppermind roster section located in this pass. | Keep existing Partial; do not infer from series-level category. |
+| `final-empire` | Mistborn: The Final Empire | Work page and `Main Characters` section located. | Candidate-roster lead; validate scope separately. |
+| `well-of-ascension` | The Well of Ascension | Work page and `Main Characters` section located. | Candidate-roster lead; validate scope separately. |
+| `hero-of-ages` | The Hero of Ages | Work page and `Main Characters` section located. | Candidate-roster lead; validate scope separately. |
+| `secret-history` | Mistborn: Secret History | No work-specific Coppermind roster section located in this pass. | Candidate search remains open; do not borrow Era 1 rosters. |
+| `eleventh-metal` | The Eleventh Metal | Work page and `Main Characters` section located. | Candidate-roster lead; validate scope separately. |
+| `scadrial-essay` | The Scadrian System Essay | Essay/reference work; no principal-cast roster sought. | Not applicable to principal-character roster. |
+| `taldain-essay` | The Taldain System Essay | Essay/reference work; no principal-cast roster sought. | Not applicable to principal-character roster. |
+| `white-sand` | White Sand (Vols. 1–3 / Omnibus) | Work page and `Main Characters` section located. | Candidate-roster lead; omnibus/volume scope needs care. |
+| `elantris` | Elantris | Work page and `Main Characters` section located. | Candidate-roster lead; validate scope separately. |
+| `hope-of-elantris` | The Hope of Elantris | Work page and `Main Characters` section located. | Candidate-roster lead; validate short-work scope separately. |
+| `selish-essay` | The Selish System Essay | Essay/reference work; no principal-cast roster sought. | Not applicable to principal-character roster. |
+| `emperors-soul` | The Emperor's Soul | Work page and `Main Characters` section located; a work category also exists. | New secondary-source lead; supersedes the earlier assumption that only broad premise/format context was readily available. Keep Partial pending assessment. |
+| `threnodite-essay` | The Threnodite System Essay | Essay/reference work; no principal-cast roster sought. | Not applicable to principal-character roster. |
+| `shadows-for-silence` | Shadows for Silence in the Forests of Hell | Work page and `Main Characters` section located. | Candidate-roster lead; validate scope separately. |
+| `rosharan-essay` | The Rosharan System Essay | Essay/reference work; no principal-cast roster sought. | Not applicable to principal-character roster. |
+| `elsecaller-lopen` | Elsecaller & King Lopen the First of Alethkar | The `Elsecaller` component page and `Main Characters` section located; the companion component's separate roster was not located. | Keep as one catalog work; assess both component stories independently and do not transfer candidates between them. |
+| `edgedancer` | Edgedancer | No work-specific Coppermind roster section located in this pass. | Candidate search remains open. |
+| `oathbringer` | Oathbringer | No work-specific Coppermind roster section located in this pass. | Keep existing Verified status based on prior evidence; this pass adds no Coppermind claim. |
+| `dawnshard` | Dawnshard | No work-specific Coppermind roster section located in this pass. | Candidate search remains open. |
+| `rhythm-of-war` | Rhythm of War | No work-specific Coppermind roster section located in this pass. | Keep existing Verified status based on direct author evidence; do not expand from the series category. |
+| `wind-and-truth` | Wind and Truth | No work-specific Coppermind roster section located in this pass. | Keep existing Partial; no series-level inference. |
+| `alloy-of-law` | The Alloy of Law | Work page and `Main Characters` section located. | Candidate-roster lead; validate scope separately. |
+| `allomancer-jak` | Allomancer Jak and the Pits of Eltania | No work-specific Coppermind roster section located in this pass. | Candidate search remains open. |
+| `shadows-of-self` | Shadows of Self | No work-specific Coppermind roster section located in this pass. | Candidate search remains open. |
+| `bands-of-mourning` | The Bands of Mourning | No work-specific Coppermind roster section located in this pass. | Candidate search remains open. |
+| `lost-metal` | The Lost Metal | Work page located; a work-specific `Main Characters` section was not confirmed in the retrieved material. | Page lead only; do not treat synopsis/focus context as a complete roster. |
+| `tress` | Tress of the Emerald Sea | Work page and `Main Characters` section located. | Candidate-roster lead; validate scope separately. |
+| `yumi` | Yumi and the Nightmare Painter | Work page and `Main Characters` section located. | Candidate-roster lead; validate scope separately. |
+| `fires-of-december` | The Fires of December | Work page and `Main Characters` section located. | Candidate-roster lead; validate scope separately. |
+| `sunlit-man` | The Sunlit Man | Work page and `Main Characters` section located. | Candidate-roster lead; validate scope separately. |
+| `drominad-essay` | The Drominad System Essay | Essay/reference work; no principal-cast roster sought. | Not applicable to principal-character roster. |
+| `isles-of-emberdark` | Isles of the Emberdark | Work page and `Main Characters` section located. | Candidate-roster lead; account for the work's relationship to earlier short fiction without transferring its roster. |
+
+### Coppermind source register
+
+| Source ID | Source | Type / scope | Review state / date | Disposition |
+|---|---|---|---|---|
+| S-D01 | [Category:Characters](https://coppermind.net/wiki/Category:Characters) | Secondary reference; top-level character index and book/series groupings. | Reviewed; 2026-12-11 | Candidate discovery only; category membership is not principal status. |
+| S-D02 | [Help:Categorization](https://coppermind.net/wiki/Help:Categorization) | Coppermind documentation; explains character category structure. | Reviewed; 2026-12-11 | Confirms category pages are character-page groupings, not a principal-cast standard. |
+| S-D03 | [Mistborn: The Final Empire](https://coppermind.net/wiki/Mistborn:The_Final_Empire) | Work page. | Reviewed; 2026-12-11 | Work-specific `Main Characters` section located. |
+| S-D04 | [The Well of Ascension](https://coppermind.net/wiki/The_Well_of_Ascension) | Work page. | Reviewed; 2026-12-11 | Work-specific `Main Characters` section located. |
+| S-D05 | [The Hero of Ages](https://coppermind.net/wiki/The_Hero_of_Ages) | Work page. | Reviewed; 2026-12-11 | Work-specific `Main Characters` section located. |
+| S-D06 | [The Alloy of Law](https://coppermind.net/wiki/The_Alloy_of_Law) | Work page. | Reviewed; 2026-12-11 | Work-specific `Main Characters` section located. |
+| S-D07 | [The Eleventh Metal](https://coppermind.net/wiki/The_Eleventh_Metal) | Work page. | Reviewed; 2026-12-11 | Work-specific `Main Characters` section located. |
+| S-D08 | [Warbreaker](https://coppermind.net/wiki/Warbreaker) | Work page. | Reviewed; 2026-12-11 | Work-specific `Main Characters` section located. |
+| S-D09 | [White Sand](https://coppermind.net/wiki/White_Sand) | Work page covering the graphic novel collection. | Reviewed; 2026-12-11 | Work-specific `Main Characters` section located; omnibus scope needs care. |
+| S-D10 | [Elantris](https://coppermind.net/wiki/Elantris_(book)) | Work page. | Reviewed; 2026-12-11 | Work-specific `Main Characters` section located. |
+| S-D11 | [The Hope of Elantris](https://coppermind.net/wiki/The_Hope_of_Elantris) | Short-work page. | Reviewed; 2026-12-11 | Work-specific `Main Characters` section located. |
+| S-D12 | [The Emperor's Soul](https://coppermind.net/wiki/The_Emperor%27s_Soul) | Work page. | Reviewed; 2026-12-11 | Work-specific `Main Characters` section located. |
+| S-D13 | [Category:The Emperor's Soul](https://coppermind.net/wiki/Category:The_Emperor%27s_Soul) | Work category. | Reviewed; 2026-12-11 | Mixed work-related category; not itself a character roster. |
+| S-D14 | [Shadows for Silence in the Forests of Hell](https://coppermind.net/wiki/Shadows_for_Silence_in_the_Forests_of_Hell) | Novella page. | Reviewed; 2026-12-11 | Work-specific `Main Characters` section located. |
+| S-D15 | [Elsecaller](https://coppermind.net/wiki/Elsecaller_(short_story)) | Short-work page. | Reviewed; 2026-12-11 | Work-specific `Main Characters` section located; companion story remains separate. |
+| S-D16 | [The Sunlit Man](https://coppermind.net/wiki/The_Sunlit_Man) | Work page. | Reviewed; 2026-12-11 | Work-specific `Main Characters` section located; entries include non-individual/group/mentioned material that needs filtering. |
+| S-D17 | [The Fires of December](https://coppermind.net/wiki/The_Fires_of_December) | Work page. | Reviewed; 2026-12-11 | Work-specific `Main Characters` section located. |
+| S-D18 | [Isles of the Emberdark](https://coppermind.net/wiki/Isles_of_the_Emberdark) | Work page. | Reviewed; 2026-12-11 | Work-specific `Main Characters` section located. |
+| S-D19 | [Yumi and the Nightmare Painter](https://coppermind.net/wiki/Yumi_and_the_Nightmare_Painter) | Work page. | Reviewed; 2026-12-11 | Work-specific `Main Characters` section located. |
+| S-D20 | [Tress of the Emerald Sea](https://coppermind.net/wiki/Tress_of_the_Emerald_Sea) | Work page. | Reviewed; 2026-12-11 | Work-specific `Main Characters` section located. |
+| S-D21 | [The Lost Metal](https://coppermind.net/wiki/The_Lost_Metal) | Work page. | Reviewed narrowly; 2026-12-11 | Page located; retrieved material did not confirm a dedicated complete-roster section. |
+| S-D22 | [The Way of Kings](https://coppermind.net/wiki/The_Way_of_Kings) | Work page; previously discovered as S-B10. | Reused; 2026-12-11 | Do not create a duplicate source ID; retain S-B10. |
+
+### Pass learning and next steps
+
+This pass confirms Coppermind is a high-value candidate-discovery source and should be a standard first stop for future work-level research. It also confirms that its work pages vary: some provide a clearly labeled `Main Characters` section, some point to broad character categories, and some search results did not surface a work-specific roster. The contents of a `Main Characters` section are not automatically a complete or consistent principal-character standard.
+
+Next pass: use only the work-specific pages already located to assess list structure and completeness, without reopening broad search families. For the remaining works, search only for the missing Coppermind page/section, and stop when the exact page is not surfaced. Keep the existing Verified/Partial decisions unchanged until the candidate lists have been independently assessed.
+
+
 ## Session log
 
-Append one compact entry per research session. Record what changed and what should happen next; do not duplicate the source register.
+Append one compact entry per research session.
+
+| 2026-12-11 | Batch D: Coppermind catalogue-wide inventory (35 catalog entries) | S-D01–S-D21 reviewed narrowly; S-B10 reused | S-A/S-B/S-C records retained | Coppermind's top-level character index, categorization guidance, and individual work pages were checked as a candidate-discovery pass. Work-specific `Main Characters` sections were located for a subset; some entries had only a general page or no work-specific roster surfaced. Six system essays were marked not applicable to a principal-character roster. The combined short-work entry was kept as one catalog row with its two story components treated independently. No names, descriptions, or plot rationale were added to this ledger; no catalog data changed. | Next assess the already located work-specific lists for scope and consistency; only pursue missing page leads with a genuinely new exact-work query. Coppermind remains secondary candidate evidence, not automatic validation. |
+ Record what changed and what should happen next; do not duplicate the source register.
 
 | Date | Batch/work(s) | New source IDs reviewed | Existing sources reused | Outcome | Next handoff |
 |---|---|---|---|---|---|
