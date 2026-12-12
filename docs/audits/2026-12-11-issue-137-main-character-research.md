@@ -1,6 +1,6 @@
 # Main-character research ledger (#137)
 
-_Last updated: 2026-12-11_
+_Last updated: 2026-12-11 (continued research pass)_
 
 ## Purpose and spoiler handling
 
@@ -86,7 +86,7 @@ Applicability is not approval. Publisher descriptions help identify narrative fo
 | Catalog work ID | Work | Status | Next action |
 |---|---|---|---|
 | `way-of-kings` | The Way of Kings | Verified | Direct author material distinguishes the novel's core narrative cast from brief/interlude viewpoints; no further broad discovery needed. |
-| `words-of-radiance` | Words of Radiance | Partial | Determine whether direct author material can bound the complete principal ensemble beyond the known focus-plan context; do not infer a complete roster from publisher synopsis alone. |
+| `words-of-radiance` | Words of Radiance | Partial | Direct author FAQ review clarifies that the volume includes separately structured interlude stories and distinguishes their viewpoints from the core novel; this does not establish a complete principal-character roster. Seek only a source that directly bounds the volume's full central ensemble. |
 | `oathbringer` | Oathbringer | Verified | The official author-site, volume-specific introduction establishes the central narrative ensemble; the author interview supplies additional volume-focus context. Keep separately packaged companion fiction out of this novel's roster. |
 | `rhythm-of-war` | Rhythm of War | Verified | Direct author Q&A explicitly identifies the work's main-character grouping; do not expand it based solely on additional viewpoint appearances. |
 | `wind-and-truth` | Wind and Truth | Partial | Determine whether direct author material can bound the complete principal ensemble beyond the known flashback-focus and interview context; do not infer a complete roster from synopsis alone. |
@@ -110,6 +110,7 @@ Source IDs are stable within this ledger. The **review state** distinguishes ins
 | S-B11 | [Pat's Fantasy Hotlist interview with Brandon Sanderson, preserved by Arcanum](https://wob.coppermind.net/events/343-pats-fantasy-hotlist-interview/) | Direct author interview transcript | Confirm the first novel's deliberate multi-protagonist structure. | Reviewed; 2026-12-11 | Re-open only if a specific scope question remains; the transcript was not accessible for full-page review, so retain the indexed author-response excerpt as the evidence locator. |
 | S-B12 | [Brandon Sanderson — What Influenced The Structure Of The Book With Flashbacks, Interludes, Etc?](https://faq.brandonsanderson.com/knowledge-base/what-influenced-the-structure-of-the-book-with-flashbacks-interludes-etc/) | Official author FAQ | Establish the author's distinction between central narrative characters and brief/interlude viewpoints, and the first novel's central structure. | Reviewed; 2026-12-11 | Re-open only if a precise first-novel classification question remains. |
 | S-B13 | [Macmillan — Words of Radiance](https://us.macmillan.com/books/9781250166531/wordsofradiance/) | Publisher, work-specific | Corroborate the second novel's central narrative threads; not a standalone complete roster authority. | Reviewed; 2026-12-11 | Re-open only if a specific central-versus-supporting distinction remains unresolved. |
+| S-B14 | [Brandon Sanderson — Why Are The Stormlight Books So Long?](https://faq.brandonsanderson.com/knowledge-base/why-are-the-stormlight-books-so-long/) | Official author FAQ | Clarify the volume's internal structure and distinguish its interlude short stories from the central novel; useful for excluding incidental/side-story viewpoints, not for establishing a complete cast. | Reviewed; 2026-12-11 | Re-open only if a precise structural classification question remains. |
 
 ### Work-to-source coverage matrix
 
@@ -118,7 +119,7 @@ This matrix records applicability, not approval. "Reviewed" means the source has
 | Work ID | Official/work-specific | Author interview/Q&A | Publisher context | Secondary corroboration | Overall |
 |---|---|---|---|---|---|
 | `way-of-kings` | S-B01, S-B02, S-B12 reviewed | S-B04, S-B11 reviewed | S-B03 reviewed | S-B09, S-B10 found | Verified |
-| `words-of-radiance` | S-B01 reviewed (work-specific author introduction) | S-B04 reviewed (series-level only); S-B05 reviewed (focus-plan context) | S-B03, S-B13 reviewed | S-B09 found | Partial |
+| `words-of-radiance` | S-B01 reviewed (work-specific author introduction); S-B14 reviewed (structural distinction only) | S-B04 reviewed (series-level only); S-B05 reviewed (focus-plan context) | S-B03, S-B13 reviewed | S-B09 found | Partial |
 | `oathbringer` | S-B01 reviewed (work-specific author introduction) | S-B04 reviewed (series-level only); S-B06 reviewed (volume-focus context) | S-B03 reviewed | S-B09 found | Verified |
 | `rhythm-of-war` | S-B01 reviewed | S-B04 reviewed (series-level only); S-B07 reviewed (direct work-specific main-character grouping) | S-B03 reviewed | S-B09 found | Verified |
 | `wind-and-truth` | S-B01 reviewed | S-B04 reviewed (series-level only); S-B08 reviewed narrowly | S-B03 reviewed | S-B09 found | Partial |
@@ -138,7 +139,8 @@ Append one compact entry per research session. Record what changed and what shou
 
 | Date | Batch/work(s) | New source IDs reviewed | Existing sources reused | Outcome | Next handoff |
 |---|---|---|---|---|---|
-| 2026-12-11 | Stormlight Archive first arc; Mistborn Era 1 discovery/review pass | S-A01–S-A04 reviewed; S-B11–S-B13 reviewed; S-B01 reviewed for volume-specific introductions | S-B02, S-B04, S-B06, S-B07, S-B03, S-B05, S-B08 | Stormlight: The Way of Kings, Oathbringer, and Rhythm of War meet the conservative work-level evidence standard; Words of Radiance and Wind and Truth remain Partial. Mistborn: all three novels moved from Not started to Partial after official author and publisher descriptions were reviewed; those sources do not alone bound complete principal-character rosters. No public character names or plot-bearing rationale recorded; no catalog data changed. | Continue targeted direct-author research for the two partial Stormlight works and Mistborn trilogy; avoid broad repeat searches and preserve unresolved candidates as excluded. |
+| 2026-12-11 | Stormlight Archive first arc; Mistborn Era 1 discovery/review pass | S-A01–S-A04 reviewed; S-B11–S-B14 reviewed; S-B01 reviewed for volume-specific introductions | S-B02, S-B04, S-B06, S-B07, S-B03, S-B05, S-B08 | Stormlight: The Way of Kings, Oathbringer, and Rhythm of War meet the conservative work-level evidence standard; Words of Radiance and Wind and Truth remain Partial. Mistborn: all three novels moved from Not started to Partial after official author and publisher descriptions were reviewed; those sources do not alone bound complete principal-character rosters. No public character names or plot-bearing rationale recorded; no catalog data changed. | Continue targeted direct-author research for the partial Stormlight works and Mistborn trilogy; avoid broad repeat searches and preserve unresolved candidates as excluded. |
+| 2026-12-11 | Words of Radiance targeted follow-up | S-B14 reviewed | S-B01, S-B03, S-B04, S-B05, S-B13 | Official author FAQ adds a useful structural distinction between the core volume and its interlude short stories, but does not establish a complete main-character set. Words of Radiance remains Partial; no catalog data changed. Broad discovery was not repeated. | Continue only if a direct work-specific source can bound the complete principal ensemble; otherwise retain unresolved candidates as excluded and move to the next open work. |
 
 ## Decisions and exclusions
 
