@@ -33,7 +33,13 @@ refreshAll();
 bindControls();
 bindStartGuide();
 
-await initializeAuth((user) => syncProgressForUser(user, state, normalize, refreshAll));
+await initializeAuth(async (user) => {
+  await syncProgressForUser(user, state, normalize, refreshAll);
+  if (state.completed.length || state.readingIds.length || state.upNextIds.length) {
+    state.prioritizeStartHere = false;
+    refreshAll();
+  }
+});
 
 // Expand the brand header at the top of the page and collapse it on scroll.
 const appHeader = document.querySelector(".app-header");
