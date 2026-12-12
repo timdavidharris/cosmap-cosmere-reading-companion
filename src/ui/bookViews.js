@@ -3,6 +3,14 @@ import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 import { getBookLengthDisplay } from "../lib/bookMeasurements.js";
 
+export const START_HERE_BOOK_IDS = Object.freeze(["warbreaker", "final-empire", "way-of-kings"]);
+
+function renderStartHereBadge(book) {
+  return START_HERE_BOOK_IDS.includes(book.id)
+    ? '<span class="badge badge-start-here">Start Here</span>'
+    : "";
+}
+
 export function formatPublicationDate(book) {
   const date = new Date(`${book.publicationDate}T00:00:00Z`);
   const options = book.publicationDatePrecision === "month"
@@ -133,7 +141,7 @@ export function renderContent(state, books = BOOKS) {
           <td><input type="checkbox" data-toggle="${book.id}" ${status === "completed" ? "checked" : ""} aria-label="${escapeHtml(getBookAccessibleLabel(book, state.completed))}" /></td>
           <td><strong>${escapeHtml(book.title)}</strong><div class="table-series">${escapeHtml(book.series)}</div></td>
           <td class="teaser-cell">${renderTeaser(book)}</td>
-          <td>${statusLabel(book, status, state)}${shelfActions(book, status, state)}</td>
+          <td>${statusLabel(book, status, state)}${renderStartHereBadge(book)}${shelfActions(book, status, state)}</td>
           <td>${escapeHtml(book.world)}</td>
           <td>${renderBookLength(book, state)}</td>
           <td>${formatPublicationDate(book)}</td>
@@ -168,7 +176,7 @@ export function renderContent(state, books = BOOKS) {
         <div class="book-card-main">
           <div class="card-top">
             <div class="book-heading">
-              <div class="badges">${statusLabel(book, status, state)}<span class="badge badge-world">${escapeHtml(book.world)}</span></div>
+              <div class="badges">${statusLabel(book, status, state)}${renderStartHereBadge(book)}<span class="badge badge-world">${escapeHtml(book.world)}</span></div>
               <h3 class="book-title">${escapeHtml(book.title)}</h3>
               <div class="book-series">${escapeHtml(book.series)}</div>
             </div>
