@@ -48,7 +48,7 @@ For source rows, use **Found**, **Reviewed**, **Insufficient**, or **Superseded*
 
 **Scope:** The Final Empire, The Well of Ascension, The Hero of Ages.
 
-**Status:** Discovery/review provenance from an earlier conversation was not transferred into the repository. Treat all three works as **Not started** for auditable research until their source checks are reconstructed. Nothing from the earlier conversational pass is formally accepted.
+**Status:** The earlier conversational pass still lacks transferable provenance and is not accepted. This session reconstructed an auditable first source pass for all three works; each is now **Partial** pending evidence that distinguishes the complete principal ensemble from supporting roles. No prior candidate attribution has been carried forward.
 
 | Catalog work ID | Work | Status | Next action |
 |---|---|---|---|
