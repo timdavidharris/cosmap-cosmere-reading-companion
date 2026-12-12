@@ -9,14 +9,14 @@ import { bindFeedbackForm } from "./feedback.js";
 import { saveBookLengthPreference } from "../lib/bookMeasurements.js";
 
 export function populateFilterOptions() {
-  const moodSelect = document.getElementById("mood-select");
+  const browseCategorySelect = document.getElementById("browse-category-select");
   const worldSelect = document.getElementById("world-select");
 
   BROWSE_CATEGORIES.forEach((category) => {
     const opt = document.createElement("option");
     opt.value = category;
     opt.textContent = category;
-    moodSelect.appendChild(opt);
+    browseCategorySelect.appendChild(opt);
   });
 
   const worlds = Array.from(new Set(BOOKS.map((book) => book.world))).sort();
@@ -51,8 +51,8 @@ export function bindControls() {
     renderContent();
   });
 
-  document.getElementById("mood-select").addEventListener("change", (event) => {
-    state.moodFilter = event.target.value;
+  document.getElementById("browse-category-select").addEventListener("change", (event) => {
+    state.browseCategoryFilter = event.target.value;
     renderContent();
   });
 
