@@ -52,9 +52,28 @@ For source rows, use **Found**, **Reviewed**, **Insufficient**, or **Superseded*
 
 | Catalog work ID | Work | Status | Next action |
 |---|---|---|---|
-| `final-empire` | The Final Empire | Not started | Reconstruct narrow official and secondary source references; record reviewed sources and disposition. |
-| `well-of-ascension` | The Well of Ascension | Not started | Reconstruct narrow official and secondary source references; assess independently. |
-| `hero-of-ages` | The Hero of Ages | Not started | Reconstruct narrow official and secondary source references; assess independently. |
+| `final-empire` | The Final Empire | Partial | Official author and publisher descriptions reviewed; seek direct author material or a narrowly scoped secondary cross-check to distinguish principal crew members from supporting roles. |
+| `well-of-ascension` | The Well of Ascension | Partial | Official author and publisher descriptions reviewed; assess the ensemble independently and resolve central-versus-supporting boundaries. |
+| `hero-of-ages` | The Hero of Ages | Partial | Official author and publisher descriptions reviewed; assess the ensemble independently and resolve central-versus-supporting boundaries. |
+
+### Source register — Batch A
+
+| Source ID | Source | Type | Intended use | Review state / date | Re-open only if |
+|---|---|---|---|---|---|
+| S-A01 | [Brandon Sanderson — The Mistborn Saga: The Original Trilogy](https://www.brandonsanderson.com/pages/the-mistborn-saga-the-original-trilogy) | Official author site | Author introductions and volume-specific narrative context across the original trilogy. | Reviewed; 2026-12-11 | Re-open only for a precise unresolved work-level question. |
+| S-A02 | [Macmillan — Mistborn: The Final Empire](https://us.macmillan.com/books/9781427206374/mistborn/) | Publisher, work-specific | Bibliographic and narrative-context corroboration for the first novel. | Reviewed; 2026-12-11 | Re-open only for a specific central-versus-supporting distinction. |
+| S-A03 | [Macmillan — The Well of Ascension](https://us.macmillan.com/books/9781427206381/thewellofascension/) | Publisher, work-specific | Narrative-context corroboration for the second novel. | Reviewed; 2026-12-11 | Re-open only for a specific central-versus-supporting distinction. |
+| S-A04 | [Macmillan — The Hero of Ages](https://us.macmillan.com/books/9780765316899/theheroofages/) | Publisher, work-specific | Narrative-context corroboration for the third novel. | Reviewed; 2026-12-11 | Re-open only for a specific central-versus-supporting distinction. |
+
+### Work-to-source coverage — Batch A
+
+Applicability is not approval. Publisher descriptions help identify narrative focus but do not, by themselves, establish an exhaustive principal-character roster.
+
+| Work ID | Official/work-specific | Publisher context | Author interview/Q&A | Overall |
+|---|---|---|---|---|
+| `final-empire` | S-A01 reviewed | S-A02 reviewed | No work-specific interview reviewed | Partial |
+| `well-of-ascension` | S-A01 reviewed | S-A03 reviewed | No work-specific interview reviewed | Partial |
+| `hero-of-ages` | S-A01 reviewed | S-A04 reviewed | No work-specific interview reviewed | Partial |
 
 ## Batch B — The Stormlight Archive, first arc
 
@@ -119,7 +138,7 @@ Append one compact entry per research session. Record what changed and what shou
 
 | Date | Batch/work(s) | New source IDs reviewed | Existing sources reused | Outcome | Next handoff |
 |---|---|---|---|---|---|
-| 2026-12-11 | Stormlight Archive, first, third, and fourth novels; targeted checks on second and fifth | S-B11–S-B12, S-B13 reviewed; S-B01 reviewed for volume-specific introductions | S-B02, S-B04, S-B06, S-B07, S-B03, S-B05, S-B08 | The Way of Kings, Oathbringer, and Rhythm of War now meet the conservative work-level evidence standard. Words of Radiance and Wind and Truth remain Partial: available material supports narrative focus/threads but does not yet establish a sufficiently bounded full principal-character roster. No public character names or plot-bearing rationale recorded; no catalog data changed. | Seek narrowly scoped direct author evidence for the second and fifth novels only if it resolves the roster boundary; otherwise preserve Partial and proceed to the next batch. |
+| 2026-12-11 | Stormlight Archive first arc; Mistborn Era 1 discovery/review pass | S-A01–S-A04 reviewed; S-B11–S-B13 reviewed; S-B01 reviewed for volume-specific introductions | S-B02, S-B04, S-B06, S-B07, S-B03, S-B05, S-B08 | Stormlight: The Way of Kings, Oathbringer, and Rhythm of War meet the conservative work-level evidence standard; Words of Radiance and Wind and Truth remain Partial. Mistborn: all three novels moved from Not started to Partial after official author and publisher descriptions were reviewed; those sources do not alone bound complete principal-character rosters. No public character names or plot-bearing rationale recorded; no catalog data changed. | Continue targeted direct-author research for the two partial Stormlight works and Mistborn trilogy; avoid broad repeat searches and preserve unresolved candidates as excluded. |
 
 ## Decisions and exclusions
 
