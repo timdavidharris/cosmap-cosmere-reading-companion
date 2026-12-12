@@ -23,6 +23,7 @@ const work = (teaserValue) => ({
   publicationDate: "2000-01-01",
   browseCategories: [],
   browseOrder: 1,
+  unlockHints: ["setting-magic"],
   ...(teaserValue === undefined ? {} : { teaser: teaserValue }),
 });
 
