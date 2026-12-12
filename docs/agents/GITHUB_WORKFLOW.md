@@ -10,9 +10,23 @@ For every development request:
 2. Inspect the current implementation and documentation affected by the request.
 3. Define the problem, proposed approach, acceptance criteria, risks, and test plan.
 4. Present the plan to the maintainer for agreement.
-5. Create or update the GitHub issue with the agreed scope and acceptance criteria. Keep all issue content spoiler-safe.
+5. Create or update the GitHub issue with the agreed scope and acceptance criteria. Keep issue content spoiler-safe; link to dedicated research artifacts when findings need to be preserved.
 
 Do not begin implementation of a new feature/fix until the plan is agreed and an issue exists. When the maintainer explicitly asks to implement an existing issue, that issue is the handoff and planning agreement.
+
+## Research workflow
+
+For any substantial research task (for example, catalog coverage, character metadata, chronology, prerequisites, publication history, or a broad technical audit):
+
+1. Create a focused branch from the latest `main`, following the branch strategy below.
+2. Before researching, create a ledger from [the reusable template](../templates/research-ledger.json). Populate the complete expected inventory with stable subject IDs and `not_started` statuses.
+3. Keep actual findings, source locators, access dates, dispositions, and uncertainty in the ledger. Do not use conversation history or a list of source URLs as the sole record.
+4. Save and commit completed records incrementally, ideally after each subject or small batch. Update a companion Markdown audit with coverage counts, methodology, exceptions, and decisions. Commit messages must remain spoiler-safe.
+5. Before resuming in a new session, inspect the current branch and ledger. Continue only with unfinished or explicitly reopened records; do not repeat completed research without a documented reason.
+6. Before handoff, reconcile every ledger record against the original inventory, report counts by status, explain exceptions, and ensure every accepted finding has provenance.
+7. Keep research and implementation independently reviewable. Generate implementation data from accepted ledger findings and compare the result against the ledger.
+
+Use the statuses and field conventions in [DATA_GUIDELINES.md](DATA_GUIDELINES.md). Dedicated research files may contain spoilers as authorized by [SPOILER_POLICY.md](SPOILER_POLICY.md); issues, PRs, branch names, commit messages, and routine coordination must remain spoiler-safe.
 
 ## Issue hierarchy and native sub-issues
 
@@ -33,7 +47,7 @@ Do not begin implementation of a new feature/fix until the plan is agreed and an
 ## Branch strategy
 
 - `main` is the sole active integration branch and source of truth for current development.
-- Create every active work branch from the latest `main`. Use focused, short-lived branches and include the issue number in the branch name and commit/PR context (for example, `feature/123-short-description` or `docs/123-short-description`).
+- Create every active work branch from the latest `main`. Use focused, short-lived branches and include the issue number in the branch name (for example, `feature/123-short-description` or `docs/123-short-description`).
 - Open every pull request against `main`. Do not use a long-lived feature or integration branch as a PR target.
 - `reference/*` branches are frozen, read-only snapshots retained for historical context and selective reuse. Never commit to a reference branch, branch new work from one, or target a PR to one.
 - When useful work exists only on a reference branch, inspect its history and implementation, then selectively extract or reimplement the needed change on a fresh branch based on `main`. Do not merge a frozen reference branch wholesale.

@@ -1,6 +1,6 @@
 # Agent guidance
 
-Start with the project context below before changing code or data. Keep all work focused on the active GitHub issue and avoid spoilers in every artifact and communication.
+Start with the project context below before changing code or data. Follow the spoiler policy: reader-facing and ordinary coordination artifacts stay spoiler-safe, while dedicated research artifacts may contain full spoilers as authorized by the maintainer.
 
 ## Required reading
 
@@ -14,6 +14,7 @@ Start with the project context below before changing code or data. Keep all work
 - [Cosmere data guidelines](docs/agents/DATA_GUIDELINES.md)
 - [Versioning and releases](docs/agents/VERSIONING.md)
 - [Decision log](docs/agents/DECISIONS.md)
+- [Research ledger template](docs/templates/research-ledger.json)
 
 ## Non-negotiables
 
@@ -29,4 +30,4 @@ Start with the project context below before changing code or data. Keep all work
 10. Keep changes scoped, test them, and update release records when appropriate.
 11. Assign every pull request you open to the maintainer's GitHub account, `timdavidharris`, so it appears in the maintainer's assigned PR list. Do not assign it to the agent account.
 
-When instructions conflict, follow the stricter spoiler-safety requirement and ask the maintainer when product intent is unclear.
+When instructions conflict, follow the stricter applicable spoiler-safety requirement and ask the maintainer when product intent is unclear.

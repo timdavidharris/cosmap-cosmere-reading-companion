@@ -2,6 +2,13 @@
 
 Record durable product and technical decisions here. Keep entries concise, spoiler-safe, and focused on the decision and its rationale. Add new decisions at the top.
 
+## 2026-12-12 — Preserve authorized spoiler-bearing research artifacts
+
+- **Decision:** Dedicated internal research artifacts in this repository may contain full Cosmere spoilers when they are within the agreed research scope. The maintainer has explicitly authorized this repository-wide practice; agents do not need to request permission again solely because a finding is spoiler-bearing.
+- **Decision:** Preserve actual research findings, provenance, access dates, dispositions, and uncertainty in a persistent ledger on the working Git branch. For substantial investigations, maintain a companion Markdown audit with methodology, coverage, exceptions, and handoff status.
+- **Decision:** Keep ordinary issue/PR coordination, commit messages, routine conversation, synthetic tests, and reader-facing application surfaces spoiler-safe. Research authorization does not bypass application disclosure policy or spoiler-gating requirements.
+- **Rationale:** Research must be resumable and independently auditable; source URLs alone do not preserve what was found. Separating dedicated research records from ordinary coordination artifacts retains useful findings without unnecessarily exposing them in routine development or to readers. Approved by the maintainer on 2026-12-12.
+
 ## 2026-12-10 — Require Mistborn: Secret History before The Lost Metal (#25)
 
 - **Decision:** Treat *Mistborn: Secret History* as a hard required prerequisite for *The Lost Metal*. Keep the existing prerequisite chain from *Secret History* through *The Hero of Ages*, *The Well of Ascension*, and *The Final Empire*, so completion of the original Era 1 trilogy remains required before *Secret History* becomes available.
@@ -34,7 +41,6 @@ Record durable product and technical decisions here. Keep entries concise, spoil
 - **Decision:** Retire `src/data/books.json`, the reversible migration transform/comparator, migration-only commands, and legacy-shape validation from the active repository. Keep the target structural validator and spoiler-neutral tests.
 - **Rationale:** The frozen baseline and migration implementation remain available in Git history and the provenance record; retaining a second active copy and its maintenance machinery no longer provides value.
 
-
 ## 2026-12-07 — Right-sized catalog model and migration contract
 
 - **Decision:** Keep the catalog in human-readable `works.json`, optional `collections.json`, and one `src/lib/catalog.js` access boundary; do not introduce a database, per-entity files, or generic join/provenance infrastructure for the current catalog.
@@ -56,8 +62,8 @@ Record durable product and technical decisions here. Keep entries concise, spoil
 
 ## 2026-12-05 — Spoiler-safe development
 
-- **Decision:** Apply spoiler avoidance to source research, data, tests, documentation, GitHub artifacts, and user-facing communication.
-- **Rationale:** The app is intended to guide readers who may not have completed the collection; development must not undermine that experience.
+- **Decision:** Apply spoiler protections to ordinary research communication, data presentation, tests, documentation, GitHub artifacts, and user-facing communication. Dedicated internal research artifacts are governed by the later 2026-12-12 decision permitting full spoilers in the repository.
+- **Rationale:** The app is intended to guide readers who may not have completed the collection; development must not undermine that experience. The later decision clarifies that preserving actual findings in designated research files is compatible with keeping ordinary project surfaces spoiler-safe.
 
 ## 2026-12-05 — MVP baseline and release numbering
 
