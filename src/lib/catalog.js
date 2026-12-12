@@ -205,7 +205,7 @@ export function getWorkMetadataValue(work, field, completedWorkIds = []) {
   const threshold = METADATA_VISIBILITY[field];
   if (!work || !threshold) return undefined;
   const value = field === "mainCharacters"
-    ? MAIN_CHARACTERS_BY_WORK_ID.get(work.id)
+    ? (WORK_MAP[work.id] === work ? MAIN_CHARACTERS_BY_WORK_ID.get(work.id) : undefined)
     : work[field];
   if (value === undefined) return undefined;
   const visibility = threshold === "after_completion" || threshold === "after_prerequisites_or_completion"
