@@ -92,7 +92,7 @@ export function renderCardPrerequisiteSection(book, status, missing, completedWo
   if (status !== "locked") return "";
 
   const hasMissingPrerequisites = Array.isArray(missing) && missing.length > 0;
-  const hints = getWorkMetadataValue(book, "unlockHints", completedWorkIds);
+  const hints = getWhyWaitOptions(book, completedWorkIds);
   const hasWhyWaitGuidance = Array.isArray(hints) && hints.length > 0;
   if (!hasMissingPrerequisites && !hasWhyWaitGuidance) return "";
 
