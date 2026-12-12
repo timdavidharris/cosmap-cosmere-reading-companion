@@ -111,6 +111,10 @@ describe("target catalog validation", () => {
     ]);
     expect(findings).toContainEqual({ code: "legacy-field", recordId: "work-a", path: "moods" });
     expect(findings).toContainEqual({ code: "invalid-browse-category", recordId: "work-a", path: "browseCategories[1]" });
+    expect(validateWorksCatalog([validWork("work-b", { browseCategories: ["Short Reads", "Short Reads"] })]))
+      .toContainEqual({ code: "duplicate-browse-category", recordId: "work-b", path: "browseCategories[1]" });
+    expect(validateWorksCatalog([{ id: "work-c", title: "Synthetic Work", relationships: [] }]))
+      .toContainEqual({ code: "missing-browse-categories", recordId: "work-c", path: "browseCategories" });
   });
 
   it("rejects duplicate work identifiers", () => {
