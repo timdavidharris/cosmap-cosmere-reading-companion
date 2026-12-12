@@ -13,7 +13,9 @@ export function jumpToBook(bookId) {
     document.getElementById("world-select").value = "ALL";
     document.getElementById("search-input").value = "";
     document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.tab === "all");
+      const active = btn.dataset.tab === "all";
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
     });
     refreshAll();
     el = document.getElementById(`book-${bookId}`);
