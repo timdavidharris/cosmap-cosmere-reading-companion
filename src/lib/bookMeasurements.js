@@ -91,6 +91,19 @@ export function getBookLengthSortMetric(book, preference = "both") {
 }
 
 export function compareBookLengths(a, b, preference = "both", direction = 1) {
+  const leftMeasurements = getBookLengthMeasurements(a, preference);
+  const rightMeasurements = getBookLengthMeasurements(b, preference);
+  const leftIsContainedSection = leftMeasurements.pages?.basis === "contained_section"
+    || leftMeasurements.audio?.basis === "contained_section";
+  const rightIsContainedSection = rightMeasurements.pages?.basis === "contained_section"
+    || rightMeasurements.audio?.basis === "contained_section";
+
+  // A contained anthology section is a short-form work, not a full-length book.
+  // Rank it ahead of complete works for shortest-first and after them for longest-first.
+  if (leftIsContainedSection !== rightIsContainedSection) {
+    return (leftIsContainedSection ? -1 : 1) * direction;
+  }
+
   const left = getBookLengthSortMetric(a, preference);
   const right = getBookLengthSortMetric(b, preference);
   if (!left && !right) return 0;
