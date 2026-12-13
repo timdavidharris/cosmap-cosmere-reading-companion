@@ -64,7 +64,7 @@ describe("locked search metadata", () => {
 
   it("never indexes retired connection or entity fields, even after prerequisites are complete", () => {
     const text = getBookSearchText(synthetic, ["synthetic-prerequisite"]);
-    expect(text).toContain("visible summary");
+    expect(text).not.toContain("visible summary");
     expect(text).toContain("adventure & action");
     expect(text).not.toContain("protected entity token");
     expect(text).not.toContain("protected connection token");
