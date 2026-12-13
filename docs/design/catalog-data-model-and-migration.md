@@ -442,3 +442,17 @@ The current catalog uses `browseCategories` as its canonical field. Existing gra
 The legacy labels `Standalone`, `Stormlight Mainline`, `Origin Story`, and `Sci-Fi / Space Age` were not mapped because they are not mood/browse-category values; they were removed from this field rather than promoted into new categories. Other metadata fields were not changed by this migration.
 
 Browse categories are spoiler-safe and always visible on every work, independent of reading progress, prerequisites, or completion. They are available to card/table presentation, search, and category filtering for all works.
+
+
+## 10. Maintainer-approved catalog field cleanup — 2026-12-12
+
+Issue [#154](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/issues/154) records the subsequent maintainer-approved simplification of the active catalog. This section supersedes the historical field inventory and recommendation-order descriptions above where they conflict with the current schema; the preceding sections remain a record of the original migration design, not the current field contract.
+
+- Removed from active work records: `vibe`, `era`, `format`, `recommendationGroup`, and `startingPathOrder`.
+- Retained: identity/title, series and legacy-world labels, publication date and precision, browse order/categories, and in-world chronology.
+- Retained with their existing spoiler-aware access rules: teaser, Why wait? option IDs, main-character metadata, and typed relationships.
+- Retained structured page/audio measurements and their evidence/provenance metadata.
+- Relocated free-text measurement notes from active measurement entries to the internal audit record `docs/audits/2026-12-12-measurement-notes-relocation.md`.
+- Removed the Suggested Starting Path sort option. The separate curated Start Here guide remains explicit and independent of catalog ordering fields.
+
+This cleanup does not change work IDs, progress storage, prerequisite edges, chronology values, browse order, browse categories, publication dates, or measurement claims.
