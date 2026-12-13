@@ -114,12 +114,6 @@ header {
   padding: 16px 20px;
   margin-bottom: 20px;
 }
-.path-note {
-  margin: 0 0 12px;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  line-height: 1.5;
-}
 .quick-shelf-header {
   display: flex;
   justify-content: space-between;
@@ -402,10 +396,6 @@ select:focus, input[type="text"]:focus {
   font-size: 0.8rem;
   color: var(--text-muted);
 }
-.vibe-text {
-  font-size: 0.88rem;
-  color: #d6deeb;
-}
 .browse-category-tags {
   display: flex;
   flex-wrap: wrap;
@@ -686,10 +676,6 @@ header::after {
   border-left:3px solid var(--green);
   padding:17px;
 }
-.path-note {
-  color:var(--text-muted);
-  max-width:78ch;
-}
 .quick-shelf-header h2 {
   color:var(--green);
   font-size:.78rem;
@@ -873,9 +859,6 @@ select:focus,input[type="text"]:focus {
 }
 .check-label input {
   accent-color:var(--green);
-}
-.vibe-text {
-  color:#555f56;
 }
 .browse-category-tag {
   background:#f7f3eb;
@@ -1161,10 +1144,6 @@ button,select,input {
   color:var(--text-muted);
   font-size:.86rem;
 }
-.path-note {
-  margin:16px 0 0;
-  font-size:.78rem;
-}
 .library-panel {
   padding:20px;
   gap:16px;
@@ -1319,11 +1298,6 @@ button,select,input {
 .book-card .meta-line {
   font-size:.73rem;
   gap:8px;
-}
-.book-card .vibe-text {
-  color:#596259;
-  font-size:.81rem;
-  line-height:1.45;
 }
 .book-card .check-label {
   padding:5px 8px;
@@ -1968,9 +1942,6 @@ button,select,input {
 }
 :root[data-theme="dark"] .book-card.status-locked {
   background:#0b0d0c;
-}
-:root[data-theme="dark"] .book-card .vibe-text, :root[data-theme="dark"] .vibe-text {
-  color:#c5cec6;
 }
 :root[data-theme="dark"] .journey-progress, :root[data-theme="dark"] .journey-progress-value, :root[data-theme="dark"] .journey-stat strong {
   color:#b9d1bd;
