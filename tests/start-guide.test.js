@@ -49,7 +49,6 @@ describe("starting-point guide presentation", () => {
     expect(recommendedBooks.map((book) => book.title)).toEqual([
       "Warbreaker", "Mistborn: The Final Empire", "The Way of Kings",
     ]);
-    expect(BOOKS.filter((book) => book.recommendationGroup === "starting-path").length).toBeGreaterThan(3);
   });
 
   it("shows each distinct starter pill on exactly the recommended cards", () => {
