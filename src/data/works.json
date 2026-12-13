@@ -3,9 +3,7 @@
     "id": "warbreaker",
     "title": "Warbreaker",
     "series": "Standalone",
-    "era": "Classical Cosmere",
     "chronoOrder": 7,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A colorful, playful fantasy with a strong sense of wonder, balancing imaginative magic with humor, warmth, and questions of trust.",
       "review": {
@@ -18,10 +16,7 @@
       "setting-magic",
       "cosmere-lore"
     ],
-    "vibe": "Vibrant palace-intrigue fantasy with a color-based magic system, witty banter, and a sentient sword.",
     "publicationDate": "2009-06-09",
-    "startingPathOrder": 1,
-    "recommendationGroup": "starting-path",
     "browseOrder": 1,
     "legacyWorld": "Nalthis",
     "relationships": [],
@@ -74,9 +69,7 @@
     "id": "way-of-kings",
     "title": "The Way of Kings",
     "series": "The Stormlight Archive #1",
-    "era": "Pre-True Desolation",
     "chronoOrder": 11,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A monumental, multi-perspective epic for readers who enjoy patient worldbuilding, layered cultures, and an emotionally weighty reading experience.",
       "review": {
@@ -89,10 +82,7 @@
       "setting-magic",
       "cosmere-lore"
     ],
-    "vibe": "Monumental high fantasy following bridge crews, shardbearers, and ancient oaths on a storm-ravaged world.",
     "publicationDate": "2010-08-31",
-    "startingPathOrder": 7,
-    "recommendationGroup": "starting-path",
     "browseOrder": 2,
     "legacyWorld": "Roshar",
     "relationships": [],
@@ -144,9 +134,7 @@
     "id": "words-of-radiance",
     "title": "Words of Radiance",
     "series": "The Stormlight Archive #2",
-    "era": "Pre-True Desolation",
     "chronoOrder": 12,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A high-energy epic fantasy that pairs sweeping scope with intimate character drama, sharp momentum, and moments of levity.",
       "review": {
@@ -160,10 +148,7 @@
       "cosmere-lore",
       "cosmere-mechanics"
     ],
-    "vibe": "High-stakes duels, creeping assassin dread, and the first major Cosmere crossovers bursting onto Roshar.",
     "publicationDate": "2014-03-04",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 3,
     "legacyWorld": "Roshar",
     "relationships": [
@@ -223,9 +208,7 @@
     "id": "final-empire",
     "title": "Mistborn: The Final Empire",
     "series": "Mistborn Era 1 #1",
-    "era": "Classical Cosmere",
     "chronoOrder": 8,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A darkly inventive fantasy blending heist-like momentum, clever magical problem-solving, and the tension of an oppressive society.",
       "review": {
@@ -238,10 +221,7 @@
       "setting-magic",
       "cosmere-lore"
     ],
-    "vibe": "Ocean's Eleven meets gritty gothic rebellion in a world of ash falls and metal-burning magic.",
     "publicationDate": "2006-07-17",
-    "startingPathOrder": 2,
-    "recommendationGroup": "starting-path",
     "browseOrder": 4,
     "legacyWorld": "Scadrial",
     "relationships": [],
@@ -270,8 +250,7 @@
           "confidence": "medium",
           "sourceType": "corroborated_secondary",
           "basis": "complete_recording",
-          "auditDate": "2026-12-10",
-          "notes": "The audit's selected 24h59 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
+          "auditDate": "2026-12-10"
         }
       ]
     },
@@ -297,9 +276,7 @@
     "id": "well-of-ascension",
     "title": "The Well of Ascension",
     "series": "Mistborn Era 1 #2",
-    "era": "Classical Cosmere",
     "chronoOrder": 9,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A politically minded fantasy about the strain of power, competing ideals, and the uncertainty that follows profound change.",
       "review": {
@@ -313,10 +290,7 @@
       "cosmere-mechanics",
       "cosmere-lore"
     ],
-    "vibe": "Tense siege warfare, impostor paranoia, and ancient prophecies twisted by hidden forces.",
     "publicationDate": "2007-08-21",
-    "startingPathOrder": 3,
-    "recommendationGroup": "starting-path",
     "browseOrder": 5,
     "legacyWorld": "Scadrial",
     "relationships": [
@@ -350,8 +324,7 @@
           "confidence": "medium",
           "sourceType": "corroborated_secondary",
           "basis": "complete_recording",
-          "auditDate": "2026-12-10",
-          "notes": "The selected 29h17 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
+          "auditDate": "2026-12-10"
         }
       ]
     },
@@ -377,9 +350,7 @@
     "id": "hero-of-ages",
     "title": "The Hero of Ages",
     "series": "Mistborn Era 1 #3",
-    "era": "Classical Cosmere",
     "chronoOrder": 10,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A mythic, emotionally resonant fantasy exploring big questions through an intricate blend of personal stakes, mystery, and larger ideas.",
       "review": {
@@ -393,10 +364,7 @@
       "timeline-placement",
       "cosmere-lore"
     ],
-    "vibe": "Cataclysmic finale tying together every breadcrumb from Era 1 into a massive Cosmere revelation.",
     "publicationDate": "2008-10-14",
-    "startingPathOrder": 4,
-    "recommendationGroup": "starting-path",
     "browseOrder": 6,
     "legacyWorld": "Scadrial",
     "relationships": [
@@ -430,8 +398,7 @@
           "confidence": "high",
           "sourceType": "corroborated_secondary",
           "basis": "complete_recording",
-          "auditDate": "2026-12-10",
-          "notes": "The selected 27h45 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
+          "auditDate": "2026-12-10"
         }
       ]
     },
@@ -456,9 +423,7 @@
     "id": "secret-history",
     "title": "Mistborn: Secret History",
     "series": "Arcanum Unbounded",
-    "era": "Classical Cosmere",
     "chronoOrder": 10.5,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A compact, idea-driven fantasy novella for readers who enjoy close attention, layered perspective, and reflective storytelling.",
       "review": {
@@ -472,10 +437,7 @@
       "cosmere-mechanics",
       "cosmere-lore"
     ],
-    "vibe": "Behind-the-scenes Cognitive Realm romp revealing what Kelsier was doing behind the curtain of Era 1.",
     "publicationDate": "2016-01-30",
-    "startingPathOrder": 6,
-    "recommendationGroup": "starting-path",
     "browseOrder": 7,
     "legacyWorld": "Scadrial",
     "relationships": [
@@ -510,8 +472,7 @@
           "sourceType": "maintainer_supplied_transcription",
           "basis": "contained_section",
           "auditDate": "2026-12-10",
-          "transcriptionDate": "2026-12-07",
-          "notes": "Maintainer-supplied anthology section transcription totals 5h58m02s including postscript; the unexplained legacy duration is not retained as an alternative verified measurement."
+          "transcriptionDate": "2026-12-07"
         }
       ]
     },
@@ -534,9 +495,7 @@
     "id": "eleventh-metal",
     "title": "The Eleventh Metal",
     "series": "Arcanum Unbounded",
-    "era": "Classical Cosmere",
     "chronoOrder": 7.5,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A brisk fantasy short story with a playful edge, offering a focused burst of adventure and an easy, quick-reading pace.",
       "review": {
@@ -549,10 +508,7 @@
       "series-continuity",
       "timeline-placement"
     ],
-    "vibe": "Quick, gritty prequel vignette showing Kelsier's early Allomantic training right after the Pits of Hathsin.",
     "publicationDate": "2011-12-15",
-    "startingPathOrder": 5,
-    "recommendationGroup": "starting-path",
     "browseOrder": 8,
     "legacyWorld": "Scadrial",
     "relationships": [
@@ -605,9 +561,7 @@
     "id": "scadrial-essay",
     "title": "The Scadrian System Essay",
     "series": "Arcanum Unbounded",
-    "era": "In-Universe Reference",
     "chronoOrder": 24,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A concise worldbuilding essay exploring how the physical rules of an imagined world shape its broader possibilities.",
       "review": {
@@ -620,10 +574,7 @@
       "cosmere-mechanics",
       "cosmere-lore"
     ],
-    "vibe": "Scholarly planetary dossier written by worldhopper Khriss analyzing Scadrial's Investiture and Shards.",
     "publicationDate": "2016-11-22",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 9,
     "legacyWorld": "Scadrial",
     "relationships": [
@@ -657,9 +608,7 @@
     "id": "taldain-essay",
     "title": "The Taldain System Essay",
     "series": "Arcanum Unbounded",
-    "era": "In-Universe Reference",
     "chronoOrder": 24,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A speculative cosmology essay focused on environmental forces, natural laws, and the ways a fictional setting holds together.",
       "review": {
@@ -672,10 +621,7 @@
       "setting-magic",
       "cosmere-lore"
     ],
-    "vibe": "Quick primer on the tidally locked desert world of Taldain and the Shard Autonomy.",
     "publicationDate": "2016-11-22",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 10,
     "legacyWorld": "Taldain",
     "relationships": [],
@@ -704,9 +650,7 @@
     "id": "white-sand",
     "title": "White Sand (Vols. 1–3 / Omnibus)",
     "series": "White Sand",
-    "era": "Earliest Chronological Cosmere",
     "chronoOrder": 1,
-    "format": "Graphic Novel",
     "teaser": {
       "text": "An illustrated fantasy adventure where expressive artwork, visual pacing, and a vivid sense of place carry the storytelling.",
       "review": {
@@ -720,10 +664,7 @@
       "timeline-placement",
       "cosmere-lore"
     ],
-    "vibe": "Dune-esque sand-mastery trials and political survival on a scorching, sun-baked world.",
     "publicationDate": "2016-06-28",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 11,
     "legacyWorld": "Taldain",
     "relationships": [],
@@ -752,8 +693,7 @@
           "confidence": "medium",
           "sourceType": "corroborated_secondary",
           "basis": "complete_adaptation",
-          "auditDate": "2026-12-10",
-          "notes": "Official listing describes approximately 15 hours; 15h41 is the secondary-catalogue figure. Not a standard audiobook."
+          "auditDate": "2026-12-10"
         }
       ]
     },
@@ -774,9 +714,7 @@
     "id": "elantris",
     "title": "Elantris",
     "series": "Elantris #1",
-    "era": "Early Cosmere",
     "chronoOrder": 2,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A thoughtful standalone fantasy blending mystery, idealism, and questions about how societies define value and belonging.",
       "review": {
@@ -789,10 +727,7 @@
       "setting-magic",
       "cosmere-lore"
     ],
-    "vibe": "Cursed fallen gods, religious political chess, and decoding a broken rune-based magic system.",
     "publicationDate": "2005-04-21",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 12,
     "legacyWorld": "Sel",
     "relationships": [],
@@ -843,9 +778,7 @@
     "id": "hope-of-elantris",
     "title": "The Hope of Elantris",
     "series": "Arcanum Unbounded",
-    "era": "Early Cosmere",
     "chronoOrder": 3,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A short, hopeful fantasy tale with a fable-like quality, offering a focused story and a gentler emotional register.",
       "review": {
@@ -857,10 +790,7 @@
     "unlockHints": [
       "series-continuity"
     ],
-    "vibe": "Heartfelt side-story showing how the children of Elantris survived during the novel's climax.",
     "publicationDate": "2006-01-01",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 13,
     "publicationDatePrecision": "month",
     "legacyWorld": "Sel",
@@ -896,8 +826,7 @@
           "sourceType": "maintainer_supplied_transcription",
           "basis": "contained_section",
           "auditDate": "2026-12-10",
-          "transcriptionDate": "2026-12-07",
-          "notes": "Maintainer-supplied anthology section transcription totals 48m18s including postscript; the unexplained legacy duration is not retained as an alternative verified measurement."
+          "transcriptionDate": "2026-12-07"
         }
       ]
     },
@@ -915,9 +844,7 @@
     "id": "selish-essay",
     "title": "The Selish System Essay",
     "series": "Arcanum Unbounded",
-    "era": "In-Universe Reference",
     "chronoOrder": 24,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A lore-focused essay for readers interested in intricate speculative systems and the ways different forms of magic shape a setting.",
       "review": {
@@ -930,10 +857,7 @@
       "cosmere-mechanics",
       "cosmere-lore"
     ],
-    "vibe": "Explains why Sel's Cognitive Realm (the Dor) is a deadly storm of splintered Shard power.",
     "publicationDate": "2016-11-22",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 14,
     "legacyWorld": "Sel",
     "relationships": [
@@ -967,9 +891,7 @@
     "id": "emperors-soul",
     "title": "The Emperor's Soul",
     "series": "Arcanum Unbounded",
-    "era": "Early Cosmere",
     "chronoOrder": 4,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "An intimate, idea-rich fantasy novella exploring creativity, identity, and the philosophical questions behind transformation.",
       "review": {
@@ -983,10 +905,7 @@
       "cosmere-mechanics",
       "cosmere-lore"
     ],
-    "vibe": "Hugo-winning locked-room masterpiece about a master magical forger racing to rewrite an Emperor's soul.",
     "publicationDate": "2012-10-10",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 15,
     "legacyWorld": "Sel",
     "relationships": [],
@@ -1036,9 +955,7 @@
     "id": "threnodite-essay",
     "title": "The Threnodite System Essay",
     "series": "Arcanum Unbounded",
-    "era": "In-Universe Reference",
     "chronoOrder": 24,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A compact cosmological overview for readers who enjoy tracing the rules, boundaries, and strange possibilities of an imagined universe.",
       "review": {
@@ -1051,10 +968,7 @@
       "setting-magic",
       "cosmere-lore"
     ],
-    "vibe": "Chilling overview of a world scarred by Odium's ancient clash with the Shard Ambition.",
     "publicationDate": "2016-11-22",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 16,
     "legacyWorld": "Threnody",
     "relationships": [],
@@ -1083,9 +997,7 @@
     "id": "shadows-for-silence",
     "title": "Shadows for Silence in the Forests of Hell",
     "series": "Arcanum Unbounded",
-    "era": "Mid Cosmere",
     "chronoOrder": 5,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A tense, atmospheric fantasy novella with a dark folkloric edge, leaning into suspense, survival, and uneasy moral choices.",
       "review": {
@@ -1098,10 +1010,7 @@
       "setting-magic",
       "cosmere-lore"
     ],
-    "vibe": "Tense frontier thriller where lighting a fire, drawing blood, or running at night summons lethal Shades.",
     "publicationDate": "2013-12-03",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 17,
     "legacyWorld": "Threnody",
     "relationships": [],
@@ -1118,8 +1027,7 @@
           "sourceType": "maintainer_supplied_transcription",
           "basis": "contained_section",
           "auditDate": "2026-12-10",
-          "transcriptionDate": "2026-12-07",
-          "notes": "Maintainer-supplied anthology section transcription totals 2h09m33s including postscript; the unexplained legacy duration is not retained as an alternative verified measurement."
+          "transcriptionDate": "2026-12-07"
         }
       ]
     },
@@ -1139,9 +1047,7 @@
     "id": "rosharan-essay",
     "title": "The Rosharan System Essay",
     "series": "Arcanum Unbounded",
-    "era": "In-Universe Reference",
     "chronoOrder": 24,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A setting-focused essay for readers interested in large-scale worldbuilding, natural history, and the forces that shape an imagined environment.",
       "review": {
@@ -1154,10 +1060,7 @@
       "cosmere-mechanics",
       "cosmere-lore"
     ],
-    "vibe": "Khriss's breakdown of Roshar, Braize, Ashyn, and the three Shards locked in the system.",
     "publicationDate": "2016-11-22",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 18,
     "legacyWorld": "Roshar",
     "relationships": [
@@ -1191,9 +1094,7 @@
     "id": "elsecaller-lopen",
     "title": "Elsecaller & King Lopen the First of Alethkar",
     "series": "Stormlight Short Fiction",
-    "era": "True Desolation",
     "chronoOrder": 12.2,
-    "format": "Book",
     "teaser": {
       "text": "A comic fantasy short story with an irreverent voice, quick-moving humor, and a deliberately smaller scale than an epic.",
       "review": {
@@ -1206,10 +1107,7 @@
       "series-continuity",
       "cosmere-mechanics"
     ],
-    "vibe": "Jasnah navigating Shadesmar after her assassination attempt, paired with Lopen's classic humor.",
     "publicationDate": "2026-07-21",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 19,
     "legacyWorld": "Roshar",
     "relationships": [
@@ -1229,8 +1127,7 @@
           "confidence": "high",
           "sourceType": "official",
           "basis": "edition",
-          "auditDate": "2026-12-11",
-          "notes": "Official publisher listing identifies the combined print volume as 144 pages. No standard audiobook runtime was found in the reviewed publisher/provider listings."
+          "auditDate": "2026-12-11"
         }
       ]
     },
@@ -1248,9 +1145,7 @@
     "id": "edgedancer",
     "title": "Edgedancer",
     "series": "The Stormlight Archive #2.5",
-    "era": "True Desolation",
     "chronoOrder": 12.5,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A nimble, character-centered fantasy novella with a playful voice, quick pacing, and a more intimate scale than an epic.",
       "review": {
@@ -1263,10 +1158,7 @@
       "series-continuity",
       "cosmere-lore"
     ],
-    "vibe": "Fast-paced, funny, and surprisingly poignant novella following Lift in Yeddaw.",
     "publicationDate": "2016-11-22",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 20,
     "legacyWorld": "Roshar",
     "relationships": [
@@ -1321,9 +1213,7 @@
     "id": "oathbringer",
     "title": "Oathbringer",
     "series": "The Stormlight Archive #3",
-    "era": "True Desolation",
     "chronoOrder": 13,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A weighty epic fantasy marked by moral complexity, emotional intensity, and an expansive exploration of history and responsibility.",
       "review": {
@@ -1337,10 +1227,7 @@
       "cosmere-mechanics",
       "cosmere-lore"
     ],
-    "vibe": "Dalinar's dark past collides with a global war and an extended journey through Shadesmar.",
     "publicationDate": "2017-11-14",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 21,
     "legacyWorld": "Roshar",
     "relationships": [
@@ -1407,9 +1294,7 @@
     "id": "dawnshard",
     "title": "Dawnshard",
     "series": "The Stormlight Archive #3.5",
-    "era": "True Desolation",
     "chronoOrder": 13.5,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A brisk adventure novella balancing discovery, humor, and a compact journey within a much larger fantasy canvas.",
       "review": {
@@ -1423,10 +1308,7 @@
       "cosmere-mechanics",
       "cosmere-lore"
     ],
-    "vibe": "Nautical expedition to the cursed island of Aimia that uncovers one of the four primal weapons of the Cosmere.",
     "publicationDate": "2020-11-05",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 22,
     "legacyWorld": "Roshar",
     "relationships": [
@@ -1482,9 +1364,7 @@
     "id": "rhythm-of-war",
     "title": "Rhythm of War",
     "series": "The Stormlight Archive #4",
-    "era": "True Desolation",
     "chronoOrder": 14,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A dense, introspective epic that leans into experimentation, ethical tension, and the intersection of knowledge and belief.",
       "review": {
@@ -1498,10 +1378,7 @@
       "cosmere-mechanics",
       "cosmere-lore"
     ],
-    "vibe": "Die Hard in Urithiru mixed with deep Investiture science, anti-light discoveries, and Cosmere politics.",
     "publicationDate": "2020-11-17",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 23,
     "legacyWorld": "Roshar",
     "relationships": [
@@ -1575,9 +1452,7 @@
     "id": "wind-and-truth",
     "title": "Wind and Truth",
     "series": "The Stormlight Archive #5",
-    "era": "End of Stormlight Arc 1",
     "chronoOrder": 15,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "An expansive epic fantasy combining intense emotional drama, complex moral questions, and a broad exploration of responsibility and belief.",
       "review": {
@@ -1591,10 +1466,7 @@
       "timeline-placement",
       "cosmere-lore"
     ],
-    "vibe": "Ten-day countdown to the Contest of Champions that reshapes Roshar and the wider Cosmere forever.",
     "publicationDate": "2024-12-06",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 24,
     "legacyWorld": "Roshar",
     "relationships": [
@@ -1655,9 +1527,7 @@
     "id": "alloy-of-law",
     "title": "The Alloy of Law",
     "series": "Mistborn Era 2 #1",
-    "era": "Industrial Era",
     "chronoOrder": 16,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A brisk, genre-blending fantasy with a western-inflected adventure feel, practical ingenuity, and a fast-moving tone.",
       "review": {
@@ -1670,10 +1540,7 @@
       "timeline-placement",
       "cosmere-mechanics"
     ],
-    "vibe": "Snappy western-steampunk detective buddy comedy set 300 years after Mistborn Era 1.",
     "publicationDate": "2011-11-08",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 25,
     "legacyWorld": "Scadrial",
     "relationships": [
@@ -1730,9 +1597,7 @@
     "id": "allomancer-jak",
     "title": "Allomancer Jak and the Pits of Eltania",
     "series": "Arcanum Unbounded",
-    "era": "Industrial Era",
     "chronoOrder": 16.5,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A comic, pulpy fantasy romp presented with an exaggerated adventure-story sensibility and a playful sense of parody.",
       "review": {
@@ -1744,10 +1609,7 @@
     "unlockHints": [
       "setting-magic"
     ],
-    "vibe": "Hilarious pulp broadsheet adventure with snarky footnotes from Jak's long-suffering Terris steward.",
     "publicationDate": "2014-08-03",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 26,
     "legacyWorld": "Scadrial",
     "relationships": [
@@ -1782,8 +1644,7 @@
           "sourceType": "maintainer_supplied_transcription",
           "basis": "contained_section",
           "auditDate": "2026-12-10",
-          "transcriptionDate": "2026-12-07",
-          "notes": "Maintainer-supplied anthology section transcription totals 48m00s including postscript; the unexplained legacy duration is not retained as an alternative verified measurement."
+          "transcriptionDate": "2026-12-07"
         }
       ]
     },
@@ -1801,9 +1662,7 @@
     "id": "shadows-of-self",
     "title": "Shadows of Self",
     "series": "Mistborn Era 2 #2",
-    "era": "Industrial Era",
     "chronoOrder": 17,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A mystery-tinged fantasy with a sharper, more reflective mood, exploring public trust, private motives, and the costs of progress.",
       "review": {
@@ -1816,10 +1675,7 @@
       "series-continuity",
       "cosmere-mechanics"
     ],
-    "vibe": "Gritty serial-killer thriller probing the emotional cost of Harmony's stewardship.",
     "publicationDate": "2015-10-06",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 27,
     "legacyWorld": "Scadrial",
     "relationships": [
@@ -1853,8 +1709,7 @@
           "confidence": "medium",
           "sourceType": "corroborated_secondary",
           "basis": "complete_recording",
-          "auditDate": "2026-12-10",
-          "notes": "The selected 12h57 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
+          "auditDate": "2026-12-10"
         }
       ]
     },
@@ -1876,9 +1731,7 @@
     "id": "bands-of-mourning",
     "title": "The Bands of Mourning",
     "series": "Mistborn Era 2 #3",
-    "era": "Industrial Era",
     "chronoOrder": 18,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A fast-moving adventure fantasy mixing puzzle-box intrigue, humor, and the pleasure of speculative invention.",
       "review": {
@@ -1892,10 +1745,7 @@
       "timeline-placement",
       "cosmere-lore"
     ],
-    "vibe": "Train heists, airships, and a race to find the Lord Ruler's mythical metalminds.",
     "publicationDate": "2016-01-26",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 28,
     "legacyWorld": "Scadrial",
     "relationships": [
@@ -1933,8 +1783,7 @@
           "confidence": "medium",
           "sourceType": "corroborated_secondary",
           "basis": "complete_recording",
-          "auditDate": "2026-12-10",
-          "notes": "The selected 15h01 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
+          "auditDate": "2026-12-10"
         }
       ]
     },
@@ -1957,9 +1806,7 @@
     "id": "lost-metal",
     "title": "The Lost Metal",
     "series": "Mistborn Era 2 #4",
-    "era": "Industrial Era",
     "chronoOrder": 19,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A fast-paced fantasy adventure blending ensemble storytelling, layered mysteries, and inventive problem-solving with a heightened sense of urgency.",
       "review": {
@@ -1973,10 +1820,7 @@
       "cosmere-lore",
       "cosmere-mechanics"
     ],
-    "vibe": "Full-throttle Cosmere Avengers crossover as Scadrial's Ghostbloods defend their planet from Autonomy.",
     "publicationDate": "2022-11-15",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 29,
     "legacyWorld": "Scadrial",
     "relationships": [
@@ -2049,9 +1893,7 @@
     "id": "tress",
     "title": "Tress of the Emerald Sea",
     "series": "Secret Project #1",
-    "era": "Space Age Cosmere",
     "chronoOrder": 20,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A whimsical, storybook-flavored fantasy with a strong narrative voice, playful invention, and an adventurous spirit.",
       "review": {
@@ -2065,10 +1907,7 @@
       "cosmere-lore",
       "timeline-placement"
     ],
-    "vibe": "Princess Bride-style fairytale narrated by Hoid on a planet with oceans made of deadly magic spores.",
     "publicationDate": "2023-01-01",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 30,
     "publicationDatePrecision": "month",
     "legacyWorld": "Lumar",
@@ -2123,8 +1962,7 @@
           "confidence": "medium",
           "sourceType": "corroborated_secondary",
           "basis": "complete_recording",
-          "auditDate": "2026-12-10",
-          "notes": "The selected 12h31 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
+          "auditDate": "2026-12-10"
         }
       ]
     },
@@ -2148,9 +1986,7 @@
     "id": "yumi",
     "title": "Yumi and the Nightmare Painter",
     "series": "Secret Project #2",
-    "era": "Space Age Cosmere",
     "chronoOrder": 21,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A romantic, reflective fantasy with a dreamlike atmosphere, gentle humor, and an interest in creativity and connection.",
       "review": {
@@ -2164,10 +2000,7 @@
       "cosmere-lore",
       "cosmere-mechanics"
     ],
-    "vibe": "Your Name-inspired body-swap romance blending Japanese/Korean aesthetics with a dark mystery.",
     "publicationDate": "2023-07-01",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 31,
     "publicationDatePrecision": "month",
     "legacyWorld": "Komashi",
@@ -2214,8 +2047,7 @@
           "confidence": "high",
           "sourceType": "corroborated_secondary",
           "basis": "complete_recording",
-          "auditDate": "2026-12-10",
-          "notes": "The selected 14h43m24s listing replaces the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
+          "auditDate": "2026-12-10"
         }
       ]
     },
@@ -2237,17 +2069,12 @@
     "id": "fires-of-december",
     "title": "Fires of December",
     "series": "Secret Project #4",
-    "era": "Space Age Cosmere",
     "chronoOrder": 21.5,
-    "format": "Book / Audiobook",
     "unlockHints": [
       "timeline-placement",
       "cosmere-lore"
     ],
-    "vibe": "Fourth entry in Hoid's personal Cosmere travelogue series.",
     "publicationDate": "2026-10-06",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 32,
     "legacyWorld": "Cosmere",
     "relationships": [
@@ -2275,8 +2102,7 @@
           "confidence": "high",
           "sourceType": "official",
           "basis": "edition",
-          "auditDate": "2026-12-10",
-          "notes": "The audit notes a competing 452-page Dragonsteel hardcover listing; the selected 384-page official Tor edition remains the attributable representative edition."
+          "auditDate": "2026-12-10"
         }
       ],
       "audio": [
@@ -2305,9 +2131,7 @@
     "id": "sunlit-man",
     "title": "The Sunlit Man",
     "series": "Secret Project #3",
-    "era": "Space Age Cosmere",
     "chronoOrder": 22,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "A kinetic, high-concept fantasy adventure with a brisk pace, a vivid sense of motion, and an undercurrent of reflection.",
       "review": {
@@ -2321,10 +2145,7 @@
       "cosmere-lore",
       "timeline-placement"
     ],
-    "vibe": "Relentless Mad Max-style sci-fi survival chase on a planet where sunrise vaporizes everything.",
     "publicationDate": "2023-10-01",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 33,
     "publicationDatePrecision": "month",
     "legacyWorld": "Canticle",
@@ -2371,8 +2192,7 @@
           "confidence": "high",
           "sourceType": "corroborated_secondary",
           "basis": "complete_recording",
-          "auditDate": "2026-12-10",
-          "notes": "The selected 11h11 listing differs from the unexplained legacy duration; the legacy value is not retained as an alternative verified measurement."
+          "auditDate": "2026-12-10"
         }
       ]
     },
@@ -2393,9 +2213,7 @@
     "id": "drominad-essay",
     "title": "The Drominad System Essay",
     "series": "Arcanum Unbounded",
-    "era": "In-Universe Reference",
     "chronoOrder": 24,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "An accessible companion essay for readers who enjoy speculative cosmology, the architecture of fictional worlds, and big-picture ideas.",
       "review": {
@@ -2409,10 +2227,7 @@
       "cosmere-lore",
       "timeline-placement"
     ],
-    "vibe": "Khriss's dossier on First of the Sun, its deadly islands, and telepathic Aviar birds.",
     "publicationDate": "2016-11-22",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 34,
     "legacyWorld": "First of the Sun",
     "relationships": [],
@@ -2441,9 +2256,7 @@
     "id": "isles-of-emberdark",
     "title": "Isles of the Emberdark",
     "series": "Secret Project #5",
-    "era": "Far Future Space Age",
     "chronoOrder": 23,
-    "format": "Book / Audiobook",
     "teaser": {
       "text": "An expansive, maritime-flavored fantasy adventure emphasizing exploration, atmosphere, and the wonder of unfamiliar horizons.",
       "review": {
@@ -2457,10 +2270,7 @@
       "timeline-placement",
       "series-continuity"
     ],
-    "vibe": "Dual-POV Space Age epic pitting indigenous Aviar trappers and a Cosmere dragon against galactic superpowers.",
     "publicationDate": "2025-07-01",
-    "startingPathOrder": null,
-    "recommendationGroup": "explore",
     "browseOrder": 35,
     "publicationDatePrecision": "month",
     "legacyWorld": "First of the Sun",
@@ -2493,8 +2303,7 @@
           "confidence": "high",
           "sourceType": "official",
           "basis": "edition",
-          "auditDate": "2026-12-10",
-          "notes": "The audit notes a competing 465-page Dragonsteel hardcover listing; the selected 416-page official Tor edition remains the attributable representative edition."
+          "auditDate": "2026-12-10"
         }
       ],
       "audio": [
