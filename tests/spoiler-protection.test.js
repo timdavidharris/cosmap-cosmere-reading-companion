@@ -55,7 +55,7 @@ describe("locked search metadata", () => {
     expect(text).toContain("visible series");
     expect(text).toContain("visible world");
     expect(text).toContain("180 pages");
-    expect(text).toContain("visible summary");
+    expect(text).not.toContain("visible summary");
     expect(text).toContain("adventure & action");
     expect(text).not.toContain("protected entity token");
     expect(text).not.toContain("protected connection token");
