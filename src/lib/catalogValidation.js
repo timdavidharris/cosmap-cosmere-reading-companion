@@ -318,6 +318,7 @@ export function validateWorksCatalog(works, collections = []) {
             continue;
           }
           if (!Number.isInteger(page.value) || page.value <= 0) add("invalid-page-count", id, `${path}.value`);
+          if (Object.hasOwn(page, "notes")) add("relocated-measurement-note", id, `${path}.notes`);
           if (page.edition !== undefined && !nonEmptyString(page.edition)) {
             add("invalid-edition-note", id, `${path}.edition`);
           }
@@ -332,6 +333,7 @@ export function validateWorksCatalog(works, collections = []) {
             continue;
           }
           if (!AUDIO_TYPES.has(item.type)) add("invalid-audio-type", id, `${path}.type`);
+          if (Object.hasOwn(item, "notes")) add("relocated-measurement-note", id, `${path}.notes`);
           if (!Number.isFinite(item.hours) || item.hours <= 0) add("invalid-audio-hours", id, `${path}.hours`);
           validateProvenance(item, id, path, add);
         }
