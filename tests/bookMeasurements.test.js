@@ -85,6 +85,16 @@ describe("book length preference", () => {
     expect(formatAudiobookRuntime(0)).toBe("");
   });
 
+  it("ranks contained anthology sections as short-form works in either sort direction", () => {
+    const essay = book({
+      pages: [{ value: 4, basis: "contained_section", verificationStatus: "verified" }],
+    });
+    const novel = book({ audio: [audio] });
+
+    expect(compareBookLengths(essay, novel, "both", 1)).toBeLessThan(0);
+    expect(compareBookLengths(essay, novel, "both", -1)).toBeGreaterThan(0);
+  });
+
   it("sorts missing measurements last and does not compare pages to audio as if units matched", () => {
     const withAudio = book({ audio: [audio] });
     const withPages = book({ pages: [pages] });
