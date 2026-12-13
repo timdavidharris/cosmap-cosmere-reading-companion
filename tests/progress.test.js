@@ -52,6 +52,23 @@ describe("publication date sorting", () => {
   });
 
 
+  it("puts verified anthology essays first in shortest-first sorting", () => {
+    const sorted = getFilteredAndSortedBooks({
+      ...state,
+      sortBy: "shortest",
+      bookLengthDisplay: "both",
+    });
+    const essayIds = new Set([
+      "scadrial-essay",
+      "taldain-essay",
+      "selish-essay",
+      "threnodite-essay",
+      "rosharan-essay",
+      "drominad-essay",
+    ]);
+    expect(sorted.slice(0, essayIds.size).map((book) => book.id).sort()).toEqual([...essayIds].sort());
+  });
+
   it("sorts by in-world chronology without changing chronology values", () => {
     const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "chronological" });
     expect(sorted.map((book) => book.chronoOrder)).toEqual(
