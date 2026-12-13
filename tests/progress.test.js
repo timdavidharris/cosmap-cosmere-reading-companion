@@ -9,25 +9,10 @@ describe("book data integrity", () => {
   });
 
 
-  it("defines the seven-work starting path in the curated order", () => {
-    const path = BOOKS
-      .filter((b) => b.recommendationGroup === "starting-path")
-      .sort((a, b) => a.startingPathOrder - b.startingPathOrder);
-    expect(path.map((b) => b.id)).toEqual([
-      "warbreaker",
-      "final-empire",
-      "well-of-ascension",
-      "hero-of-ages",
-      "eleventh-metal",
-      "secret-history",
-      "way-of-kings",
-    ]);
-    expect(path.map((b) => b.startingPathOrder)).toEqual([1, 2, 3, 4, 5, 6, 7]);
-  });
-
-  it("keeps works outside the starting path in the explore group", () => {
-    for (const book of BOOKS.filter((b) => b.startingPathOrder === null)) {
-      expect(book.recommendationGroup).toBe("explore");
+  it("keeps the approved catalog schema free of retired fields", () => {
+    const retiredFields = ["vibe", "era", "format", "recommendationGroup", "startingPathOrder"];
+    for (const work of BOOKS) {
+      for (const field of retiredFields) expect(work).not.toHaveProperty(field);
     }
   });
 
@@ -67,17 +52,28 @@ describe("publication date sorting", () => {
   });
 
 
-  it("puts the seven suggested starting-path works first in the curated order", () => {
-    const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "recommended" });
-    expect(sorted.slice(0, 7).map((book) => book.id)).toEqual([
-      "warbreaker",
-      "final-empire",
-      "well-of-ascension",
-      "hero-of-ages",
-      "eleventh-metal",
-      "secret-history",
-      "way-of-kings",
+  it("puts verified anthology essays first in shortest-first sorting", () => {
+    const sorted = getFilteredAndSortedBooks({
+      ...state,
+      sortBy: "shortest",
+      bookLengthDisplay: "both",
+    });
+    const essayIds = new Set([
+      "scadrial-essay",
+      "taldain-essay",
+      "selish-essay",
+      "threnodite-essay",
+      "rosharan-essay",
+      "drominad-essay",
     ]);
+    expect(sorted.slice(0, essayIds.size).map((book) => book.id).sort()).toEqual([...essayIds].sort());
+  });
+
+  it("sorts by in-world chronology without changing chronology values", () => {
+    const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "chronological" });
+    expect(sorted.map((book) => book.chronoOrder)).toEqual(
+      [...BOOKS].map((book) => book.chronoOrder).sort((a, b) => a - b)
+    );
   });
 
   it("has a full ISO publication date for every work", () => {

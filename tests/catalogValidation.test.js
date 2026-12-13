@@ -21,7 +21,6 @@ describe("target catalog validation", () => {
         publicationDatePrecision: "year",
         chronoOrder: 1,
         browseOrder: 1,
-        startingPathOrder: 1,
         measurements: {
           pages: [{ value: 384, edition: "Synthetic edition", source: "Synthetic source", verificationStatus: "cross_validated", evidenceId: "synthetic-P01", confidence: "high", sourceType: "official", basis: "edition", auditDate: "2026-12-10" }],
           audio: [
@@ -46,61 +45,37 @@ describe("target catalog validation", () => {
     expect(validateWorksCatalog(works, collections)).toEqual([]);
   });
 
-  it("validates the basic shape of optional fields mapped from the legacy catalog", () => {
-    const valid = validWork("work-a", {
-      series: "Synthetic Series",
-      era: "Synthetic Era",
-      format: "Synthetic Format",
-      browseCategories: ["Adventure & Action"],
-      unlockHints: ["setting-magic"],
-      vibe: {
-        value: "Synthetic tone",
-        visibility: { type: "always" },
-      },
-      recommendationGroup: "synthetic-group",
-    });
-    expect(validateWorksCatalog([valid])).toEqual([]);
-  });
+  it("keeps series optional and rejects retired catalog fields", () => {
+    expect(validateWorksCatalog([validWork("work-a", { series: "Synthetic Series" })])).toEqual([]);
 
-  it("reports malformed optional mapped fields without echoing their values", () => {
     const findings = validateWorksCatalog([
       validWork("work-a", {
-        series: 42,
-        era: null,
-        format: {},
-        browseCategories: "not-an-array",
-        moods: ["Legacy mood field"],
-        unlockHints: [false],
-        vibe: { value: ["not-a-string"] },
-        recommendationGroup: "",
+        vibe: "Synthetic tone",
+        era: "Synthetic era",
+        format: "Synthetic format",
+        recommendationGroup: "synthetic-group",
+        startingPathOrder: 1,
       }),
     ]);
-
-    const invalidPaths = findings
-      .filter((finding) => finding.code === "invalid-field-type")
-      .map((finding) => finding.path);
-    expect(invalidPaths).toEqual(expect.arrayContaining([
-      "series",
-      "era",
-      "format",
-      "browseCategories",
-      "vibe.value",
-      "recommendationGroup",
+    expect(findings).toEqual(expect.arrayContaining([
+      { code: "removed-field", recordId: "work-a", path: "vibe" },
+      { code: "removed-field", recordId: "work-a", path: "era" },
+      { code: "removed-field", recordId: "work-a", path: "format" },
+      { code: "removed-field", recordId: "work-a", path: "recommendationGroup" },
+      { code: "removed-field", recordId: "work-a", path: "startingPathOrder" },
     ]));
-    expect(findings).toContainEqual({ code: "invalid-why-wait-option", recordId: "work-a", path: "unlockHints[0]" });
-    expect(JSON.stringify(findings)).not.toContain("not-an-array");
-    expect(JSON.stringify(findings)).not.toContain("not-a-string");
+    expect(JSON.stringify(findings)).not.toContain("Synthetic tone");
   });
 
-  it("keeps mapped fields optional and does not impose unresolved vocabularies", () => {
-    expect(validateWorksCatalog([
-      validWork("work-a", {
-        series: "Unclassified series label",
-        era: "Unclassified era label",
-        format: "Unclassified format label",
-        browseCategories: [],
-      }),
-    ])).toEqual([]);
+  it("continues validating retained optional series and browse-category fields", () => {
+    const findings = validateWorksCatalog([
+      validWork("work-a", { series: 42, browseCategories: "not-an-array" }),
+    ]);
+    expect(findings).toEqual(expect.arrayContaining([
+      { code: "invalid-field-type", recordId: "work-a", path: "series" },
+      { code: "invalid-field-type", recordId: "work-a", path: "browseCategories" },
+    ]));
+    expect(JSON.stringify(findings)).not.toContain("not-an-array");
   });
 
   it("rejects legacy mood fields and browse categories outside the canonical vocabulary", () => {
@@ -139,15 +114,38 @@ describe("target catalog validation", () => {
     expect(JSON.stringify(findings)).not.toContain("unapproved-option");
   });
 
+  it("rejects free-text measurement notes after audit relocation", () => {
+    const findings = validateWorksCatalog([
+      validWork("work-a", {
+        measurements: {
+          pages: [{ value: 100, notes: "Synthetic audit note" }],
+          audio: [{ type: "standard_audiobook", hours: 2, notes: "Synthetic audio note" }],
+        },
+      }),
+    ]);
+    expect(findings).toContainEqual({
+      code: "relocated-measurement-note",
+      recordId: "work-a",
+      path: "measurements.pages[0].notes",
+    });
+    expect(findings).toContainEqual({
+      code: "relocated-measurement-note",
+      recordId: "work-a",
+      path: "measurements.audio[0].notes",
+    });
+    expect(JSON.stringify(findings)).not.toContain("Synthetic audit note");
+    expect(JSON.stringify(findings)).not.toContain("Synthetic audio note");
+  });
+
   it("rejects duplicate work identifiers", () => {
     const findings = validateWorksCatalog([validWork("work-a"), validWork("work-a")]);
     expect(findings).toContainEqual({ code: "duplicate-id", recordId: "work-a", path: "id" });
   });
 
-  it("allows chronology ties and null recommendation positions", () => {
+  it("allows chronology ties", () => {
     const works = [
-      validWork("work-a", { chronoOrder: 2, startingPathOrder: null }),
-      validWork("work-b", { chronoOrder: 2, startingPathOrder: null }),
+      validWork("work-a", { chronoOrder: 2 }),
+      validWork("work-b", { chronoOrder: 2 }),
     ];
     expect(validateWorksCatalog(works)).toEqual([]);
   });
