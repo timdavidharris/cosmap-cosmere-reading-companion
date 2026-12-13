@@ -103,6 +103,29 @@ describe("target catalog validation", () => {
     expect(JSON.stringify(findings)).not.toContain("unapproved-option");
   });
 
+  it("rejects free-text measurement notes after audit relocation", () => {
+    const findings = validateWorksCatalog([
+      validWork("work-a", {
+        measurements: {
+          pages: [{ value: 100, notes: "Synthetic audit note" }],
+          audio: [{ type: "standard_audiobook", hours: 2, notes: "Synthetic audio note" }],
+        },
+      }),
+    ]);
+    expect(findings).toContainEqual({
+      code: "relocated-measurement-note",
+      recordId: "work-a",
+      path: "measurements.pages[0].notes",
+    });
+    expect(findings).toContainEqual({
+      code: "relocated-measurement-note",
+      recordId: "work-a",
+      path: "measurements.audio[0].notes",
+    });
+    expect(JSON.stringify(findings)).not.toContain("Synthetic audit note");
+    expect(JSON.stringify(findings)).not.toContain("Synthetic audio note");
+  });
+
   it("rejects duplicate work identifiers", () => {
     const findings = validateWorksCatalog([validWork("work-a"), validWork("work-a")]);
     expect(findings).toContainEqual({ code: "duplicate-id", recordId: "work-a", path: "id" });
