@@ -8,6 +8,7 @@ const validWork = (id, overrides = {}) => ({
   title: "Synthetic Work",
   relationships: [],
   browseCategories: [],
+  workType: "Novel",
   unlockHints: ["setting-magic"],
   ...overrides,
 });
@@ -43,6 +44,26 @@ describe("target catalog validation", () => {
     }];
 
     expect(validateWorksCatalog(works, collections)).toEqual([]);
+  });
+
+  it("requires a work type from the canonical vocabulary", () => {
+    const missing = validWork("missing-work-type");
+    delete missing.workType;
+    expect(validateWorksCatalog([missing])).toContainEqual({
+      code: "missing-work-type",
+      recordId: "missing-work-type",
+      path: "workType",
+    });
+    expect(validateWorksCatalog([validWork("invalid-work-type", { workType: "Graphic Novel / Book" })]))
+      .toContainEqual({
+        code: "invalid-work-type",
+        recordId: "invalid-work-type",
+        path: "workType",
+      });
+    expect(validateWorksCatalog([
+      validWork("graphic-work", { workType: "Graphic Novel" }),
+      validWork("essay-work", { workType: "Essay" }),
+    ])).toEqual([]);
   });
 
   it("keeps series optional and rejects retired catalog fields", () => {
