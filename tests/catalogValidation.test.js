@@ -67,6 +67,17 @@ describe("target catalog validation", () => {
     expect(JSON.stringify(findings)).not.toContain("Synthetic tone");
   });
 
+  it("continues validating retained optional series and browse-category fields", () => {
+    const findings = validateWorksCatalog([
+      validWork("work-a", { series: 42, browseCategories: "not-an-array" }),
+    ]);
+    expect(findings).toEqual(expect.arrayContaining([
+      { code: "invalid-field-type", recordId: "work-a", path: "series" },
+      { code: "invalid-field-type", recordId: "work-a", path: "browseCategories" },
+    ]));
+    expect(JSON.stringify(findings)).not.toContain("not-an-array");
+  });
+
   it("rejects legacy mood fields and browse categories outside the canonical vocabulary", () => {
     const findings = validateWorksCatalog([
       validWork("work-a", {
