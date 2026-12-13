@@ -39,6 +39,13 @@ export function renderBrowseCategories(book, completedWorkIds = []) {
     .join("")}</div>`;
 }
 
+export function renderWorkType(book, completedWorkIds = []) {
+  const workType = getWorkMetadataValue(book, "workType", completedWorkIds);
+  return typeof workType === "string"
+    ? `<div class="work-type-label" aria-label="Work type: ${escapeHtml(workType)}">${escapeHtml(workType)}</div>`
+    : "";
+}
+
 export function renderTeaser(book) {
   const teaser = getApprovedTeaser(book);
   return teaser ? `<p class="book-teaser">${escapeHtml(teaser)}</p>` : "";
@@ -154,7 +161,7 @@ export function renderContent(state, books = BOOKS) {
       return `
         <tr id="book-${book.id}" class="${status === "completed" ? "row-completed" : ""}">
           <td><input type="checkbox" data-toggle="${book.id}" ${status === "completed" ? "checked" : ""} aria-label="${escapeHtml(getBookAccessibleLabel(book, state.completed))}" /></td>
-          <td><strong>${escapeHtml(book.title)}</strong><div class="table-series">${escapeHtml(book.series)}</div></td>
+          <td><strong>${escapeHtml(book.title)}</strong><div class="table-series">${escapeHtml(book.series)}</div>${renderWorkType(book, state.completed)}</td>
           <td class="teaser-cell">${renderTeaser(book)}</td>
           <td>${statusLabel(book, status, state)}${renderStartHereBadge(book)}${shelfActions(book, status, state)}</td>
           <td>${escapeHtml(book.world)}</td>
@@ -205,6 +212,7 @@ export function renderContent(state, books = BOOKS) {
               <div class="badges">${statusLabel(book, status, state)}${renderStartHereBadge(book)}<span class="badge badge-world">${escapeHtml(book.world)}</span></div>
               <h3 class="book-title">${escapeHtml(book.title)}</h3>
               <div class="book-series">${escapeHtml(book.series)}</div>
+              ${renderWorkType(book, state.completed)}
             </div>
             <label class="check-label">
               <input type="checkbox" data-toggle="${book.id}" ${status === "completed" ? "checked" : ""} aria-label="${escapeHtml(getBookAccessibleLabel(book, state.completed))}" />

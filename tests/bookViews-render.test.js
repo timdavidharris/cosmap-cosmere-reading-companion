@@ -48,6 +48,20 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).not.toContain("Key characters");
   });
 
+  it("renders explicit work types for graphic novels and essays in cards and table view", () => {
+    stubDocument();
+    const graphicNovel = BOOKS.find((work) => work.id === "white-sand");
+    const essay = BOOKS.find((work) => work.id === "scadrial-essay");
+
+    renderContent(createState("cards"), [graphicNovel, essay]);
+    expect(contentArea.innerHTML).toContain('aria-label="Work type: Graphic Novel">Graphic Novel</div>');
+    expect(contentArea.innerHTML).toContain('aria-label="Work type: Essay">Essay</div>');
+
+    renderContent(createState("list"), [graphicNovel, essay]);
+    expect(contentArea.innerHTML).toContain('aria-label="Work type: Graphic Novel">Graphic Novel</div>');
+    expect(contentArea.innerHTML).toContain('aria-label="Work type: Essay">Essay</div>');
+  });
+
   it("prefers print page counts in Pages mode and falls back to audio when pages are missing", () => {
     stubDocument();
     renderContent({ ...createState("cards"), bookLengthDisplay: "pages" });

@@ -2344,3 +2344,13 @@ button,select,input {
 :root[data-theme="dark"] .account-setting-select {
   color-scheme: dark;
 }
+
+
+/* Canonical work-type metadata, distinct from measurements and browse tags. */
+.work-type-label {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: .72rem;
+  font-weight: 650;
+  letter-spacing: .015em;
+}

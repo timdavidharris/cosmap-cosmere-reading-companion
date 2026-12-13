@@ -152,6 +152,7 @@ export function validatePrerequisiteGraph(works = WORKS) {
 const METADATA_VISIBILITY = Object.freeze({
   title: "always",
   series: "always",
+  workType: "always",
   world: "always",
   publicationDate: "always",
   publicationDatePrecision: "always",

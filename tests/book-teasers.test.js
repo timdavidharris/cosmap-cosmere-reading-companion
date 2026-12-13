@@ -17,6 +17,7 @@ const teaser = (overrides = {}) => ({
 const work = (teaserValue) => ({
   id: "synthetic-work",
   title: "Synthetic Work",
+  workType: "Novel",
   relationships: [],
   world: "Synthetic World",
   length: "Synthetic length",

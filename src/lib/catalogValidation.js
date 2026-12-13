@@ -21,6 +21,7 @@ const VISIBILITY_TYPES = new Set([
   "after_completion",
 ]);
 const AUDIO_TYPES = new Set(["standard_audiobook", "dramatized_adaptation"]);
+const WORK_TYPES = new Set(["Novel", "Epic Novel", "Novella", "Short Story", "Essay", "Graphic Novel"]);
 const DATE_PRECISIONS = new Set(["year", "month", "day"]);
 const MEASUREMENT_CONFIDENCE = new Set(["high", "medium", "low"]);
 const MEASUREMENT_SOURCE_TYPES = new Set(["official", "corroborated_secondary", "maintainer_supplied_transcription"]);
@@ -279,6 +280,8 @@ export function validateWorksCatalog(works, collections = []) {
     for (const field of REMOVED_WORK_FIELDS) {
       if (Object.hasOwn(work, field)) add("removed-field", id, field);
     }
+    if (!Object.hasOwn(work, "workType")) add("missing-work-type", id, "workType");
+    else if (!WORK_TYPES.has(work.workType)) add("invalid-work-type", id, "workType");
     validateOptionalField(work, "series", "string", id, add);
     if (Object.hasOwn(work, "moods")) add("legacy-field", id, "moods");
     if (!Object.hasOwn(work, "browseCategories")) {

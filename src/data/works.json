@@ -63,7 +63,8 @@
     "browseCategories": [
       "Mystery & Intrigue",
       "Magic & Worldbuilding"
-    ]
+    ],
+    "workType": "Novel"
   },
   {
     "id": "way-of-kings",
@@ -128,7 +129,8 @@
     ],
     "browseCategories": [
       "Magic & Worldbuilding"
-    ]
+    ],
+    "workType": "Epic Novel"
   },
   {
     "id": "words-of-radiance",
@@ -202,7 +204,8 @@
     ],
     "browseCategories": [
       "Magic & Worldbuilding"
-    ]
+    ],
+    "workType": "Epic Novel"
   },
   {
     "id": "final-empire",
@@ -270,7 +273,8 @@
     "browseCategories": [
       "Adventure & Action",
       "Magic & Worldbuilding"
-    ]
+    ],
+    "workType": "Novel"
   },
   {
     "id": "well-of-ascension",
@@ -344,7 +348,8 @@
     "browseCategories": [
       "Mystery & Intrigue",
       "Adventure & Action"
-    ]
+    ],
+    "workType": "Novel"
   },
   {
     "id": "hero-of-ages",
@@ -417,7 +422,8 @@
     "browseCategories": [
       "Dark & Intense",
       "Magic & Worldbuilding"
-    ]
+    ],
+    "workType": "Novel"
   },
   {
     "id": "secret-history",
@@ -489,7 +495,8 @@
     "browseCategories": [
       "Magic & Worldbuilding",
       "Short Reads"
-    ]
+    ],
+    "workType": "Novella"
   },
   {
     "id": "eleventh-metal",
@@ -555,7 +562,8 @@
     ],
     "browseCategories": [
       "Short Reads"
-    ]
+    ],
+    "workType": "Short Story"
   },
   {
     "id": "scadrial-essay",
@@ -602,7 +610,8 @@
     "browseCategories": [
       "Magic & Worldbuilding",
       "Short Reads"
-    ]
+    ],
+    "workType": "Essay"
   },
   {
     "id": "taldain-essay",
@@ -644,7 +653,8 @@
     "browseCategories": [
       "Magic & Worldbuilding",
       "Short Reads"
-    ]
+    ],
+    "workType": "Essay"
   },
   {
     "id": "white-sand",
@@ -708,7 +718,8 @@
     ],
     "browseCategories": [
       "Adventure & Action"
-    ]
+    ],
+    "workType": "Graphic Novel"
   },
   {
     "id": "elantris",
@@ -772,7 +783,8 @@
     ],
     "browseCategories": [
       "Mystery & Intrigue"
-    ]
+    ],
+    "workType": "Novel"
   },
   {
     "id": "hope-of-elantris",
@@ -838,7 +850,8 @@
     ],
     "browseCategories": [
       "Short Reads"
-    ]
+    ],
+    "workType": "Short Story"
   },
   {
     "id": "selish-essay",
@@ -885,7 +898,8 @@
     "browseCategories": [
       "Magic & Worldbuilding",
       "Short Reads"
-    ]
+    ],
+    "workType": "Essay"
   },
   {
     "id": "emperors-soul",
@@ -949,7 +963,8 @@
       "Short Reads",
       "Character-Driven",
       "Magic & Worldbuilding"
-    ]
+    ],
+    "workType": "Novella"
   },
   {
     "id": "threnodite-essay",
@@ -991,7 +1006,8 @@
     "browseCategories": [
       "Magic & Worldbuilding",
       "Short Reads"
-    ]
+    ],
+    "workType": "Essay"
   },
   {
     "id": "shadows-for-silence",
@@ -1041,7 +1057,8 @@
     "browseCategories": [
       "Dark & Intense",
       "Short Reads"
-    ]
+    ],
+    "workType": "Novella"
   },
   {
     "id": "rosharan-essay",
@@ -1088,7 +1105,8 @@
     "browseCategories": [
       "Magic & Worldbuilding",
       "Short Reads"
-    ]
+    ],
+    "workType": "Essay"
   },
   {
     "id": "elsecaller-lopen",
@@ -1139,7 +1157,8 @@
     ],
     "browseCategories": [
       "Short Reads"
-    ]
+    ],
+    "workType": "Short Story"
   },
   {
     "id": "edgedancer",
@@ -1207,7 +1226,8 @@
     "browseCategories": [
       "Character-Driven",
       "Short Reads"
-    ]
+    ],
+    "workType": "Novella"
   },
   {
     "id": "oathbringer",
@@ -1288,7 +1308,8 @@
     ],
     "browseCategories": [
       "Magic & Worldbuilding"
-    ]
+    ],
+    "workType": "Epic Novel"
   },
   {
     "id": "dawnshard",
@@ -1358,7 +1379,8 @@
     "browseCategories": [
       "Magic & Worldbuilding",
       "Adventure & Action"
-    ]
+    ],
+    "workType": "Novella"
   },
   {
     "id": "rhythm-of-war",
@@ -1446,7 +1468,8 @@
     ],
     "browseCategories": [
       "Magic & Worldbuilding"
-    ]
+    ],
+    "workType": "Epic Novel"
   },
   {
     "id": "wind-and-truth",
@@ -1521,7 +1544,8 @@
     "browseCategories": [
       "Dark & Intense",
       "Magic & Worldbuilding"
-    ]
+    ],
+    "workType": "Epic Novel"
   },
   {
     "id": "alloy-of-law",
@@ -1591,7 +1615,8 @@
       "Mystery & Intrigue",
       "Short Reads",
       "Magic & Worldbuilding"
-    ]
+    ],
+    "workType": "Novel"
   },
   {
     "id": "allomancer-jak",
@@ -1656,7 +1681,8 @@
     "browseCategories": [
       "Short Reads",
       "Light & Heartwarming"
-    ]
+    ],
+    "workType": "Short Story"
   },
   {
     "id": "shadows-of-self",
@@ -1725,7 +1751,8 @@
     "browseCategories": [
       "Mystery & Intrigue",
       "Dark & Intense"
-    ]
+    ],
+    "workType": "Novel"
   },
   {
     "id": "bands-of-mourning",
@@ -1800,7 +1827,8 @@
     "browseCategories": [
       "Adventure & Action",
       "Magic & Worldbuilding"
-    ]
+    ],
+    "workType": "Novel"
   },
   {
     "id": "lost-metal",
@@ -1887,7 +1915,8 @@
     "browseCategories": [
       "Dark & Intense",
       "Magic & Worldbuilding"
-    ]
+    ],
+    "workType": "Novel"
   },
   {
     "id": "tress",
@@ -1980,7 +2009,8 @@
     "browseCategories": [
       "Light & Heartwarming",
       "Magic & Worldbuilding"
-    ]
+    ],
+    "workType": "Novel"
   },
   {
     "id": "yumi",
@@ -2063,7 +2093,8 @@
     "browseCategories": [
       "Light & Heartwarming",
       "Magic & Worldbuilding"
-    ]
+    ],
+    "workType": "Novel"
   },
   {
     "id": "fires-of-december",
@@ -2125,7 +2156,8 @@
     ],
     "browseCategories": [
       "Magic & Worldbuilding"
-    ]
+    ],
+    "workType": "Short Story"
   },
   {
     "id": "sunlit-man",
@@ -2207,7 +2239,8 @@
     "browseCategories": [
       "Dark & Intense",
       "Magic & Worldbuilding"
-    ]
+    ],
+    "workType": "Novel"
   },
   {
     "id": "drominad-essay",
@@ -2250,7 +2283,8 @@
     "browseCategories": [
       "Magic & Worldbuilding",
       "Short Reads"
-    ]
+    ],
+    "workType": "Essay"
   },
   {
     "id": "isles-of-emberdark",
@@ -2330,6 +2364,7 @@
     "browseCategories": [
       "Magic & Worldbuilding",
       "Adventure & Action"
-    ]
+    ],
+    "workType": "Novel"
   }
 ]
