@@ -27,6 +27,7 @@ const MEASUREMENT_SOURCE_TYPES = new Set(["official", "corroborated_secondary", 
 const MEASUREMENT_BASES = new Set(["edition", "contained_section", "complete_recording", "complete_adaptation"]);
 const TEASER_REVIEW_STATUSES = new Set(["pending", "approved", "rejected", "disputed"]);
 const TEASER_REVIEW_FIELDS = ["factualVerification", "spoilerReview", "approval"];
+const REMOVED_WORK_FIELDS = new Set(["vibe", "era", "format", "recommendationGroup", "startingPathOrder"]);
 
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -275,11 +276,10 @@ export function validateWorksCatalog(works, collections = []) {
       && (!Array.isArray(work.worlds) || work.worlds.some((world) => !nonEmptyString(world)))) {
       add("invalid-worlds", id, "worlds");
     }
-    // These mapped legacy fields remain optional until migration settles their semantics.
-    // Validate only their basic shapes; do not impose controlled vocabularies or reinterpret values.
-    for (const field of ["series", "era", "format", "recommendationGroup", "vibe"]) {
-      validateOptionalField(work, field, "string", id, add);
+    for (const field of REMOVED_WORK_FIELDS) {
+      if (Object.hasOwn(work, field)) add("removed-field", id, field);
     }
+    validateOptionalField(work, "series", "string", id, add);
     if (Object.hasOwn(work, "moods")) add("legacy-field", id, "moods");
     if (!Object.hasOwn(work, "browseCategories")) {
       add("missing-browse-categories", id, "browseCategories");
@@ -304,11 +304,6 @@ export function validateWorksCatalog(works, collections = []) {
       if (work[field] !== undefined && !Number.isFinite(work[field])) {
         add("invalid-number", id, field);
       }
-    }
-    if (work.startingPathOrder !== undefined
-      && work.startingPathOrder !== null
-      && !Number.isFinite(work.startingPathOrder)) {
-      add("invalid-number-or-null", id, "startingPathOrder");
     }
     if (work.measurements !== undefined) {
       if (!isRecord(work.measurements)) {
