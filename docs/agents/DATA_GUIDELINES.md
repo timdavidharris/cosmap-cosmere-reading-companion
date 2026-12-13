@@ -68,3 +68,17 @@ Keep print page counts in `measurements.pages` and audio durations in `measureme
 - Assign each work only options that accurately apply. Every work must have at least one option, and duplicate assignments are not allowed.
 - Keep labels broad and safe before the reader completes the work. Explain the value of groundwork without naming plot outcomes, protected identities, specific connections, or future-story payoffs.
 - Do not add work-specific variants to preserve nuance. If a legacy explanation cannot be represented safely and accurately by an existing option, omit that detail and flag the coverage question for maintainer review.
+
+
+## Canonical work types
+
+Every catalog work must have an explicit `workType` selected from this controlled vocabulary:
+
+- `Novel`
+- `Epic Novel`
+- `Novella`
+- `Short Story`
+- `Essay`
+- `Graphic Novel`
+
+Use the work's established literary/publication form, preserving an existing explicit classification where one exists. Do not derive work type from page counts, audio duration, series membership, or browse categories. Keep this classification separate from browse/discovery tags and physical/audio measurements. Add new vocabulary values only with an explicit product decision and corresponding validator/test updates.
