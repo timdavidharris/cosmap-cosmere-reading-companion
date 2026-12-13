@@ -90,18 +90,30 @@ export function getBookLengthSortMetric(book, preference = "both") {
   return pages ? { type: "pages", value: pages.value } : null;
 }
 
-export function compareBookLengths(a, b, preference = "both", direction = 1) {
-  const leftMeasurements = getBookLengthMeasurements(a, preference);
-  const rightMeasurements = getBookLengthMeasurements(b, preference);
-  const leftIsContainedSection = leftMeasurements.pages?.basis === "contained_section"
-    || leftMeasurements.audio?.basis === "contained_section";
-  const rightIsContainedSection = rightMeasurements.pages?.basis === "contained_section"
-    || rightMeasurements.audio?.basis === "contained_section";
+function getContainedSectionSortMetric(book, preference) {
+  const { pages, audio } = getBookLengthMeasurements(book, preference);
+  if (pages?.basis === "contained_section") return { type: "pages", value: pages.value };
+  if (audio?.basis === "contained_section") return { type: "audio", value: audio.hours };
+  return null;
+}
 
-  // A contained anthology section is a short-form work, not a full-length book.
-  // Rank it ahead of complete works for shortest-first and after them for longest-first.
-  if (leftIsContainedSection !== rightIsContainedSection) {
-    return (leftIsContainedSection ? -1 : 1) * direction;
+export function compareBookLengths(a, b, preference = "both", direction = 1) {
+  const leftSection = getContainedSectionSortMetric(a, preference);
+  const rightSection = getContainedSectionSortMetric(b, preference);
+
+  // Contained anthology sections are short-form works. Put them before complete works
+  // for shortest-first and after them for longest-first.
+  if (Boolean(leftSection) !== Boolean(rightSection)) {
+    return (leftSection ? -1 : 1) * direction;
+  }
+
+  // Within contained sections, use like units only. Print sections sort before audio-only
+  // sections in shortest-first because page counts and runtimes are not comparable.
+  if (leftSection && rightSection) {
+    if (leftSection.type !== rightSection.type) {
+      return (leftSection.type === "pages" ? -1 : 1) * direction;
+    }
+    return (leftSection.value - rightSection.value) * direction;
   }
 
   const left = getBookLengthSortMetric(a, preference);
