@@ -1,6 +1,6 @@
 # The CosMap
 
-The CosMap is a spoiler-conscious reading companion for Brandon Sanderson's Cosmere. It helps readers find a comfortable place to begin, understand which books are ready to read, discover what interests them, and keep their reading progress organized.
+[The CosMap](https://thecosmap.netlify.app/) is a spoiler-conscious reading companion for Brandon Sanderson's Cosmere. It helps readers find a comfortable place to begin, understand which books are ready to read, discover what interests them, and keep their reading progress organized.
 
 Whether you're new to the collection or already making your way through it, The CosMap is designed to make the next step easier without prescribing one universally correct reading order.
 
