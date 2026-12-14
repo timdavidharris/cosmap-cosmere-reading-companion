@@ -83,6 +83,8 @@ describe("book length preference", () => {
 
   it("formats runtimes to the nearest minute", () => {
     expect(formatAudiobookRuntime(24 + 56 / 60)).toBe("24h 56m");
+    expect(formatAudiobookRuntime(4.2 / 60, true)).toBe("~4m");
+    expect(formatAudiobookRuntime(4.2 / 60)).toBe("4m");
     expect(formatAudiobookRuntime(46 / 60)).toBe("46m");
     expect(formatAudiobookRuntime(0)).toBe("");
   });
