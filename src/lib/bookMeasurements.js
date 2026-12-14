@@ -31,12 +31,10 @@ export function getBookLengthMeasurements(book, preference = "both") {
   const mode = normalizeBookLengthPreference(preference);
   const measurements = book?.measurements ?? {};
   const availablePages = (Array.isArray(measurements.pages) ? measurements.pages : []).find(
-    (item) => item?.basis !== "contained_section"
-      && Number.isInteger(item?.value) && item.value > 0 && isApprovedMeasurement(item),
+    (item) => Number.isInteger(item?.value) && item.value > 0 && isApprovedMeasurement(item),
   ) ?? null;
   const availableAudio = (Array.isArray(measurements.audio) ? measurements.audio : []).find(
-    (item) => item?.basis !== "contained_section"
-      && item?.type === "standard_audiobook"
+    (item) => item?.type === "standard_audiobook"
       && Number.isFinite(item.hours)
       && item.hours > 0
       && isApprovedMeasurement(item),
@@ -90,7 +88,21 @@ export function getBookLengthSortMetric(book, preference = "both") {
   return pages ? { type: "pages", value: pages.value } : null;
 }
 
+function getContainedSectionSortMetric(book, preference) {
+  const { pages, audio } = getBookLengthMeasurements(book, preference);
+  if (pages?.basis === "contained_section") return { type: "pages", value: pages.value };
+  if (audio?.basis === "contained_section") return { type: "audio", value: audio.hours };
+  return null;
+}
+
 export function compareBookLengths(a, b, preference = "both", direction = 1) {
+  const leftSection = getContainedSectionSortMetric(a, preference);
+  const rightSection = getContainedSectionSortMetric(b, preference);
+  if (Boolean(leftSection) !== Boolean(rightSection)) return (leftSection ? -1 : 1) * direction;
+  if (leftSection && rightSection) {
+    if (leftSection.type !== rightSection.type) return (leftSection.type === "pages" ? -1 : 1) * direction;
+    return (leftSection.value - rightSection.value) * direction;
+  }
   const left = getBookLengthSortMetric(a, preference);
   const right = getBookLengthSortMetric(b, preference);
   if (!left && !right) return 0;
