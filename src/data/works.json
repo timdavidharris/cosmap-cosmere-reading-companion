@@ -609,6 +609,21 @@
           "basis": "contained_section",
           "auditDate": "2026-12-10"
         }
+      ],
+      "audio": [
+        {
+          "type": "standard_audiobook",
+          "hours": 4.266666666666667,
+          "recording": "Audible Arcanum Unbounded audiobook — The Scadrian System introduction",
+          "source": "https://www.audible.com/pd/B01K5Q6VWO",
+          "verificationStatus": "verified",
+          "evidenceId": "165-A02",
+          "confidence": "high",
+          "sourceType": "maintainer_supplied_transcription",
+          "basis": "contained_section",
+          "auditDate": "2026-12-14",
+          "transcriptionDate": "2026-12-14"
+        }
       ]
     }
   },
@@ -650,6 +665,21 @@
           "sourceType": "corroborated_secondary",
           "basis": "contained_section",
           "auditDate": "2026-12-10"
+        }
+      ],
+      "audio": [
+        {
+          "type": "standard_audiobook",
+          "hours": 3.25,
+          "recording": "Audible Arcanum Unbounded audiobook — The Taldain System introduction",
+          "source": "https://www.audible.com/pd/B01K5Q6VWO",
+          "verificationStatus": "verified",
+          "evidenceId": "165-A03",
+          "confidence": "high",
+          "sourceType": "maintainer_supplied_transcription",
+          "basis": "contained_section",
+          "auditDate": "2026-12-14",
+          "transcriptionDate": "2026-12-14"
         }
       ]
     }
@@ -895,6 +925,21 @@
           "basis": "contained_section",
           "auditDate": "2026-12-10"
         }
+      ],
+      "audio": [
+        {
+          "type": "standard_audiobook",
+          "hours": 4.2,
+          "recording": "Audible Arcanum Unbounded audiobook — The Selish System introduction",
+          "source": "https://www.audible.com/pd/B01K5Q6VWO",
+          "verificationStatus": "verified",
+          "evidenceId": "165-A01",
+          "confidence": "high",
+          "sourceType": "maintainer_supplied_transcription",
+          "basis": "contained_section",
+          "auditDate": "2026-12-14",
+          "transcriptionDate": "2026-12-14"
+        }
       ]
     }
   },
@@ -1002,6 +1047,21 @@
           "basis": "contained_section",
           "auditDate": "2026-12-10"
         }
+      ],
+      "audio": [
+        {
+          "type": "standard_audiobook",
+          "hours": 3.5666666666666664,
+          "recording": "Audible Arcanum Unbounded audiobook — The Threnodite System introduction",
+          "source": "https://www.audible.com/pd/B01K5Q6VWO",
+          "verificationStatus": "verified",
+          "evidenceId": "165-A04",
+          "confidence": "high",
+          "sourceType": "maintainer_supplied_transcription",
+          "basis": "contained_section",
+          "auditDate": "2026-12-14",
+          "transcriptionDate": "2026-12-14"
+        }
       ]
     }
   },
@@ -1099,6 +1159,21 @@
           "sourceType": "corroborated_secondary",
           "basis": "contained_section",
           "auditDate": "2026-12-10"
+        }
+      ],
+      "audio": [
+        {
+          "type": "standard_audiobook",
+          "hours": 4.533333333333333,
+          "recording": "Audible Arcanum Unbounded audiobook — The Rosharan System introduction",
+          "source": "https://www.audible.com/pd/B01K5Q6VWO",
+          "verificationStatus": "verified",
+          "evidenceId": "165-A06",
+          "confidence": "high",
+          "sourceType": "maintainer_supplied_transcription",
+          "basis": "contained_section",
+          "auditDate": "2026-12-14",
+          "transcriptionDate": "2026-12-14"
         }
       ]
     }
@@ -2276,6 +2351,21 @@
           "sourceType": "corroborated_secondary",
           "basis": "contained_section",
           "auditDate": "2026-12-10"
+        }
+      ],
+      "audio": [
+        {
+          "type": "standard_audiobook",
+          "hours": 2.4833333333333334,
+          "recording": "Audible Arcanum Unbounded audiobook — The Drominad System introduction",
+          "source": "https://www.audible.com/pd/B01K5Q6VWO",
+          "verificationStatus": "verified",
+          "evidenceId": "165-A05",
+          "confidence": "high",
+          "sourceType": "maintainer_supplied_transcription",
+          "basis": "contained_section",
+          "auditDate": "2026-12-14",
+          "transcriptionDate": "2026-12-14"
         }
       ]
     }
