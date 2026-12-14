@@ -71,45 +71,20 @@ describe("book length preference", () => {
     expect(getBookLengthDisplay(book({ pages: [pages] }), "both").text).toBe("384 pages");
   });
 
-  it("identifies anthology-section measurements in the display", () => {
+  it("excludes anthology-contained measurements from all length preferences", () => {
     const work = book({
       pages: [{ ...pages, basis: "contained_section" }],
       audio: [{ ...audio, basis: "contained_section" }],
     });
-    expect(getBookLengthDisplay(work, "both").text).toContain("anthology section");
+    expect(getBookLengthMeasurements(work, "pages")).toEqual({ pages: null, audio: null });
+    expect(getBookLengthMeasurements(work, "audiobook")).toEqual({ pages: null, audio: null });
+    expect(getBookLengthDisplay(work, "both")).toBeNull();
   });
 
   it("formats runtimes to the nearest minute", () => {
     expect(formatAudiobookRuntime(24 + 56 / 60)).toBe("24h 56m");
     expect(formatAudiobookRuntime(46 / 60)).toBe("46m");
     expect(formatAudiobookRuntime(0)).toBe("");
-  });
-
-  it("ranks contained anthology sections as short-form works in either sort direction", () => {
-    const essay = book({
-      pages: [{ value: 4, basis: "contained_section", verificationStatus: "verified" }],
-    });
-    const novel = book({ audio: [audio] });
-
-    expect(compareBookLengths(essay, novel, "both", 1)).toBeLessThan(0);
-    expect(compareBookLengths(essay, novel, "both", -1)).toBeGreaterThan(0);
-  });
-
-  it("sorts page-measured anthology sections before audio-measured sections without mixing units", () => {
-    const essay = book({
-      pages: [{ value: 4, basis: "contained_section", verificationStatus: "verified" }],
-    });
-    const shortStory = book({
-      pages: [{ value: 22, basis: "contained_section", verificationStatus: "verified" }],
-      audio: [{ ...audio, hours: 0.8, basis: "contained_section" }],
-    });
-    const audioOnlySection = book({
-      audio: [{ ...audio, hours: 0.7, basis: "contained_section" }],
-    });
-
-    expect(compareBookLengths(essay, shortStory, "both", 1)).toBeLessThan(0);
-    expect(compareBookLengths(shortStory, audioOnlySection, "both", 1)).toBeLessThan(0);
-    expect(compareBookLengths(essay, audioOnlySection, "both", 1)).toBeLessThan(0);
   });
 
   it("sorts missing measurements last and does not compare pages to audio as if units matched", () => {
