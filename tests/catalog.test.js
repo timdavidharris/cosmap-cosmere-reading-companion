@@ -8,6 +8,7 @@ import {
   getProgressSummary,
   getRequiredPrerequisiteIds,
   getStatus,
+  getVisibleWorkRelationships,
   getVisibleMetadataValue,
   isMetadataVisible,
   hasMainCharacterRoster,
@@ -83,12 +84,29 @@ describe("unified catalog access", () => {
     expect(getRequiredPrerequisiteIds(item)).toEqual(["work-a"]);
   });
 
-  it("keeps optional relationships from blocking readiness", () => {
+  it("uses only required prerequisites for readiness and missing-prerequisite results", () => {
     const item = work("work-c", [
-      { targetId: "work-a", type: "related_work" },
+      { targetId: "work-a", type: "required_prerequisite" },
+      { targetId: "work-b", type: "recommended_context" },
+      { targetId: "work-d", type: "related_work" },
     ]);
-    expect(getStatus(item, [])).toBe("unlocked");
-    expect(getMissingPrereqs(item, [])).toEqual([]);
+
+    expect(getStatus(item, ["work-b", "work-d"])).toBe("locked");
+    expect(getMissingPrereqs(item, ["work-b", "work-d"]).map(({ id }) => id)).toEqual(["work-a"]);
+    expect(getStatus(item, ["work-a"])).toBe("unlocked");
+    expect(getMissingPrereqs(item, ["work-a"])).toEqual([]);
+  });
+
+  it("keeps every relationship type behind the owning work's completion boundary", () => {
+    const item = work("work-c", [
+      { targetId: "work-a", type: "required_prerequisite" },
+      { targetId: "work-b", type: "recommended_context" },
+      { targetId: "work-d", type: "related_work" },
+    ]);
+
+    expect(getVisibleWorkRelationships(item, [])).toEqual([]);
+    expect(getVisibleWorkRelationships(item, ["work-a"])).toEqual([]);
+    expect(getVisibleWorkRelationships(item, ["work-c"])).toEqual(item.relationships);
   });
 
   it("requires Secret History before The Lost Metal", () => {
