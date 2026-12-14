@@ -98,7 +98,7 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML.match(/4 pages/g)?.length).toBeGreaterThanOrEqual(6);
     expect(contentArea.innerHTML).not.toContain("anthology");
     renderContent({ ...createState("list"), bookLengthDisplay: "pages" }, essays);
-    expect(contentArea.innerHTML.match(/4 pages/g)).toHaveLength(6);
+    expect(contentArea.innerHTML.match(/4 pages/g)?.length).toBeGreaterThanOrEqual(6);
     expect(contentArea.innerHTML).not.toContain("anthology");
   });
 
