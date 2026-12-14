@@ -53,12 +53,13 @@ export function getBookLengthMeasurements(book, preference = "both") {
   return { pages: availablePages, audio: availableAudio };
 }
 
-export function formatAudiobookRuntime(hours) {
+export function formatAudiobookRuntime(hours, approximate = false) {
   if (!Number.isFinite(hours) || hours <= 0) return "";
   const totalMinutes = Math.round(hours * 60);
   const wholeHours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
-  return wholeHours > 0 ? `${wholeHours}h ${String(minutes).padStart(2, "0")}m` : `${minutes}m`;
+  const runtime = wholeHours > 0 ? `${wholeHours}h ${String(minutes).padStart(2, "0")}m` : `${minutes}m`;
+  return approximate ? `~${runtime}` : runtime;
 }
 
 export function getBookLengthDisplay(book, preference = "both") {
@@ -70,7 +71,7 @@ export function getBookLengthDisplay(book, preference = "both") {
     details.push(pages.edition ?? "Print edition");
   }
   if (audio) {
-    parts.push(`${formatAudiobookRuntime(audio.hours)} audiobook`);
+    parts.push(`${formatAudiobookRuntime(audio.hours, audio.approximate)} audiobook`);
     details.push(audio.recording ?? "Standard audiobook");
   }
   return parts.length ? { text: parts.join(" · "), title: details.join("; ") } : null;
