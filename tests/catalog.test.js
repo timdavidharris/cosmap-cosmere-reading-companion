@@ -29,11 +29,31 @@ describe("unified catalog access", () => {
     expect(BOOK_MAP).toBe(WORK_MAP);
   });
 
-  it("uses one canonical series subtitle for all Arcanum Unbounded works", () => {
-    const anthologyWorks = WORKS.filter((item) => item.series?.startsWith("Arcanum Unbounded"));
+  it("keeps Arcanum Unbounded as collection metadata, not a series", () => {
+    const collectionWorks = getCollectionsForWork("secret-history");
+    const collectionMembers = WORKS.filter((item) => getCollectionsForWork(item.id).some(({ id }) => id === "arcanum-unbounded"));
 
-    expect(anthologyWorks).toHaveLength(12);
-    expect(anthologyWorks.every((item) => item.series === "Arcanum Unbounded")).toBe(true);
+    expect(collectionMembers).toHaveLength(12);
+    expect(collectionWorks.map(({ title }) => title)).toEqual(["Arcanum Unbounded"]);
+    expect(WORKS.some((item) => item.series === "Arcanum Unbounded")).toBe(false);
+    expect(BOOK_MAP["secret-history"].series).toBe("Mistborn Era 1");
+    expect(BOOK_MAP["eleventh-metal"].series).toBe("Mistborn Era 1");
+    expect(BOOK_MAP["allomancer-jak"].series).toBe("Mistborn Era 2");
+    expect(BOOK_MAP["hope-of-elantris"].series).toBe("Elantris");
+    for (const id of ["scadrial-essay", "taldain-essay", "selish-essay", "threnodite-essay", "rosharan-essay", "drominad-essay"]) {
+      expect(BOOK_MAP[id].series).toBeUndefined();
+    }
+    expect(BOOK_MAP["emperors-soul"].series).toBe("Standalone");
+    expect(BOOK_MAP["shadows-for-silence"].series).toBe("Standalone");
+  });
+
+  it("models White Sand's graphic-novel series and omnibus separately", () => {
+    const whiteSand = BOOK_MAP["white-sand"];
+
+    expect(whiteSand.title).toBe("White Sand");
+    expect(whiteSand.series).toBe("White Sand Graphic Novel Trilogy");
+    expect(whiteSand.workType).toBe("Graphic Novel");
+    expect(getCollectionsForWork("white-sand").map(({ title }) => title)).toEqual(["White Sand Omnibus"]);
   });
 
   it("keeps Warbreaker standalone while retaining its world metadata separately", () => {
