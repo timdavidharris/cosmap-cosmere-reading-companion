@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "issue": 162,
+  "research_type": "optional-reading-relationships",
+  "title": "Issue #162 optional relationship research inventory",
+  "created": "2026-12-13",
+  "last_updated": "2026-12-13",
+  "source_policy": "Prioritize official Brandon Sanderson sources and author-confirmed statements for factual/canonical claims; use Coppermind as a detailed secondary reference; use other reputable secondary sources and community discussion only as corroboration or leads. Editorial recommendations must be explicitly classified as editorial, never represented as canon. Record actual findings, exact source locators, access dates, uncertainty, evidence type, proposed relationship type, and human disposition.",
+  "inventory": {
+    "expected_subject_count": 35,
+    "notes": "One subject per current canonical work in src/data/works.json on main at kickoff. The inventory is a research coverage denominator, not an assertion that every work needs an outgoing or incoming relationship."
+  },
+  "status_definitions": {
+    "not_started": "No research attempt has been made.",
+    "in_progress": "Research has started but has no final disposition.",
+    "verified": "Finding meets source and acceptance rules and has explicit human acceptance.",
+    "no_usable_result": "Research is complete but produced no usable result.",
+    "not_found": "Expected source or subject could not be located.",
+    "needs_review": "Evidence is ambiguous, conflicting, incomplete, or awaiting human decision.",
+    "not_applicable": "Subject is explicitly outside scope; explain why."
+  },
+  "subjects": [
+    {
+      "subject_id": "warbreaker",
+      "subject_label": "Warbreaker",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "way-of-kings",
+      "subject_label": "The Way of Kings",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "words-of-radiance",
+      "subject_label": "Words of Radiance",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "final-empire",
+      "subject_label": "Mistborn: The Final Empire",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "well-of-ascension",
+      "subject_label": "The Well of Ascension",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "hero-of-ages",
+      "subject_label": "The Hero of Ages",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "secret-history",
+      "subject_label": "Mistborn: Secret History",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "eleventh-metal",
+      "subject_label": "The Eleventh Metal",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "scadrial-essay",
+      "subject_label": "The Scadrian System Essay",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "taldain-essay",
+      "subject_label": "The Taldain System Essay",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "white-sand",
+      "subject_label": "White Sand (Vols. 1–3 / Omnibus)",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "elantris",
+      "subject_label": "Elantris",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "hope-of-elantris",
+      "subject_label": "The Hope of Elantris",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "selish-essay",
+      "subject_label": "The Selish System Essay",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "emperors-soul",
+      "subject_label": "The Emperor's Soul",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "threnodite-essay",
+      "subject_label": "The Threnodite System Essay",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "shadows-for-silence",
+      "subject_label": "Shadows for Silence in the Forests of Hell",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "rosharan-essay",
+      "subject_label": "The Rosharan System Essay",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "elsecaller-lopen",
+      "subject_label": "Elsecaller & King Lopen the First of Alethkar",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "edgedancer",
+      "subject_label": "Edgedancer",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "oathbringer",
+      "subject_label": "Oathbringer",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "dawnshard",
+      "subject_label": "Dawnshard",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "rhythm-of-war",
+      "subject_label": "Rhythm of War",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "wind-and-truth",
+      "subject_label": "Wind and Truth",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "alloy-of-law",
+      "subject_label": "The Alloy of Law",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "allomancer-jak",
+      "subject_label": "Allomancer Jak and the Pits of Eltania",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "shadows-of-self",
+      "subject_label": "Shadows of Self",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "bands-of-mourning",
+      "subject_label": "The Bands of Mourning",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "lost-metal",
+      "subject_label": "The Lost Metal",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "tress",
+      "subject_label": "Tress of the Emerald Sea",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "yumi",
+      "subject_label": "Yumi and the Nightmare Painter",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "fires-of-december",
+      "subject_label": "Fires of December",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "sunlit-man",
+      "subject_label": "The Sunlit Man",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "drominad-essay",
+      "subject_label": "The Drominad System Essay",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    },
+    {
+      "subject_id": "isles-of-emberdark",
+      "subject_label": "Isles of the Emberdark",
+      "status": "not_started",
+      "findings": [],
+      "sources": [],
+      "confidence": null,
+      "disposition": "pending",
+      "notes": null,
+      "last_updated": "2026-12-13"
+    }
+  ],
+  "audit": {
+    "report_path": "docs/audits/2026-12-13-issue-162-relationship-research-audit.md",
+    "methodology": "Research each inventory subject in bounded passes. Gemini is intended as a research partner: submit a defined question and source policy, capture candidate edges and exact evidence, review findings, send corrections/follow-up questions, and repeat. A human must explicitly disposition each candidate before it is eligible for catalog data. Keep full spoiler-bearing findings only in this internal ledger/audit.",
+    "exceptions": [
+      "No Gemini connector/tool is available in the current ChatGPT workspace; Gemini-assisted passes remain pending an external handoff. Do not substitute model-generated guesses or accept unreviewed output."
+    ],
+    "handoff": "inventory-established; research-not-started"
+  }
+}
