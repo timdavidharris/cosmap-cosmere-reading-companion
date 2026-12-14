@@ -24,7 +24,7 @@ export function getBookSearchText(book, completedWorkIds = [], collections) {
     .toLowerCase();
 }
 
-export function getFilteredAndSortedBooks(state, books = BOOKS) {
+export function getFilteredAndSortedBooks(state, books = BOOKS, collections) {
   const q = state.searchQuery.trim().toLowerCase();
 
   const filtered = books.filter((b) => {
@@ -37,7 +37,7 @@ export function getFilteredAndSortedBooks(state, books = BOOKS) {
     if (state.browseCategoryFilter !== "ALL" && !getBrowseCategories(b, state.completed).includes(state.browseCategoryFilter)) return false;
     if (state.worldFilter !== "ALL" && b.world !== state.worldFilter) return false;
 
-    if (q && !getBookSearchText(b, state.completed).includes(q)) return false;
+    if (q && !getBookSearchText(b, state.completed, collections).includes(q)) return false;
     return true;
   });
 
