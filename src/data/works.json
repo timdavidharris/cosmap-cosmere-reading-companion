@@ -428,7 +428,7 @@
   {
     "id": "secret-history",
     "title": "Mistborn: Secret History",
-    "series": "Arcanum Unbounded",
+    "series": "Mistborn Era 1",
     "chronoOrder": 10.5,
     "teaser": {
       "text": "A compact, idea-driven fantasy novella for readers who enjoy close attention, layered perspective, and reflective storytelling.",
@@ -501,7 +501,7 @@
   {
     "id": "eleventh-metal",
     "title": "The Eleventh Metal",
-    "series": "Arcanum Unbounded",
+    "series": "Mistborn Era 1",
     "chronoOrder": 7.5,
     "teaser": {
       "text": "A brisk fantasy short story with a playful edge, offering a focused burst of adventure and an easy, quick-reading pace.",
@@ -568,7 +568,6 @@
   {
     "id": "scadrial-essay",
     "title": "The Scadrian System Essay",
-    "series": "Arcanum Unbounded",
     "chronoOrder": 24,
     "teaser": {
       "text": "A concise worldbuilding essay exploring how the physical rules of an imagined world shape its broader possibilities.",
@@ -616,7 +615,6 @@
   {
     "id": "taldain-essay",
     "title": "The Taldain System Essay",
-    "series": "Arcanum Unbounded",
     "chronoOrder": 24,
     "teaser": {
       "text": "A speculative cosmology essay focused on environmental forces, natural laws, and the ways a fictional setting holds together.",
@@ -658,8 +656,8 @@
   },
   {
     "id": "white-sand",
-    "title": "White Sand (Vols. 1–3 / Omnibus)",
-    "series": "White Sand",
+    "title": "White Sand",
+    "series": "White Sand Graphic Novel Trilogy",
     "chronoOrder": 1,
     "teaser": {
       "text": "An illustrated fantasy adventure where expressive artwork, visual pacing, and a vivid sense of place carry the storytelling.",
@@ -789,7 +787,7 @@
   {
     "id": "hope-of-elantris",
     "title": "The Hope of Elantris",
-    "series": "Arcanum Unbounded",
+    "series": "Elantris",
     "chronoOrder": 3,
     "teaser": {
       "text": "A short, hopeful fantasy tale with a fable-like quality, offering a focused story and a gentler emotional register.",
@@ -856,7 +854,6 @@
   {
     "id": "selish-essay",
     "title": "The Selish System Essay",
-    "series": "Arcanum Unbounded",
     "chronoOrder": 24,
     "teaser": {
       "text": "A lore-focused essay for readers interested in intricate speculative systems and the ways different forms of magic shape a setting.",
@@ -904,7 +901,7 @@
   {
     "id": "emperors-soul",
     "title": "The Emperor's Soul",
-    "series": "Arcanum Unbounded",
+    "series": "Standalone",
     "chronoOrder": 4,
     "teaser": {
       "text": "An intimate, idea-rich fantasy novella exploring creativity, identity, and the philosophical questions behind transformation.",
@@ -969,7 +966,6 @@
   {
     "id": "threnodite-essay",
     "title": "The Threnodite System Essay",
-    "series": "Arcanum Unbounded",
     "chronoOrder": 24,
     "teaser": {
       "text": "A compact cosmological overview for readers who enjoy tracing the rules, boundaries, and strange possibilities of an imagined universe.",
@@ -1012,7 +1008,7 @@
   {
     "id": "shadows-for-silence",
     "title": "Shadows for Silence in the Forests of Hell",
-    "series": "Arcanum Unbounded",
+    "series": "Standalone",
     "chronoOrder": 5,
     "teaser": {
       "text": "A tense, atmospheric fantasy novella with a dark folkloric edge, leaning into suspense, survival, and uneasy moral choices.",
@@ -1063,7 +1059,6 @@
   {
     "id": "rosharan-essay",
     "title": "The Rosharan System Essay",
-    "series": "Arcanum Unbounded",
     "chronoOrder": 24,
     "teaser": {
       "text": "A setting-focused essay for readers interested in large-scale worldbuilding, natural history, and the forces that shape an imagined environment.",
@@ -1621,7 +1616,7 @@
   {
     "id": "allomancer-jak",
     "title": "Allomancer Jak and the Pits of Eltania",
-    "series": "Arcanum Unbounded",
+    "series": "Mistborn Era 2",
     "chronoOrder": 16.5,
     "teaser": {
       "text": "A comic, pulpy fantasy romp presented with an exaggerated adventure-story sensibility and a playful sense of parody.",
@@ -2245,7 +2240,6 @@
   {
     "id": "drominad-essay",
     "title": "The Drominad System Essay",
-    "series": "Arcanum Unbounded",
     "chronoOrder": 24,
     "teaser": {
       "text": "An accessible companion essay for readers who enjoy speculative cosmology, the architecture of fictional worlds, and big-picture ideas.",
