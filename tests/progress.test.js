@@ -52,21 +52,27 @@ describe("publication date sorting", () => {
   });
 
 
-  it("puts verified anthology essays first in shortest-first sorting", () => {
+  it("does not treat anthology-contained essays as measured short works", () => {
     const sorted = getFilteredAndSortedBooks({
       ...state,
       sortBy: "shortest",
       bookLengthDisplay: "both",
     });
-    const essayIds = new Set([
+    const essayIds = [
       "scadrial-essay",
       "taldain-essay",
       "selish-essay",
       "threnodite-essay",
       "rosharan-essay",
       "drominad-essay",
-    ]);
-    expect(sorted.slice(0, essayIds.size).map((book) => book.id).sort()).toEqual([...essayIds].sort());
+    ];
+    for (const id of essayIds) {
+      expect(BOOK_MAP[id].measurements).toBeUndefined();
+    }
+    const measuredWorks = sorted.filter((book) => (
+      book.measurements?.pages?.length || book.measurements?.audio?.some((item) => item.type === "standard_audiobook")
+    ));
+    expect(measuredWorks.some((book) => essayIds.includes(book.id))).toBe(false);
   });
 
   it("sorts by in-world chronology without changing chronology values", () => {
