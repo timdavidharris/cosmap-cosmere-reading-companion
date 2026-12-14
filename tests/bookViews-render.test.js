@@ -90,6 +90,18 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).toContain("2h 00m audiobook");
   });
 
+  it("shows the verified four-page length for each Arcanum system essay without an anthology suffix", () => {
+    stubDocument();
+    const essayIds = ["scadrial-essay", "taldain-essay", "selish-essay", "threnodite-essay", "rosharan-essay", "drominad-essay"];
+    const essays = essayIds.map((id) => BOOKS.find((work) => work.id === id));
+    renderContent({ ...createState("cards"), bookLengthDisplay: "pages" }, essays);
+    expect(contentArea.innerHTML.match(/4 pages/g)).toHaveLength(6);
+    expect(contentArea.innerHTML).not.toContain("anthology");
+    renderContent({ ...createState("list"), bookLengthDisplay: "pages" }, essays);
+    expect(contentArea.innerHTML.match(/4 pages/g)).toHaveLength(6);
+    expect(contentArea.innerHTML).not.toContain("anthology");
+  });
+
   it("prefers standard audiobook runtimes and falls back to pages when audio is missing", () => {
     stubDocument();
     renderContent({ ...createState("cards"), bookLengthDisplay: "audiobook" });
