@@ -33,7 +33,7 @@ describe("unified catalog access", () => {
     const collectionWorks = getCollectionsForWork("secret-history");
     const collectionMembers = WORKS.filter((item) => getCollectionsForWork(item.id).some(({ id }) => id === "arcanum-unbounded"));
 
-    expect(collectionMembers).toHaveLength(12);
+    expect(collectionMembers).toHaveLength(13);
     expect(collectionWorks.map(({ title }) => title)).toEqual(["Arcanum Unbounded"]);
     expect(WORKS.some((item) => item.series === "Arcanum Unbounded")).toBe(false);
     expect(BOOK_MAP["secret-history"].series).toBe("Mistborn Era 1");
