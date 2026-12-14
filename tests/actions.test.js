@@ -71,6 +71,25 @@ describe("multiple reading and up-next selections", () => {
     toggleUpNext(s, "nope");
     expect(s.upNextIds).toEqual([]);
   });
+
+  it("does not let non-prerequisite context make a locked work progress-eligible", () => {
+    const s = fresh();
+    expect(setCompleted(s, "words-of-radiance", true)).toBe(false);
+    toggleReading(s, "words-of-radiance");
+    toggleUpNext(s, "words-of-radiance");
+    expect(s.completed).toEqual([]);
+    expect(s.readingIds).toEqual([]);
+    expect(s.upNextIds).toEqual([]);
+
+    const imported = {
+      completed: [],
+      readingIds: ["words-of-radiance"],
+      upNextIds: ["words-of-radiance"],
+    };
+    normalize(imported);
+    expect(imported.readingIds).toEqual([]);
+    expect(imported.upNextIds).toEqual([]);
+  });
 });
 
 describe("normalize", () => {
