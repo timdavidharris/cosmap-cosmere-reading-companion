@@ -1,9 +1,9 @@
-import { BOOKS, getStatus, getWorkMetadataValue } from "./catalog.js";
+import { BOOKS, getCollectionsForWork, getStatus, getWorkMetadataValue } from "./catalog.js";
 import { getBrowseCategories } from "./browseCategories.js";
 import { compareBookLengths, getBookLengthDisplay } from "./bookMeasurements.js";
 
 // Search indexes only fields approved by the same policy used by rendering.
-export function getBookSearchText(book, completedWorkIds = []) {
+export function getBookSearchText(book, completedWorkIds = [], collections) {
   const visibleFields = [
     "title",
     "series",
@@ -15,9 +15,10 @@ export function getBookSearchText(book, completedWorkIds = []) {
     const value = getWorkMetadataValue(book, field, completedWorkIds);
     return Array.isArray(value) ? value : [value];
   });
+  const collectionTitles = getCollectionsForWork(book?.id, collections).map(({ title }) => title);
   const measurements = getWorkMetadataValue(book, "measurements", completedWorkIds) ?? {};
   const measurementText = getBookLengthDisplay({ measurements }, "both")?.text ?? "";
-  return [...visibleFields, measurementText]
+  return [...visibleFields, ...collectionTitles, measurementText]
     .filter((value) => typeof value === "string")
     .join(" ")
     .toLowerCase();
