@@ -257,5 +257,12 @@ describe("series and collection metadata presentation", () => {
     expect(getBookSearchText(nonMember, [], [
       { id: "synthetic-collection", title: "Synthetic Collection", workIds: ["synthetic-non-member"] },
     ])).toContain("synthetic collection");
+    const results = getFilteredAndSortedBooks({
+      ...createState("cards"),
+      searchQuery: "synthetic collection",
+    }, [nonMember], [
+      { id: "synthetic-collection", title: "Synthetic Collection", workIds: ["synthetic-non-member"] },
+    ]);
+    expect(results).toEqual([nonMember]);
   });
 });
