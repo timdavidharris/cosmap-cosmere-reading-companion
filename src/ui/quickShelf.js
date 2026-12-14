@@ -43,7 +43,7 @@ export function renderQuickShelf(state) {
       <button type="button" class="journey-pick ${statusClass}" data-jump="${book.id}">
         <span class="pick-status">${status}</span>
         <strong>${escapeHtml(book.title)}</strong>
-        <span class="pick-series">${escapeHtml(book.series)}</span>
+        ${renderJourneySeries(book)}
         <span class="pick-open">View book <span aria-hidden="true">→</span></span>
       </button>
     `;
