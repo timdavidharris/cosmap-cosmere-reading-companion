@@ -305,3 +305,14 @@ describe("target catalog validation", () => {
     ]));
   });
 });
+
+
+describe("collection containment validation", () => {
+  it("allows a work to belong to multiple distinct collections", () => {
+    const collections = [
+      { id: "collection-a", title: "Synthetic Collection A", workIds: ["work-a"] },
+      { id: "collection-b", title: "Synthetic Collection B", workIds: ["work-a"] },
+    ];
+    expect(validateWorksCatalog([validWork("work-a")], collections)).toEqual([]);
+  });
+});
