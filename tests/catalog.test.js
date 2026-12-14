@@ -231,12 +231,11 @@ describe("catalog metadata visibility", () => {
 
 
 describe("collection catalog metadata", () => {
-  it("does not expose anthology-contained length measurements", () => {
-    expect(WORKS.every((item) => (
-      !["pages", "audio"].some((kind) => (
-        item.measurements?.[kind]?.some((measurement) => measurement.basis === "contained_section")
-      ))
-    ))).toBe(true);
+  it("preserves all verified anthology-contained measurements as typed evidence", () => {
+    const measurements = WORKS.flatMap((item) => ["pages", "audio"].flatMap((kind) => (
+      (item.measurements?.[kind] ?? []).filter((measurement) => measurement.basis === "contained_section")
+    )));
+    expect(measurements).toHaveLength(14);
   });
 
   it("resolves verified collection memberships without changing work identity", () => {
