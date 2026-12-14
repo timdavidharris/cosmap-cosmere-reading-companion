@@ -2354,3 +2354,19 @@ button,select,input {
   font-weight: 650;
   letter-spacing: .015em;
 }
+
+
+/* Keep collection packaging distinct from the work's series label. */
+.book-collections,
+.table-collections {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.book-series strong,
+.book-collections strong,
+.table-series strong,
+.table-collections strong {
+  color: var(--text);
+  font-weight: 600;
+}
