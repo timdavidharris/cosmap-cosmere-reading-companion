@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   BOOKS,
   BOOK_MAP,
+  COLLECTIONS,
+  getCollectionsForWork,
   WORKS,
   WORK_MAP,
   getMissingPrereqs,
@@ -204,5 +206,28 @@ describe("catalog metadata visibility", () => {
     const result = isMetadataVisible(wrapped("after_completion", { workId: "work-gate" }));
     expect(typeof result).toBe("boolean");
     expect(JSON.stringify(result)).not.toContain(protectedSentinel);
+  });
+});
+
+
+describe("collection catalog metadata", () => {
+  it("resolves verified collection memberships without changing work identity", () => {
+    const collectionWorkIds = COLLECTIONS.flatMap(({ workIds }) => workIds);
+    expect(COLLECTIONS).toHaveLength(1);
+    expect(getCollectionsForWork("secret-history").map(({ id }) => id)).toEqual(["arcanum-unbounded"]);
+    expect(getCollectionsForWork("warbreaker")).toEqual([]);
+    expect(collectionWorkIds).toHaveLength(12);
+    expect(new Set(collectionWorkIds).size).toBe(12);
+    expect(WORKS).toHaveLength(35);
+    expect(getProgressSummary([]).total).toBe(35);
+  });
+
+  it("supports multiple collection memberships for a work", () => {
+    const collections = [
+      { id: "collection-a", title: "Synthetic Collection A", workIds: ["synthetic-work"] },
+      { id: "collection-b", title: "Synthetic Collection B", workIds: ["synthetic-work"] },
+    ];
+    expect(getCollectionsForWork("synthetic-work", collections).map(({ title }) => title))
+      .toEqual(["Synthetic Collection A", "Synthetic Collection B"]);
   });
 });
