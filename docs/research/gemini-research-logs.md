@@ -1,3 +1,5 @@
+# Entry 01
+
 Got it—that simplifies things considerably! We can leave all existing required_prerequisite (locked) edges completely untouched and focus strictly on additive, optional linkages (recommended_context and related_work) across the 35 works.
 Since we already have the full 35-item roster from the research ledger (issue-162-relationship-research-ledger.json), I can map out the high-value optional linkages across the entire catalog right now based on Cosmere canon and established reading-order conventions, while keeping full spoilers gated inside the internal research notes and flagging any low-confidence or edge-case connections for your review.
 1. Research Summary (Full 35-Work Catalog Pass)
@@ -314,3 +316,5 @@ Here is a consolidated JSON patch covering the high-confidence candidate subject
   ]
 }
 
+end of entry 01
+---
