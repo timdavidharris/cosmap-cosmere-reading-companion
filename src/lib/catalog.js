@@ -1,4 +1,5 @@
 import RAW_WORKS from "../data/works.json";
+import RAW_COLLECTIONS from "../data/collections.json";
 import { getVisibleMetadataValue, isMetadataVisible } from "./visibility.js";
 import { resolveWhyWaitOptions } from "./whyWaitGuidance.js";
 
@@ -24,6 +25,18 @@ export const WORKS = RAW_WORKS.map((work) => Object.freeze({
 export const WORK_MAP = Object.freeze(
   Object.fromEntries(WORKS.map((work) => [work.id, work])),
 );
+
+// Collections describe publication containment only; they never become progress items.
+export const COLLECTIONS = Object.freeze(RAW_COLLECTIONS.map((collection) => Object.freeze({
+  ...collection,
+  workIds: Object.freeze([...collection.workIds]),
+}))); 
+
+export function getCollectionsForWork(workId, collections = COLLECTIONS) {
+  if (typeof workId !== "string" || !Array.isArray(collections)) return [];
+  return collections.filter((collection) => Array.isArray(collection?.workIds)
+    && collection.workIds.includes(workId));
+}
 
 // Character names live on canonical work records and are protected by the
 // same completion-gated metadata access boundary as other spoiler-sensitive data.
