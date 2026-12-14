@@ -238,7 +238,7 @@ describe("collection catalog metadata", () => {
     expect(getCollectionsForWork("warbreaker")).toEqual([]);
     expect(getCollectionsForWork("white-sand").map(({ id }) => id)).toEqual(["white-sand-omnibus"]);
     expect(collectionWorkIds).toHaveLength(13);
-    expect(new Set(collectionWorkIds).size).toBe(12);
+    expect(new Set(collectionWorkIds).size).toBe(13);
     expect(WORKS).toHaveLength(35);
     expect(getProgressSummary([]).total).toBe(35);
   });
