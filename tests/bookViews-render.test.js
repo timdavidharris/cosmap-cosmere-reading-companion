@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BOOKS, getStatus, getWorkMetadataValue, hasMainCharacterRoster } from "../src/lib/catalog.js";
-import { getBookSearchText } from "../src/lib/filters.js";
+import { getBookSearchText, getFilteredAndSortedBooks } from "../src/lib/filters.js";
 import { getBookAccessibleLabel, renderContent, renderMainCharacters } from "../src/ui/bookViews.js";
 
 const contentArea = { innerHTML: "" };
@@ -251,7 +251,7 @@ describe("series and collection metadata presentation", () => {
 
   it("includes collection titles in search without deriving them from series labels", () => {
     const member = BOOKS.find((work) => work.id === "secret-history");
-    const nonMember = { ...member, id: "synthetic-non-member" };
+    const nonMember = { ...member, id: "synthetic-non-member", series: "Unrelated Series" };
     expect(getBookSearchText(member)).toContain("arcanum unbounded");
     expect(getBookSearchText(nonMember)).not.toContain("arcanum unbounded");
     expect(getBookSearchText(nonMember, [], [
