@@ -235,7 +235,29 @@ describe("collection catalog metadata", () => {
     const measurements = WORKS.flatMap((item) => ["pages", "audio"].flatMap((kind) => (
       (item.measurements?.[kind] ?? []).filter((measurement) => measurement.basis === "contained_section")
     )));
-    expect(measurements).toHaveLength(14);
+    expect(measurements).toHaveLength(20);
+  });
+
+
+  it("preserves the six verified Arcanum system-introduction audiobook runtimes", () => {
+    const expectedMinutes = {
+      "selish-essay": 252,
+      "scadrial-essay": 256,
+      "taldain-essay": 195,
+      "threnodite-essay": 214,
+      "drominad-essay": 149,
+      "rosharan-essay": 272,
+    };
+    for (const [id, minutes] of Object.entries(expectedMinutes)) {
+      const audio = BOOK_MAP[id].measurements.audio.find((item) => item.basis === "contained_section");
+      expect(audio).toMatchObject({
+        type: "standard_audiobook",
+        verificationStatus: "verified",
+        evidenceId: expect.stringMatching(/^165-A0[1-6]$/),
+        sourceType: "maintainer_supplied_transcription",
+      });
+      expect(audio.hours * 60).toBe(minutes);
+    }
   });
 
   it("resolves verified collection memberships without changing work identity", () => {
