@@ -62,11 +62,32 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).toContain('aria-label="Work type: Essay">Essay</div>');
   });
 
-  it("prefers print page counts in Pages mode and falls back to audio when pages are missing", () => {
+  it("prefers print page counts in Pages mode and falls back to complete audio when pages are missing", () => {
     stubDocument();
     renderContent({ ...createState("cards"), bookLengthDisplay: "pages" });
     expect(contentArea.innerHTML).toContain("pages");
-    expect(contentArea.innerHTML).toContain("audiobook");
+    expect(contentArea.innerHTML).not.toContain("anthology section");
+
+    const audioOnlyWork = {
+      id: "synthetic-audio-only",
+      title: "Synthetic Audio Only",
+      world: "Synthetic",
+      publicationDate: "2000-01-01",
+      publicationDatePrecision: "day",
+      measurements: {
+        audio: [{
+          type: "standard_audiobook",
+          hours: 2,
+          verificationStatus: "verified",
+          basis: "complete_recording",
+        }],
+      },
+      relationships: [],
+      browseCategories: [],
+      browseOrder: 1,
+    };
+    renderContent({ ...createState("cards"), bookLengthDisplay: "pages" }, [audioOnlyWork]);
+    expect(contentArea.innerHTML).toContain("2h 00m audiobook");
   });
 
   it("prefers standard audiobook runtimes and falls back to pages when audio is missing", () => {
