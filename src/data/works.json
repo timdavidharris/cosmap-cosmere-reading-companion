@@ -1103,6 +1103,19 @@
     ],
     "workType": "Novella",
     "measurements": {
+      "pages": [
+        {
+          "value": 72,
+          "edition": "Amazon Kindle edition",
+          "source": "https://www.amazon.com/Shadows-Silence-Forests-Kindle-Cosmere-ebook/dp/B00U9T2QVI",
+          "verificationStatus": "verified",
+          "evidenceId": "165-P01",
+          "confidence": "medium",
+          "sourceType": "retailer",
+          "basis": "edition",
+          "auditDate": "2026-12-14"
+        }
+      ],
       "audio": [
         {
           "type": "standard_audiobook",
