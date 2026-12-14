@@ -110,6 +110,20 @@ describe("book view rendering", () => {
     expect(combo?.[1]).toContain("144 pages");
   });
 
+
+  it("renders the six verified Arcanum system-introduction audio runtimes in cards and table view", () => {
+    stubDocument();
+    const essayIds = ["selish-essay", "scadrial-essay", "taldain-essay", "threnodite-essay", "drominad-essay", "rosharan-essay"];
+    const essays = essayIds.map((id) => BOOKS.find((work) => work.id === id));
+    const expected = ["4m audiobook", "4m audiobook", "3m audiobook", "4m audiobook", "2m audiobook", "5m audiobook"];
+
+    renderContent({ ...createState("cards"), bookLengthDisplay: "audiobook" }, essays);
+    for (const runtime of expected) expect(contentArea.innerHTML).toContain(runtime);
+    renderContent({ ...createState("list"), bookLengthDisplay: "audiobook" }, essays);
+    for (const runtime of expected) expect(contentArea.innerHTML).toContain(runtime);
+    expect(contentArea.innerHTML).not.toContain("anthology");
+  });
+
   it("shows both available measurements in Both mode and in table view", () => {
     stubDocument();
     renderContent({ ...createState("list"), bookLengthDisplay: "both" });
