@@ -84,6 +84,21 @@ describe("unified catalog access", () => {
     expect(getWorkMetadataValue({ ...canonicalWork }, "mainCharacters", [canonicalWork.id])).toBeUndefined();
   });
 
+  it("records the selected Amazon Kindle page count for Shadows for Silence", () => {
+    const pages = BOOK_MAP["shadows-for-silence"].measurements.pages;
+    expect(pages).toContainEqual({
+      value: 72,
+      edition: "Amazon Kindle edition",
+      source: "https://www.amazon.com/Shadows-Silence-Forests-Kindle-Cosmere-ebook/dp/B00U9T2QVI",
+      verificationStatus: "verified",
+      evidenceId: "165-P01",
+      confidence: "medium",
+      sourceType: "retailer",
+      basis: "edition",
+      auditDate: "2026-12-14",
+    });
+  });
+
   it("uses separate typed page and audio measurements instead of legacy combined fields", () => {
     for (const item of WORKS) {
       expect(Object.hasOwn(item, "length")).toBe(false);
