@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BOOKS, getStatus, getWorkMetadataValue, hasMainCharacterRoster } from "../src/lib/catalog.js";
-import { getBookSearchText } from "../src/lib/filters.js";
+import { getBookSearchText, getFilteredAndSortedBooks } from "../src/lib/filters.js";
 import { getBookAccessibleLabel, renderContent, renderMainCharacters } from "../src/ui/bookViews.js";
 
 const contentArea = { innerHTML: "" };
@@ -62,11 +62,44 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).toContain('aria-label="Work type: Essay">Essay</div>');
   });
 
-  it("prefers print page counts in Pages mode and falls back to audio when pages are missing", () => {
+  it("prefers print page counts in Pages mode and falls back to complete audio when pages are missing", () => {
     stubDocument();
     renderContent({ ...createState("cards"), bookLengthDisplay: "pages" });
     expect(contentArea.innerHTML).toContain("pages");
-    expect(contentArea.innerHTML).toContain("audiobook");
+    expect(contentArea.innerHTML).not.toContain("anthology section");
+
+    const audioOnlyWork = {
+      id: "synthetic-audio-only",
+      title: "Synthetic Audio Only",
+      world: "Synthetic",
+      publicationDate: "2000-01-01",
+      publicationDatePrecision: "day",
+      measurements: {
+        audio: [{
+          type: "standard_audiobook",
+          hours: 2,
+          verificationStatus: "verified",
+          basis: "complete_recording",
+        }],
+      },
+      relationships: [],
+      browseCategories: [],
+      browseOrder: 1,
+    };
+    renderContent({ ...createState("cards"), bookLengthDisplay: "pages" }, [audioOnlyWork]);
+    expect(contentArea.innerHTML).toContain("2h 00m audiobook");
+  });
+
+  it("shows the verified four-page length for each Arcanum system essay without an anthology suffix", () => {
+    stubDocument();
+    const essayIds = ["scadrial-essay", "taldain-essay", "selish-essay", "threnodite-essay", "rosharan-essay", "drominad-essay"];
+    const essays = essayIds.map((id) => BOOKS.find((work) => work.id === id));
+    renderContent({ ...createState("cards"), bookLengthDisplay: "pages" }, essays);
+    expect(contentArea.innerHTML.match(/4 pages/g)?.length).toBeGreaterThanOrEqual(6);
+    expect(contentArea.innerHTML).not.toContain("anthology");
+    renderContent({ ...createState("list"), bookLengthDisplay: "pages" }, essays);
+    expect(contentArea.innerHTML.match(/4 pages/g)?.length).toBeGreaterThanOrEqual(6);
+    expect(contentArea.innerHTML).not.toContain("anthology");
   });
 
   it("prefers standard audiobook runtimes and falls back to pages when audio is missing", () => {
@@ -75,6 +108,20 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).toContain("audiobook");
     const combo = contentArea.innerHTML.match(/<article class="book-card [^"]+" id="book-elsecaller-lopen">([\s\S]*?)<\/article>/);
     expect(combo?.[1]).toContain("144 pages");
+  });
+
+
+  it("renders the six verified Arcanum system-introduction audio runtimes in cards and table view", () => {
+    stubDocument();
+    const essayIds = ["selish-essay", "scadrial-essay", "taldain-essay", "threnodite-essay", "drominad-essay", "rosharan-essay"];
+    const essays = essayIds.map((id) => BOOKS.find((work) => work.id === id));
+    const expected = ["~4m audiobook", "~4m audiobook", "~3m audiobook", "~4m audiobook", "~2m audiobook", "~5m audiobook"];
+
+    renderContent({ ...createState("cards"), bookLengthDisplay: "audiobook" }, essays);
+    for (const runtime of expected) expect(contentArea.innerHTML).toContain(runtime);
+    renderContent({ ...createState("list"), bookLengthDisplay: "audiobook" }, essays);
+    for (const runtime of expected) expect(contentArea.innerHTML).toContain(runtime);
+    expect(contentArea.innerHTML).not.toContain("anthology");
   });
 
   it("shows both available measurements in Both mode and in table view", () => {
@@ -203,5 +250,66 @@ describe("book view rendering", () => {
       expect(Object.hasOwn(book, "crossovers")).toBe(false);
       expect(Object.hasOwn(book, "keyCharacters")).toBe(false);
     }
+  });
+});
+
+
+describe("series and collection metadata presentation", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    contentArea.innerHTML = "";
+    resultsSummary.textContent = "";
+  });
+
+  function stubDocument() {
+    vi.stubGlobal("document", {
+      getElementById(id) {
+        if (id === "content-area") return contentArea;
+        if (id === "results-summary") return resultsSummary;
+        return null;
+      },
+    });
+  }
+
+  const syntheticWorks = [
+    { id: "series-only", title: "Series Only", series: "Synthetic Series", world: "Synthetic", publicationDate: "2000-01-01", relationships: [], measurements: {}, browseCategories: [], browseOrder: 1 },
+    { id: "collection-only", title: "Collection Only", world: "Synthetic", publicationDate: "2000-01-01", relationships: [], measurements: {}, browseCategories: [], browseOrder: 2 },
+    { id: "both", title: "Both Metadata Types", series: "Synthetic Series", world: "Synthetic", publicationDate: "2000-01-01", relationships: [], measurements: {}, browseCategories: [], browseOrder: 3 },
+    { id: "neither", title: "Neither Metadata Type", world: "Synthetic", publicationDate: "2000-01-01", relationships: [], measurements: {}, browseCategories: [], browseOrder: 4 },
+  ];
+  const syntheticCollections = [
+    { id: "collection-a", title: "Synthetic Collection A", workIds: ["collection-only", "both"] },
+    { id: "collection-b", title: "Synthetic Collection B", workIds: ["both"] },
+  ];
+
+  it("labels series and every collection independently in cards and table rows", () => {
+    stubDocument();
+    renderContent(createState("cards"), syntheticWorks, syntheticCollections);
+    expect(contentArea.innerHTML).toContain('aria-label="Series: Synthetic Series"');
+    expect(contentArea.innerHTML).toContain('aria-label="Collections: Synthetic Collection A, Synthetic Collection B"');
+    expect(contentArea.innerHTML).toContain('aria-label="Collections: Synthetic Collection A"');
+
+    renderContent(createState("list"), syntheticWorks, syntheticCollections);
+    expect(contentArea.innerHTML).toContain("<strong>Series:</strong> Synthetic Series");
+    expect(contentArea.innerHTML).toContain("<strong>Collections:</strong> Synthetic Collection A, Synthetic Collection B");
+    expect(contentArea.innerHTML).not.toContain("Collections:</strong> </div>");
+    expect(contentArea.innerHTML).not.toContain("Series:</strong> </div>");
+  });
+
+  it("includes collection titles in search without deriving them from series labels", () => {
+    const member = BOOKS.find((work) => work.id === "secret-history");
+    const nonMember = { ...member, id: "synthetic-non-member", series: "Unrelated Series" };
+    expect(getBookSearchText(member)).toContain("arcanum unbounded");
+    expect(getBookSearchText(nonMember)).not.toContain("arcanum unbounded");
+    expect(getBookSearchText(nonMember, [], [
+      { id: "synthetic-collection", title: "Synthetic Collection", workIds: ["synthetic-non-member"] },
+    ])).toContain("synthetic collection");
+    const results = getFilteredAndSortedBooks({
+      ...createState("cards"),
+      searchQuery: "synthetic collection",
+    }, [nonMember], [
+      { id: "synthetic-collection", title: "Synthetic Collection", workIds: ["synthetic-non-member"] },
+    ]);
+    expect(results).toEqual([nonMember]);
   });
 });

@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   BOOKS,
   BOOK_MAP,
+  COLLECTIONS,
+  getCollectionsForWork,
   WORKS,
   WORK_MAP,
   getMissingPrereqs,
@@ -27,11 +29,31 @@ describe("unified catalog access", () => {
     expect(BOOK_MAP).toBe(WORK_MAP);
   });
 
-  it("uses one canonical series subtitle for all Arcanum Unbounded works", () => {
-    const anthologyWorks = WORKS.filter((item) => item.series?.startsWith("Arcanum Unbounded"));
+  it("keeps Arcanum Unbounded as collection metadata, not a series", () => {
+    const collectionWorks = getCollectionsForWork("secret-history");
+    const collectionMembers = WORKS.filter((item) => getCollectionsForWork(item.id).some(({ id }) => id === "arcanum-unbounded"));
 
-    expect(anthologyWorks).toHaveLength(12);
-    expect(anthologyWorks.every((item) => item.series === "Arcanum Unbounded")).toBe(true);
+    expect(collectionMembers).toHaveLength(13);
+    expect(collectionWorks.map(({ title }) => title)).toEqual(["Arcanum Unbounded"]);
+    expect(WORKS.some((item) => item.series === "Arcanum Unbounded")).toBe(false);
+    expect(BOOK_MAP["secret-history"].series).toBe("Mistborn Era 1");
+    expect(BOOK_MAP["eleventh-metal"].series).toBe("Mistborn Era 1");
+    expect(BOOK_MAP["allomancer-jak"].series).toBe("Mistborn Era 2");
+    expect(BOOK_MAP["hope-of-elantris"].series).toBe("Elantris");
+    for (const id of ["scadrial-essay", "taldain-essay", "selish-essay", "threnodite-essay", "rosharan-essay", "drominad-essay"]) {
+      expect(BOOK_MAP[id].series).toBeUndefined();
+    }
+    expect(BOOK_MAP["emperors-soul"].series).toBe("Standalone");
+    expect(BOOK_MAP["shadows-for-silence"].series).toBe("Standalone");
+  });
+
+  it("models White Sand's graphic-novel series and omnibus separately", () => {
+    const whiteSand = BOOK_MAP["white-sand"];
+
+    expect(whiteSand.title).toBe("White Sand");
+    expect(whiteSand.series).toBe("White Sand Graphic Novel Trilogy");
+    expect(whiteSand.workType).toBe("Graphic Novel");
+    expect(getCollectionsForWork("white-sand").map(({ title }) => title)).toEqual(["White Sand Omnibus"]);
   });
 
   it("keeps Warbreaker standalone while retaining its world metadata separately", () => {
@@ -60,6 +82,21 @@ describe("unified catalog access", () => {
     expect(WORKS.filter((item) => item.mainCharacters.length === 0)).toHaveLength(6);
     const canonicalWork = WORKS.find(hasMainCharacterRoster);
     expect(getWorkMetadataValue({ ...canonicalWork }, "mainCharacters", [canonicalWork.id])).toBeUndefined();
+  });
+
+  it("records the selected Amazon Kindle page count for Shadows for Silence", () => {
+    const pages = BOOK_MAP["shadows-for-silence"].measurements.pages;
+    expect(pages).toContainEqual({
+      value: 72,
+      edition: "Amazon Kindle edition",
+      source: "https://www.amazon.com/Shadows-Silence-Forests-Kindle-Cosmere-ebook/dp/B00U9T2QVI",
+      verificationStatus: "verified",
+      evidenceId: "165-P01",
+      confidence: "medium",
+      sourceType: "retailer",
+      basis: "edition",
+      auditDate: "2026-12-14",
+    });
   });
 
   it("uses separate typed page and audio measurements instead of legacy combined fields", () => {
@@ -204,5 +241,60 @@ describe("catalog metadata visibility", () => {
     const result = isMetadataVisible(wrapped("after_completion", { workId: "work-gate" }));
     expect(typeof result).toBe("boolean");
     expect(JSON.stringify(result)).not.toContain(protectedSentinel);
+  });
+});
+
+
+describe("collection catalog metadata", () => {
+  it("preserves all verified anthology-contained measurements as typed evidence", () => {
+    const measurements = WORKS.flatMap((item) => ["pages", "audio"].flatMap((kind) => (
+      (item.measurements?.[kind] ?? []).filter((measurement) => measurement.basis === "contained_section")
+    )));
+    expect(measurements).toHaveLength(20);
+  });
+
+
+  it("preserves the six verified Arcanum system-introduction audiobook runtimes", () => {
+    const expectedSeconds = {
+      "selish-essay": 252,
+      "scadrial-essay": 256,
+      "taldain-essay": 195,
+      "threnodite-essay": 214,
+      "drominad-essay": 149,
+      "rosharan-essay": 272,
+    };
+    for (const [id, seconds] of Object.entries(expectedSeconds)) {
+      const audio = BOOK_MAP[id].measurements.audio.find((item) => item.basis === "contained_section");
+      expect(audio).toMatchObject({
+        type: "standard_audiobook",
+        verificationStatus: "verified",
+        evidenceId: expect.stringMatching(/^165-A0[1-6]$/),
+        sourceType: "maintainer_supplied_transcription",
+        approximate: true,
+      });
+      expect(Math.round(audio.hours * 3600)).toBe(seconds);
+    }
+  });
+
+  it("resolves verified collection memberships without changing work identity", () => {
+    const collectionWorkIds = COLLECTIONS.flatMap(({ workIds }) => workIds);
+    expect(COLLECTIONS).toHaveLength(2);
+    expect(getCollectionsForWork("secret-history").map(({ id }) => id)).toEqual(["arcanum-unbounded"]);
+    expect(getCollectionsForWork("drominad-essay").map(({ id }) => id)).toEqual(["arcanum-unbounded"]);
+    expect(getCollectionsForWork("warbreaker")).toEqual([]);
+    expect(getCollectionsForWork("white-sand").map(({ id }) => id)).toEqual(["white-sand-omnibus"]);
+    expect(collectionWorkIds).toHaveLength(14);
+    expect(new Set(collectionWorkIds).size).toBe(14);
+    expect(WORKS).toHaveLength(35);
+    expect(getProgressSummary([]).total).toBe(35);
+  });
+
+  it("supports multiple collection memberships for a work", () => {
+    const collections = [
+      { id: "collection-a", title: "Synthetic Collection A", workIds: ["synthetic-work"] },
+      { id: "collection-b", title: "Synthetic Collection B", workIds: ["synthetic-work"] },
+    ];
+    expect(getCollectionsForWork("synthetic-work", collections).map(({ title }) => title))
+      .toEqual(["Synthetic Collection A", "Synthetic Collection B"]);
   });
 });

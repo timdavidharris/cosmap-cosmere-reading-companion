@@ -1,4 +1,4 @@
-import { getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getWhyWaitOptions, getApprovedTeaser, hasMainCharacterRoster, BOOKS } from "../lib/catalog.js";
+import { COLLECTIONS, getCollectionsForWork, getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getWhyWaitOptions, getApprovedTeaser, hasMainCharacterRoster, BOOKS } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 import { getBookLengthDisplay } from "../lib/bookMeasurements.js";
@@ -37,6 +37,17 @@ export function renderBrowseCategories(book, completedWorkIds = []) {
   return `<div class="browse-category-tags" aria-label="Browse categories">${categories
     .map((category) => `<span class="browse-category-tag">${escapeHtml(category)}</span>`)
     .join("")}</div>`;
+}
+
+export function renderSeriesMetadata(book, className = "book-series") {
+  if (typeof book?.series !== "string" || book.series.trim() === "") return "";
+  return `<div class="${className}" aria-label="Series: ${escapeHtml(book.series)}"><strong>Series:</strong> ${escapeHtml(book.series)}</div>`;
+}
+
+export function renderCollectionMetadata(book, collections = COLLECTIONS, className = "book-collections") {
+  const memberships = getCollectionsForWork(book?.id, collections);
+  if (memberships.length === 0) return "";
+  return `<div class="${className}" aria-label="Collections: ${escapeHtml(memberships.map(({ title }) => title).join(", "))}"><strong>Collections:</strong> ${memberships.map(({ title }) => escapeHtml(title)).join(", ")}</div>`;
 }
 
 export function renderWorkType(book, completedWorkIds = []) {
@@ -138,9 +149,9 @@ function renderBookLength(book, state) {
   return `<span class="book-length" title="${escapeHtml(display.title)}" aria-label="Book length: ${escapeHtml(display.text)}">${escapeHtml(display.text)}</span>`;
 }
 
-export function renderContent(state, books = BOOKS) {
+export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
   const container = document.getElementById("content-area");
-  const list = getFilteredAndSortedBooks(state, books);
+  const list = getFilteredAndSortedBooks(state, books, collections);
   const summary = document.getElementById("results-summary");
   if (summary) summary.textContent = `${list.length} of ${books.length} books`;
 
@@ -161,7 +172,7 @@ export function renderContent(state, books = BOOKS) {
       return `
         <tr id="book-${book.id}" class="${status === "completed" ? "row-completed" : ""}">
           <td><input type="checkbox" data-toggle="${book.id}" ${status === "completed" ? "checked" : ""} aria-label="${escapeHtml(getBookAccessibleLabel(book, state.completed))}" /></td>
-          <td><strong>${escapeHtml(book.title)}</strong><div class="table-series">${escapeHtml(book.series)}</div>${renderWorkType(book, state.completed)}</td>
+          <td><strong>${escapeHtml(book.title)}</strong>${renderSeriesMetadata(book, "table-series")}${renderCollectionMetadata(book, collections, "table-collections")}${renderWorkType(book, state.completed)}</td>
           <td class="teaser-cell">${renderTeaser(book)}</td>
           <td>${statusLabel(book, status, state)}${renderStartHereBadge(book)}${shelfActions(book, status, state)}</td>
           <td>${escapeHtml(book.world)}</td>
@@ -211,7 +222,8 @@ export function renderContent(state, books = BOOKS) {
             <div class="book-heading">
               <div class="badges">${statusLabel(book, status, state)}${renderStartHereBadge(book)}<span class="badge badge-world">${escapeHtml(book.world)}</span></div>
               <h3 class="book-title">${escapeHtml(book.title)}</h3>
-              <div class="book-series">${escapeHtml(book.series)}</div>
+              ${renderSeriesMetadata(book)}
+              ${renderCollectionMetadata(book, collections)}
               ${renderWorkType(book, state.completed)}
             </div>
             <label class="check-label">

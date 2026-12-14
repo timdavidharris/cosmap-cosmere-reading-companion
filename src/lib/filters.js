@@ -1,9 +1,9 @@
-import { BOOKS, getStatus, getWorkMetadataValue } from "./catalog.js";
+import { BOOKS, getCollectionsForWork, getStatus, getWorkMetadataValue } from "./catalog.js";
 import { getBrowseCategories } from "./browseCategories.js";
 import { compareBookLengths, getBookLengthDisplay } from "./bookMeasurements.js";
 
 // Search indexes only fields approved by the same policy used by rendering.
-export function getBookSearchText(book, completedWorkIds = []) {
+export function getBookSearchText(book, completedWorkIds = [], collections) {
   const visibleFields = [
     "title",
     "series",
@@ -15,15 +15,16 @@ export function getBookSearchText(book, completedWorkIds = []) {
     const value = getWorkMetadataValue(book, field, completedWorkIds);
     return Array.isArray(value) ? value : [value];
   });
+  const collectionTitles = getCollectionsForWork(book?.id, collections).map(({ title }) => title);
   const measurements = getWorkMetadataValue(book, "measurements", completedWorkIds) ?? {};
   const measurementText = getBookLengthDisplay({ measurements }, "both")?.text ?? "";
-  return [...visibleFields, measurementText]
+  return [...visibleFields, ...collectionTitles, measurementText]
     .filter((value) => typeof value === "string")
     .join(" ")
     .toLowerCase();
 }
 
-export function getFilteredAndSortedBooks(state, books = BOOKS) {
+export function getFilteredAndSortedBooks(state, books = BOOKS, collections) {
   const q = state.searchQuery.trim().toLowerCase();
 
   const filtered = books.filter((b) => {
@@ -36,7 +37,7 @@ export function getFilteredAndSortedBooks(state, books = BOOKS) {
     if (state.browseCategoryFilter !== "ALL" && !getBrowseCategories(b, state.completed).includes(state.browseCategoryFilter)) return false;
     if (state.worldFilter !== "ALL" && b.world !== state.worldFilter) return false;
 
-    if (q && !getBookSearchText(b, state.completed).includes(q)) return false;
+    if (q && !getBookSearchText(b, state.completed, collections).includes(q)) return false;
     return true;
   });
 

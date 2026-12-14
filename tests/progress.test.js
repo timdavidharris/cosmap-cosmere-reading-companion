@@ -53,19 +53,8 @@ describe("publication date sorting", () => {
 
 
   it("puts verified anthology essays first in shortest-first sorting", () => {
-    const sorted = getFilteredAndSortedBooks({
-      ...state,
-      sortBy: "shortest",
-      bookLengthDisplay: "both",
-    });
-    const essayIds = new Set([
-      "scadrial-essay",
-      "taldain-essay",
-      "selish-essay",
-      "threnodite-essay",
-      "rosharan-essay",
-      "drominad-essay",
-    ]);
+    const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "shortest", bookLengthDisplay: "both" });
+    const essayIds = new Set(["scadrial-essay", "taldain-essay", "selish-essay", "threnodite-essay", "rosharan-essay", "drominad-essay"]);
     expect(sorted.slice(0, essayIds.size).map((book) => book.id).sort()).toEqual([...essayIds].sort());
   });
 

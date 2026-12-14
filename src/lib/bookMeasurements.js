@@ -53,12 +53,13 @@ export function getBookLengthMeasurements(book, preference = "both") {
   return { pages: availablePages, audio: availableAudio };
 }
 
-export function formatAudiobookRuntime(hours) {
+export function formatAudiobookRuntime(hours, approximate = false) {
   if (!Number.isFinite(hours) || hours <= 0) return "";
   const totalMinutes = Math.round(hours * 60);
   const wholeHours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
-  return wholeHours > 0 ? `${wholeHours}h ${String(minutes).padStart(2, "0")}m` : `${minutes}m`;
+  const runtime = wholeHours > 0 ? `${wholeHours}h ${String(minutes).padStart(2, "0")}m` : `${minutes}m`;
+  return approximate ? `~${runtime}` : runtime;
 }
 
 export function getBookLengthDisplay(book, preference = "both") {
@@ -66,13 +67,11 @@ export function getBookLengthDisplay(book, preference = "both") {
   const parts = [];
   const details = [];
   if (pages) {
-    const section = pages.basis === "contained_section" ? " (anthology section)" : "";
-    parts.push(`${pages.value.toLocaleString("en-US")} pages${section}`);
+    parts.push(`${pages.value.toLocaleString("en-US")} pages`);
     details.push(pages.edition ?? "Print edition");
   }
   if (audio) {
-    const section = audio.basis === "contained_section" ? " (anthology section)" : "";
-    parts.push(`${formatAudiobookRuntime(audio.hours)} audiobook${section}`);
+    parts.push(`${formatAudiobookRuntime(audio.hours, audio.approximate)} audiobook`);
     details.push(audio.recording ?? "Standard audiobook");
   }
   return parts.length ? { text: parts.join(" · "), title: details.join("; ") } : null;
@@ -100,22 +99,11 @@ function getContainedSectionSortMetric(book, preference) {
 export function compareBookLengths(a, b, preference = "both", direction = 1) {
   const leftSection = getContainedSectionSortMetric(a, preference);
   const rightSection = getContainedSectionSortMetric(b, preference);
-
-  // Contained anthology sections are short-form works. Put them before complete works
-  // for shortest-first and after them for longest-first.
-  if (Boolean(leftSection) !== Boolean(rightSection)) {
-    return (leftSection ? -1 : 1) * direction;
-  }
-
-  // Within contained sections, use like units only. Print sections sort before audio-only
-  // sections in shortest-first because page counts and runtimes are not comparable.
+  if (Boolean(leftSection) !== Boolean(rightSection)) return (leftSection ? -1 : 1) * direction;
   if (leftSection && rightSection) {
-    if (leftSection.type !== rightSection.type) {
-      return (leftSection.type === "pages" ? -1 : 1) * direction;
-    }
+    if (leftSection.type !== rightSection.type) return (leftSection.type === "pages" ? -1 : 1) * direction;
     return (leftSection.value - rightSection.value) * direction;
   }
-
   const left = getBookLengthSortMetric(a, preference);
   const right = getBookLengthSortMetric(b, preference);
   if (!left && !right) return 0;

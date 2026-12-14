@@ -2,6 +2,11 @@ import { BOOKS, getStatus, getProgressSummary } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 
 
+export function renderJourneySeries(book) {
+  if (typeof book?.series !== "string" || book.series.trim() === "") return "";
+  return `<span class="pick-series">${escapeHtml(book.series)}</span>`;
+}
+
 export function renderQuickShelf(state) {
   const shelfPills = document.getElementById("shelf-pills");
   const stats = document.getElementById("journey-stats");
@@ -38,7 +43,7 @@ export function renderQuickShelf(state) {
       <button type="button" class="journey-pick ${statusClass}" data-jump="${book.id}">
         <span class="pick-status">${status}</span>
         <strong>${escapeHtml(book.title)}</strong>
-        <span class="pick-series">${escapeHtml(book.series)}</span>
+        ${renderJourneySeries(book)}
         <span class="pick-open">View book <span aria-hidden="true">→</span></span>
       </button>
     `;
