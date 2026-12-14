@@ -58,7 +58,7 @@ Dedicated internal research artifacts in this repository may contain full Cosmer
 
 ## Typed book measurements
 
-Keep print page counts in `measurements.pages` and audio durations in `measurements.audio`. Every audio entry must identify its type; a dramatized adaptation is never a standard audiobook. Retain the narrow edition/recording basis, source reference, evidence ID, confidence, source type, and audit date where available. Use `contained_section` only for an attributable anthology section when retaining internal measurement evidence; contained-section lengths are not complete-work measurements and must not appear in reader-facing length options or length sorting. Do not reuse legacy untyped duration values, assign collection totals to contained works, or fill unresolved measurements by inference.
+Keep print page counts in `measurements.pages` and audio durations in `measurements.audio`. Every audio entry must identify its type; a dramatized adaptation is never a standard audiobook. Retain the narrow edition/recording basis, source reference, evidence ID, confidence, source type, and audit date where available. Use `contained_section` only for an attributable anthology section and retain it as provenance in the catalog. When such a verified section measurement is shown, display its numeric length normally without an `anthology selection` or similar suffix; do not assign the anthology's total page count or runtime to an individual work. Do not reuse legacy untyped duration values, assign collection totals to contained works, or fill unresolved measurements by inference.
 
 
 ## Approved “Why wait?” guidance
