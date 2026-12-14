@@ -72,8 +72,8 @@ describe("multiple reading and up-next selections", () => {
     expect(s.upNextIds).toEqual([]);
   });
 
-  it("does not let non-prerequisite context make a locked work progress-eligible", () => {
-    const s = fresh();
+  it("keeps a work ineligible when only some required prerequisites are complete", () => {
+    const s = { ...fresh(), completed: ["warbreaker"] };
     expect(setCompleted(s, "words-of-radiance", true)).toBe(false);
     toggleReading(s, "words-of-radiance");
     toggleUpNext(s, "words-of-radiance");
