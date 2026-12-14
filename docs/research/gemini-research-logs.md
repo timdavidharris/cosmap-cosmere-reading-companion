@@ -317,4 +317,444 @@ Here is a consolidated JSON patch covering the high-confidence candidate subject
 }
 
 end of entry 01
+
+---
+
+# Entry 02
+
+Here is the updated Wave 1 proposed JSON patch with stricter evidence classifications (unverified_candidate / editorial_recommendation) and explicit sources placeholders (url, locator, access_date) on every candidate finding, ready for Wave 2 verification and reconciliation with issue-162-relationship-research-ledger.json.
+Key Updates Applied
+ * Evidence Classification Tightened: Replaced unverified "author_confirmed" and "factually_established" labels with "unverified_candidate" (or "editorial_recommendation" where reading-order placement is an editorial judgment, such as bands-of-mourning → secret-history), plus a claimed_basis field preserving what needs to be corroborated in Wave 2.
+ * Explicit Provenance Placeholders: Added a sources array to each finding with url, locator, access_date, and verification_status: "pending" so no candidate can be confused with a source-verified claim.
+ * Directionality Flagged: Preserved uncertainty notes on every entry noting that source → targetId directionality must be confirmed against getVisibleWorkRelationships and the Issue #162 UI design.
+{
+  "schema_version": 1,
+  "issue": 162,
+  "research_type": "optional-reading-relationships",
+  "wave": 1,
+  "last_updated": "2026-12-13",
+  "audit_note": "All findings below are Wave 1 unverified candidates. Do not merge into src/data/works.json until source URLs, locators, access dates, edge directionality, and human disposition are verified.",
+  "proposed_subject_updates": [
+    {
+      "subject_id": "oathbringer",
+      "status": "needs_review",
+      "confidence": "medium",
+      "disposition": "pending",
+      "findings": [
+        {
+          "target_id": "warbreaker",
+          "proposed_type": "recommended_context",
+          "evidence_classification": "unverified_candidate",
+          "claimed_basis": "factually_established_crossover",
+          "summary": "Nalthian worldhoppers and sentient-weapon elements appear in Oathbringer; Warbreaker enriches character and magic recognition.",
+          "spoiler_notes": "Do not reveal Nalthian character aliases or identities in reader-facing copy.",
+          "uncertainty": "Pending primary/Coppermind source citation with exact locator and confirmation of owning-work relationship directionality.",
+          "sources": [
+            {
+              "url": "PENDING_PRIMARY_OR_COPPERMIND_URL",
+              "locator": "PENDING_SECTION_OR_CHAPTER_LOCATOR",
+              "access_date": "PENDING_YYYY-MM-DD",
+              "verification_status": "pending"
+            }
+          ]
+        },
+        {
+          "target_id": "edgedancer",
+          "proposed_type": "recommended_context",
+          "evidence_classification": "unverified_candidate",
+          "claimed_basis": "author_confirmed_bridge_novella",
+          "summary": "Bridges Words of Radiance and Oathbringer for Lift and Nale's character arcs.",
+          "spoiler_notes": "Safe to recommend after Words of Radiance without naming plot outcomes.",
+          "uncertainty": "Pending official Brandon Sanderson bibliography/announcement citation and locator.",
+          "sources": [
+            {
+              "url": "PENDING_OFFICIAL_OR_COPPERMIND_URL",
+              "locator": "PENDING_SECTION_LOCATOR",
+              "access_date": "PENDING_YYYY-MM-DD",
+              "verification_status": "pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "rhythm-of-war",
+      "status": "needs_review",
+      "confidence": "medium",
+      "disposition": "pending",
+      "findings": [
+        {
+          "target_id": "warbreaker",
+          "proposed_type": "recommended_context",
+          "evidence_classification": "unverified_candidate",
+          "claimed_basis": "factually_established_crossover",
+          "summary": "Provides background on Nalthian Investiture mechanics and recurring off-world elements in Rhythm of War.",
+          "spoiler_notes": "Gate character identity and weapon lore reveals behind completion.",
+          "uncertainty": "Pending Coppermind/primary citation with exact section locator.",
+          "sources": [
+            {
+              "url": "PENDING_PRIMARY_OR_COPPERMIND_URL",
+              "locator": "PENDING_SECTION_LOCATOR",
+              "access_date": "PENDING_YYYY-MM-DD",
+              "verification_status": "pending"
+            }
+          ]
+        },
+        {
+          "target_id": "dawnshard",
+          "proposed_type": "recommended_context",
+          "evidence_classification": "unverified_candidate",
+          "claimed_basis": "author_confirmed_bridge_novella",
+          "summary": "Bridges Oathbringer and Rhythm of War, covering the Aimia expedition and introducing Dawnshard lore.",
+          "spoiler_notes": "Keep Dawnshard expedition outcomes out of reader-facing descriptions.",
+          "uncertainty": "Pending official Brandon Sanderson / Dragonsteel citation and locator.",
+          "sources": [
+            {
+              "url": "PENDING_OFFICIAL_OR_COPPERMIND_URL",
+              "locator": "PENDING_SECTION_LOCATOR",
+              "access_date": "PENDING_YYYY-MM-DD",
+              "verification_status": "pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "bands-of-mourning",
+      "status": "needs_review",
+      "confidence": "medium",
+      "disposition": "pending",
+      "findings": [
+        {
+          "target_id": "secret-history",
+          "proposed_type": "recommended_context",
+          "evidence_classification": "editorial_recommendation",
+          "claimed_basis": "author_postscript_and_editorial_order_debate",
+          "summary": "Explains Cognitive Realm mechanics behind late-book reveals; commonly read either immediately before or immediately after Bands of Mourning.",
+          "spoiler_notes": "High spoiler sensitivity for Era 1 and Bands of Mourning epilogue; verify whether directionality should point from Bands of Mourning or Lost Metal.",
+          "uncertainty": "Publication order vs. chronological/editorial placement is debated; cite Sanderson's postscript/Arcanum Unbounded note and confirm UI directionality.",
+          "sources": [
+            {
+              "url": "PENDING_OFFICIAL_OR_COPPERMIND_URL",
+              "locator": "PENDING_POSTSCRIPT_OR_SECTION_LOCATOR",
+              "access_date": "PENDING_YYYY-MM-DD",
+              "verification_status": "pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "lost-metal",
+      "status": "needs_review",
+      "confidence": "medium",
+      "disposition": "pending",
+      "findings": [
+        {
+          "target_id": "secret-history",
+          "proposed_type": "recommended_context",
+          "evidence_classification": "unverified_candidate",
+          "claimed_basis": "factually_established_continuity",
+          "summary": "Establishes Cognitive Realm survival mechanics and organization background relevant to The Lost Metal.",
+          "spoiler_notes": "Major Era 1/2 spoiler; already gated behind Hero of Ages in works.json.",
+          "uncertainty": "Pending Coppermind/primary citation with exact locator.",
+          "sources": [
+            {
+              "url": "PENDING_PRIMARY_OR_COPPERMIND_URL",
+              "locator": "PENDING_SECTION_LOCATOR",
+              "access_date": "PENDING_YYYY-MM-DD",
+              "verification_status": "pending"
+            }
+          ]
+        },
+        {
+          "target_id": "emperors-soul",
+          "proposed_type": "recommended_context",
+          "evidence_classification": "unverified_candidate",
+          "claimed_basis": "factually_established_crossover",
+          "summary": "Introduces Forgery, Soulstamps, and a character who appears under an alias in a supporting role.",
+          "spoiler_notes": "Do not reveal the character's alias or identity in reader-facing copy.",
+          "uncertainty": "Pending Coppermind/WoB citation confirming the crossover link and locator.",
+          "sources": [
+            {
+              "url": "PENDING_PRIMARY_OR_COPPERMIND_URL",
+              "locator": "PENDING_SECTION_LOCATOR",
+              "access_date": "PENDING_YYYY-MM-DD",
+              "verification_status": "pending"
+            }
+          ]
+        },
+        {
+          "target_id": "elantris",
+          "proposed_type": "recommended_context",
+          "evidence_classification": "unverified_candidate",
+          "claimed_basis": "factually_established_magic_and_worldhopper_link",
+          "summary": "Introduces AonDor, Elantrians, and Selish Investiture mechanics relevant to The Lost Metal.",
+          "spoiler_notes": "Keep Selish cameo and faction details gated.",
+          "uncertainty": "Pending Coppermind/primary citation with exact locator.",
+          "sources": [
+            {
+              "url": "PENDING_PRIMARY_OR_COPPERMIND_URL",
+              "locator": "PENDING_SECTION_LOCATOR",
+              "access_date": "PENDING_YYYY-MM-DD",
+              "verification_status": "pending"
+            }
+          ]
+        },
+        {
+          "target_id": "white-sand",
+          "proposed_type": "recommended_context",
+          "evidence_classification": "unverified_candidate",
+          "claimed_basis": "factually_established_magic_and_shard_link",
+          "summary": "Introduces Sand Mastery and Taldain's Shard/cosmology referenced in The Lost Metal.",
+          "spoiler_notes": "Keep off-world faction ties gated.",
+          "uncertainty": "Pending Coppermind/primary citation with exact locator.",
+          "sources": [
+            {
+              "url": "PENDING_PRIMARY_OR_COPPERMIND_URL",
+              "locator": "PENDING_SECTION_LOCATOR",
+              "access_date": "PENDING_YYYY-MM-DD",
+              "verification_status": "pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "tress",
+      "status": "needs_review",
+      "confidence": "medium",
+      "disposition": "pending",
+      "findings": [
+        {
+          "target_id": "elantris",
+          "proposed_type": "recommended_context",
+          "evidence_classification": "unverified_candidate",
+          "claimed_basis": "factually_established_magic_and_character_link",
+          "summary": "Explains Elantrian magic and curses relevant to key late-story elements in Tress of the Emerald Sea.",
+          "spoiler_notes": "Do not reveal antagonist nature or Hoid's subplot outcome before completion.",
+          "uncertainty": "Pending Coppermind/primary citation with exact locator.",
+          "sources": [
+            {
+              "url": "PENDING_PRIMARY_OR_COPPERMIND_URL",
+              "locator": "PENDING_SECTION_LOCATOR",
+              "access_date": "PENDING_YYYY-MM-DD",
+              "verification_status": "pending"
+            }
+          ]
+        },
+        {
+          "target_id": "hero-of-ages",
+          "proposed_type": "recommended_context",
+          "evidence_classification": "unverified_candidate",
+          "claimed_basis": "factually_established_species_and_worldhopper_link",
+          "summary": "Establishes Kandra lore relevant to a supporting crew member in Tress of the Emerald Sea.",
+          "spoiler_notes": "Keep crew member nature gated; consider whether final-empire or hero-of-ages is the cleaner target.",
+          "uncertainty": "Pending Coppermind/primary citation and editorial decision on Mistborn Era 1 target work ID.",
+          "sources": [
+            {
+              "url": "PENDING_PRIMARY_OR_COPPERMIND_URL",
+              "locator": "PENDING_SECTION_LOCATOR",
+              "access_date": "PENDING_YYYY-MM-DD",
+              "verification_status": "pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "sunlit-man",
+      "status": "needs_review",
+      "confidence": "medium",
+      "disposition": "pending",
+      "findings": [
+        {
+          "target_id": "rhythm-of-war",
+          "proposed_type": "recommended_context",
+          "evidence_classification": "unverified_candidate",
+          "claimed_basis": "author_confirmed_protagonist_connection",
+          "summary": "Establishes the protagonist's prior Radiant background and history on Roshar.",
+          "spoiler_notes": "Do not reveal Nomad's Roshar identity in reader-facing copy.",
+          "uncertainty": "Pending official Brandon Sanderson / Secret Project #4 announcement or Coppermind locator.",
+          "sources": [
+            {
+              "url": "PENDING_OFFICIAL_OR_COPPERMIND_URL",
+              "locator": "PENDING_SECTION_LOCATOR",
+              "access_date": "PENDING_YYYY-MM-DD",
+              "verification_status": "pending"
+            }
+          ]
+        },
+        {
+          "target_id": "dawnshard",
+          "proposed_type": "recommended_context",
+          "evidence_classification": "unverified_candidate",
+          "claimed_basis": "factually_established_lore_link",
+          "summary": "Establishes Dawnshard lore underlying the protagonist's Torment.",
+          "spoiler_notes": "Keep Dawnshard and Torment origins gated.",
+          "uncertainty": "Pending Coppermind/primary citation with exact locator.",
+          "sources": [
+            {
+              "url": "PENDING_PRIMARY_OR_COPPERMIND_URL",
+              "locator": "PENDING_SECTION_LOCATOR",
+              "access_date": "PENDING_YYYY-MM-DD",
+              "verification_status": "pending"
+            }
+          ]
+        },
+        {
+          "target_id": "shadows-for-silence",
+          "proposed_type": "recommended_context",
+          "evidence_classification": "unverified_candidate",
+          "claimed_basis": "factually_established_worldbuilding_link",
+          "summary": "Establishes Threnodite Shades and cultural ancestry relevant to Canticle's inhabitants.",
+          "spoiler_notes": "Safe high-level worldbuilding connection if phrased without plot details.",
+          "uncertainty": "Pending Coppermind/primary citation with exact locator.",
+          "sources": [
+            {
+              "url": "PENDING_PRIMARY_OR_COPPERMIND_URL",
+              "locator": "PENDING_SECTION_LOCATOR",
+              "access_date": "PENDING_YYYY-MM-DD",
+              "verification_status": "pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "wind-and-truth",
+      "status": "needs_review",
+      "confidence": "medium",
+      "disposition": "pending",
+      "findings": [
+        {
+          "target_id": "warbreaker",
+          "proposed_type": "recommended_context",
+          "evidence_classification": "unverified_candidate",
+          "claimed_basis": "factually_established_crossover",
+          "summary": "Continues Nalthian character and sentient-weapon threads in Stormlight Book 5.",
+          "spoiler_notes": "Gate character identity reveals behind completion.",
+          "uncertainty": "Pending Coppermind/primary citation with exact locator.",
+          "sources": [
+            {
+              "url": "PENDING_PRIMARY_OR_COPPERMIND_URL",
+              "locator": "PENDING_SECTION_LOCATOR",
+              "access_date": "PENDING_YYYY-MM-DD",
+              "verification_status": "pending"
+            }
+          ]
+        },
+        {
+          "target_id": "sunlit-man",
+          "proposed_type": "related_work",
+          "evidence_classification": "unverified_candidate",
+          "claimed_basis": "author_confirmed_companion_flash_forward",
+          "summary": "Companion novel exploring the post-Arc-1 trajectory of a Stormlight character.",
+          "spoiler_notes": "Do not name the shared character in reader-facing copy; verify bidirectional UI handling.",
+          "uncertainty": "Pending official Brandon Sanderson statement on reading order relative to Wind and Truth.",
+          "sources": [
+            {
+              "url": "PENDING_OFFICIAL_OR_COPPERMIND_URL",
+              "locator": "PENDING_SECTION_LOCATOR",
+              "access_date": "PENDING_YYYY-MM-DD",
+              "verification_status": "pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "isles-of-emberdark",
+      "status": "needs_review",
+      "confidence": "medium",
+      "disposition": "pending",
+      "findings": [
+        {
+          "target_id": "drominad-essay",
+          "proposed_type": "recommended_context",
+          "evidence_classification": "unverified_candidate",
+          "claimed_basis": "factually_established_system_link",
+          "summary": "Frames First of the Sun, Aviar, and the Drominad system.",
+          "spoiler_notes": "Safe planetary framing; verify catalog representation of Sixth of the Dusk.",
+          "uncertainty": "Pending official BackerKit/Dragonsteel description and Coppermind locator.",
+          "sources": [
+            {
+              "url": "PENDING_OFFICIAL_OR_COPPERMIND_URL",
+              "locator": "PENDING_SECTION_LOCATOR",
+              "access_date": "PENDING_YYYY-MM-DD",
+              "verification_status": "pending"
+            }
+          ]
+        },
+        {
+          "target_id": "shadows-for-silence",
+          "proposed_type": "recommended_context",
+          "evidence_classification": "unverified_candidate",
+          "claimed_basis": "factually_established_cosmere_link",
+          "summary": "Provides context on Threnodite cognitive hazards relevant to Emberdark's wider Cosmere conflict.",
+          "spoiler_notes": "Keep late-Cosmere conflict details gated.",
+          "uncertainty": "Pending Coppermind/primary citation with exact locator.",
+          "sources": [
+            {
+              "url": "PENDING_PRIMARY_OR_COPPERMIND_URL",
+              "locator": "PENDING_SECTION_LOCATOR",
+              "access_date": "PENDING_YYYY-MM-DD",
+              "verification_status": "pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "elantris",
+      "status": "needs_review",
+      "confidence": "medium",
+      "disposition": "pending",
+      "findings": [
+        {
+          "target_id": "emperors-soul",
+          "proposed_type": "related_work",
+          "evidence_classification": "unverified_candidate",
+          "claimed_basis": "factually_established_shared_planet",
+          "summary": "Set on the same planet (Sel) with an independent story and magic system.",
+          "spoiler_notes": "Spoiler-safe bidirectional companion.",
+          "uncertainty": "Pending official/Coppermind citation with exact locator.",
+          "sources": [
+            {
+              "url": "PENDING_OFFICIAL_OR_COPPERMIND_URL",
+              "locator": "PENDING_SECTION_LOCATOR",
+              "access_date": "PENDING_YYYY-MM-DD",
+              "verification_status": "pending"
+            }
+          ]
+        },
+        {
+          "target_id": "hope-of-elantris",
+          "proposed_type": "related_work",
+          "evidence_classification": "unverified_candidate",
+          "claimed_basis": "author_confirmed_companion_short",
+          "summary": "Companion short story set during Elantris's climax.",
+          "spoiler_notes": "Must only be read after Elantris; check existing required_prerequisite on hope-of-elantris.",
+          "uncertainty": "Pending official/Arcanum Unbounded postscript citation and UI directionality check.",
+          "sources": [
+            {
+              "url": "PENDING_OFFICIAL_OR_COPPERMIND_URL",
+              "locator": "PENDING_SECTION_LOCATOR",
+              "access_date": "PENDING_YYYY-MM-DD",
+              "verification_status": "pending"
+            }
+          ]
+        },
+        {
+          "target_id": "selish-essay",
+          "proposed_type": "related_work",
+          "evidence_classification": "unverified_candidate",
+          "claimed_basis": "factually_established_system_essay",
+          "summary": "Ars Arcanum planetary essay covering Sel and the Dor.",
+          "spoiler_notes": "Best surfaced after Elantris completion.",
+          "uncertainty": "Pending Arcanum Unbounded / Coppermind citation with locator.",
+        
+
+end of entry 02
+
 ---
