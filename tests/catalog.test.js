@@ -240,7 +240,7 @@ describe("collection catalog metadata", () => {
 
 
   it("preserves the six verified Arcanum system-introduction audiobook runtimes", () => {
-    const expectedMinutes = {
+    const expectedSeconds = {
       "selish-essay": 252,
       "scadrial-essay": 256,
       "taldain-essay": 195,
@@ -248,15 +248,16 @@ describe("collection catalog metadata", () => {
       "drominad-essay": 149,
       "rosharan-essay": 272,
     };
-    for (const [id, minutes] of Object.entries(expectedMinutes)) {
+    for (const [id, seconds] of Object.entries(expectedSeconds)) {
       const audio = BOOK_MAP[id].measurements.audio.find((item) => item.basis === "contained_section");
       expect(audio).toMatchObject({
         type: "standard_audiobook",
         verificationStatus: "verified",
         evidenceId: expect.stringMatching(/^165-A0[1-6]$/),
         sourceType: "maintainer_supplied_transcription",
+        approximate: true,
       });
-      expect(Math.round(audio.hours * 60)).toBe(minutes);
+      expect(Math.round(audio.hours * 3600)).toBe(seconds);
     }
   });
 
