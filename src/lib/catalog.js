@@ -30,7 +30,7 @@ export const WORK_MAP = Object.freeze(
 export const COLLECTIONS = Object.freeze(RAW_COLLECTIONS.map((collection) => Object.freeze({
   ...collection,
   workIds: Object.freeze([...collection.workIds]),
-}))); 
+})));
 
 export function getCollectionsForWork(workId, collections = COLLECTIONS) {
   if (typeof workId !== "string" || !Array.isArray(collections)) return [];
