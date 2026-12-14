@@ -8,6 +8,7 @@ import {
   getProgressSummary,
   getRequiredPrerequisiteIds,
   getStatus,
+  getVisibleWorkRelationships,
   getVisibleMetadataValue,
   isMetadataVisible,
   hasMainCharacterRoster,
@@ -83,12 +84,29 @@ describe("unified catalog access", () => {
     expect(getRequiredPrerequisiteIds(item)).toEqual(["work-a"]);
   });
 
-  it("keeps optional relationships from blocking readiness", () => {
-    const item = work("work-c", [
-      { targetId: "work-a", type: "related_work" },
+  it("uses only required prerequisites for readiness and missing-prerequisite results", () => {
+    const item = work("synthetic-work", [
+      { targetId: "warbreaker", type: "required_prerequisite" },
+      { targetId: "elantris", type: "recommended_context" },
+      { targetId: "way-of-kings", type: "related_work" },
     ]);
-    expect(getStatus(item, [])).toBe("unlocked");
-    expect(getMissingPrereqs(item, [])).toEqual([]);
+
+    expect(getStatus(item, ["elantris", "way-of-kings"])).toBe("locked");
+    expect(getMissingPrereqs(item, ["elantris", "way-of-kings"]).map(({ id }) => id)).toEqual(["warbreaker"]);
+    expect(getStatus(item, ["warbreaker"])).toBe("unlocked");
+    expect(getMissingPrereqs(item, ["warbreaker"])).toEqual([]);
+  });
+
+  it("keeps every relationship type behind the owning work's completion boundary", () => {
+    const item = work("work-c", [
+      { targetId: "work-a", type: "required_prerequisite" },
+      { targetId: "work-b", type: "recommended_context" },
+      { targetId: "work-d", type: "related_work" },
+    ]);
+
+    expect(getVisibleWorkRelationships(item, [])).toEqual([]);
+    expect(getVisibleWorkRelationships(item, ["work-a"])).toEqual([]);
+    expect(getVisibleWorkRelationships(item, ["work-c"])).toEqual(item.relationships);
   });
 
   it("requires Secret History before The Lost Metal", () => {

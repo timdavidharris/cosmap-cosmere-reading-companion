@@ -71,6 +71,25 @@ describe("multiple reading and up-next selections", () => {
     toggleUpNext(s, "nope");
     expect(s.upNextIds).toEqual([]);
   });
+
+  it("keeps a work ineligible when only some required prerequisites are complete", () => {
+    const s = { ...fresh(), completed: ["warbreaker"] };
+    expect(setCompleted(s, "words-of-radiance", true)).toBe(false);
+    toggleReading(s, "words-of-radiance");
+    toggleUpNext(s, "words-of-radiance");
+    expect(s.completed).toEqual(["warbreaker"]);
+    expect(s.readingIds).toEqual([]);
+    expect(s.upNextIds).toEqual([]);
+
+    const imported = {
+      completed: [],
+      readingIds: ["words-of-radiance"],
+      upNextIds: ["words-of-radiance"],
+    };
+    normalize(imported);
+    expect(imported.readingIds).toEqual([]);
+    expect(imported.upNextIds).toEqual([]);
+  });
 });
 
 describe("normalize", () => {

@@ -207,10 +207,16 @@ describe("target catalog validation", () => {
     ]));
   });
 
-  it("does not treat optional relationships as prerequisite edges", () => {
+  it("accepts distinct optional relationship types without treating them as prerequisite edges", () => {
     const works = [
-      validWork("work-a", { relationships: [{ targetId: "work-b", type: "related_work" }] }),
-      validWork("work-b", { relationships: [{ targetId: "work-a", type: "recommended_context" }] }),
+      validWork("work-a", {
+        relationships: [
+          { targetId: "work-b", type: "recommended_context" },
+          { targetId: "work-c", type: "related_work" },
+        ],
+      }),
+      validWork("work-b", { relationships: [{ targetId: "work-a", type: "related_work" }] }),
+      validWork("work-c", { relationships: [{ targetId: "work-a", type: "recommended_context" }] }),
     ];
     expect(validateWorksCatalog(works)).toEqual([]);
   });
