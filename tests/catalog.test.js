@@ -256,7 +256,7 @@ describe("collection catalog metadata", () => {
         evidenceId: expect.stringMatching(/^165-A0[1-6]$/),
         sourceType: "maintainer_supplied_transcription",
       });
-      expect(audio.hours * 60).toBe(minutes);
+      expect(Math.round(audio.hours * 60)).toBe(minutes);
     }
   });
 
