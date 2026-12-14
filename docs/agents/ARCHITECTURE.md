@@ -32,6 +32,16 @@ CosMap is a browser application built with vanilla JavaScript ES modules and Vit
 - Book metadata is data, not a trusted source of truth. Follow [DATA_GUIDELINES.md](DATA_GUIDELINES.md) for changes.
 - Preserve spoiler gating consistently across every rendering mode and navigation path.
 
+## Reading relationship contract
+
+Work relationships are typed catalog edges. Keep their semantics distinct:
+
+- `required_prerequisite` is the only relationship type used by readiness, missing-prerequisite, completion eligibility, and active-shelf eligibility.
+- `recommended_context` is optional context. It may be useful to a reader but never blocks access or progress.
+- `related_work` is informational and carries no implied reading order or access/progress effect.
+
+The catalog validator recognizes relationship types and checks graph integrity, but prerequisite graph checks must include only `required_prerequisite` edges. Relationship disclosure is separately controlled by `getVisibleWorkRelationships`, which hides all relationship types until the owning work is completed. Do not bypass this shared visibility boundary when exposing relationship labels or targets.
+
 ## Spoiler-protection boundary
 
 The catalog access layer owns a single field- and relationship-level visibility policy. Metadata thresholds are evaluated from completed work IDs, independently of the target work's ready/locked status. Unknown fields and missing or malformed policy definitions fail closed. Rendering, search indexing, browse-category filtering, relationship labels, and jump targets must obtain later-threshold values through this boundary; they must not read protected catalog fields directly.
