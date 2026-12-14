@@ -115,7 +115,7 @@ describe("book view rendering", () => {
     stubDocument();
     const essayIds = ["selish-essay", "scadrial-essay", "taldain-essay", "threnodite-essay", "drominad-essay", "rosharan-essay"];
     const essays = essayIds.map((id) => BOOKS.find((work) => work.id === id));
-    const expected = ["4h 12m audiobook", "4h 16m audiobook", "3h 15m audiobook", "3h 34m audiobook", "2h 29m audiobook", "4h 32m audiobook"];
+    const expected = ["~4m audiobook", "~4m audiobook", "~3m audiobook", "~4m audiobook", "~2m audiobook", "~5m audiobook"];
 
     renderContent({ ...createState("cards"), bookLengthDisplay: "audiobook" }, essays);
     for (const runtime of expected) expect(contentArea.innerHTML).toContain(runtime);
