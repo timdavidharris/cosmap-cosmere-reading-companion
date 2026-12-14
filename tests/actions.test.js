@@ -77,7 +77,7 @@ describe("multiple reading and up-next selections", () => {
     expect(setCompleted(s, "words-of-radiance", true)).toBe(false);
     toggleReading(s, "words-of-radiance");
     toggleUpNext(s, "words-of-radiance");
-    expect(s.completed).toEqual([]);
+    expect(s.completed).toEqual(["warbreaker"]);
     expect(s.readingIds).toEqual([]);
     expect(s.upNextIds).toEqual([]);
 
