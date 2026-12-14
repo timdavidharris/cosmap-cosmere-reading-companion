@@ -613,7 +613,7 @@
       "audio": [
         {
           "type": "standard_audiobook",
-          "hours": 4.266666666666667,
+          "hours": 0.07111111111111111,
           "recording": "Audible Arcanum Unbounded audiobook — The Scadrian System introduction",
           "source": "https://www.audible.com/pd/B01K5Q6VWO",
           "verificationStatus": "verified",
@@ -622,7 +622,8 @@
           "sourceType": "maintainer_supplied_transcription",
           "basis": "contained_section",
           "auditDate": "2026-12-14",
-          "transcriptionDate": "2026-12-14"
+          "transcriptionDate": "2026-12-14",
+          "approximate": true
         }
       ]
     }
@@ -670,7 +671,7 @@
       "audio": [
         {
           "type": "standard_audiobook",
-          "hours": 3.25,
+          "hours": 0.05416666666666667,
           "recording": "Audible Arcanum Unbounded audiobook — The Taldain System introduction",
           "source": "https://www.audible.com/pd/B01K5Q6VWO",
           "verificationStatus": "verified",
@@ -679,7 +680,8 @@
           "sourceType": "maintainer_supplied_transcription",
           "basis": "contained_section",
           "auditDate": "2026-12-14",
-          "transcriptionDate": "2026-12-14"
+          "transcriptionDate": "2026-12-14",
+          "approximate": true
         }
       ]
     }
@@ -929,7 +931,7 @@
       "audio": [
         {
           "type": "standard_audiobook",
-          "hours": 4.2,
+          "hours": 0.07,
           "recording": "Audible Arcanum Unbounded audiobook — The Selish System introduction",
           "source": "https://www.audible.com/pd/B01K5Q6VWO",
           "verificationStatus": "verified",
@@ -938,7 +940,8 @@
           "sourceType": "maintainer_supplied_transcription",
           "basis": "contained_section",
           "auditDate": "2026-12-14",
-          "transcriptionDate": "2026-12-14"
+          "transcriptionDate": "2026-12-14",
+          "approximate": true
         }
       ]
     }
@@ -1051,7 +1054,7 @@
       "audio": [
         {
           "type": "standard_audiobook",
-          "hours": 3.5666666666666664,
+          "hours": 0.059444444444444446,
           "recording": "Audible Arcanum Unbounded audiobook — The Threnodite System introduction",
           "source": "https://www.audible.com/pd/B01K5Q6VWO",
           "verificationStatus": "verified",
@@ -1060,7 +1063,8 @@
           "sourceType": "maintainer_supplied_transcription",
           "basis": "contained_section",
           "auditDate": "2026-12-14",
-          "transcriptionDate": "2026-12-14"
+          "transcriptionDate": "2026-12-14",
+          "approximate": true
         }
       ]
     }
@@ -1164,7 +1168,7 @@
       "audio": [
         {
           "type": "standard_audiobook",
-          "hours": 4.533333333333333,
+          "hours": 0.07555555555555556,
           "recording": "Audible Arcanum Unbounded audiobook — The Rosharan System introduction",
           "source": "https://www.audible.com/pd/B01K5Q6VWO",
           "verificationStatus": "verified",
@@ -1173,7 +1177,8 @@
           "sourceType": "maintainer_supplied_transcription",
           "basis": "contained_section",
           "auditDate": "2026-12-14",
-          "transcriptionDate": "2026-12-14"
+          "transcriptionDate": "2026-12-14",
+          "approximate": true
         }
       ]
     }
@@ -2356,7 +2361,7 @@
       "audio": [
         {
           "type": "standard_audiobook",
-          "hours": 2.4833333333333334,
+          "hours": 0.04138888888888889,
           "recording": "Audible Arcanum Unbounded audiobook — The Drominad System introduction",
           "source": "https://www.audible.com/pd/B01K5Q6VWO",
           "verificationStatus": "verified",
@@ -2365,7 +2370,8 @@
           "sourceType": "maintainer_supplied_transcription",
           "basis": "contained_section",
           "auditDate": "2026-12-14",
-          "transcriptionDate": "2026-12-14"
+          "transcriptionDate": "2026-12-14",
+          "approximate": true
         }
       ]
     }
