@@ -205,3 +205,57 @@ describe("book view rendering", () => {
     }
   });
 });
+
+
+describe("series and collection metadata presentation", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    contentArea.innerHTML = "";
+    resultsSummary.textContent = "";
+  });
+
+  function stubDocument() {
+    vi.stubGlobal("document", {
+      getElementById(id) {
+        if (id === "content-area") return contentArea;
+        if (id === "results-summary") return resultsSummary;
+        return null;
+      },
+    });
+  }
+
+  const syntheticWorks = [
+    { id: "series-only", title: "Series Only", series: "Synthetic Series", world: "Synthetic", publicationDate: "2000-01-01", relationships: [], measurements: {}, browseCategories: [], browseOrder: 1 },
+    { id: "collection-only", title: "Collection Only", world: "Synthetic", publicationDate: "2000-01-01", relationships: [], measurements: {}, browseCategories: [], browseOrder: 2 },
+    { id: "both", title: "Both Metadata Types", series: "Synthetic Series", world: "Synthetic", publicationDate: "2000-01-01", relationships: [], measurements: {}, browseCategories: [], browseOrder: 3 },
+    { id: "neither", title: "Neither Metadata Type", world: "Synthetic", publicationDate: "2000-01-01", relationships: [], measurements: {}, browseCategories: [], browseOrder: 4 },
+  ];
+  const syntheticCollections = [
+    { id: "collection-a", title: "Synthetic Collection A", workIds: ["collection-only", "both"] },
+    { id: "collection-b", title: "Synthetic Collection B", workIds: ["both"] },
+  ];
+
+  it("labels series and every collection independently in cards and table rows", () => {
+    stubDocument();
+    renderContent(createState("cards"), syntheticWorks, syntheticCollections);
+    expect(contentArea.innerHTML).toContain('aria-label="Series: Synthetic Series"');
+    expect(contentArea.innerHTML).toContain('aria-label="Collections: Synthetic Collection A, Synthetic Collection B"');
+    expect(contentArea.innerHTML).toContain('aria-label="Collections: Synthetic Collection A"');
+
+    renderContent(createState("list"), syntheticWorks, syntheticCollections);
+    expect(contentArea.innerHTML).toContain("<strong>Series:</strong> Synthetic Series");
+    expect(contentArea.innerHTML).toContain("<strong>Collections:</strong> Synthetic Collection A, Synthetic Collection B");
+    expect(contentArea.innerHTML).not.toContain("Collections:</strong> </div>");
+    expect(contentArea.innerHTML).not.toContain("Series:</strong> </div>");
+  });
+
+  it("includes collection titles in search without deriving them from series labels", () => {
+    const member = BOOKS.find((work) => work.id === "secret-history");
+    const nonMember = { ...member, id: "synthetic-non-member" };
+    expect(getBookSearchText(member)).toContain("arcanum unbounded");
+    expect(getBookSearchText(nonMember)).not.toContain("arcanum unbounded");
+    expect(getBookSearchText(nonMember, [], [
+      { id: "synthetic-collection", title: "Synthetic Collection", workIds: ["synthetic-non-member"] },
+    ])).toContain("synthetic collection");
+  });
+});
