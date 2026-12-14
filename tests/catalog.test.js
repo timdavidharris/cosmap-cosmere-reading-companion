@@ -233,10 +233,11 @@ describe("catalog metadata visibility", () => {
 describe("collection catalog metadata", () => {
   it("resolves verified collection memberships without changing work identity", () => {
     const collectionWorkIds = COLLECTIONS.flatMap(({ workIds }) => workIds);
-    expect(COLLECTIONS).toHaveLength(1);
+    expect(COLLECTIONS).toHaveLength(2);
     expect(getCollectionsForWork("secret-history").map(({ id }) => id)).toEqual(["arcanum-unbounded"]);
     expect(getCollectionsForWork("warbreaker")).toEqual([]);
-    expect(collectionWorkIds).toHaveLength(12);
+    expect(getCollectionsForWork("white-sand").map(({ id }) => id)).toEqual(["white-sand-omnibus"]);
+    expect(collectionWorkIds).toHaveLength(13);
     expect(new Set(collectionWorkIds).size).toBe(12);
     expect(WORKS).toHaveLength(35);
     expect(getProgressSummary([]).total).toBe(35);
