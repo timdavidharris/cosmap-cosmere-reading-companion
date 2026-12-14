@@ -85,16 +85,16 @@ describe("unified catalog access", () => {
   });
 
   it("uses only required prerequisites for readiness and missing-prerequisite results", () => {
-    const item = work("work-c", [
-      { targetId: "work-a", type: "required_prerequisite" },
-      { targetId: "work-b", type: "recommended_context" },
-      { targetId: "work-d", type: "related_work" },
+    const item = work("synthetic-work", [
+      { targetId: "warbreaker", type: "required_prerequisite" },
+      { targetId: "elantris", type: "recommended_context" },
+      { targetId: "way-of-kings", type: "related_work" },
     ]);
 
-    expect(getStatus(item, ["work-b", "work-d"])).toBe("locked");
-    expect(getMissingPrereqs(item, ["work-b", "work-d"]).map(({ id }) => id)).toEqual(["work-a"]);
-    expect(getStatus(item, ["work-a"])).toBe("unlocked");
-    expect(getMissingPrereqs(item, ["work-a"])).toEqual([]);
+    expect(getStatus(item, ["elantris", "way-of-kings"])).toBe("locked");
+    expect(getMissingPrereqs(item, ["elantris", "way-of-kings"]).map(({ id }) => id)).toEqual(["warbreaker"]);
+    expect(getStatus(item, ["warbreaker"])).toBe("unlocked");
+    expect(getMissingPrereqs(item, ["warbreaker"])).toEqual([]);
   });
 
   it("keeps every relationship type behind the owning work's completion boundary", () => {
