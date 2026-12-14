@@ -151,7 +151,7 @@ function renderBookLength(book, state) {
 
 export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
   const container = document.getElementById("content-area");
-  const list = getFilteredAndSortedBooks(state, books);
+  const list = getFilteredAndSortedBooks(state, books, collections);
   const summary = document.getElementById("results-summary");
   if (summary) summary.textContent = `${list.length} of ${books.length} books`;
 
