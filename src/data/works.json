@@ -465,6 +465,21 @@
           "basis": "edition",
           "auditDate": "2026-12-10"
         }
+      ],
+      "audio": [
+        {
+          "type": "standard_audiobook",
+          "hours": 5.967222222222222,
+          "recording": "Audible Arcanum Unbounded contained story section plus postscript",
+          "source": "https://www.audible.com/pd/B01K5Q6VWO",
+          "verificationStatus": "verified",
+          "evidenceId": "108-A07",
+          "confidence": "medium",
+          "sourceType": "maintainer_supplied_transcription",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10",
+          "transcriptionDate": "2026-12-07"
+        }
       ]
     },
     "mainCharacters": [
@@ -518,7 +533,37 @@
     "browseCategories": [
       "Short Reads"
     ],
-    "workType": "Short Story"
+    "workType": "Short Story",
+    "measurements": {
+      "pages": [
+        {
+          "value": 22,
+          "edition": "Arcanum Unbounded section pp. 175–196",
+          "source": "https://openlibrary.org/works/OL17770504W/Arcanum_Unbounded",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P08",
+          "confidence": "medium",
+          "sourceType": "corroborated_secondary",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10"
+        }
+      ],
+      "audio": [
+        {
+          "type": "standard_audiobook",
+          "hours": 0.7780555555555555,
+          "recording": "Audible Arcanum Unbounded contained story section plus postscript",
+          "source": "https://www.audible.com/pd/B01K5Q6VWO",
+          "verificationStatus": "verified",
+          "evidenceId": "108-A08",
+          "confidence": "medium",
+          "sourceType": "maintainer_supplied_transcription",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10",
+          "transcriptionDate": "2026-12-07"
+        }
+      ]
+    }
   },
   {
     "id": "scadrial-essay",
@@ -550,7 +595,22 @@
       "Magic & Worldbuilding",
       "Short Reads"
     ],
-    "workType": "Essay"
+    "workType": "Essay",
+    "measurements": {
+      "pages": [
+        {
+          "value": 4,
+          "edition": "Arcanum Unbounded section pp. 149–152",
+          "source": "https://openlibrary.org/works/OL17770504W/Arcanum_Unbounded",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P09",
+          "confidence": "medium",
+          "sourceType": "corroborated_secondary",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "taldain-essay",
@@ -577,7 +637,22 @@
       "Magic & Worldbuilding",
       "Short Reads"
     ],
-    "workType": "Essay"
+    "workType": "Essay",
+    "measurements": {
+      "pages": [
+        {
+          "value": 4,
+          "edition": "Arcanum Unbounded section pp. 367–370",
+          "source": "https://openlibrary.org/works/OL17770504W/Arcanum_Unbounded",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P10",
+          "confidence": "medium",
+          "sourceType": "corroborated_secondary",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "white-sand",
@@ -744,7 +819,37 @@
     "browseCategories": [
       "Short Reads"
     ],
-    "workType": "Short Story"
+    "workType": "Short Story",
+    "measurements": {
+      "pages": [
+        {
+          "value": 24,
+          "edition": "Arcanum Unbounded section pp. 125–148",
+          "source": "https://openlibrary.org/works/OL17770504W/Arcanum_Unbounded",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P13",
+          "confidence": "medium",
+          "sourceType": "corroborated_secondary",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10"
+        }
+      ],
+      "audio": [
+        {
+          "type": "standard_audiobook",
+          "hours": 0.805,
+          "recording": "Audible Arcanum Unbounded contained story section plus postscript",
+          "source": "https://www.audible.com/pd/B01K5Q6VWO",
+          "verificationStatus": "verified",
+          "evidenceId": "108-A13",
+          "confidence": "medium",
+          "sourceType": "maintainer_supplied_transcription",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10",
+          "transcriptionDate": "2026-12-07"
+        }
+      ]
+    }
   },
   {
     "id": "selish-essay",
@@ -776,7 +881,22 @@
       "Magic & Worldbuilding",
       "Short Reads"
     ],
-    "workType": "Essay"
+    "workType": "Essay",
+    "measurements": {
+      "pages": [
+        {
+          "value": 4,
+          "edition": "Arcanum Unbounded section pp. 15–18",
+          "source": "https://openlibrary.org/works/OL17770504W/Arcanum_Unbounded",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P14",
+          "confidence": "medium",
+          "sourceType": "corroborated_secondary",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "emperors-soul",
@@ -868,7 +988,22 @@
       "Magic & Worldbuilding",
       "Short Reads"
     ],
-    "workType": "Essay"
+    "workType": "Essay",
+    "measurements": {
+      "pages": [
+        {
+          "value": 4,
+          "edition": "Arcanum Unbounded section pp. 415–418",
+          "source": "https://openlibrary.org/works/OL17770504W/Arcanum_Unbounded",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P16",
+          "confidence": "medium",
+          "sourceType": "corroborated_secondary",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "shadows-for-silence",
@@ -902,7 +1037,24 @@
       "Dark & Intense",
       "Short Reads"
     ],
-    "workType": "Novella"
+    "workType": "Novella",
+    "measurements": {
+      "audio": [
+        {
+          "type": "standard_audiobook",
+          "hours": 2.1591666666666667,
+          "recording": "Audible Arcanum Unbounded contained story section plus postscript",
+          "source": "https://www.audible.com/pd/B01K5Q6VWO",
+          "verificationStatus": "verified",
+          "evidenceId": "108-A17",
+          "confidence": "medium",
+          "sourceType": "maintainer_supplied_transcription",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10",
+          "transcriptionDate": "2026-12-07"
+        }
+      ]
+    }
   },
   {
     "id": "rosharan-essay",
@@ -934,7 +1086,22 @@
       "Magic & Worldbuilding",
       "Short Reads"
     ],
-    "workType": "Essay"
+    "workType": "Essay",
+    "measurements": {
+      "pages": [
+        {
+          "value": 4,
+          "edition": "Arcanum Unbounded section pp. 533–536",
+          "source": "https://openlibrary.org/works/OL17770504W/Arcanum_Unbounded",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P18",
+          "confidence": "medium",
+          "sourceType": "corroborated_secondary",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "elsecaller-lopen",
@@ -1480,7 +1647,37 @@
       "Short Reads",
       "Light & Heartwarming"
     ],
-    "workType": "Short Story"
+    "workType": "Short Story",
+    "measurements": {
+      "pages": [
+        {
+          "value": 22,
+          "edition": "Arcanum Unbounded section extent",
+          "source": "https://openlibrary.org/works/OL17770504W/Arcanum_Unbounded",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P26",
+          "confidence": "medium",
+          "sourceType": "corroborated_secondary",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10"
+        }
+      ],
+      "audio": [
+        {
+          "type": "standard_audiobook",
+          "hours": 0.8,
+          "recording": "Audible Arcanum Unbounded contained story section plus postscript",
+          "source": "https://www.audible.com/pd/B01K5Q6VWO",
+          "verificationStatus": "verified",
+          "evidenceId": "108-A26",
+          "confidence": "medium",
+          "sourceType": "maintainer_supplied_transcription",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10",
+          "transcriptionDate": "2026-12-07"
+        }
+      ]
+    }
   },
   {
     "id": "shadows-of-self",
@@ -2066,7 +2263,22 @@
       "Magic & Worldbuilding",
       "Short Reads"
     ],
-    "workType": "Essay"
+    "workType": "Essay",
+    "measurements": {
+      "pages": [
+        {
+          "value": 4,
+          "edition": "Arcanum Unbounded section pp. 475–478",
+          "source": "https://openlibrary.org/works/OL17770504W/Arcanum_Unbounded",
+          "verificationStatus": "verified",
+          "evidenceId": "108-P34",
+          "confidence": "medium",
+          "sourceType": "corroborated_secondary",
+          "basis": "contained_section",
+          "auditDate": "2026-12-10"
+        }
+      ]
+    }
   },
   {
     "id": "isles-of-emberdark",
