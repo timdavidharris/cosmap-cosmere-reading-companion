@@ -16,5 +16,12 @@
       "edgedancer",
       "allomancer-jak"
     ]
+  },
+  {
+    "id": "white-sand-omnibus",
+    "title": "White Sand Omnibus",
+    "workIds": [
+      "white-sand"
+    ]
   }
 ]
