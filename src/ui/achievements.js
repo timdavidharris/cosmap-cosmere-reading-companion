@@ -17,23 +17,23 @@ export function renderAchievements(completedWorkIds = []) {
 
   container.innerHTML = ACHIEVEMENT_CATEGORIES.map((category) => {
     const categoryAchievements = locked.filter((achievement) => achievement.category === category);
-    const cards = categoryAchievements.length
-      ? categoryAchievements.map((achievement) => `
-        <article class="achievement-card">
-          <div class="achievement-card-heading">
-            <h4>${escapeHtml(achievement.title)}</h4>
-            <span class="achievement-progress-count">${achievement.completedCount} / ${achievement.requiredCount}</span>
-          </div>
-          <p>${escapeHtml(achievement.description)}</p>
-          <div class="achievement-progress" role="progressbar"
-            aria-label="Progress toward ${escapeHtml(achievement.title)}"
-            aria-valuemin="0" aria-valuemax="${achievement.requiredCount}"
-            aria-valuenow="${achievement.completedCount}">
-            <span style="width: ${achievement.progressPercent}%"></span>
-          </div>
-        </article>
-      `).join("")
-      : '<p class="achievements-category-empty">No locked achievements in this category.</p>';
+    if (categoryAchievements.length === 0) return "";
+
+    const cards = categoryAchievements.map((achievement) => `
+      <article class="achievement-card">
+        <div class="achievement-card-heading">
+          <h4>${escapeHtml(achievement.title)}</h4>
+          <span class="achievement-progress-count">${achievement.completedCount} / ${achievement.requiredCount}</span>
+        </div>
+        <p>${escapeHtml(achievement.description)}</p>
+        <div class="achievement-progress" role="progressbar"
+          aria-label="Progress toward ${escapeHtml(achievement.title)}"
+          aria-valuemin="0" aria-valuemax="${achievement.requiredCount}"
+          aria-valuenow="${achievement.completedCount}">
+          <span style="width: ${achievement.progressPercent}%"></span>
+        </div>
+      </article>
+    `).join("");
 
     return `
       <section class="achievement-category" aria-labelledby="achievement-category-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}">
