@@ -133,9 +133,12 @@ export function renderQuickShelf(state, { highlightRecommendations = false } = {
 
   shelfPills.innerHTML = renderJourneyContent(state, { recommendations });
   if (hasNewRecommendation) {
-    shelfPills.classList.remove("recommendations-new");
-    void shelfPills.offsetWidth;
-    shelfPills.classList.add("recommendations-new");
+    const recommendationSection = shelfPills.querySelector(".journey-recommendations");
+    if (recommendationSection) {
+      recommendationSection.classList.remove("recommendations-new");
+      void recommendationSection.offsetWidth;
+      recommendationSection.classList.add("recommendations-new");
+    }
     const announcement = document.getElementById("recommendation-announcement");
     if (announcement) announcement.textContent = "New reading recommendations are available.";
   }
