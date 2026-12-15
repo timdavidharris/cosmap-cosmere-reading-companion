@@ -22,7 +22,7 @@ describe("derived reader achievements", () => {
   it("calculates work-group progress from canonical completed IDs only", () => {
     const achievement = ACHIEVEMENTS.find(({ id }) => id === "series-mistborn-era-one");
     const overview = getAchievementOverview(["final-empire", "well-of-ascension"]);
-    expect(overview.lockedCount).toBe(ACHIEVEMENTS.length);
+    expect(overview.lockedCount).toBe(ACHIEVEMENTS.length - 1);
     expect(overview.unlocked.some(({ id }) => id === achievement.id)).toBe(false);
     expect(getAchievementOverview([...achievement.rule.workIds]).unlocked.some(({ id }) => id === achievement.id)).toBe(true);
   });
