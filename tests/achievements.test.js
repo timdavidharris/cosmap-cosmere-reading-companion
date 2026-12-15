@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bindAchievements, renderAchievements } from "../src/ui/achievements.js";
+import { bindAchievements, notifyNewAchievements, renderAchievements } from "../src/ui/achievements.js";
 import { COLLECTIONS, WORKS } from "../src/lib/catalog.js";
 import {
   ACHIEVEMENTS,
@@ -88,6 +88,7 @@ describe("derived reader achievements", () => {
     const nodes = {
       "achievements-unlocked": { innerHTML: "" },
       "achievements-locked-count": { textContent: "" },
+      "achievements-modal-locked-count": { textContent: "" },
       "achievements-unlocked-count": { textContent: "" },
       "achievements-trigger": { setAttribute: (name, value) => { nodes.triggerLabel = value; } },
     };
@@ -96,6 +97,7 @@ describe("derived reader achievements", () => {
     try {
       renderAchievements(earned.rule.workIds);
       expect(nodes["achievements-locked-count"].textContent).toBe(`${ACHIEVEMENTS.length - 2} locked`);
+      expect(nodes["achievements-modal-locked-count"].textContent).toBe(String(ACHIEVEMENTS.length - 2));
       expect(nodes["achievements-unlocked-count"].textContent).toBe("2 unlocked");
       expect(nodes.triggerLabel).toContain("2 unlocked");
       expect(nodes["achievements-unlocked"].innerHTML).toContain(earned.title);
@@ -197,6 +199,66 @@ describe("achievement notification interactions", () => {
 
       expect(modal.open).toBe(true);
       expect(toast.hidden).toBe(true);
+    } finally {
+      if (previousDocument === undefined) delete globalThis.document;
+      else globalThis.document = previousDocument;
+      if (previousWindow === undefined) delete globalThis.window;
+      else globalThis.window = previousWindow;
+    }
+  });
+
+
+
+  it("removes the previous confetti layer when a new unlock starts another burst", () => {
+    const layers = [];
+    const timers = new Map();
+    let nextTimer = 1;
+    const toast = { hidden: true };
+    const message = { textContent: "" };
+    const trigger = {
+      offsetWidth: 0,
+      classList: { remove() {}, add() {} },
+    };
+    const makeElement = () => ({
+      style: { setProperty() {} },
+      classList: { add() {}, remove() {} },
+      setAttribute() {},
+      append() {},
+      remove() { this.removed = true; },
+    });
+    const previousDocument = globalThis.document;
+    const previousWindow = globalThis.window;
+    globalThis.document = {
+      getElementById: (id) => ({
+        "achievement-unlock-toast": toast,
+        "achievement-unlock-message": message,
+        "achievements-trigger": trigger,
+      })[id] ?? null,
+      createElement: () => makeElement(),
+      body: { append: (layer) => layers.push(layer) },
+    };
+    globalThis.window = {
+      matchMedia: () => ({ matches: false }),
+      clearTimeout: (id) => timers.delete(id),
+      setTimeout: (callback) => {
+        const id = nextTimer++;
+        timers.set(id, callback);
+        return id;
+      },
+    };
+
+    try {
+      notifyNewAchievements([], ["warbreaker"]);
+      const firstLayer = layers[0];
+      expect(firstLayer.removed).not.toBe(true);
+
+      notifyNewAchievements(["warbreaker"], ["warbreaker", "final-empire", "elantris", "way-of-kings", "white-sand"]);
+      const secondLayer = layers[1];
+
+      expect(firstLayer.removed).toBe(true);
+      expect(secondLayer.removed).not.toBe(true);
+      for (const callback of timers.values()) callback();
+      expect(secondLayer.removed).toBe(true);
     } finally {
       if (previousDocument === undefined) delete globalThis.document;
       else globalThis.document = previousDocument;
