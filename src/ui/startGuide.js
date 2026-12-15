@@ -1,6 +1,7 @@
 import { jumpToBook } from "./jump.js";
 import { BOOKS, getApprovedTeaser } from "../lib/catalog.js";
 import { state } from "../state.js";
+import { saveStarterOnlyPreference } from "../lib/storage.js";
 import { renderContent } from "./render.js";
 
 export function bindStartGuide() {
@@ -27,6 +28,7 @@ export function bindStartGuide() {
   exploreButton.addEventListener("click", () => {
     state.starterOnly = false;
     state.prioritizeStartHere = false;
+    saveStarterOnlyPreference(false);
     renderContent();
     dialog.close();
   });
