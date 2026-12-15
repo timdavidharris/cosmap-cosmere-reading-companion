@@ -38,8 +38,8 @@ bindStartGuide();
 bindAchievements();
 
 await initializeAuth(async (user) => {
-  await syncProgressForUser(user, state, normalize, refreshAll);
-  if (state.completed.length || state.readingIds.length || state.upNextIds.length) {
+  const hasAccountHistory = await syncProgressForUser(user, state, normalize, refreshAll);
+  if (hasAccountHistory || state.completed.length || state.readingIds.length || state.upNextIds.length) {
     state.prioritizeStartHere = false;
     state.starterOnly = false;
     refreshAll();
