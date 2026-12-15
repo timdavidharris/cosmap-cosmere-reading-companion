@@ -6,7 +6,6 @@ export function renderAchievements(completedWorkIds = []) {
   if (!container) return;
 
   const { unlockedCount, locked } = getAchievementOverview(completedWorkIds);
-  const total = unlockedCount + locked.length;
   const countLabel = `${unlockedCount} ${unlockedCount === 1 ? "achievement" : "achievements"} unlocked`;
   const count = document.getElementById("achievements-count");
   if (count) count.textContent = countLabel;
