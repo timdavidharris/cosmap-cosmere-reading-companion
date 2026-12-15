@@ -126,14 +126,24 @@ export function bindControls() {
   document.body.addEventListener("click", (event) => {
     const historyMoveButton = event.target.closest("[data-history-move]");
     if (historyMoveButton) {
-      const moved = moveCompleted(
-        state,
-        historyMoveButton.dataset.historyMove,
-        historyMoveButton.dataset.direction,
-      );
+      const id = historyMoveButton.dataset.historyMove;
+      const direction = historyMoveButton.dataset.direction;
+      const moved = moveCompleted(state, id, direction);
       if (moved) {
         saveProgress(state);
         refreshAll();
+
+        // Re-rendering replaces the clicked control; restore keyboard focus
+        // to an available control for the same history entry.
+        const newIndex = state.completed.indexOf(id);
+        const focusDirection = (
+          (direction === "earlier" && newIndex === 0)
+          || (direction === "later" && newIndex === state.completed.length - 1)
+        ) ? (direction === "earlier" ? "later" : "earlier") : direction;
+        const focusTarget = Array.from(document.querySelectorAll("[data-history-move]"))
+          .find((button) => button.dataset.historyMove === id
+            && button.dataset.direction === focusDirection);
+        focusTarget?.focus();
       }
       return;
     }

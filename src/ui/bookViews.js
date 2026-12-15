@@ -171,8 +171,8 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
           <div class="reading-timeline-entry">
             <strong>${title}</strong>
             <div class="reading-timeline-actions" aria-label="Reorder ${title}">
-              <button type="button" class="timeline-move-btn" data-history-move="${id}" data-direction="earlier" aria-label="Move ${title} earlier" ${index === 0 ? "disabled" : ""}>Move earlier</button>
-              <button type="button" class="timeline-move-btn" data-history-move="${id}" data-direction="later" aria-label="Move ${title} later" ${index === history.length - 1 ? "disabled" : ""}>Move later</button>
+              <button type="button" class="timeline-move-btn" data-history-move="${id}" data-direction="earlier" aria-label="Move ${title} earlier from position ${index + 1}" ${index === 0 ? "disabled" : ""}>Move earlier</button>
+              <button type="button" class="timeline-move-btn" data-history-move="${id}" data-direction="later" aria-label="Move ${title} later from position ${index + 1}" ${index === history.length - 1 ? "disabled" : ""}>Move later</button>
             </div>
           </div>
         </li>
