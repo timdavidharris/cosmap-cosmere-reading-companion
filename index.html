@@ -82,18 +82,28 @@
         <h2 id="journey-title">A path through the Cosmere</h2>
         <p class="section-description">Keep track of where you are and see what’s ready when you are.</p>
       </div>
-      <div class="journey-overview">
-        <div class="journey-progress" id="journey-progress" role="progressbar" aria-label="Books completed" aria-valuemin="0" aria-valuemax="35" aria-valuenow="0">
-          <svg class="journey-progress-gauge" viewBox="0 0 160 92" aria-hidden="true" focusable="false">
-            <path class="journey-progress-track" d="M 12 80 A 68 68 0 0 1 148 80"/>
-            <path class="journey-progress-fill" id="progress-fill" d="M 12 80 A 68 68 0 0 1 148 80"/>
-          </svg>
-          <div class="journey-progress-value" id="progress-percent">0%</div>
-          <div class="journey-progress-count" id="progress-text">0 of 35 books read</div>
-        </div>
-        <div class="journey-stats" id="journey-stats" aria-label="Reading status summary"></div>
-      </div>
     </div>
+    <div class="journey-overview">
+      <div class="journey-progress" id="journey-progress" role="progressbar" aria-label="Books completed" aria-valuemin="0" aria-valuemax="35" aria-valuenow="0">
+        <svg class="journey-progress-gauge" viewBox="0 0 160 92" aria-hidden="true" focusable="false">
+          <path class="journey-progress-track" d="M 12 80 A 68 68 0 0 1 148 80"/>
+          <path class="journey-progress-fill" id="progress-fill" d="M 12 80 A 68 68 0 0 1 148 80"/>
+        </svg>
+        <div class="journey-progress-value" id="progress-percent">0%</div>
+        <div class="journey-progress-count" id="progress-text">0 of 35 books read</div>
+      </div>
+      <button type="button" class="achievements-trigger" id="achievements-trigger" aria-label="View achievements" aria-haspopup="dialog" aria-controls="achievements-modal" title="View achievements">
+        <svg class="achievements-trigger-medal" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="m8.2 13.1-1.1 8.1 4.9-2.8 4.9 2.8-1.1-8.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="achievements-trigger-copy">
+          <span class="achievements-trigger-label">Achievements</span>
+          <span class="achievements-counts"><span id="achievements-unlocked-count">0 unlocked</span><span id="achievements-locked-count">16 locked</span></span>
+        </span>
+      </button>
+    </div>
+    <div class="journey-stats" id="journey-stats" aria-label="Reading status summary"></div>
     <div class="quick-shelf-header">
       <h3>Pick up where you left off</h3>
       <span id="shelf-subtitle">Your current reads and next possibilities</span>
@@ -178,6 +188,24 @@
   </div>
   <main id="content-area"></main>
   <footer class="app-disclaimer">The CosMap is an unofficial, fan-created project and is not affiliated with, sponsored by, or endorsed by Brandon Sanderson, Dragonsteel Entertainment, or any publisher. The Cosmere and all associated intellectual property belong to their respective rights holders. This project is intended for informational and entertainment purposes.</footer>
+</div>
+<dialog class="achievements-modal" id="achievements-modal" aria-labelledby="achievements-modal-title">
+  <div class="achievements-modal-content">
+    <div class="achievements-modal-header">
+      <div>
+        <p class="section-kicker">Your milestones</p>
+        <h2 id="achievements-modal-title">Achievements</h2>
+        <p class="section-description">Unlocked achievements are shown here. Locked achievements remain a mystery until earned.</p>
+      </div>
+      <button type="button" class="feedback-close-btn" id="achievements-close" aria-label="Close achievements">×</button>
+    </div>
+    <p class="achievements-locked-summary"><svg class="achievements-locked-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><span id="achievements-modal-locked-count">16</span> achievements locked</span></p>
+    <ul class="achievements-unlocked" id="achievements-unlocked" aria-live="polite"></ul>
+  </div>
+</dialog>
+<div class="achievement-unlock-toast" id="achievement-unlock-toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+  <button type="button" class="achievement-unlock-toast-copy" id="achievement-unlock-open"><strong>Achievement unlocked</strong><span id="achievement-unlock-message"></span></button>
+  <button type="button" id="achievement-unlock-dismiss" aria-label="Dismiss achievement notification">×</button>
 </div>
 <dialog class="confirm-modal" id="clear-progress-modal" aria-labelledby="clear-progress-title" aria-describedby="clear-progress-description">
   <form method="dialog" class="confirm-modal-content">

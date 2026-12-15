@@ -7,6 +7,7 @@ import { refreshAll, renderContent } from "./render.js";
 import { jumpToBook } from "./jump.js";
 import { bindFeedbackForm } from "./feedback.js";
 import { saveBookLengthPreference } from "../lib/bookMeasurements.js";
+import { notifyNewAchievements } from "./achievements.js";
 
 export function populateFilterOptions() {
   const browseCategorySelect = document.getElementById("browse-category-select");
@@ -92,7 +93,9 @@ export function bindControls() {
     }
 
     const { toggleId, checkbox } = pendingLockedCompletion;
+    const previousCompleted = [...state.completed];
     setCompleted(state, toggleId, true, { allowLocked: true });
+    notifyNewAchievements(previousCompleted, state.completed);
     checkbox.checked = true;
     saveProgress(state);
     refreshAll();
@@ -112,7 +115,9 @@ export function bindControls() {
       return;
     }
 
+    const previousCompleted = [...state.completed];
     setCompleted(state, toggleId, event.target.checked);
+    if (event.target.checked) notifyNewAchievements(previousCompleted, state.completed);
     saveProgress(state);
     refreshAll();
   });

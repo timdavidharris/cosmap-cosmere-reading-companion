@@ -2370,3 +2370,622 @@ button,select,input {
   color: inherit;
   font-weight: 600;
 }
+
+
+/* Spoiler-safe, derived reader achievements. */
+.achievements-panel {
+  margin: 22px 0;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+.achievements-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+.achievements-count {
+  flex: 0 0 auto;
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  font-size: .82rem;
+  font-weight: 700;
+  text-align: center;
+}
+.achievements-content {
+  display: grid;
+  gap: 22px;
+  margin-top: 20px;
+}
+.achievement-category h3 {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.12rem;
+}
+.achievement-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 12px;
+}
+.achievement-card {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.achievement-card-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.achievement-card h4 {
+  margin: 0;
+  color: var(--text);
+  font-size: .96rem;
+}
+.achievement-progress-count {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-size: .76rem;
+  font-variant-numeric: tabular-nums;
+}
+.achievement-card p {
+  min-height: 2.8em;
+  margin: 8px 0 12px;
+  color: var(--text-muted);
+  font-size: .84rem;
+  line-height: 1.45;
+}
+.achievement-progress {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--border);
+}
+.achievement-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+}
+.achievements-category-empty,
+.achievements-complete {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .88rem;
+  line-height: 1.5;
+}
+.achievements-complete {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+@media (max-width: 600px) {
+  .achievements-panel {
+    padding: 18px;
+  }
+  .achievements-heading {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .achievements-count {
+    margin-top: 0;
+  }
+  .achievement-card p {
+    min-height: 0;
+  }
+}
+
+
+/* Compact achievements entry point and spoiler-safe earned-achievement modal. */
+.achievements-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  align-self: center;
+  min-width: 76px;
+  min-height: 76px;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+  font-size: .7rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.achievements-trigger:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+.achievements-trigger svg {
+  width: 27px;
+  height: 27px;
+  color: var(--accent);
+}
+.achievements-locked-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 99px;
+  color: var(--text);
+  background: var(--surface-2);
+  font-size: .68rem;
+  font-variant-numeric: tabular-nums;
+}
+.achievements-modal {
+  width: min(560px, calc(100vw - 24px));
+  max-width: none;
+  max-height: min(80dvh, 720px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.3);
+}
+.achievements-modal::backdrop {
+  background: rgba(12,16,14,.62);
+  backdrop-filter: blur(3px);
+}
+.achievements-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+.achievements-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.achievements-modal-header h2 {
+  margin: 0 0 7px;
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+}
+.achievements-modal-header .section-description {
+  margin: 0;
+}
+.achievements-locked-summary {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: .84rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.achievements-unlocked {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.achievement-unlocked-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.achievement-unlocked-icon {
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+.achievement-unlocked-item strong,
+.achievement-unlocked-item small {
+  display: block;
+}
+.achievement-unlocked-item small {
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: .75rem;
+}
+.achievements-empty {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.achievements-trigger:focus-visible,
+.achievements-modal button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .achievements-trigger {
+    min-width: 64px;
+    min-height: 68px;
+  }
+  .achievements-modal-content {
+    padding: 18px;
+  }
+}
+
+
+/* Reading journey layout: progress + achievements, followed by book counts. */
+.journey-heading {
+  margin-bottom: 14px;
+}
+.journey-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 0 0 12px;
+}
+.journey-overview > * {
+  justify-self: center;
+}
+.journey-overview .journey-progress {
+  width: min(100%, 220px);
+  min-width: 0;
+}
+.journey-overview .achievements-trigger {
+  width: min(100%, 220px);
+  min-height: 96px;
+  gap: 7px;
+}
+.achievements-counts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: .68rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.achievements-counts span:first-child {
+  color: var(--green);
+}
+.achievements-counts span:last-child {
+  color: var(--text-muted);
+}
+.journey-panel > .journey-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  width: 100%;
+  margin: 0 0 20px;
+}
+.journey-panel > .journey-stats .journey-stat {
+  min-width: 0;
+  padding: 10px 8px;
+}
+.achievement-unlocked-copy {
+  min-width: 0;
+}
+.achievement-unlocked-item p {
+  margin: 7px 0 0;
+  color: var(--text-muted);
+  font-size: .82rem;
+  line-height: 1.45;
+}
+@media (max-width: 420px) {
+  .journey-overview {
+    gap: 8px;
+  }
+  .journey-overview .journey-progress {
+    width: 100%;
+    min-width: 0;
+  }
+  .journey-overview .achievements-trigger {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 5px;
+  }
+  .achievements-counts {
+    font-size: .62rem;
+    gap: 3px;
+  }
+  .journey-panel > .journey-stats {
+    gap: 6px;
+  }
+}
+
+
+/* Match the progress gauge container to the achievements entry point. */
+.journey-overview .journey-progress {
+  box-sizing: border-box;
+  width: min(100%, 220px);
+  min-width: 0;
+  height: 116px;
+  padding: 8px 8px 9px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.journey-overview .journey-progress-gauge {
+  inset: 5px 8px auto;
+  width: calc(100% - 16px);
+  height: 91px;
+}
+.journey-overview .journey-progress-value {
+  font-size: 1.75rem;
+}
+.achievement-unlocked-icon {
+  display: inline-flex;
+  flex: 0 0 30px;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+}
+.achievement-unlocked-icon svg {
+  display: block;
+  width: 27px;
+  height: 27px;
+}
+@media (max-width: 760px) {
+  .journey-overview .journey-progress {
+    height: 110px;
+  }
+  .journey-overview .journey-progress-gauge {
+    height: 85px;
+  }
+}
+@media (max-width: 420px) {
+  .journey-overview .journey-progress {
+    height: 104px;
+    padding: 7px 5px 8px;
+  }
+  .journey-overview .journey-progress-gauge {
+    inset: 5px 5px auto;
+    width: calc(100% - 10px);
+    height: 79px;
+  }
+  .journey-overview .journey-progress-value {
+    font-size: 1.5rem;
+  }
+  .journey-overview .journey-progress-count {
+    font-size: .57rem;
+  }
+}
+
+/* Keep the progress card the same size as the achievements entry point. */
+.journey-overview .journey-progress {
+  height: 96px;
+}
+.journey-overview .journey-progress-gauge {
+  height: 75px;
+}
+
+/* Keep the medal to the left of a simple, readable achievements label. */
+.journey-overview .achievements-trigger {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: left;
+}
+.journey-overview .achievements-trigger .achievements-trigger-medal {
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+}
+.achievements-trigger-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.achievements-trigger-label {
+  color: var(--text);
+  font-size: .98rem;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.journey-overview .achievements-counts {
+  justify-content: flex-start;
+  gap: 4px;
+  font-size: .62rem;
+  line-height: 1.2;
+}
+
+
+/* Enlarge the achievements button contents without changing its footprint. */
+.journey-overview .achievements-trigger {
+  box-sizing: border-box;
+  height: 96px;
+  min-height: 96px;
+  max-height: 96px;
+}
+.journey-overview .achievements-trigger .achievements-trigger-medal {
+  flex-basis: 34px;
+  width: 34px;
+  height: 34px;
+}
+.achievements-trigger-copy {
+  gap: 7px;
+}
+.achievements-trigger-label {
+  font-size: 1.12rem;
+}
+.journey-overview .achievements-counts {
+  gap: 5px;
+  font-size: .72rem;
+}
+
+
+/* Center the achievement counts beneath their heading. */
+.journey-overview .achievements-trigger-copy {
+  align-items: center;
+  text-align: center;
+}
+.journey-overview .achievements-trigger-label {
+  text-align: center;
+}
+.journey-overview .achievements-counts {
+  justify-content: center;
+  text-align: center;
+}
+
+
+/* Pair the lock icon with the locked-achievement summary. */
+.achievements-locked-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.achievements-locked-icon {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+}
+
+
+/* Brief, non-blocking feedback when a reader earns an achievement. */
+.achievement-unlock-toast {
+  position: fixed;
+  z-index: 100;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: min(420px, calc(100vw - 32px));
+  padding: 15px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 12px 36px rgba(24, 30, 25, .2);
+}
+.achievement-unlock-toast[hidden] {
+  display: none;
+}
+.achievement-unlock-toast-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.achievement-unlock-toast-copy strong {
+  color: var(--accent);
+  font-size: .78rem;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+.achievement-unlock-toast-copy span {
+  font-size: .9rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.achievement-unlock-toast > #achievement-unlock-dismiss {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+.achievement-unlock-pulse {
+  animation: achievementUnlockPulse 1.5s ease-out 2;
+}
+@keyframes achievementUnlockPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(169, 101, 63, 0);
+  }
+  45% {
+    box-shadow: 0 0 0 7px rgba(169, 101, 63, .24);
+  }
+}
+@media (max-width: 480px) {
+  .achievement-unlock-toast {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: calc(100vw - 24px);
+  }
+}
+
+
+/* The toast copy is a keyboard-accessible action without changing its appearance. */
+.achievement-unlock-toast-copy {
+  flex: 1 1 auto;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+.achievement-unlock-toast-copy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+/* Decorative confetti is isolated from reading controls and screen readers. */
+.achievement-confetti {
+  position: fixed;
+  z-index: 99;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.achievement-confetti-piece {
+  position: absolute;
+  top: -18px;
+  width: 8px;
+  height: 13px;
+  opacity: 0;
+  animation: achievementConfettiFall var(--duration) var(--delay) ease-in forwards;
+}
+@keyframes achievementConfettiFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift), 110vh, 0) rotate(var(--spin));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .achievement-confetti {
+    display: none;
+  }
+  .achievement-unlock-pulse {
+    animation: none;
+  }
+}
