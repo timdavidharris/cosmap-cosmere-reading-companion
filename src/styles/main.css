@@ -2625,3 +2625,87 @@ button,select,input {
     padding: 18px;
   }
 }
+
+
+/* Reading journey layout: progress + achievements, followed by book counts. */
+.journey-heading {
+  margin-bottom: 14px;
+}
+.journey-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 0 0 12px;
+}
+.journey-overview > * {
+  justify-self: center;
+}
+.journey-overview .journey-progress {
+  width: min(100%, 220px);
+  min-width: 0;
+}
+.journey-overview .achievements-trigger {
+  width: min(100%, 220px);
+  min-height: 96px;
+  gap: 7px;
+}
+.achievements-counts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: .68rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.achievements-counts span:first-child {
+  color: var(--green);
+}
+.achievements-counts span:last-child {
+  color: var(--text-muted);
+}
+.journey-panel > .journey-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  width: 100%;
+  margin: 0 0 20px;
+}
+.journey-panel > .journey-stats .journey-stat {
+  min-width: 0;
+  padding: 10px 8px;
+}
+.achievement-unlocked-copy {
+  min-width: 0;
+}
+.achievement-unlocked-item p {
+  margin: 7px 0 0;
+  color: var(--text-muted);
+  font-size: .82rem;
+  line-height: 1.45;
+}
+@media (max-width: 420px) {
+  .journey-overview {
+    gap: 8px;
+  }
+  .journey-overview .journey-progress {
+    width: 100%;
+    min-width: 0;
+  }
+  .journey-overview .achievements-trigger {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 5px;
+  }
+  .achievements-counts {
+    font-size: .62rem;
+    gap: 3px;
+  }
+  .journey-panel > .journey-stats {
+    gap: 6px;
+  }
+}
