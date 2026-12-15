@@ -37,8 +37,8 @@ describe("reading journey shelves and recommendations", () => {
       upNextIds: ["up-next-work"],
     }), { books: works, recommendations: { continueJourney: null, changeOfPace: null } });
 
-    expect(html).toContain("Currently reading");
-    expect(html).toContain("Up next");
+    expect(html).toContain("Currently Reading");
+    expect(html).toContain("Up Next");
     expect(html).not.toContain("Arbitrary unlocked title");
     expect(html).not.toContain("Recommendations");
   });
@@ -67,6 +67,20 @@ describe("reading journey shelves and recommendations", () => {
     expect(html).toContain('data-upnext="recommended-work"');
     expect(html).toContain("Add to Up Next");
     expect(html).not.toContain("Arbitrary unlocked title");
+  });
+
+  it("renders both recommendation paths when both candidates are available", () => {
+    const html = renderJourneyContent(makeState({ completed: ["reading-work"] }), {
+      books: works,
+      recommendations: {
+        continueJourney: { workId: "recommended-work", basis: "same-series" },
+        changeOfPace: { workId: "up-next-work", basis: "different-world", meaningfullyDifferentLength: true },
+      },
+    });
+
+    expect(html).toContain("Continue your journey");
+    expect(html).toContain("Need a change of pace?");
+    expect(html.match(/data-upnext=/g)).toHaveLength(2);
   });
 
   it("does not render a recommendation when its work is missing or its title is unavailable", () => {
