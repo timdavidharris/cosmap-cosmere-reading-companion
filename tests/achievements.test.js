@@ -171,6 +171,7 @@ describe("achievement notification interactions", () => {
 
   it("opens the achievements modal from the toast and clears the toast", () => {
     const trigger = createButton();
+    trigger.classList = { remove() {} };
     const toastOpen = createButton();
     const toastClose = createButton();
     const close = createButton();
@@ -206,6 +207,7 @@ describe("achievement notification interactions", () => {
 
   it("dismisses the toast without opening the achievements modal", () => {
     const trigger = createButton();
+    trigger.classList = { remove() {} };
     const toastOpen = createButton();
     const toastClose = createButton();
     const close = createButton();
