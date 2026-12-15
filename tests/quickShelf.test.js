@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renderJourneyContent, renderJourneySeries } from "../src/ui/quickShelf.js";
+import { renderJourneyContent, renderJourneySeries, shouldShowPickUpHeader } from "../src/ui/quickShelf.js";
 
 const makeState = (overrides = {}) => ({ completed: [], readingIds: [], upNextIds: [], ...overrides });
 const approvedTeaser = {
@@ -25,6 +25,17 @@ describe("reading journey series metadata", () => {
   it("renders and escapes a present series label", () => {
     expect(renderJourneySeries({ series: "Sample Series" })).toBe('<span class="pick-series">Sample Series</span>');
     expect(renderJourneySeries({ series: "<unsafe>" })).toBe('<span class="pick-series">&lt;unsafe&gt;</span>');
+  });
+});
+
+describe("reading journey section headings", () => {
+  it("hides Pick up where you left off while starter entry points are shown", () => {
+    expect(shouldShowPickUpHeader(makeState())).toBe(false);
+    expect(shouldShowPickUpHeader(makeState({ upNextIds: ["warbreaker"] }))).toBe(false);
+  });
+  it("shows Pick up where you left off after reading starts or a work is completed", () => {
+    expect(shouldShowPickUpHeader(makeState({ readingIds: ["reading-work"] }))).toBe(true);
+    expect(shouldShowPickUpHeader(makeState({ completed: ["reading-work"] }))).toBe(true);
   });
 });
 
