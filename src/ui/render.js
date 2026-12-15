@@ -8,9 +8,9 @@ export function renderContent() {
   renderBooks(state);
 }
 
-export function refreshAll() {
+export function refreshAll({ highlightRecommendations = false } = {}) {
   updateProgressAndCounts(state);
-  renderQuickShelf(state);
+  renderQuickShelf(state, { highlightRecommendations });
   renderAchievements(state.completed);
   renderContent();
 }
