@@ -98,7 +98,7 @@ export function bindControls() {
     notifyNewAchievements(previousCompleted, state.completed);
     checkbox.checked = true;
     saveProgress(state);
-    refreshAll();
+    refreshAll({ highlightRecommendations: !previousCompleted.includes(toggleId) });
     lockedCompletionModal.close("confirm");
   });
 
@@ -119,7 +119,7 @@ export function bindControls() {
     setCompleted(state, toggleId, event.target.checked);
     if (event.target.checked) notifyNewAchievements(previousCompleted, state.completed);
     saveProgress(state);
-    refreshAll();
+    refreshAll({ highlightRecommendations: event.target.checked && !previousCompleted.includes(toggleId) });
   });
 
   // Prerequisite and journey picks jump to a book; quick actions set reading / up next.
