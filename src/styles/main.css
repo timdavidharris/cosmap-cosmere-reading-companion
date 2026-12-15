@@ -2486,3 +2486,142 @@ button,select,input {
     min-height: 0;
   }
 }
+
+
+/* Compact achievements entry point and spoiler-safe earned-achievement modal. */
+.achievements-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  align-self: center;
+  min-width: 76px;
+  min-height: 76px;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+  font-size: .7rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.achievements-trigger:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+.achievements-trigger svg {
+  width: 27px;
+  height: 27px;
+  color: var(--accent);
+}
+.achievements-locked-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 99px;
+  color: var(--text);
+  background: var(--surface-2);
+  font-size: .68rem;
+  font-variant-numeric: tabular-nums;
+}
+.achievements-modal {
+  width: min(560px, calc(100vw - 24px));
+  max-width: none;
+  max-height: min(80dvh, 720px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.3);
+}
+.achievements-modal::backdrop {
+  background: rgba(12,16,14,.62);
+  backdrop-filter: blur(3px);
+}
+.achievements-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+.achievements-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.achievements-modal-header h2 {
+  margin: 0 0 7px;
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+}
+.achievements-modal-header .section-description {
+  margin: 0;
+}
+.achievements-locked-summary {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: .84rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.achievements-unlocked {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.achievement-unlocked-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.achievement-unlocked-icon {
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+.achievement-unlocked-item strong,
+.achievement-unlocked-item small {
+  display: block;
+}
+.achievement-unlocked-item small {
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: .75rem;
+}
+.achievements-empty {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.achievements-trigger:focus-visible,
+.achievements-modal button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .achievements-trigger {
+    min-width: 64px;
+    min-height: 68px;
+  }
+  .achievements-modal-content {
+    padding: 18px;
+  }
+}
