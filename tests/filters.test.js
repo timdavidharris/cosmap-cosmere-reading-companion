@@ -16,7 +16,7 @@ describe("full-catalog browsing", () => {
     expect(getFilteredAndSortedBooks(createState({ starterOnly: true }))).toHaveLength(BOOKS.length);
   });
   it("keeps search and browse filters working across the full catalog", () => {
-    expect(getFilteredAndSortedBooks(createState({ searchQuery: "warbreaker" }).map(({ id }) => id)).toEqual(["warbreaker"]);
+    expect(getFilteredAndSortedBooks(createState({ searchQuery: "warbreaker" })).map(({ id }) => id)).toEqual(["warbreaker"]);
   });
   it("does not change sorting based on legacy starter prioritization", () => {
     const normal = getFilteredAndSortedBooks(createState());
