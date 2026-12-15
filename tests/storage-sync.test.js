@@ -14,7 +14,7 @@ vi.mock("../src/lib/supabase.js", () => ({
   supabase: { auth: { getUser: mocks.getUser }, from: mocks.from },
 }));
 
-import { loadProgress, loadStarterOnlyPreference, saveProgress, saveStarterOnlyPreference, setActiveUserId, syncProgressForUser } from "../src/lib/storage.js";
+import { loadProgress, saveProgress, setActiveUserId, syncProgressForUser } from "../src/lib/storage.js";
 
 function deferred() {
   let resolve;
@@ -46,14 +46,6 @@ beforeEach(() => {
 });
 
 describe("local progress compatibility", () => {
-  it("persists the starter-only preference independently of reading progress", () => {
-    expect(loadStarterOnlyPreference()).toBeNull();
-    saveStarterOnlyPreference(true);
-    expect(loadStarterOnlyPreference()).toBe(true);
-    saveStarterOnlyPreference(false);
-    expect(loadStarterOnlyPreference()).toBe(false);
-  });
-
   it("loads old scalar local progress as one-item arrays", () => {
     localStorage.setItem("tim_cosmere_navigator_v3", JSON.stringify({
       completed: ["warbreaker"], readingId: "way-of-kings", upNextId: "elantris",
