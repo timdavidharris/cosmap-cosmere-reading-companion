@@ -4,7 +4,7 @@ import { getFilteredAndSortedBooks } from "../lib/filters.js";
 import { getBookLengthDisplay } from "../lib/bookMeasurements.js";
 import { START_HERE_BOOK_IDS, START_HERE_BOOK_LABELS } from "../lib/starterBooks.js";
 
-export { START_HERE_BOOK_IDS };
+export { START_HERE_BOOK_IDS, START_HERE_BOOK_LABELS };
 
 function renderStartHereBadge(book) {
   const label = START_HERE_BOOK_LABELS[book.id];
