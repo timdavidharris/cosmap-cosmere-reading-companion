@@ -3119,3 +3119,47 @@ button,select,input {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* Starter and recommendation actions in Your Reading Journey */
+.journey-pick-starter p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .8rem;
+  line-height: 1.45;
+}
+.journey-add-reading,
+.journey-add-upnext {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  background: var(--green-soft);
+  color: var(--green);
+  font: inherit;
+  font-size: .76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.journey-add-reading:hover,
+.journey-add-upnext:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+.journey-add-reading:disabled,
+.journey-add-upnext:disabled {
+  opacity: .65;
+  cursor: default;
+}
+.journey-starter-intro {
+  margin: -2px 0 10px;
+  color: var(--text-muted);
+  font-size: .84rem;
+  line-height: 1.45;
+}
+:root[data-theme="dark"] .journey-add-reading,
+:root[data-theme="dark"] .journey-add-upnext {
+  color: #c6ddca;
+  border-color: #75967c;
+  background: rgba(117,150,124,.16);
+}
