@@ -2847,3 +2847,16 @@ button,select,input {
   justify-content: center;
   text-align: center;
 }
+
+
+/* Pair the lock icon with the locked-achievement summary. */
+.achievements-locked-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.achievements-locked-icon {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+}
