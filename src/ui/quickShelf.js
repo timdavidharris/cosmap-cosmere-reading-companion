@@ -1,17 +1,122 @@
-import { BOOKS, getStatus, getProgressSummary } from "../lib/catalog.js";
+import { BOOKS, getStatus, getProgressSummary, getWorkMetadataValue } from "../lib/catalog.js";
+import { getReadingRecommendations } from "../lib/recommendations.js";
 import { escapeHtml } from "../lib/html.js";
 
-
-export function renderJourneySeries(book) {
-  if (typeof book?.series !== "string" || book.series.trim() === "") return "";
-  return `<span class="pick-series">${escapeHtml(book.series)}</span>`;
+export function renderJourneySeries(book, completedWorkIds = []) {
+  const series = getWorkMetadataValue(book, "series", completedWorkIds);
+  if (typeof series !== "string" || series.trim() === "") return "";
+  return `<span class="pick-series">${escapeHtml(series)}</span>`;
 }
 
-export function renderQuickShelf(state) {
+function renderJourneyCard(book, state, statusLabel) {
+  const title = getWorkMetadataValue(book, "title", state.completed);
+  if (typeof title !== "string" || title.trim() === "") return "";
+  return `
+    <article class="journey-pick journey-pick-shelf">
+      <span class="pick-status">${statusLabel}</span>
+      <strong>${escapeHtml(title)}</strong>
+      ${renderJourneySeries(book, state.completed)}
+      <button type="button" class="journey-pick-link" data-jump="${escapeHtml(book.id)}">View book</button>
+    </article>
+  `;
+}
+
+function renderShelfCategory(title, books, state, statusLabel) {
+  if (books.length === 0) return "";
+  return `
+    <section class="journey-shelf-category" aria-label="${title}">
+      <h4>${title}</h4>
+      <div class="journey-shelf-cards">
+        ${books.map((book) => renderJourneyCard(book, state, statusLabel)).join("")}
+      </div>
+    </section>
+  `;
+}
+
+function recommendationExplanation(recommendation) {
+  if (recommendation.basis === "same-series") return "A ready-to-read next step in the same series.";
+  if (recommendation.basis === "same-world") return "Another ready-to-read work from the same world.";
+  if (recommendation.meaningfullyDifferentLength) {
+    return "Explore a different world with a contrasting reading length.";
+  }
+  return "Explore a different world for a change of setting.";
+}
+
+function renderRecommendationCard(recommendation, label, work, state) {
+  const title = getWorkMetadataValue(work, "title", state.completed);
+  if (typeof title !== "string" || title.trim() === "") return "";
+  return `
+    <article class="journey-pick journey-pick-recommendation">
+      <span class="pick-status">${label}</span>
+      <strong>${escapeHtml(title)}</strong>
+      ${renderJourneySeries(work, state.completed)}
+      <p>${recommendationExplanation(recommendation)}</p>
+      <div class="journey-recommendation-actions">
+        <button type="button" class="journey-pick-link" data-jump="${escapeHtml(work.id)}">View book</button>
+        <button type="button" class="journey-add-upnext" data-upnext="${escapeHtml(work.id)}" aria-label="Add ${escapeHtml(title)} to Up Next">Add to Up Next</button>
+      </div>
+    </article>
+  `;
+}
+
+/** Render only the reader-curated shelves and eligible recommendations. */
+export function renderJourneyContent(state, {
+  books = BOOKS,
+  recommendations = getReadingRecommendations(state.completed, {
+    works: books,
+    readingIds: state.readingIds,
+    upNextIds: state.upNextIds,
+  }),
+} = {}) {
+  const available = new Map(books.map((book) => [book.id, book]));
+  const currentlyReading = state.readingIds
+    .map((id) => available.get(id))
+    .filter((book) => book && getStatus(book, state.completed) === "unlocked");
+  const upNext = state.upNextIds
+    .map((id) => available.get(id))
+    .filter((book) => book && getStatus(book, state.completed) === "unlocked");
+
+  const recommendationCards = [
+    recommendations.continueJourney
+      ? renderRecommendationCard(
+        recommendations.continueJourney,
+        "Continue your journey",
+        available.get(recommendations.continueJourney.workId),
+        state,
+      )
+      : "",
+    recommendations.changeOfPace
+      ? renderRecommendationCard(
+        recommendations.changeOfPace,
+        "Need a change of pace?",
+        available.get(recommendations.changeOfPace.workId),
+        state,
+      )
+      : "",
+  ].filter(Boolean);
+
+  return [
+    renderShelfCategory("Currently reading", currentlyReading, state, "Currently reading"),
+    renderShelfCategory("Up next", upNext, state, "Up next"),
+    recommendationCards.length
+      ? `<section class="journey-shelf-category journey-recommendations" aria-label="Recommendations">
+          <h4>Recommendations</h4>
+          <div class="journey-shelf-cards">${recommendationCards.join("")}</div>
+        </section>`
+      : "",
+  ].filter(Boolean).join("");
+}
+
+let previousRecommendationIds = new Set();
+
+export function renderQuickShelf(state, { highlightRecommendations = false } = {}) {
   const shelfPills = document.getElementById("shelf-pills");
   const stats = document.getElementById("journey-stats");
   const progress = getProgressSummary(state.completed);
-  const unlocked = BOOKS.filter((book) => getStatus(book, state.completed) === "unlocked");
+  const recommendations = getReadingRecommendations(state.completed, {
+    readingIds: state.readingIds,
+    upNextIds: state.upNextIds,
+  });
 
   stats.innerHTML = [
     { label: "Read", value: progress.completed, className: "stat-read" },
@@ -19,33 +124,20 @@ export function renderQuickShelf(state) {
     { label: "To unlock", value: progress.locked, className: "stat-locked" },
   ].map((item) => `<div class="journey-stat ${item.className}"><strong>${item.value}</strong><span>${item.label}</span></div>`).join("");
 
-  const prioritized = [
-    ...state.readingIds.map((id) => unlocked.find((book) => book.id === id)).filter(Boolean),
-    ...state.upNextIds.map((id) => unlocked.find((book) => book.id === id)).filter(Boolean),
-  ];
-  const prioritizedIds = new Set(prioritized.map((book) => book.id));
-  const suggestions = unlocked
-    .filter((book) => !prioritizedIds.has(book.id))
-    .sort((a, b) => a.browseOrder - b.browseOrder);
-  const picks = [...prioritized, ...suggestions].slice(0, 5);
+  const recommendationIds = [
+    recommendations.continueJourney?.workId,
+    recommendations.changeOfPace?.workId,
+  ].filter(Boolean);
+  const hasNewRecommendation = highlightRecommendations
+    && recommendationIds.some((id) => !previousRecommendationIds.has(id));
 
-  if (picks.length === 0) {
-    shelfPills.innerHTML = `<div class="journey-empty">You’ve completed everything currently available. Keep exploring the collection to see what comes next.</div>`;
-    return;
+  shelfPills.innerHTML = renderJourneyContent(state, { recommendations });
+  if (hasNewRecommendation) {
+    shelfPills.classList.remove("recommendations-new");
+    void shelfPills.offsetWidth;
+    shelfPills.classList.add("recommendations-new");
+    const announcement = document.getElementById("recommendation-announcement");
+    if (announcement) announcement.textContent = "New reading recommendations are available.";
   }
-
-  shelfPills.innerHTML = picks.map((book) => {
-    const isReading = state.readingIds.includes(book.id);
-    const isUpNext = state.upNextIds.includes(book.id);
-    const status = isReading ? "Currently reading" : isUpNext ? "Up next" : "Ready when you are";
-    const statusClass = isReading ? "pick-reading" : isUpNext ? "pick-upnext" : "pick-ready";
-    return `
-      <button type="button" class="journey-pick ${statusClass}" data-jump="${book.id}">
-        <span class="pick-status">${status}</span>
-        <strong>${escapeHtml(book.title)}</strong>
-        ${renderJourneySeries(book)}
-        <span class="pick-open">View book <span aria-hidden="true">→</span></span>
-      </button>
-    `;
-  }).join("");
+  previousRecommendationIds = new Set(recommendationIds);
 }
