@@ -3281,3 +3281,36 @@ button,select,input {
     gap: 10px;
   }
 }
+
+/* Keep the Reading Journey overview on one row at desktop widths. */
+@media (min-width: 761px) {
+  .journey-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: center;
+    column-gap: 14px;
+  }
+  .journey-panel > .journey-heading,
+  .journey-panel > .quick-shelf-header,
+  .journey-panel > .shelf-pills,
+  .journey-panel > .journey-announcement {
+    grid-column: 1 / -1;
+  }
+  .journey-panel > .journey-overview {
+    display: contents;
+  }
+  .journey-panel > .journey-stats {
+    align-self: stretch;
+    align-items: center;
+    margin: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .journey-panel {
+    display: block;
+  }
+  .journey-panel > .journey-overview {
+    display: grid;
+  }
+}
