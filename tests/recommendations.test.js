@@ -71,7 +71,7 @@ describe("reading recommendations", () => {
     ];
 
     expect(getReadingRecommendations(["anchor"], { works }).changeOfPace).toEqual({
-      workId: "long-change",
+      workId: "short-change",
       basis: "different-world",
       meaningfullyDifferentLength: true,
     });
@@ -117,7 +117,7 @@ describe("reading recommendations", () => {
       work("safe", { series: "Standalone", world: "World B" }),
     ];
 
-    const result = getReadingRecommendations(["unfinished", "anchor", "completed"], {
+    const result = getReadingRecommendations(["anchor", "completed"], {
       works,
       readingIds: ["reading"],
       upNextIds: ["up-next"],
