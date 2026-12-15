@@ -37,6 +37,32 @@ describe("book view rendering", () => {
     });
   }
 
+  it("renders Timeline in completion-history order with controls and completed works only", () => {
+    stubDocument();
+    const first = { id: "synthetic-first", title: "Synthetic First", relationships: [], measurements: {}, browseCategories: [] };
+    const second = { id: "synthetic-second", title: "Synthetic Second", relationships: [], measurements: {}, browseCategories: [] };
+    const unread = { id: "synthetic-unread", title: "Synthetic Unread", relationships: [], measurements: {}, browseCategories: [] };
+
+    renderContent(createState("timeline", [second.id, first.id]), [first, second, unread]);
+    const html = contentArea.innerHTML;
+    expect(html).toContain('class="reading-timeline"');
+    expect(html.indexOf("Synthetic Second")).toBeLessThan(html.indexOf("Synthetic First"));
+    expect(html).not.toContain("Synthetic Unread");
+    expect(html).toContain('aria-label="Reading position 1"');
+    expect(html).toContain('data-history-move="synthetic-second" data-direction="earlier" disabled');
+    expect(html).toContain('data-history-move="synthetic-first" data-direction="later" disabled');
+    expect(html).toContain("not publication order or in-world chronology");
+    expect(resultsSummary.textContent).toBe("2 completed works");
+  });
+
+  it("shows a helpful Timeline empty state when there are no completed works", () => {
+    stubDocument();
+    renderContent(createState("timeline"), BOOKS);
+    expect(contentArea.innerHTML).toContain("No completed works yet");
+    expect(contentArea.innerHTML).toContain("personal reading history");
+    expect(resultsSummary.textContent).toBe("0 completed works");
+  });
+
   it("renders all catalog works as cards without retired connection or entity sections", () => {
     stubDocument();
     expect(() => renderContent(createState("cards"))).not.toThrow();

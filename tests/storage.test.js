@@ -28,6 +28,16 @@ describe("storage", () => {
     });
   });
 
+  it("round-trips the reader's corrected completion-history order unchanged", () => {
+    const completed = ["way-of-kings", "warbreaker", "elantris"];
+    saveProgress({ completed, readingIds: ["mistborn"], upNextIds: ["emperor-soul"] });
+    expect(loadProgress()).toEqual({
+      completed,
+      readingIds: ["mistborn"],
+      upNextIds: ["emperor-soul"],
+    });
+  });
+
   it("upgrades previously saved scalar progress to arrays", () => {
     localStorage.setItem(KEY, JSON.stringify({
       completed: ["warbreaker"], readingId: "way-of-kings", upNextId: null,

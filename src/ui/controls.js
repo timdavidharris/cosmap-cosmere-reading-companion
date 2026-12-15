@@ -1,7 +1,7 @@
 import { state } from "../state.js";
 import { BOOKS, getStatus } from "../lib/catalog.js";
 import { BROWSE_CATEGORIES } from "../lib/browseCategories.js";
-import { setCompleted, toggleReading, toggleUpNext, clearProgress } from "../lib/actions.js";
+import { setCompleted, toggleReading, toggleUpNext, moveCompleted, clearProgress } from "../lib/actions.js";
 import { saveProgress } from "../lib/storage.js";
 import { refreshAll, renderContent } from "./render.js";
 import { jumpToBook } from "./jump.js";
@@ -124,6 +124,20 @@ export function bindControls() {
 
   // Prerequisite and journey picks jump to a book; quick actions set reading / up next.
   document.body.addEventListener("click", (event) => {
+    const historyMoveButton = event.target.closest("[data-history-move]");
+    if (historyMoveButton) {
+      const moved = moveCompleted(
+        state,
+        historyMoveButton.dataset.historyMove,
+        historyMoveButton.dataset.direction,
+      );
+      if (moved) {
+        saveProgress(state);
+        refreshAll();
+      }
+      return;
+    }
+
     const readingButton = event.target.closest("[data-reading]");
     if (readingButton) {
       toggleReading(state, readingButton.dataset.reading);

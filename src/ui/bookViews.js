@@ -156,6 +156,46 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
     return;
   }
 
+  if (state.viewMode === "timeline") {
+    const history = state.completed
+      .map((id) => books.find((book) => book.id === id))
+      .filter(Boolean);
+    if (summary) summary.textContent = `${history.length} completed works`;
+
+    if (history.length === 0) {
+      container.innerHTML = `<div class="empty-state"><strong>No completed works yet</strong><p>When you mark a work as read, it will appear here. This is your personal reading history, not publication order or in-world chronology.</p></div>`;
+      return;
+    }
+
+    const entries = history.map((book, index) => {
+      const title = escapeHtml(book.title);
+      const id = escapeHtml(book.id);
+      return `
+        <li class="reading-timeline-item">
+          <div class="reading-timeline-position" aria-label="Reading position ${index + 1}">${index + 1}</div>
+          <div class="reading-timeline-entry">
+            <strong>${title}</strong>
+            <div class="reading-timeline-actions" aria-label="Reorder ${title}">
+              <button type="button" class="timeline-move-btn" data-history-move="${id}" data-direction="earlier" aria-label="Move ${title} earlier" ${index === 0 ? "disabled" : ""}>Move earlier</button>
+              <button type="button" class="timeline-move-btn" data-history-move="${id}" data-direction="later" aria-label="Move ${title} later" ${index === history.length - 1 ? "disabled" : ""}>Move later</button>
+            </div>
+          </div>
+        </li>
+      `;
+    }).join("");
+
+    container.innerHTML = `
+      <section class="reading-timeline" aria-labelledby="reading-timeline-title">
+        <div class="reading-timeline-heading">
+          <h3 id="reading-timeline-title">Your personal reading history</h3>
+          <p>Earliest read to most recently read. This is not publication order or in-world chronology.</p>
+        </div>
+        <ol class="reading-timeline-list">${entries}</ol>
+      </section>
+    `;
+    return;
+  }
+
   if (state.viewMode === "list") {
     const rows = list.map((book) => {
       const status = getStatus(book, state.completed);
