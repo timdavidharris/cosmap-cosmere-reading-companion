@@ -2798,7 +2798,7 @@ button,select,input {
 }
 .achievements-trigger-label {
   color: var(--text);
-  font-size: .88rem;
+  font-size: .98rem;
   font-weight: 650;
   line-height: 1.2;
   white-space: nowrap;
