@@ -5,8 +5,10 @@ export function renderAchievements(completedWorkIds = []) {
   const { unlocked, unlockedCount, lockedCount } = getAchievementOverview(completedWorkIds);
   const unlockedCountNode = document.getElementById("achievements-unlocked-count");
   const lockedCountNode = document.getElementById("achievements-locked-count");
+  const modalLockedCountNode = document.getElementById("achievements-modal-locked-count");
   if (unlockedCountNode) unlockedCountNode.textContent = `${unlockedCount} unlocked`;
   if (lockedCountNode) lockedCountNode.textContent = `${lockedCount} locked`;
+  if (modalLockedCountNode) modalLockedCountNode.textContent = lockedCount;
   const trigger = document.getElementById("achievements-trigger");
   if (trigger) trigger.setAttribute("aria-label", `View achievements: ${unlockedCount} unlocked, ${lockedCount} locked`);
 
@@ -33,6 +35,7 @@ export function renderAchievements(completedWorkIds = []) {
 
 let achievementToastTimeout;
 let confettiCleanupTimeout;
+let activeConfettiLayer;
 
 function hideAchievementToast() {
   const toast = document.getElementById("achievement-unlock-toast");
@@ -64,9 +67,17 @@ function celebrateAchievementUnlock() {
     layer.append(particle);
   }
 
-  document.body.append(layer);
+  // Replace any still-running burst so cancelled cleanup never strands old layers.
   window.clearTimeout(confettiCleanupTimeout);
-  confettiCleanupTimeout = window.setTimeout(() => layer.remove(), 3200);
+  activeConfettiLayer?.remove();
+  activeConfettiLayer = layer;
+  document.body.append(layer);
+  confettiCleanupTimeout = window.setTimeout(() => {
+    if (activeConfettiLayer === layer) {
+      layer.remove();
+      activeConfettiLayer = null;
+    }
+  }, 3200);
 }
 
 export function notifyNewAchievements(previousCompletedWorkIds, completedWorkIds) {
