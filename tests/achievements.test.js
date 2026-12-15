@@ -5,6 +5,7 @@ import {
   ACHIEVEMENTS,
   ACHIEVEMENT_CATEGORIES,
   getAchievementOverview,
+  getNewlyUnlockedAchievements,
   validateAchievementDefinitions,
 } from "../src/lib/achievements.js";
 
@@ -147,9 +148,12 @@ describe("achievement unlock notifications", () => {
     expect(getNewlyUnlockedAchievements(completed, completed)).toEqual([]);
   });
 
-  it("can group multiple milestones earned by a single progress change", () => {
-    const newlyUnlocked = getNewlyUnlockedAchievements([], ["warbreaker"]);
+  it("groups multiple achievements earned by a single progress change", () => {
+    const selAchievement = ACHIEVEMENTS.find(({ id }) => id === "world-sel");
+    const before = [...selAchievement.rule.workIds.slice(0, 3), "warbreaker"];
+    const after = [...selAchievement.rule.workIds, "warbreaker"];
+    const newlyUnlocked = getNewlyUnlockedAchievements(before, after);
 
-    expect(newlyUnlocked.map(({ id }) => id)).toEqual(["cosmere-first-step"]);
+    expect(newlyUnlocked.map(({ id }) => id)).toEqual(["world-sel", "cosmere-five-works"]);
   });
 });
