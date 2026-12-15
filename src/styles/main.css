@@ -114,6 +114,9 @@ header {
   padding: 16px 20px;
   margin-bottom: 20px;
 }
+.quick-shelf-header[hidden] {
+  display: none;
+}
 .quick-shelf-header {
   display: flex;
   justify-content: space-between;
