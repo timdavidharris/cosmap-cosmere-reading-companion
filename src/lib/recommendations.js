@@ -99,7 +99,16 @@ export function getReadingRecommendations(completedWorkIds = [], {
     })
     : [];
 
-  const contrasts = differentWorld
+  // Essays are a fallback for this recommendation path, not a default
+  // change of pace when other eligible different-world works are available.
+  const nonEssayDifferentWorld = differentWorld.filter((work) => (
+    getWorkMetadataValue(work, "workType", completedWorkIds) !== "Essay"
+  ));
+  const changeCandidates = nonEssayDifferentWorld.length > 0
+    ? nonEssayDifferentWorld
+    : differentWorld;
+
+  const contrasts = changeCandidates
     .map((work) => ({
       work,
       ratio: getLengthContrast(anchor, work, completedWorkIds),
@@ -107,7 +116,7 @@ export function getReadingRecommendations(completedWorkIds = [], {
     .filter((item) => item.ratio !== null && item.ratio >= MEANINGFUL_LENGTH_RATIO)
     .sort((a, b) => b.ratio - a.ratio || compareCatalogOrder(a.work, b.work));
 
-  const changeWork = contrasts[0]?.work ?? differentWorld[0];
+  const changeWork = contrasts[0]?.work ?? changeCandidates[0];
 
   return {
     continueJourney: continueWork
