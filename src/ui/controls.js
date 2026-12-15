@@ -133,7 +133,6 @@ export function bindControls() {
     }
     const upNextButton = event.target.closest("[data-upnext]");
     if (upNextButton) {
-      leaveStarterMode();
       toggleUpNext(state, upNextButton.dataset.upnext);
       saveProgress(state);
       refreshAll();
