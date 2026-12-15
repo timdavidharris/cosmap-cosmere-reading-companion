@@ -2781,15 +2781,15 @@ button,select,input {
   gap: 3px;
 }
 .journey-overview .achievements-trigger .achievements-trigger-label-arc {
-  width: 108px;
-  height: 30px;
+  width: 120px;
+  height: 34px;
   overflow: visible;
-  color: var(--text-muted);
+  color: var(--text);
 }
-.achievements-trigger-label-arc text {
-  fill: currentColor;
+.journey-overview .achievements-trigger .achievements-trigger-label-arc text {
+  fill: var(--text);
   font-family: inherit;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 650;
   letter-spacing: .1px;
 }
