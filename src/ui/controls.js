@@ -2,7 +2,7 @@ import { state } from "../state.js";
 import { BOOKS, getStatus } from "../lib/catalog.js";
 import { BROWSE_CATEGORIES } from "../lib/browseCategories.js";
 import { setCompleted, toggleReading, toggleUpNext, clearProgress } from "../lib/actions.js";
-import { saveProgress, saveStarterOnlyPreference } from "../lib/storage.js";
+import { saveProgress } from "../lib/storage.js";
 import { refreshAll, renderContent } from "./render.js";
 import { jumpToBook } from "./jump.js";
 import { bindFeedbackForm } from "./feedback.js";
@@ -29,12 +29,6 @@ export function populateFilterOptions() {
   });
 }
 
-function leaveStarterMode() {
-  state.starterOnly = false;
-  state.prioritizeStartHere = false;
-  saveStarterOnlyPreference(false);
-}
-
 function setActiveControl(buttons, activeButton) {
   buttons.forEach((button) => {
     const active = button === activeButton;
@@ -45,11 +39,6 @@ function setActiveControl(buttons, activeButton) {
 
 export function bindControls() {
   bindFeedbackForm();
-  document.getElementById("explore-all-books").addEventListener("click", () => {
-    leaveStarterMode();
-    renderContent();
-  });
-
   document.getElementById("tabs-row").addEventListener("click", (event) => {
     const button = event.target.closest(".tab-btn");
     if (!button) return;
@@ -106,7 +95,6 @@ export function bindControls() {
     const { toggleId, checkbox } = pendingLockedCompletion;
     const previousCompleted = [...state.completed];
     setCompleted(state, toggleId, true, { allowLocked: true });
-    leaveStarterMode();
     notifyNewAchievements(previousCompleted, state.completed);
     checkbox.checked = true;
     saveProgress(state);
@@ -129,7 +117,6 @@ export function bindControls() {
 
     const previousCompleted = [...state.completed];
     setCompleted(state, toggleId, event.target.checked);
-    if (event.target.checked) leaveStarterMode();
     if (event.target.checked) notifyNewAchievements(previousCompleted, state.completed);
     saveProgress(state);
     refreshAll({ highlightRecommendations: event.target.checked && !previousCompleted.includes(toggleId) });
@@ -139,7 +126,6 @@ export function bindControls() {
   document.body.addEventListener("click", (event) => {
     const readingButton = event.target.closest("[data-reading]");
     if (readingButton) {
-      leaveStarterMode();
       toggleReading(state, readingButton.dataset.reading);
       saveProgress(state);
       refreshAll();
@@ -165,9 +151,6 @@ export function bindControls() {
 
   document.getElementById("confirm-clear-progress").addEventListener("click", () => {
     clearProgress(state);
-    state.starterOnly = true;
-    state.prioritizeStartHere = true;
-    saveStarterOnlyPreference(true);
     state.activeTab = "all";
     state.searchQuery = "";
     state.browseCategoryFilter = "ALL";
