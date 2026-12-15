@@ -49,8 +49,8 @@ describe("book view rendering", () => {
     expect(html.indexOf("Synthetic Second")).toBeLessThan(html.indexOf("Synthetic First"));
     expect(html).not.toContain("Synthetic Unread");
     expect(html).toContain('aria-label="Reading position 1"');
-    expect(html).toContain('data-history-move="synthetic-second" data-direction="earlier" disabled');
-    expect(html).toContain('data-history-move="synthetic-first" data-direction="later" disabled');
+    expect(html).toMatch(/data-history-move="synthetic-second" data-direction="earlier" aria-label="Move Synthetic Second earlier" disabled/);
+    expect(html).toMatch(/data-history-move="synthetic-first" data-direction="later" aria-label="Move Synthetic First later" disabled/);
     expect(html).toContain("not publication order or in-world chronology");
     expect(resultsSummary.textContent).toBe("2 completed works");
   });

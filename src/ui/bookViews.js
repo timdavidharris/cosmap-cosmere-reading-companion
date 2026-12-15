@@ -151,16 +151,11 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
   const summary = document.getElementById("results-summary");
   if (summary) summary.textContent = `${list.length} of ${books.length} books`;
 
-  if (list.length === 0) {
-    container.innerHTML = `<div class="empty-state"><strong>No books found</strong><p>Try another search, switch reading-status tabs, or adjust your filters.</p></div>`;
-    return;
-  }
-
   if (state.viewMode === "timeline") {
     const history = state.completed
       .map((id) => books.find((book) => book.id === id))
       .filter(Boolean);
-    if (summary) summary.textContent = `${history.length} completed works`;
+    if (summary) summary.textContent = `${history.length} completed work${history.length === 1 ? "" : "s"}`;
 
     if (history.length === 0) {
       container.innerHTML = `<div class="empty-state"><strong>No completed works yet</strong><p>When you mark a work as read, it will appear here. This is your personal reading history, not publication order or in-world chronology.</p></div>`;
@@ -193,6 +188,11 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
         <ol class="reading-timeline-list">${entries}</ol>
       </section>
     `;
+    return;
+  }
+
+  if (list.length === 0) {
+    container.innerHTML = `<div class="empty-state"><strong>No books found</strong><p>Try another search, switch reading-status tabs, or adjust your filters.</p></div>`;
     return;
   }
 
