@@ -2833,3 +2833,17 @@ button,select,input {
   gap: 5px;
   font-size: .72rem;
 }
+
+
+/* Center the achievement counts beneath their heading. */
+.journey-overview .achievements-trigger-copy {
+  align-items: center;
+  text-align: center;
+}
+.journey-overview .achievements-trigger-label {
+  text-align: center;
+}
+.journey-overview .achievements-counts {
+  justify-content: center;
+  text-align: center;
+}
