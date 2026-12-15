@@ -82,25 +82,26 @@
         <h2 id="journey-title">A path through the Cosmere</h2>
         <p class="section-description">Keep track of where you are and see what’s ready when you are.</p>
       </div>
-      <div class="journey-overview">
-        <div class="journey-progress" id="journey-progress" role="progressbar" aria-label="Books completed" aria-valuemin="0" aria-valuemax="35" aria-valuenow="0">
-          <svg class="journey-progress-gauge" viewBox="0 0 160 92" aria-hidden="true" focusable="false">
-            <path class="journey-progress-track" d="M 12 80 A 68 68 0 0 1 148 80"/>
-            <path class="journey-progress-fill" id="progress-fill" d="M 12 80 A 68 68 0 0 1 148 80"/>
-          </svg>
-          <div class="journey-progress-value" id="progress-percent">0%</div>
-          <div class="journey-progress-count" id="progress-text">0 of 35 books read</div>
-        </div>
-        <button type="button" class="achievements-trigger" id="achievements-trigger" aria-label="View achievements" aria-haspopup="dialog" aria-controls="achievements-modal" title="View achievements">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M12 2.8 14.5 8l5.7.8-4.1 4 .97 5.7L12 15.8l-5.07 2.7.97-5.7-4.1-4L9.5 8 12 2.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-            <path d="M8.4 21h7.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
-          <span>Achievements</span>
-          <span class="achievements-locked-count" id="achievements-locked-count" aria-label="locked achievements">16</span>
-        </button>
-        <div class="journey-stats" id="journey-stats" aria-label="Reading status summary"></div>
+    </div>
+    <div class="journey-overview">
+      <div class="journey-progress" id="journey-progress" role="progressbar" aria-label="Books completed" aria-valuemin="0" aria-valuemax="35" aria-valuenow="0">
+        <svg class="journey-progress-gauge" viewBox="0 0 160 92" aria-hidden="true" focusable="false">
+          <path class="journey-progress-track" d="M 12 80 A 68 68 0 0 1 148 80"/>
+          <path class="journey-progress-fill" id="progress-fill" d="M 12 80 A 68 68 0 0 1 148 80"/>
+        </svg>
+        <div class="journey-progress-value" id="progress-percent">0%</div>
+        <div class="journey-progress-count" id="progress-text">0 of 35 books read</div>
       </div>
+      <button type="button" class="achievements-trigger" id="achievements-trigger" aria-label="View achievements" aria-haspopup="dialog" aria-controls="achievements-modal" title="View achievements">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 2.8 14.5 8l5.7.8-4.1 4 .97 5.7L12 15.8l-5.07 2.7.97-5.7-4.1-4L9.5 8 12 2.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M8.4 21h7.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span>Achievements</span>
+        <span class="achievements-counts"><span id="achievements-unlocked-count">0 unlocked</span><span aria-hidden="true">·</span><span id="achievements-locked-count">16 locked</span></span>
+      </button>
+    </div>
+    <div class="journey-stats" id="journey-stats" aria-label="Reading status summary"></div>
     </div>
     <div class="quick-shelf-header">
       <h3>Pick up where you left off</h3>
