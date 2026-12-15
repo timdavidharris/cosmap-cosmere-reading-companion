@@ -32,6 +32,42 @@ export function renderAchievements(completedWorkIds = []) {
 }
 
 let achievementToastTimeout;
+let confettiCleanupTimeout;
+
+function hideAchievementToast() {
+  const toast = document.getElementById("achievement-unlock-toast");
+  const trigger = document.getElementById("achievements-trigger");
+  if (toast) toast.hidden = true;
+  trigger?.classList.remove("achievement-unlock-pulse");
+  window.clearTimeout(achievementToastTimeout);
+}
+
+function celebrateAchievementUnlock() {
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+
+  const particleCount = 42;
+  const colors = ["#d7a84b", "#8cbb9b", "#7b9fc4", "#c98269", "#a88ac4"];
+  const layer = document.createElement("div");
+  layer.className = "achievement-confetti";
+  layer.setAttribute("aria-hidden", "true");
+
+  for (let index = 0; index < particleCount; index += 1) {
+    const particle = document.createElement("span");
+    particle.className = "achievement-confetti-piece";
+    particle.style.left = `${Math.random() * 100}%`;
+    particle.style.setProperty("--drift", `${Math.round((Math.random() - 0.5) * 240)}px`);
+    particle.style.setProperty("--spin", `${Math.round(Math.random() * 1080 - 540)}deg`);
+    particle.style.setProperty("--duration", `${1.7 + Math.random() * 1.1}s`);
+    particle.style.setProperty("--delay", `${Math.random() * 0.35}s`);
+    particle.style.backgroundColor = colors[index % colors.length];
+    particle.style.borderRadius = index % 3 === 0 ? "50%" : "2px";
+    layer.append(particle);
+  }
+
+  document.body.append(layer);
+  window.clearTimeout(confettiCleanupTimeout);
+  confettiCleanupTimeout = window.setTimeout(() => layer.remove(), 3200);
+}
 
 export function notifyNewAchievements(previousCompletedWorkIds, completedWorkIds) {
   const newlyUnlocked = getNewlyUnlockedAchievements(previousCompletedWorkIds, completedWorkIds);
@@ -49,24 +85,24 @@ export function notifyNewAchievements(previousCompletedWorkIds, completedWorkIds
   void trigger.offsetWidth;
   trigger.classList.add("achievement-unlock-pulse");
 
+  celebrateAchievementUnlock();
   window.clearTimeout(achievementToastTimeout);
-  achievementToastTimeout = window.setTimeout(() => {
-    toast.hidden = true;
-    trigger.classList.remove("achievement-unlock-pulse");
-  }, 6500);
+  achievementToastTimeout = window.setTimeout(hideAchievementToast, 6500);
 }
 
 export function bindAchievements() {
   const trigger = document.getElementById("achievements-trigger");
   const modal = document.getElementById("achievements-modal");
   const close = document.getElementById("achievements-close");
-  const toast = document.getElementById("achievement-unlock-toast");
+  const toastOpen = document.getElementById("achievement-unlock-open");
   const toastClose = document.getElementById("achievement-unlock-dismiss");
   if (!trigger || !modal || !close) return;
-  toastClose?.addEventListener("click", () => {
-    toast.hidden = true;
-    window.clearTimeout(achievementToastTimeout);
+
+  toastOpen?.addEventListener("click", () => {
+    hideAchievementToast();
+    if (!modal.open) modal.showModal();
   });
+  toastClose?.addEventListener("click", hideAchievementToast);
 
   trigger.addEventListener("click", () => modal.showModal());
   close.addEventListener("click", () => modal.close());
