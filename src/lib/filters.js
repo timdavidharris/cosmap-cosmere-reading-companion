@@ -1,7 +1,6 @@
 import { BOOKS, getCollectionsForWork, getStatus, getWorkMetadataValue } from "./catalog.js";
 import { getBrowseCategories } from "./browseCategories.js";
 import { compareBookLengths, getBookLengthDisplay } from "./bookMeasurements.js";
-import { START_HERE_BOOK_IDS } from "./startHere.js";
 
 // Search indexes only fields approved by the same policy used by rendering.
 export function getBookSearchText(book, completedWorkIds = [], collections) {
@@ -29,7 +28,6 @@ export function getFilteredAndSortedBooks(state, books = BOOKS, collections) {
   const q = state.searchQuery.trim().toLowerCase();
 
   const filtered = books.filter((b) => {
-    if (state.starterOnly && !START_HERE_BOOK_IDS.includes(b.id)) return false;
     const st = getStatus(b, state.completed);
     if (state.activeTab === "unlocked" && st !== "unlocked") return false;
     if (state.activeTab === "unread" && st === "completed") return false;
@@ -54,16 +52,6 @@ export function getFilteredAndSortedBooks(state, books = BOOKS, collections) {
 
   return filtered.sort((a, b) => {
     if (state.sortBy === "readiness") {
-      if (state.prioritizeStartHere) {
-        const startOrder = START_HERE_BOOK_IDS;
-        const aStart = startOrder.indexOf(a.id);
-        const bStart = startOrder.indexOf(b.id);
-        if (aStart !== -1 || bStart !== -1) {
-          if (aStart === -1) return 1;
-          if (bStart === -1) return -1;
-          if (aStart !== bStart) return aStart - bStart;
-        }
-      }
       const wDiff = statusWeight(a) - statusWeight(b);
       if (wDiff !== 0) return wDiff;
       if (state.readingIds.includes(a.id) && state.readingIds.includes(b.id)) {
