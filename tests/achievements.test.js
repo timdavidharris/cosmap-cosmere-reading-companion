@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { renderAchievements } from "../src/ui/achievements.js";
 import { COLLECTIONS, WORKS } from "../src/lib/catalog.js";
 import {
   ACHIEVEMENTS,
@@ -80,6 +81,26 @@ describe("derived reader achievements", () => {
 
     expect(original.rule.eligibleWorkIds).not.toContain(extraWork.id);
     expect(overview.unlockedCount).toBe(ACHIEVEMENTS.length);
+  });
+
+  it("keeps unlocked identities out of rendered text and accessibility attributes", () => {
+    const earned = ACHIEVEMENTS.find(({ id }) => id === "world-sel");
+    const nodes = {
+      "achievements-content": { innerHTML: "" },
+      "achievements-count": { textContent: "" },
+    };
+    const previousDocument = globalThis.document;
+    globalThis.document = { getElementById: (id) => nodes[id] ?? null };
+    try {
+      renderAchievements(earned.rule.workIds);
+      expect(nodes["achievements-count"].textContent).toBe("1 achievement unlocked");
+      expect(nodes["achievements-content"].innerHTML).not.toContain(earned.title);
+      expect(nodes["achievements-content"].innerHTML).not.toContain(earned.description);
+      expect(nodes["achievements-content"].innerHTML).not.toContain(earned.id);
+    } finally {
+      if (previousDocument === undefined) delete globalThis.document;
+      else globalThis.document = previousDocument;
+    }
   });
 
   it("rejects malformed categories, rules, thresholds, duplicate IDs, and work references", () => {
