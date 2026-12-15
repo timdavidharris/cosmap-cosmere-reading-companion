@@ -2767,3 +2767,11 @@ button,select,input {
     font-size: .57rem;
   }
 }
+
+/* Keep the progress card the same size as the achievements entry point. */
+.journey-overview .journey-progress {
+  height: 96px;
+}
+.journey-overview .journey-progress-gauge {
+  height: 75px;
+}
