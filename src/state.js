@@ -11,4 +11,5 @@ export const state = {
   viewMode: "cards",
   bookLengthDisplay: "both",
   prioritizeStartHere: false,
+  starterOnly: false,
 };
