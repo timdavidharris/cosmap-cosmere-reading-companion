@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renderAchievements } from "../src/ui/achievements.js";
+import { bindAchievements, renderAchievements } from "../src/ui/achievements.js";
 import { COLLECTIONS, WORKS } from "../src/lib/catalog.js";
 import {
   ACHIEVEMENTS,
@@ -155,5 +155,87 @@ describe("achievement unlock notifications", () => {
     const newlyUnlocked = getNewlyUnlockedAchievements(before, after);
 
     expect(newlyUnlocked.map(({ id }) => id)).toEqual(["world-sel", "cosmere-five-works"]);
+  });
+});
+
+
+describe("achievement notification interactions", () => {
+  function createButton() {
+    const listeners = {};
+    return {
+      listeners,
+      addEventListener: (type, callback) => { listeners[type] = callback; },
+      click: () => listeners.click?.(),
+    };
+  }
+
+  it("opens the achievements modal from the toast and clears the toast", () => {
+    const trigger = createButton();
+    const toastOpen = createButton();
+    const toastClose = createButton();
+    const close = createButton();
+    const modal = { open: false, showModal() { this.open = true; }, close() { this.open = false; } };
+    const toast = { hidden: false };
+    const previousDocument = globalThis.document;
+    const previousWindow = globalThis.window;
+    globalThis.document = {
+      getElementById: (id) => ({
+        "achievements-trigger": trigger,
+        "achievements-modal": modal,
+        "achievements-close": close,
+        "achievement-unlock-open": toastOpen,
+        "achievement-unlock-dismiss": toastClose,
+        "achievement-unlock-toast": toast,
+      })[id] ?? null,
+    };
+    globalThis.window = { clearTimeout() {} };
+
+    try {
+      bindAchievements();
+      toastOpen.click();
+
+      expect(modal.open).toBe(true);
+      expect(toast.hidden).toBe(true);
+    } finally {
+      if (previousDocument === undefined) delete globalThis.document;
+      else globalThis.document = previousDocument;
+      if (previousWindow === undefined) delete globalThis.window;
+      else globalThis.window = previousWindow;
+    }
+  });
+
+  it("dismisses the toast without opening the achievements modal", () => {
+    const trigger = createButton();
+    const toastOpen = createButton();
+    const toastClose = createButton();
+    const close = createButton();
+    const modal = { open: false, showModal() { this.open = true; }, close() { this.open = false; } };
+    const toast = { hidden: false };
+    const previousDocument = globalThis.document;
+    const previousWindow = globalThis.window;
+    globalThis.document = {
+      getElementById: (id) => ({
+        "achievements-trigger": trigger,
+        "achievements-modal": modal,
+        "achievements-close": close,
+        "achievement-unlock-open": toastOpen,
+        "achievement-unlock-dismiss": toastClose,
+        "achievement-unlock-toast": toast,
+      })[id] ?? null,
+    };
+    globalThis.window = { clearTimeout() {} };
+
+    try {
+      bindAchievements();
+      toastClose.click();
+
+      expect(toast.hidden).toBe(true);
+      expect(modal.open).toBe(false);
+    } finally {
+      if (previousDocument === undefined) delete globalThis.document;
+      else globalThis.document = previousDocument;
+      if (previousWindow === undefined) delete globalThis.window;
+      else globalThis.window = previousWindow;
+    }
   });
 });
