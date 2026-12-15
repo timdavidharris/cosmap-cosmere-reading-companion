@@ -7,11 +7,13 @@ const work = (id, {
   browseOrder = 0,
   pages,
   audioHours,
+  workType = "Novel",
   relationships = [],
 } = {}) => ({
   id,
   title: id,
   series,
+  workType,
   world,
   browseOrder,
   relationships,
@@ -72,6 +74,49 @@ describe("reading recommendations", () => {
 
     expect(getReadingRecommendations(["anchor"], { works }).changeOfPace).toEqual({
       workId: "short-change",
+      basis: "different-world",
+      meaningfullyDifferentLength: true,
+    });
+  });
+
+  it("prefers an eligible non-essay over an essay for change of pace", () => {
+    const works = [
+      work("anchor", { series: "Anchor Series", pages: 400 }),
+      work("essay", {
+        series: "Standalone",
+        world: "World B",
+        workType: "Essay",
+        pages: 100,
+        browseOrder: 0,
+      }),
+      work("novel", {
+        series: "Standalone",
+        world: "World C",
+        pages: 450,
+        browseOrder: 1,
+      }),
+    ];
+
+    expect(getReadingRecommendations(["anchor"], { works }).changeOfPace).toEqual({
+      workId: "novel",
+      basis: "different-world",
+      meaningfullyDifferentLength: false,
+    });
+  });
+
+  it("allows an essay as change of pace when it is the only eligible different-world candidate", () => {
+    const works = [
+      work("anchor", { series: "Anchor Series", pages: 400 }),
+      work("essay", {
+        series: "Standalone",
+        world: "World B",
+        workType: "Essay",
+        pages: 100,
+      }),
+    ];
+
+    expect(getReadingRecommendations(["anchor"], { works }).changeOfPace).toEqual({
+      workId: "essay",
       basis: "different-world",
       meaningfullyDifferentLength: true,
     });
