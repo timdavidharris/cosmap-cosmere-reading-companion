@@ -3282,13 +3282,13 @@ button,select,input {
   }
 }
 
-/* Keep the Reading Journey overview on one row at desktop widths. */
+/* Present the Reading Journey overview as three balanced desktop cards. */
 @media (min-width: 761px) {
   .journey-panel {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
-    align-items: center;
-    column-gap: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 14px;
   }
   .journey-panel > .journey-heading,
   .journey-panel > .quick-shelf-header,
@@ -3300,9 +3300,48 @@ button,select,input {
     display: contents;
   }
   .journey-panel > .journey-stats {
-    align-self: stretch;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    min-height: 124px;
     margin: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    gap: 0;
+  }
+  .journey-panel .journey-progress,
+  .journey-panel .achievements-trigger {
+    width: 100%;
+    min-width: 0;
+    min-height: 124px;
+    height: 124px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  .journey-panel .journey-progress {
+    justify-content: flex-end;
+  }
+  .journey-panel .journey-progress-gauge {
+    width: min(100%, 190px);
+    height: 88px;
+  }
+  .journey-panel .journey-stat {
+    min-width: 0;
+    width: 100%;
+    justify-content: center;
+    padding: 6px 4px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .journey-panel .journey-stat + .journey-stat {
+    border-left: 1px solid var(--border);
   }
 }
 
