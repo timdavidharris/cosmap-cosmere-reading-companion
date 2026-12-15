@@ -43,7 +43,11 @@ describe("book view rendering", () => {
     const second = { id: "synthetic-second", title: "Synthetic Second", relationships: [], measurements: {}, browseCategories: [] };
     const unread = { id: "synthetic-unread", title: "Synthetic Unread", relationships: [], measurements: {}, browseCategories: [] };
 
-    renderContent(createState("timeline", [second.id, first.id]), [first, second, unread]);
+    renderContent({
+      ...createState("timeline", [second.id, first.id]),
+      activeTab: "locked",
+      searchQuery: "no matching catalog result",
+    }, [first, second, unread]);
     const html = contentArea.innerHTML;
     expect(html).toContain('class="reading-timeline"');
     expect(html.indexOf("Synthetic Second")).toBeLessThan(html.indexOf("Synthetic First"));

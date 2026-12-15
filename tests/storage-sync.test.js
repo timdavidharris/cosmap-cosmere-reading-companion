@@ -114,6 +114,17 @@ describe("authenticated progress synchronization", () => {
     expect(snapshots[1].up_next_ids).toEqual(["elantris", "mistborn"]);
   });
 
+  it("syncs a corrected completion-history order to the cloud unchanged", async () => {
+    const completed = ["way-of-kings", "warbreaker", "elantris"];
+    setActiveUserId("user-a");
+    saveProgress({ completed, readingIds: [], upNextIds: [] });
+    await vi.waitFor(() => expect(mocks.builder.upsert).toHaveBeenCalledOnce());
+    expect(mocks.builder.upsert).toHaveBeenCalledWith(expect.objectContaining({
+      user_id: "user-a",
+      completed,
+    }), { onConflict: "user_id" });
+  });
+
   it("does not send a queued save after the active account has changed", async () => {
     const pendingUserLookup = deferred();
     mocks.getUser.mockReturnValue(pendingUserLookup.promise);
