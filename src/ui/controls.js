@@ -29,6 +29,11 @@ export function populateFilterOptions() {
   });
 }
 
+function leaveStarterMode() {
+  state.starterOnly = false;
+  state.prioritizeStartHere = false;
+}
+
 function setActiveControl(buttons, activeButton) {
   buttons.forEach((button) => {
     const active = button === activeButton;
@@ -39,6 +44,11 @@ function setActiveControl(buttons, activeButton) {
 
 export function bindControls() {
   bindFeedbackForm();
+  document.getElementById("explore-all-books").addEventListener("click", () => {
+    leaveStarterMode();
+    renderContent();
+  });
+
   document.getElementById("tabs-row").addEventListener("click", (event) => {
     const button = event.target.closest(".tab-btn");
     if (!button) return;
@@ -95,6 +105,7 @@ export function bindControls() {
     const { toggleId, checkbox } = pendingLockedCompletion;
     const previousCompleted = [...state.completed];
     setCompleted(state, toggleId, true, { allowLocked: true });
+    leaveStarterMode();
     notifyNewAchievements(previousCompleted, state.completed);
     checkbox.checked = true;
     saveProgress(state);
@@ -117,6 +128,7 @@ export function bindControls() {
 
     const previousCompleted = [...state.completed];
     setCompleted(state, toggleId, event.target.checked);
+    if (event.target.checked) leaveStarterMode();
     if (event.target.checked) notifyNewAchievements(previousCompleted, state.completed);
     saveProgress(state);
     refreshAll({ highlightRecommendations: event.target.checked && !previousCompleted.includes(toggleId) });
@@ -126,6 +138,7 @@ export function bindControls() {
   document.body.addEventListener("click", (event) => {
     const readingButton = event.target.closest("[data-reading]");
     if (readingButton) {
+      leaveStarterMode();
       toggleReading(state, readingButton.dataset.reading);
       saveProgress(state);
       refreshAll();
@@ -133,6 +146,7 @@ export function bindControls() {
     }
     const upNextButton = event.target.closest("[data-upnext]");
     if (upNextButton) {
+      leaveStarterMode();
       toggleUpNext(state, upNextButton.dataset.upnext);
       saveProgress(state);
       refreshAll();
@@ -150,6 +164,18 @@ export function bindControls() {
 
   document.getElementById("confirm-clear-progress").addEventListener("click", () => {
     clearProgress(state);
+    state.starterOnly = true;
+    state.prioritizeStartHere = true;
+    state.activeTab = "all";
+    state.searchQuery = "";
+    state.browseCategoryFilter = "ALL";
+    state.worldFilter = "ALL";
+    state.sortBy = "readiness";
+    document.getElementById("search-input").value = "";
+    document.getElementById("browse-category-select").value = "ALL";
+    document.getElementById("world-select").value = "ALL";
+    document.getElementById("sort-select").value = "readiness";
+    setActiveControl(document.querySelectorAll(".tab-btn"), document.querySelector(".tab-btn[data-tab=all]"));
     saveProgress(state);
     refreshAll();
     clearProgressModal.close();
