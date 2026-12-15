@@ -184,5 +184,5 @@ export function getAchievementOverview(completedWorkIds = [], definitions = ACHI
     }
   }
 
-  return { unlocked, lockedCount };
+  return { unlocked, unlockedCount: unlocked.length, lockedCount };
 }
