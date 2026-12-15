@@ -178,7 +178,7 @@ export function getAchievementOverview(completedWorkIds = [], definitions = ACHI
       : completedCount >= requiredCount;
 
     if (isUnlocked) {
-      unlocked.push({ id: achievement.id, title: achievement.title, category: achievement.category });
+      unlocked.push({ id: achievement.id, title: achievement.title, category: achievement.category, description: achievement.description });
     } else {
       lockedCount += 1;
     }
