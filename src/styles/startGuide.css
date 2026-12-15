@@ -29,3 +29,6 @@
 :root[data-theme="dark"] .start-guide-explore{color:#101511;background:#9abb9f;border-color:#9abb9f}
 @media(max-width:760px){.start-guide-recommendations{grid-template-columns:1fr}.start-guide-card{gap:8px}}
 @media(max-width:480px){.start-guide-entry{gap:14px;padding:16px}.start-guide-entry-copy h2{font-size:1.25rem}.start-guide-trigger{min-height:40px;padding:8px 15px;font-size:.8rem}.start-guide-content{gap:15px}.start-guide-header h2{font-size:1.35rem}.start-guide-card{padding:14px}.start-guide-actions,.start-guide-explore{width:100%}}
+
+#explore-all-books{margin-top:10px}
+#explore-all-books[hidden]{display:none}
