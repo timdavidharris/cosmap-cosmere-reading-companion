@@ -2370,3 +2370,119 @@ button,select,input {
   color: inherit;
   font-weight: 600;
 }
+
+
+/* Spoiler-safe, derived reader achievements. */
+.achievements-panel {
+  margin: 22px 0;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+.achievements-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+.achievements-count {
+  flex: 0 0 auto;
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  font-size: .82rem;
+  font-weight: 700;
+  text-align: center;
+}
+.achievements-content {
+  display: grid;
+  gap: 22px;
+  margin-top: 20px;
+}
+.achievement-category h3 {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.12rem;
+}
+.achievement-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 12px;
+}
+.achievement-card {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.achievement-card-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.achievement-card h4 {
+  margin: 0;
+  color: var(--text);
+  font-size: .96rem;
+}
+.achievement-progress-count {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-size: .76rem;
+  font-variant-numeric: tabular-nums;
+}
+.achievement-card p {
+  min-height: 2.8em;
+  margin: 8px 0 12px;
+  color: var(--text-muted);
+  font-size: .84rem;
+  line-height: 1.45;
+}
+.achievement-progress {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--border);
+}
+.achievement-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+}
+.achievements-category-empty,
+.achievements-complete {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .88rem;
+  line-height: 1.5;
+}
+.achievements-complete {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+@media (max-width: 600px) {
+  .achievements-panel {
+    padding: 18px;
+  }
+  .achievements-heading {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .achievements-count {
+    margin-top: 0;
+  }
+  .achievement-card p {
+    min-height: 0;
+  }
+}
