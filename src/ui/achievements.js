@@ -1,4 +1,4 @@
-import { getAchievementOverview } from "../lib/achievements.js";
+import { getAchievementOverview, getNewlyUnlockedAchievements } from "../lib/achievements.js";
 import { escapeHtml } from "../lib/html.js";
 
 export function renderAchievements(completedWorkIds = []) {
@@ -31,11 +31,42 @@ export function renderAchievements(completedWorkIds = []) {
   `).join("");
 }
 
+let achievementToastTimeout;
+
+export function notifyNewAchievements(previousCompletedWorkIds, completedWorkIds) {
+  const newlyUnlocked = getNewlyUnlockedAchievements(previousCompletedWorkIds, completedWorkIds);
+  if (!newlyUnlocked.length) return;
+
+  const toast = document.getElementById("achievement-unlock-toast");
+  const message = document.getElementById("achievement-unlock-message");
+  const trigger = document.getElementById("achievements-trigger");
+  if (!toast || !message || !trigger) return;
+
+  message.textContent = newlyUnlocked.map(({ title }) => title).join(" · ");
+  toast.hidden = false;
+  trigger.classList.remove("achievement-unlock-pulse");
+  // Restart the short highlight when another completion earns more achievements.
+  void trigger.offsetWidth;
+  trigger.classList.add("achievement-unlock-pulse");
+
+  window.clearTimeout(achievementToastTimeout);
+  achievementToastTimeout = window.setTimeout(() => {
+    toast.hidden = true;
+    trigger.classList.remove("achievement-unlock-pulse");
+  }, 6500);
+}
+
 export function bindAchievements() {
   const trigger = document.getElementById("achievements-trigger");
   const modal = document.getElementById("achievements-modal");
   const close = document.getElementById("achievements-close");
+  const toast = document.getElementById("achievement-unlock-toast");
+  const toastClose = document.getElementById("achievement-unlock-dismiss");
   if (!trigger || !modal || !close) return;
+  toastClose?.addEventListener("click", () => {
+    toast.hidden = true;
+    window.clearTimeout(achievementToastTimeout);
+  });
 
   trigger.addEventListener("click", () => modal.showModal());
   close.addEventListener("click", () => modal.close());
