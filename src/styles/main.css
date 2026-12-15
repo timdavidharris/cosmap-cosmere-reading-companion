@@ -2900,7 +2900,7 @@ button,select,input {
   font-weight: 650;
   line-height: 1.35;
 }
-.achievement-unlock-toast button {
+.achievement-unlock-toast > #achievement-unlock-dismiss {
   flex: 0 0 auto;
   width: 32px;
   height: 32px;
@@ -2933,6 +2933,9 @@ button,select,input {
 
 /* The toast copy is a keyboard-accessible action without changing its appearance. */
 .achievement-unlock-toast-copy {
+  flex: 1 1 auto;
+  width: auto;
+  height: auto;
   padding: 0;
   border: 0;
   border-radius: 0;
