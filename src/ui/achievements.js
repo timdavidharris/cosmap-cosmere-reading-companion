@@ -20,7 +20,12 @@ export function renderAchievements(completedWorkIds = []) {
 
   container.innerHTML = unlocked.map(({ title, category, description }) => `
     <li class="achievement-unlocked-item">
-      <span class="achievement-unlocked-icon" aria-hidden="true">✦</span>
+      <span class="achievement-unlocked-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <circle cx="12" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="m8.2 13.1-1.1 8.1 4.9-2.8 4.9 2.8-1.1-8.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+      </span>
       <span class="achievement-unlocked-copy"><strong>${escapeHtml(title)}</strong><small>${escapeHtml(category)}</small><p>Unlocked by: ${escapeHtml(description)}</p></span>
     </li>
   `).join("");
