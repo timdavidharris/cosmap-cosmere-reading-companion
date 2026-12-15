@@ -8,7 +8,7 @@ export function renderAchievements(completedWorkIds = []) {
   const modalLockedCountNode = document.getElementById("achievements-modal-locked-count");
   if (unlockedCountNode) unlockedCountNode.textContent = `${unlockedCount} unlocked`;
   if (lockedCountNode) lockedCountNode.textContent = `${lockedCount} locked`;
-  if (modalLockedCountNode) modalLockedCountNode.textContent = lockedCount;
+  if (modalLockedCountNode) modalLockedCountNode.textContent = String(lockedCount);
   const trigger = document.getElementById("achievements-trigger");
   if (trigger) trigger.setAttribute("aria-label", `View achievements: ${unlockedCount} unlocked, ${lockedCount} locked`);
 
