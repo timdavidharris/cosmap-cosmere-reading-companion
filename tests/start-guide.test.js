@@ -3,6 +3,10 @@ import { BOOKS, getStatus } from "../src/lib/catalog.js";
 import { getFilteredAndSortedBooks } from "../src/lib/filters.js";
 import { renderContent, START_HERE_BOOK_IDS, START_HERE_BOOK_LABELS } from "../src/ui/bookViews.js";
 import { bindStartGuide } from "../src/ui/startGuide.js";
+import { state } from "../src/state.js";
+import { renderContent as renderCurrentContent } from "../src/ui/render.js";
+
+vi.mock("../src/ui/render.js", () => ({ renderContent: vi.fn() }));
 
 vi.mock("../src/ui/jump.js", () => ({ jumpToBook: vi.fn() }));
 import { jumpToBook } from "../src/ui/jump.js";
@@ -31,6 +35,8 @@ function createState(viewMode, overrides = {}) {
 describe("starting-point guide presentation", () => {
   afterEach(() => {
     vi.clearAllMocks();
+    state.starterOnly = false;
+    state.prioritizeStartHere = false;
     vi.unstubAllGlobals();
     contentArea.innerHTML = "";
     resultsSummary.textContent = "";
@@ -167,8 +173,13 @@ describe("starting-point guide presentation", () => {
     };
     vi.stubGlobal("document", { getElementById: (id) => elements[id] });
 
+    state.starterOnly = true;
+    state.prioritizeStartHere = true;
     bindStartGuide();
     exploreButton.listeners.click();
+    expect(state.starterOnly).toBe(false);
+    expect(state.prioritizeStartHere).toBe(false);
+    expect(renderCurrentContent).toHaveBeenCalledOnce();
     expect(dialog.close).toHaveBeenCalledOnce();
     expect(jumpToBook).not.toHaveBeenCalled();
   });
