@@ -1,5 +1,6 @@
-import { BOOKS, getStatus, getProgressSummary, getWorkMetadataValue } from "../lib/catalog.js";
+import { BOOKS, getStatus, getProgressSummary, getWorkMetadataValue, getApprovedTeaser } from "../lib/catalog.js";
 import { getReadingRecommendations } from "../lib/recommendations.js";
+import { START_HERE_BOOK_IDS, START_HERE_BOOK_LABELS } from "../lib/starterBooks.js";
 import { escapeHtml } from "../lib/html.js";
 
 export function renderJourneySeries(book, completedWorkIds = []) {
@@ -33,6 +34,18 @@ function renderShelfCategory(title, books, state, statusLabel) {
   `;
 }
 
+function renderJourneyActions(book, state) {
+  const reading = state.readingIds.includes(book.id);
+  const upNext = state.upNextIds.includes(book.id);
+  return `
+    <div class="journey-recommendation-actions">
+      <button type="button" class="journey-pick-link" data-jump="${escapeHtml(book.id)}">View book</button>
+      <button type="button" class="journey-add-reading" data-reading="${escapeHtml(book.id)}" ${reading ? "disabled aria-pressed=\"true\"" : "aria-pressed=\"false\""}>${reading ? "Currently Reading ✓" : "Add to Reading"}</button>
+      <button type="button" class="journey-add-upnext" data-upnext="${escapeHtml(book.id)}" ${upNext ? "disabled aria-pressed=\"true\"" : "aria-pressed=\"false\""}>${upNext ? "In Up Next ✓" : "Add to Up Next"}</button>
+    </div>
+  `;
+}
+
 function recommendationExplanation(recommendation) {
   if (recommendation.basis === "same-series") return "A ready-to-read next step in the same series.";
   if (recommendation.basis === "same-world") return "Another ready-to-read work from the same world.";
@@ -43,6 +56,7 @@ function recommendationExplanation(recommendation) {
 }
 
 function renderRecommendationCard(recommendation, label, work, state) {
+  if (!work) return "";
   const title = getWorkMetadataValue(work, "title", state.completed);
   if (typeof title !== "string" || title.trim() === "") return "";
   return `
@@ -51,15 +65,51 @@ function renderRecommendationCard(recommendation, label, work, state) {
       <strong>${escapeHtml(title)}</strong>
       ${renderJourneySeries(work, state.completed)}
       <p>${recommendationExplanation(recommendation)}</p>
+      ${renderJourneyActions(work, state)}
+    </article>
+  `;
+}
+
+function renderStarterEntryCard(book, state) {
+  const title = getWorkMetadataValue(book, "title", state.completed);
+  if (typeof title !== "string" || title.trim() === "") return "";
+  const teaser = getApprovedTeaser(book);
+  const status = getStatus(book, state.completed);
+  const canAdd = status === "unlocked";
+  const reading = state.readingIds.includes(book.id);
+  const upNext = state.upNextIds.includes(book.id);
+  return `
+    <article class="journey-pick journey-pick-starter">
+      <span class="pick-status">${escapeHtml(START_HERE_BOOK_LABELS[book.id] ?? "Starter")}</span>
+      <strong>${escapeHtml(title)}</strong>
+      ${renderJourneySeries(book, state.completed)}
+      ${teaser ? `<p>${escapeHtml(teaser)}</p>` : ""}
       <div class="journey-recommendation-actions">
-        <button type="button" class="journey-pick-link" data-jump="${escapeHtml(work.id)}">View book</button>
-        <button type="button" class="journey-add-upnext" data-upnext="${escapeHtml(work.id)}" aria-label="Add ${escapeHtml(title)} to Up Next">Add to Up Next</button>
+        <button type="button" class="journey-pick-link" data-jump="${escapeHtml(book.id)}">View book</button>
+        <button type="button" class="journey-add-reading" data-reading="${escapeHtml(book.id)}" ${!canAdd || reading ? "disabled" : ""}>${reading ? "Currently Reading ✓" : "Add to Reading"}</button>
+        <button type="button" class="journey-add-upnext" data-upnext="${escapeHtml(book.id)}" ${!canAdd || upNext ? "disabled" : ""}>${upNext ? "In Up Next ✓" : "Add to Up Next"}</button>
       </div>
     </article>
   `;
 }
 
-/** Render only the reader-curated shelves and eligible recommendations. */
+function renderStarterEntryState(state, available) {
+  const starterCards = START_HERE_BOOK_IDS
+    .map((id) => available.get(id))
+    .filter(Boolean)
+    .map((book) => renderStarterEntryCard(book, state))
+    .filter(Boolean);
+  if (starterCards.length === 0) return "";
+  return `
+    <section class="journey-shelf-category journey-starter-entries" aria-label="Suggested starting points">
+      <h4>Start your Cosmere journey</h4>
+      <p class="journey-starter-intro">Choose an entry point that interests you. You can start reading now or save it to Up Next.</p>
+      <div class="journey-shelf-cards">${starterCards.join("")}</div>
+    </section>
+  `;
+}
+
+/** Render reader-curated shelves and either starter entry points or eligible recommendations. */
 export function renderJourneyContent(state, {
   books = BOOKS,
   recommendations = getReadingRecommendations(state.completed, {
@@ -76,28 +126,20 @@ export function renderJourneyContent(state, {
     .map((id) => available.get(id))
     .filter((book) => book && getStatus(book, state.completed) === "unlocked");
 
-  const recommendationCards = [
+  const showStarterEntries = state.completed.length === 0 && state.readingIds.length === 0;
+  const recommendationCards = showStarterEntries ? [] : [
     recommendations.continueJourney
-      ? renderRecommendationCard(
-        recommendations.continueJourney,
-        "Continue your journey",
-        available.get(recommendations.continueJourney.workId),
-        state,
-      )
+      ? renderRecommendationCard(recommendations.continueJourney, "Continue your journey", available.get(recommendations.continueJourney.workId), state)
       : "",
     recommendations.changeOfPace
-      ? renderRecommendationCard(
-        recommendations.changeOfPace,
-        "Need a change of pace?",
-        available.get(recommendations.changeOfPace.workId),
-        state,
-      )
+      ? renderRecommendationCard(recommendations.changeOfPace, "Need a change of pace?", available.get(recommendations.changeOfPace.workId), state)
       : "",
   ].filter(Boolean);
 
   return [
     renderShelfCategory("Currently Reading", currentlyReading, state, "Currently reading"),
     renderShelfCategory("Up Next", upNext, state, "Up next"),
+    showStarterEntries ? renderStarterEntryState(state, available) : "",
     recommendationCards.length
       ? `<section class="journey-shelf-category journey-recommendations" aria-label="Recommendations">
           <h4>Recommendations</h4>
