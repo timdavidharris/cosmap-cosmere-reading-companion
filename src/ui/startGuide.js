@@ -1,5 +1,7 @@
 import { jumpToBook } from "./jump.js";
 import { BOOKS, getApprovedTeaser } from "../lib/catalog.js";
+import { state } from "../state.js";
+import { renderContent } from "./render.js";
 
 export function bindStartGuide() {
   const trigger = document.getElementById("start-guide-trigger");
@@ -22,7 +24,12 @@ export function bindStartGuide() {
   });
 
   closeButton.addEventListener("click", () => dialog.close());
-  exploreButton.addEventListener("click", () => dialog.close());
+  exploreButton.addEventListener("click", () => {
+    state.starterOnly = false;
+    state.prioritizeStartHere = false;
+    renderContent();
+    dialog.close();
+  });
 
   dialog.addEventListener("click", (event) => {
     const recommendation = event.target.closest("[data-start-book]");
