@@ -1,7 +1,7 @@
 import "./styles/main.css";
 import "./styles/startGuide.css";
 import { state } from "./state.js";
-import { loadProgress, syncProgressForUser } from "./lib/storage.js";
+import { loadProgress, loadStarterOnlyPreference, saveStarterOnlyPreference, syncProgressForUser } from "./lib/storage.js";
 import { loadBookLengthPreference } from "./lib/bookMeasurements.js";
 import { initializeAuth } from "./lib/auth.js";
 import { normalize } from "./lib/actions.js";
@@ -18,11 +18,11 @@ if (saved) {
   state.readingIds = saved.readingIds;
   state.upNextIds = saved.upNextIds;
   normalize(state);
-  state.starterOnly = false;
+  state.starterOnly = loadStarterOnlyPreference() ?? false;
 } else {
   state.activeTab = "all";
   state.prioritizeStartHere = true;
-  state.starterOnly = true;
+  state.starterOnly = loadStarterOnlyPreference() ?? true;
 }
 
 document.querySelectorAll(".tab-btn").forEach((button) => {
@@ -42,6 +42,7 @@ await initializeAuth(async (user) => {
   if (hasAccountHistory || state.completed.length || state.readingIds.length || state.upNextIds.length) {
     state.prioritizeStartHere = false;
     state.starterOnly = false;
+    saveStarterOnlyPreference(false);
     refreshAll();
   }
 });
