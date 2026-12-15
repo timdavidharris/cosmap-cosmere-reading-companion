@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { BOOKS } from "../src/lib/catalog.js";
 import { getFilteredAndSortedBooks } from "../src/lib/filters.js";
-import { START_HERE_BOOK_IDS } from "../src/lib/startHere.js";
+import { START_HERE_BOOK_IDS, shouldShowStarterOnly } from "../src/lib/startHere.js";
 
 const createState = (overrides = {}) => ({
   completed: [],
@@ -43,5 +43,31 @@ describe("starter-only first-visit browsing", () => {
       activeTab: "all",
     }));
     expect(books).toHaveLength(3);
+  });
+});
+
+describe("first-visit starter-mode decision", () => {
+  it("starts a visitor with no saved snapshot in starter mode", () => {
+    expect(shouldShowStarterOnly()).toBe(true);
+  });
+
+  it("shows the full catalog for a returning reader with an empty saved snapshot", () => {
+    expect(shouldShowStarterOnly({ hasSavedSnapshot: true })).toBe(false);
+  });
+
+  it("shows the full catalog for an existing cloud account with an empty progress row", () => {
+    expect(shouldShowStarterOnly({ hasAccountHistory: true })).toBe(false);
+  });
+
+  it("preserves an explicit starter preference after a progress reset", () => {
+    expect(shouldShowStarterOnly({
+      hasSavedSnapshot: true,
+      preference: true,
+      hasAccountHistory: true,
+    })).toBe(true);
+  });
+
+  it("always shows the full catalog once progress exists", () => {
+    expect(shouldShowStarterOnly({ preference: true, hasProgress: true })).toBe(false);
   });
 });
