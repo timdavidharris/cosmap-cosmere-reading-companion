@@ -149,10 +149,16 @@ export function renderJourneyContent(state, {
   ].filter(Boolean).join("");
 }
 
+export function shouldShowPickUpHeader(state) {
+  return state.completed.length > 0 || state.readingIds.length > 0;
+}
+
 let previousRecommendationIds = new Set();
 
 export function renderQuickShelf(state, { highlightRecommendations = false } = {}) {
   const shelfPills = document.getElementById("shelf-pills");
+  const shelfHeader = document.getElementById("quick-shelf-header");
+  if (shelfHeader) shelfHeader.hidden = !shouldShowPickUpHeader(state);
   const stats = document.getElementById("journey-stats");
   const progress = getProgressSummary(state.completed);
   const recommendations = getReadingRecommendations(state.completed, {
