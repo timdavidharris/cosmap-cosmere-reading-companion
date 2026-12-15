@@ -53,7 +53,7 @@ describe("derived reader achievements", () => {
     const overview = getAchievementOverview(earned.rule.workIds);
     const serialized = JSON.stringify(overview);
 
-    expect(overview.unlocked).toContainEqual({ id: earned.id, title: earned.title, category: earned.category });
+    expect(overview.unlocked).toContainEqual({ id: earned.id, title: earned.title, category: earned.category, description: earned.description });
     expect(overview).toHaveProperty("lockedCount");
     expect(overview).not.toHaveProperty("locked");
     expect(serialized).toContain(earned.title);
@@ -87,13 +87,18 @@ describe("derived reader achievements", () => {
     const nodes = {
       "achievements-unlocked": { innerHTML: "" },
       "achievements-locked-count": { textContent: "" },
+      "achievements-unlocked-count": { textContent: "" },
+      "achievements-trigger": { setAttribute: (name, value) => { nodes.triggerLabel = value; } },
     };
     const previousDocument = globalThis.document;
     globalThis.document = { getElementById: (id) => nodes[id] ?? null };
     try {
       renderAchievements(earned.rule.workIds);
-      expect(nodes["achievements-locked-count"].textContent).toBe(String(ACHIEVEMENTS.length - 2));
+      expect(nodes["achievements-locked-count"].textContent).toBe(`${ACHIEVEMENTS.length - 2} locked`);
+      expect(nodes["achievements-unlocked-count"].textContent).toBe("2 unlocked");
+      expect(nodes.triggerLabel).toContain("2 unlocked");
       expect(nodes["achievements-unlocked"].innerHTML).toContain(earned.title);
+      expect(nodes["achievements-unlocked"].innerHTML).toContain(`Unlocked by: ${earned.description}`);
       expect(nodes["achievements-unlocked"].innerHTML).not.toContain(locked.title);
       expect(nodes["achievements-unlocked"].innerHTML).not.toContain(locked.id);
       expect(nodes["achievements-unlocked"].innerHTML).not.toContain(locked.description);
