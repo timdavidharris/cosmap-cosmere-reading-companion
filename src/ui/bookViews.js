@@ -2,13 +2,14 @@ import { COLLECTIONS, getCollectionsForWork, getStatus, getMissingPrereqs, getWo
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 import { getBookLengthDisplay } from "../lib/bookMeasurements.js";
+import { START_HERE_BOOK_IDS } from "../lib/startHere.js";
 
 export const START_HERE_BOOK_LABELS = Object.freeze({
   warbreaker: "Starter · Standalone",
   "final-empire": "Starter · Trilogy",
   "way-of-kings": "Starter · 5-Book Epic",
 });
-export const START_HERE_BOOK_IDS = Object.freeze(Object.keys(START_HERE_BOOK_LABELS));
+export { START_HERE_BOOK_IDS };
 
 function renderStartHereBadge(book) {
   const label = START_HERE_BOOK_LABELS[book.id];
