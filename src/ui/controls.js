@@ -2,7 +2,7 @@ import { state } from "../state.js";
 import { BOOKS, getStatus } from "../lib/catalog.js";
 import { BROWSE_CATEGORIES } from "../lib/browseCategories.js";
 import { setCompleted, toggleReading, toggleUpNext, clearProgress } from "../lib/actions.js";
-import { saveProgress } from "../lib/storage.js";
+import { saveProgress, saveStarterOnlyPreference } from "../lib/storage.js";
 import { refreshAll, renderContent } from "./render.js";
 import { jumpToBook } from "./jump.js";
 import { bindFeedbackForm } from "./feedback.js";
@@ -32,6 +32,7 @@ export function populateFilterOptions() {
 function leaveStarterMode() {
   state.starterOnly = false;
   state.prioritizeStartHere = false;
+  saveStarterOnlyPreference(false);
 }
 
 function setActiveControl(buttons, activeButton) {
@@ -166,6 +167,7 @@ export function bindControls() {
     clearProgress(state);
     state.starterOnly = true;
     state.prioritizeStartHere = true;
+    saveStarterOnlyPreference(true);
     state.activeTab = "all";
     state.searchQuery = "";
     state.browseCategoryFilter = "ALL";
