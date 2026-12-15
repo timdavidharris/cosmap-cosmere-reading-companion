@@ -2929,3 +2929,60 @@ button,select,input {
     width: calc(100vw - 24px);
   }
 }
+
+
+/* The toast copy is a keyboard-accessible action without changing its appearance. */
+.achievement-unlock-toast-copy {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+.achievement-unlock-toast-copy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+/* Decorative confetti is isolated from reading controls and screen readers. */
+.achievement-confetti {
+  position: fixed;
+  z-index: 99;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.achievement-confetti-piece {
+  position: absolute;
+  top: -18px;
+  width: 8px;
+  height: 13px;
+  opacity: 0;
+  animation: achievementConfettiFall var(--duration) var(--delay) ease-in forwards;
+}
+@keyframes achievementConfettiFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift), 110vh, 0) rotate(var(--spin));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .achievement-confetti {
+    display: none;
+  }
+  .achievement-unlock-pulse {
+    animation: none;
+  }
+}
