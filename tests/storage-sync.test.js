@@ -57,6 +57,14 @@ describe("local progress compatibility", () => {
 });
 
 describe("authenticated progress synchronization", () => {
+  it("recognizes an existing account even when its saved progress is empty", async () => {
+    mocks.builder.maybeSingle.mockResolvedValue({ data: { completed: [], reading_ids: [], up_next_ids: [] }, error: null });
+    const state = freshState();
+    setActiveUserId("user-a");
+    await expect(syncProgressForUser({ id: "user-a" }, state, (value) => value, vi.fn())).resolves.toBe(true);
+    expect(state).toEqual(freshState());
+  });
+
   it("ignores a cloud response after the active account changes", async () => {
     const pendingRead = deferred();
     mocks.builder.maybeSingle.mockReturnValue(pendingRead.promise);
