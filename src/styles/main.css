@@ -2709,3 +2709,61 @@ button,select,input {
     gap: 6px;
   }
 }
+
+
+/* Match the progress gauge container to the achievements entry point. */
+.journey-overview .journey-progress {
+  box-sizing: border-box;
+  width: min(100%, 220px);
+  min-width: 0;
+  height: 116px;
+  padding: 8px 8px 9px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.journey-overview .journey-progress-gauge {
+  inset: 5px 8px auto;
+  width: calc(100% - 16px);
+  height: 91px;
+}
+.journey-overview .journey-progress-value {
+  font-size: 1.75rem;
+}
+.achievement-unlocked-icon {
+  display: inline-flex;
+  flex: 0 0 30px;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+}
+.achievement-unlocked-icon svg {
+  display: block;
+  width: 27px;
+  height: 27px;
+}
+@media (max-width: 760px) {
+  .journey-overview .journey-progress {
+    height: 110px;
+  }
+  .journey-overview .journey-progress-gauge {
+    height: 85px;
+  }
+}
+@media (max-width: 420px) {
+  .journey-overview .journey-progress {
+    height: 104px;
+    padding: 7px 5px 8px;
+  }
+  .journey-overview .journey-progress-gauge {
+    inset: 5px 5px auto;
+    width: calc(100% - 10px);
+    height: 79px;
+  }
+  .journey-overview .journey-progress-value {
+    font-size: 1.5rem;
+  }
+  .journey-overview .journey-progress-count {
+    font-size: .57rem;
+  }
+}
