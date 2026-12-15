@@ -7,7 +7,7 @@ export const ACHIEVEMENT_CATEGORIES = Object.freeze([
 ]);
 
 // Membership is intentionally explicit: catalog growth never changes an existing rule.
-const SCADRIAl_WORKS = [
+const SCADRIAL_WORKS = [
   "final-empire", "well-of-ascension", "hero-of-ages", "secret-history",
   "eleventh-metal", "scadrial-essay", "alloy-of-law", "allomancer-jak",
   "shadows-of-self", "bands-of-mourning", "lost-metal",
@@ -51,7 +51,7 @@ const countAchievement = (id, title, description, threshold) => ({
 });
 
 export const ACHIEVEMENTS = Object.freeze([
-  workAchievement("world-scadrial", "Worlds", "Scadrian Reader", "Complete the currently cataloged works associated with Scadrial.", SCADRIAl_WORKS),
+  workAchievement("world-scadrial", "Worlds", "Scadrian Reader", "Complete the currently cataloged works associated with Scadrial.", SCADRIAL_WORKS),
   workAchievement("world-roshar", "Worlds", "Rosharan Reader", "Complete the currently cataloged works associated with Roshar.", ROSHAR_WORKS),
   workAchievement("world-sel", "Worlds", "Selish Reader", "Complete the currently cataloged works associated with Sel.", SEL_WORKS),
   workAchievement("world-taldain", "Worlds", "Taldain Reader", "Complete the currently cataloged works associated with Taldain.", TALDAIN_WORKS),
@@ -70,6 +70,14 @@ export const ACHIEVEMENTS = Object.freeze([
   countAchievement("cosmere-fifteen-works", "Cosmere Wayfarer", "Complete fifteen eligible Cosmere works.", 15),
   countAchievement("cosmere-complete-catalog", "The Complete Map", "Complete every work in the current eligible Cosmere catalog.", ELIGIBLE_COSMERE_WORKS.length),
 ]);
+
+for (const achievement of ACHIEVEMENTS) {
+  if (achievement.rule.type === "works") Object.freeze(achievement.rule.workIds);
+  else Object.freeze(achievement.rule.eligibleWorkIds);
+  Object.freeze(achievement.rule);
+  Object.freeze(achievement);
+}
+Object.freeze(ELIGIBLE_COSMERE_WORKS);
 
 export function validateAchievementDefinitions(definitions = ACHIEVEMENTS, works = WORKS) {
   const errors = [];
