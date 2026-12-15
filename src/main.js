@@ -18,9 +18,11 @@ if (saved) {
   state.readingIds = saved.readingIds;
   state.upNextIds = saved.upNextIds;
   normalize(state);
+  state.starterOnly = false;
 } else {
   state.activeTab = "all";
   state.prioritizeStartHere = true;
+  state.starterOnly = true;
 }
 
 document.querySelectorAll(".tab-btn").forEach((button) => {
@@ -39,6 +41,7 @@ await initializeAuth(async (user) => {
   await syncProgressForUser(user, state, normalize, refreshAll);
   if (state.completed.length || state.readingIds.length || state.upNextIds.length) {
     state.prioritizeStartHere = false;
+    state.starterOnly = false;
     refreshAll();
   }
 });
