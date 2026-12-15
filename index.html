@@ -93,8 +93,15 @@
         <div class="journey-progress-count" id="progress-text">0 of 35 books read</div>
       </div>
       <button type="button" class="achievements-trigger" id="achievements-trigger" aria-label="View achievements" aria-haspopup="dialog" aria-controls="achievements-modal" title="View achievements">
-        <span class="achievements-trigger-label">Achievements</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <svg class="achievements-trigger-label-arc" viewBox="0 0 120 34" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="achievements-label-arc" d="M 6 29 Q 60 -3 114 29"/>
+          </defs>
+          <text>
+            <textPath href="#achievements-label-arc" startOffset="50%" text-anchor="middle">Achievements</textPath>
+          </text>
+        </svg>
+        <svg class="achievements-trigger-medal" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <circle cx="12" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/>
           <path d="m8.2 13.1-1.1 8.1 4.9-2.8 4.9 2.8-1.1-8.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
         </svg>
