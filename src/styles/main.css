@@ -2775,3 +2775,23 @@ button,select,input {
 .journey-overview .journey-progress-gauge {
   height: 75px;
 }
+
+/* Stack the achievements label, medal, and totals like the progress gauge. */
+.journey-overview .achievements-trigger {
+  gap: 3px;
+}
+.achievements-trigger-label {
+  color: var(--text-muted);
+  font-size: .68rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.journey-overview .achievements-trigger svg {
+  width: 25px;
+  height: 25px;
+}
+.journey-overview .achievements-counts {
+  gap: 4px;
+  font-size: .62rem;
+  line-height: 1.2;
+}
