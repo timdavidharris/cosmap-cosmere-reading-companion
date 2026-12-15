@@ -93,7 +93,7 @@ describe("derived reader achievements", () => {
     globalThis.document = { getElementById: (id) => nodes[id] ?? null };
     try {
       renderAchievements(earned.rule.workIds);
-      expect(nodes["achievements-count"].textContent).toBe("1 achievement unlocked");
+      expect(nodes["achievements-count"].textContent).toBe("2 achievements unlocked");
       expect(nodes["achievements-content"].innerHTML).not.toContain(earned.title);
       expect(nodes["achievements-content"].innerHTML).not.toContain(earned.description);
       expect(nodes["achievements-content"].innerHTML).not.toContain(earned.id);
