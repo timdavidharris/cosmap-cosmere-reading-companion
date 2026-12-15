@@ -3,6 +3,7 @@ import { isSupabaseConfigured, supabase } from "./supabase.js";
 const STORAGE_KEY = "tim_cosmere_navigator_v3";
 const ACCOUNT_OWNER_KEY = "tim_cosmere_navigator_account_owner";
 const PENDING_SYNC_PREFIX = "tim_cosmere_navigator_pending_sync_";
+const STARTER_MODE_KEY = "tim_cosmere_navigator_starter_only";
 const idList = (value) => Array.isArray(value) ? value.filter((id) => typeof id === "string") : [];
 const normalizeSnapshot = (value = {}) => ({
   completed: idList(value.completed),
@@ -22,6 +23,17 @@ export function setActiveUserId(userId) {
     activeUserId = nextUserId;
     sessionGeneration += 1;
   }
+}
+
+export function loadStarterOnlyPreference() {
+  try {
+    const value = localStorage.getItem(STARTER_MODE_KEY);
+    return value === null ? null : value === "1";
+  } catch { return null; }
+}
+
+export function saveStarterOnlyPreference(starterOnly) {
+  try { localStorage.setItem(STARTER_MODE_KEY, starterOnly ? "1" : "0"); } catch { /* Preference remains active for this session. */ }
 }
 
 export function loadProgress() {
