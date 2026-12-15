@@ -14,12 +14,13 @@ const createState = (overrides = {}) => ({
   sortBy: "readiness",
   viewMode: "cards",
   starterOnly: false,
+  prioritizeStartHere: false,
   ...overrides,
 });
 
 describe("starter-only first-visit browsing", () => {
   it("limits the catalog to the three curated starter works", () => {
-    const books = getFilteredAndSortedBooks(createState({ starterOnly: true }));
+    const books = getFilteredAndSortedBooks(createState({ starterOnly: true, prioritizeStartHere: true }));
     expect(books.map(({ id }) => id)).toEqual(START_HERE_BOOK_IDS);
   });
 
