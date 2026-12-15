@@ -1,45 +1,33 @@
-import { ACHIEVEMENT_CATEGORIES, getAchievementOverview } from "../lib/achievements.js";
+import { getAchievementOverview } from "../lib/achievements.js";
 import { escapeHtml } from "../lib/html.js";
 
 export function renderAchievements(completedWorkIds = []) {
-  const container = document.getElementById("achievements-content");
+  const { unlocked, lockedCount } = getAchievementOverview(completedWorkIds);
+  const count = document.getElementById("achievements-locked-count");
+  if (count) count.textContent = String(lockedCount);
+
+  const container = document.getElementById("achievements-unlocked");
   if (!container) return;
 
-  const { unlockedCount, locked } = getAchievementOverview(completedWorkIds);
-  const countLabel = `${unlockedCount} ${unlockedCount === 1 ? "achievement" : "achievements"} unlocked`;
-  const count = document.getElementById("achievements-count");
-  if (count) count.textContent = countLabel;
-
-  if (locked.length === 0) {
-    container.innerHTML = '<p class="achievements-complete">You’ve completed every achievement. Your reading progress is the reward.</p>';
+  if (unlocked.length === 0) {
+    container.innerHTML = '<p class="achievements-empty">Complete reading milestones to reveal them here.</p>';
     return;
   }
 
-  container.innerHTML = ACHIEVEMENT_CATEGORIES.map((category) => {
-    const categoryAchievements = locked.filter((achievement) => achievement.category === category);
-    if (categoryAchievements.length === 0) return "";
+  container.innerHTML = unlocked.map(({ title, category }) => `
+    <li class="achievement-unlocked-item">
+      <span class="achievement-unlocked-icon" aria-hidden="true">✦</span>
+      <span><strong>${escapeHtml(title)}</strong><small>${escapeHtml(category)}</small></span>
+    </li>
+  `).join("");
+}
 
-    const cards = categoryAchievements.map((achievement) => `
-      <article class="achievement-card">
-        <div class="achievement-card-heading">
-          <h4>${escapeHtml(achievement.title)}</h4>
-          <span class="achievement-progress-count">${achievement.completedCount} / ${achievement.requiredCount}</span>
-        </div>
-        <p>${escapeHtml(achievement.description)}</p>
-        <div class="achievement-progress" role="progressbar"
-          aria-label="Progress toward ${escapeHtml(achievement.title)}"
-          aria-valuemin="0" aria-valuemax="${achievement.requiredCount}"
-          aria-valuenow="${achievement.completedCount}">
-          <span style="width: ${achievement.progressPercent}%"></span>
-        </div>
-      </article>
-    `).join("");
+export function bindAchievements() {
+  const trigger = document.getElementById("achievements-trigger");
+  const modal = document.getElementById("achievements-modal");
+  const close = document.getElementById("achievements-close");
+  if (!trigger || !modal || !close) return;
 
-    return `
-      <section class="achievement-category" aria-labelledby="achievement-category-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}">
-        <h3 id="achievement-category-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}">${escapeHtml(category)}</h3>
-        <div class="achievement-cards">${cards}</div>
-      </section>
-    `;
-  }).join("");
+  trigger.addEventListener("click", () => modal.showModal());
+  close.addEventListener("click", () => modal.close());
 }
