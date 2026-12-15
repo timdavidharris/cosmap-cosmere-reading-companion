@@ -22,21 +22,17 @@ describe("derived reader achievements", () => {
   it("calculates work-group progress from canonical completed IDs only", () => {
     const achievement = ACHIEVEMENTS.find(({ id }) => id === "series-mistborn-era-one");
     const overview = getAchievementOverview(["final-empire", "well-of-ascension"]);
-    const visible = overview.locked.find(({ id }) => id === achievement.id);
-
-    expect(visible).toMatchObject({ completedCount: 2, requiredCount: 3, progressPercent: 67 });
-    expect(getAchievementOverview([...achievement.rule.workIds]).locked.some(({ id }) => id === achievement.id)).toBe(false);
+    expect(overview.lockedCount).toBe(ACHIEVEMENTS.length);
+    expect(overview.unlocked.some(({ id }) => id === achievement.id)).toBe(false);
+    expect(getAchievementOverview([...achievement.rule.workIds]).unlocked.some(({ id }) => id === achievement.id)).toBe(true);
   });
 
   it("calculates numeric milestones against their fixed eligible population", () => {
     const one = getAchievementOverview(["warbreaker"]);
     const five = getAchievementOverview(["warbreaker", "final-empire", "elantris", "way-of-kings", "white-sand"]);
-    const first = one.locked.find(({ id }) => id === "cosmere-first-step");
-    const fifth = five.locked.find(({ id }) => id === "cosmere-five-works");
-
-    expect(first).toBeUndefined();
+    expect(one.unlocked.some(({ id }) => id === "cosmere-first-step")).toBe(true);
     expect(one.unlockedCount).toBe(1);
-    expect(fifth).toBeUndefined();
+    expect(five.unlocked.some(({ id }) => id === "cosmere-five-works")).toBe(true);
     expect(five.unlockedCount).toBe(2);
   });
 
@@ -47,8 +43,9 @@ describe("derived reader achievements", () => {
     const reversed = getAchievementOverview(completed.slice(1));
 
     expect(earned.unlockedCount).toBeGreaterThan(0);
-    expect(earned.locked.some(({ id }) => id === achievement.id)).toBe(false);
-    expect(reversed.locked.find(({ id }) => id === achievement.id)?.completedCount).toBe(achievement.rule.workIds.length - 1);
+    expect(earned.unlocked.some(({ id }) => id === achievement.id)).toBe(true);
+    expect(reversed.unlocked.some(({ id }) => id === achievement.id)).toBe(false);
+    expect(reversed.lockedCount).toBe(ACHIEVEMENTS.length - reversed.unlockedCount);
   });
 
   it("returns unlocked names but never exposes locked achievement identities", () => {
@@ -81,6 +78,7 @@ describe("derived reader achievements", () => {
 
     expect(original.rule.eligibleWorkIds).not.toContain(extraWork.id);
     expect(overview.unlockedCount).toBe(ACHIEVEMENTS.length);
+    expect(overview.lockedCount).toBe(0);
   });
 
   it("shows unlocked names and only an aggregate count for locked achievements", () => {
