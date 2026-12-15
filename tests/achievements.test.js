@@ -51,15 +51,15 @@ describe("derived reader achievements", () => {
     expect(reversed.locked.find(({ id }) => id === achievement.id)?.completedCount).toBe(achievement.rule.workIds.length - 1);
   });
 
-  it("never returns unlocked achievement identities to presentation callers", () => {
+  it("returns unlocked names but never exposes locked achievement identities", () => {
     const earned = ACHIEVEMENTS.find(({ id }) => id === "world-sel");
     const overview = getAchievementOverview(earned.rule.workIds);
     const serialized = JSON.stringify(overview);
 
-    expect(overview).not.toHaveProperty("unlocked");
-    expect(overview.locked.every(({ id }) => id !== earned.id)).toBe(true);
-    expect(serialized).not.toContain(earned.title);
-    expect(serialized).not.toContain(earned.description);
+    expect(overview.unlocked).toContainEqual({ id: earned.id, title: earned.title, category: earned.category });
+    expect(overview).toHaveProperty("lockedCount");
+    expect(overview).not.toHaveProperty("locked");
+    expect(serialized).toContain(earned.title);
   });
 
   it("keeps collection packaging out of completion requirements", () => {
@@ -83,20 +83,22 @@ describe("derived reader achievements", () => {
     expect(overview.unlockedCount).toBe(ACHIEVEMENTS.length);
   });
 
-  it("keeps unlocked identities out of rendered text and accessibility attributes", () => {
+  it("shows unlocked names and only an aggregate count for locked achievements", () => {
     const earned = ACHIEVEMENTS.find(({ id }) => id === "world-sel");
+    const locked = ACHIEVEMENTS.find(({ id }) => id === "world-scadrial");
     const nodes = {
-      "achievements-content": { innerHTML: "" },
-      "achievements-count": { textContent: "" },
+      "achievements-unlocked": { innerHTML: "" },
+      "achievements-locked-count": { textContent: "" },
     };
     const previousDocument = globalThis.document;
     globalThis.document = { getElementById: (id) => nodes[id] ?? null };
     try {
       renderAchievements(earned.rule.workIds);
-      expect(nodes["achievements-count"].textContent).toBe("2 achievements unlocked");
-      expect(nodes["achievements-content"].innerHTML).not.toContain(earned.title);
-      expect(nodes["achievements-content"].innerHTML).not.toContain(earned.description);
-      expect(nodes["achievements-content"].innerHTML).not.toContain(earned.id);
+      expect(nodes["achievements-locked-count"].textContent).toBe(String(ACHIEVEMENTS.length - 2));
+      expect(nodes["achievements-unlocked"].innerHTML).toContain(earned.title);
+      expect(nodes["achievements-unlocked"].innerHTML).not.toContain(locked.title);
+      expect(nodes["achievements-unlocked"].innerHTML).not.toContain(locked.id);
+      expect(nodes["achievements-unlocked"].innerHTML).not.toContain(locked.description);
     } finally {
       if (previousDocument === undefined) delete globalThis.document;
       else globalThis.document = previousDocument;
