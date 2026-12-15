@@ -5,6 +5,7 @@ import { loadProgress, loadStarterOnlyPreference, saveStarterOnlyPreference, syn
 import { loadBookLengthPreference } from "./lib/bookMeasurements.js";
 import { initializeAuth } from "./lib/auth.js";
 import { normalize } from "./lib/actions.js";
+import { shouldShowStarterOnly } from "./lib/startHere.js";
 import { populateFilterOptions, bindControls } from "./ui/controls.js";
 import { refreshAll } from "./ui/render.js";
 import { bindStartGuide } from "./ui/startGuide.js";
@@ -18,11 +19,15 @@ if (saved) {
   state.readingIds = saved.readingIds;
   state.upNextIds = saved.upNextIds;
   normalize(state);
-  state.starterOnly = loadStarterOnlyPreference() ?? false;
+  state.starterOnly = shouldShowStarterOnly({
+    hasSavedSnapshot: true,
+    preference: loadStarterOnlyPreference(),
+    hasProgress: Boolean(state.completed.length || state.readingIds.length || state.upNextIds.length),
+  });
 } else {
   state.activeTab = "all";
   state.prioritizeStartHere = true;
-  state.starterOnly = loadStarterOnlyPreference() ?? true;
+  state.starterOnly = shouldShowStarterOnly({ preference: loadStarterOnlyPreference() });
 }
 
 document.querySelectorAll(".tab-btn").forEach((button) => {
@@ -39,10 +44,16 @@ bindAchievements();
 
 await initializeAuth(async (user) => {
   const hasAccountHistory = await syncProgressForUser(user, state, normalize, refreshAll);
-  if (hasAccountHistory || state.completed.length || state.readingIds.length || state.upNextIds.length) {
-    state.prioritizeStartHere = false;
-    state.starterOnly = false;
-    saveStarterOnlyPreference(false);
+  const hasProgress = Boolean(state.completed.length || state.readingIds.length || state.upNextIds.length);
+  if (hasAccountHistory || hasProgress) {
+    state.starterOnly = shouldShowStarterOnly({
+      hasSavedSnapshot: Boolean(saved),
+      preference: loadStarterOnlyPreference(),
+      hasAccountHistory,
+      hasProgress,
+    });
+    state.prioritizeStartHere = state.starterOnly;
+    saveStarterOnlyPreference(state.starterOnly);
     refreshAll();
   }
 });
