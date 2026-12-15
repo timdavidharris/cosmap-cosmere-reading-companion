@@ -186,3 +186,17 @@ export function getAchievementOverview(completedWorkIds = [], definitions = ACHI
 
   return { unlocked, unlockedCount: unlocked.length, lockedCount };
 }
+
+
+/**
+ * Return only achievements newly earned by a deliberate progress change.
+ * This lets initial loads and syncs remain quiet while preserving retroactive
+ * achievement calculation everywhere else.
+ */
+export function getNewlyUnlockedAchievements(previousCompletedWorkIds = [], completedWorkIds = []) {
+  const previouslyUnlockedIds = new Set(
+    getAchievementOverview(previousCompletedWorkIds).unlocked.map(({ id }) => id),
+  );
+  return getAchievementOverview(completedWorkIds).unlocked
+    .filter(({ id }) => !previouslyUnlockedIds.has(id));
+}
