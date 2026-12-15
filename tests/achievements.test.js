@@ -128,3 +128,28 @@ describe("derived reader achievements", () => {
     expect(errors.some((error) => error.includes("unsupported rule type"))).toBe(true);
   });
 });
+
+
+describe("achievement unlock notifications", () => {
+  it("returns only achievements newly unlocked by a progress change", () => {
+    const before = ["warbreaker"];
+    const after = ["warbreaker", "final-empire", "elantris", "way-of-kings", "white-sand"];
+    const newlyUnlocked = getNewlyUnlockedAchievements(before, after);
+
+    expect(newlyUnlocked.map(({ id }) => id)).toEqual(["cosmere-five-works"]);
+    expect(newlyUnlocked.every(({ title }) => typeof title === "string")).toBe(true);
+  });
+
+  it("does not notify when progress is reversed or remains unchanged", () => {
+    const completed = ["warbreaker", "final-empire", "elantris", "way-of-kings", "white-sand"];
+
+    expect(getNewlyUnlockedAchievements(completed, ["warbreaker"])).toEqual([]);
+    expect(getNewlyUnlockedAchievements(completed, completed)).toEqual([]);
+  });
+
+  it("can group multiple milestones earned by a single progress change", () => {
+    const newlyUnlocked = getNewlyUnlockedAchievements([], ["warbreaker"]);
+
+    expect(newlyUnlocked.map(({ id }) => id)).toEqual(["cosmere-first-step"]);
+  });
+});
