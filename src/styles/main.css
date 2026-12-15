@@ -2781,8 +2781,8 @@ button,select,input {
   gap: 3px;
 }
 .journey-overview .achievements-trigger .achievements-trigger-label-arc {
-  width: 120px;
-  height: 34px;
+  width: 108px;
+  height: 54px;
   overflow: visible;
   color: var(--text);
 }
@@ -2794,8 +2794,8 @@ button,select,input {
   letter-spacing: .1px;
 }
 .journey-overview .achievements-trigger .achievements-trigger-medal {
-  width: 25px;
-  height: 25px;
+  width: 23px;
+  height: 23px;
 }
 .journey-overview .achievements-counts {
   gap: 4px;
