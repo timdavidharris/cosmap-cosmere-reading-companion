@@ -96,8 +96,8 @@ export function renderJourneyContent(state, {
   ].filter(Boolean);
 
   return [
-    renderShelfCategory("Currently reading", currentlyReading, state, "Currently reading"),
-    renderShelfCategory("Up next", upNext, state, "Up next"),
+    renderShelfCategory("Currently Reading", currentlyReading, state, "Currently reading"),
+    renderShelfCategory("Up Next", upNext, state, "Up next"),
     recommendationCards.length
       ? `<section class="journey-shelf-category journey-recommendations" aria-label="Recommendations">
           <h4>Recommendations</h4>
