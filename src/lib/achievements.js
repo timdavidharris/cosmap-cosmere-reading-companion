@@ -157,16 +157,16 @@ if (definitionErrors.length) {
 }
 
 /**
- * Return only locked achievement presentation data plus the aggregate unlocked
- * count. Unlocked definition objects never cross this presentation boundary.
+ * Return unlocked names and an aggregate locked count. Locked identities and
+ * copy never cross this presentation boundary.
  */
 export function getAchievementOverview(completedWorkIds = [], definitions = ACHIEVEMENTS, works = WORKS) {
   const errors = validateAchievementDefinitions(definitions, works);
   if (errors.length) throw new Error(`Invalid achievement definitions: ${errors.join(" ")}`);
 
   const completed = new Set(Array.isArray(completedWorkIds) ? completedWorkIds : []);
-  const locked = [];
-  let unlockedCount = 0;
+  const unlocked = [];
+  let lockedCount = 0;
 
   for (const achievement of definitions) {
     const rule = achievement.rule;
@@ -178,20 +178,11 @@ export function getAchievementOverview(completedWorkIds = [], definitions = ACHI
       : completedCount >= requiredCount;
 
     if (isUnlocked) {
-      unlockedCount += 1;
-      continue;
+      unlocked.push({ id: achievement.id, title: achievement.title, category: achievement.category });
+    } else {
+      lockedCount += 1;
     }
-
-    locked.push({
-      id: achievement.id,
-      category: achievement.category,
-      title: achievement.title,
-      description: achievement.description,
-      completedCount: Math.min(completedCount, requiredCount),
-      requiredCount,
-      progressPercent: Math.round((Math.min(completedCount, requiredCount) / requiredCount) * 100),
-    });
   }
 
-  return { unlockedCount, locked };
+  return { unlocked, lockedCount };
 }
