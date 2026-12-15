@@ -2809,3 +2809,27 @@ button,select,input {
   font-size: .62rem;
   line-height: 1.2;
 }
+
+
+/* Enlarge the achievements button contents without changing its footprint. */
+.journey-overview .achievements-trigger {
+  box-sizing: border-box;
+  height: 96px;
+  min-height: 96px;
+  max-height: 96px;
+}
+.journey-overview .achievements-trigger .achievements-trigger-medal {
+  flex-basis: 34px;
+  width: 34px;
+  height: 34px;
+}
+.achievements-trigger-copy {
+  gap: 7px;
+}
+.achievements-trigger-label {
+  font-size: 1.12rem;
+}
+.journey-overview .achievements-counts {
+  gap: 5px;
+  font-size: .72rem;
+}
