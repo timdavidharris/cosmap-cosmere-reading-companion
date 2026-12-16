@@ -354,6 +354,11 @@ select:focus, input[type="text"]:focus {
   background: var(--accent-soft);
   color: var(--accent);
 }
+.badge-start-here {
+  color: var(--green);
+  background: var(--green-soft);
+  border: 1px solid var(--green);
+}
 .badge-world {
   background: var(--purple-soft);
   color: var(--purple);
