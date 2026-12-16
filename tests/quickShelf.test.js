@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { renderJourneyContent, renderJourneySeries, shouldShowPickUpHeader } from "../src/ui/quickShelf.js";
+import { describe, expect, it, vi } from "vitest";
+import { renderJourneyContent, renderJourneySeries, renderQuickShelf, shouldShowPickUpHeader } from "../src/ui/quickShelf.js";
 
 const makeState = (overrides = {}) => ({ completed: [], readingIds: [], upNextIds: [], ...overrides });
 const approvedTeaser = {
@@ -88,5 +88,50 @@ describe("reading journey shelves and recommendations", () => {
   it("does not render recommendations when the work is missing", () => {
     const html=renderJourneyContent(makeState({completed:["reading-work"]}),{books:works,recommendations:{continueJourney:{workId:"missing-work",basis:"same-series"},changeOfPace:null}});
     expect(html).toBe("");
+  });
+});
+
+
+describe("reading journey recommendation announcements", () => {
+  it("clears the live region before announcing a later set of recommendations", () => {
+    const announcementWrites = [];
+    const announcement = {};
+    Object.defineProperty(announcement, "textContent", {
+      set(value) { announcementWrites.push(value); },
+    });
+    const recommendationSection = {
+      classList: { remove: vi.fn(), add: vi.fn() },
+      get offsetWidth() { return 1; },
+    };
+    const shelfPills = {
+      innerHTML: "",
+      querySelector: vi.fn(() => recommendationSection),
+    };
+    const stats = { innerHTML: "" };
+    const header = { hidden: false };
+    vi.stubGlobal("document", {
+      getElementById(id) {
+        return ({
+          "shelf-pills": shelfPills,
+          "quick-shelf-header": header,
+          "journey-stats": stats,
+          "recommendation-announcement": announcement,
+        })[id] ?? null;
+      },
+    });
+
+    try {
+      renderQuickShelf(makeState({ completed: ["final-empire"] }), { highlightRecommendations: true });
+      renderQuickShelf(makeState({ completed: ["final-empire", "well-of-ascension"] }), { highlightRecommendations: true });
+
+      const message = "New reading recommendations are available.";
+      const messageIndexes = announcementWrites
+        .map((value, index) => value === message ? index : -1)
+        .filter((index) => index !== -1);
+      expect(messageIndexes).toHaveLength(2);
+      for (const index of messageIndexes) expect(announcementWrites[index - 1]).toBe("");
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
