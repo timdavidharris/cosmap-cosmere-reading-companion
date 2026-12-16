@@ -52,16 +52,6 @@ export function getFilteredAndSortedBooks(state, books = BOOKS, collections) {
 
   return filtered.sort((a, b) => {
     if (state.sortBy === "readiness") {
-      if (state.prioritizeStartHere) {
-        const startOrder = ["warbreaker", "final-empire", "way-of-kings"];
-        const aStart = startOrder.indexOf(a.id);
-        const bStart = startOrder.indexOf(b.id);
-        if (aStart !== -1 || bStart !== -1) {
-          if (aStart === -1) return 1;
-          if (bStart === -1) return -1;
-          if (aStart !== bStart) return aStart - bStart;
-        }
-      }
       const wDiff = statusWeight(a) - statusWeight(b);
       if (wDiff !== 0) return wDiff;
       if (state.readingIds.includes(a.id) && state.readingIds.includes(b.id)) {

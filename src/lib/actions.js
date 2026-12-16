@@ -48,6 +48,23 @@ export function setCompleted(state, id, isDone, { allowLocked = false } = {}) {
   return true;
 }
 
+/**
+ * Move a completed work within the reader's personal history without changing
+ * completion membership or either active reading shelf.
+ */
+export function moveCompleted(state, id, direction) {
+  const completed = Array.isArray(state.completed) ? state.completed : [];
+  const index = completed.indexOf(id);
+  const offset = direction === "earlier" ? -1 : direction === "later" ? 1 : 0;
+  const nextIndex = index + offset;
+  if (index < 0 || offset === 0 || nextIndex < 0 || nextIndex >= completed.length) return false;
+
+  const reordered = [...completed];
+  [reordered[index], reordered[nextIndex]] = [reordered[nextIndex], reordered[index]];
+  state.completed = reordered;
+  return true;
+}
+
 function toggleShelf(state, id, shelf, otherShelf) {
   if (!BOOK_MAP[id]) return;
 

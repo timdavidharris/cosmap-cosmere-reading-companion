@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { normalize, setCompleted, toggleReading, toggleUpNext, clearProgress } from "../src/lib/actions.js";
+import { normalize, setCompleted, toggleReading, toggleUpNext, moveCompleted, clearProgress } from "../src/lib/actions.js";
 
 const fresh = () => ({ completed: [], readingIds: [], upNextIds: [] });
 
@@ -111,6 +111,30 @@ describe("normalize", () => {
     expect(s.readingIds).toEqual(["warbreaker"]);
     expect(s.upNextIds).toEqual(["way-of-kings"]);
     expect(s).not.toHaveProperty("readingId");
+  });
+});
+
+describe("moveCompleted", () => {
+  it("reorders completion history without changing completion membership or active shelves", () => {
+    const s = {
+      completed: ["warbreaker", "way-of-kings", "elantris"],
+      readingIds: ["mistborn"],
+      upNextIds: ["emperor-soul"],
+    };
+    expect(moveCompleted(s, "way-of-kings", "later")).toBe(true);
+    expect(s.completed).toEqual(["warbreaker", "elantris", "way-of-kings"]);
+    expect(new Set(s.completed)).toEqual(new Set(["warbreaker", "way-of-kings", "elantris"]));
+    expect(s.readingIds).toEqual(["mistborn"]);
+    expect(s.upNextIds).toEqual(["emperor-soul"]);
+  });
+
+  it("refuses unknown directions, unknown works, and moves beyond either end", () => {
+    const s = { completed: ["warbreaker", "way-of-kings"], readingIds: [], upNextIds: [] };
+    expect(moveCompleted(s, "warbreaker", "earlier")).toBe(false);
+    expect(moveCompleted(s, "way-of-kings", "later")).toBe(false);
+    expect(moveCompleted(s, "missing", "earlier")).toBe(false);
+    expect(moveCompleted(s, "warbreaker", "up")).toBe(false);
+    expect(s.completed).toEqual(["warbreaker", "way-of-kings"]);
   });
 });
 

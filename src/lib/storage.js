@@ -98,7 +98,7 @@ export function saveProgress(progressState) {
 }
 
 export async function syncProgressForUser(user, state, normalize, refreshAll) {
-  if (!isSupabaseConfigured || !user || activeUserId !== user.id) return;
+  if (!isSupabaseConfigured || !user || activeUserId !== user.id) return false;
   const requestGeneration = sessionGeneration;
   const revisionAtStart = localRevision;
   const { data, error } = await supabase.from("user_progress")
@@ -106,10 +106,10 @@ export async function syncProgressForUser(user, state, normalize, refreshAll) {
     .eq("user_id", user.id)
     .maybeSingle();
 
-  if (activeUserId !== user.id || sessionGeneration !== requestGeneration) return;
+  if (activeUserId !== user.id || sessionGeneration !== requestGeneration) return false;
   if (error) {
     console.error("Could not load cloud progress:", error.message);
-    return;
+    return false;
   }
 
   if (localRevision !== revisionAtStart) {
@@ -122,16 +122,16 @@ export async function syncProgressForUser(user, state, normalize, refreshAll) {
       setAccountOwner(user.id);
       saveProgress(state);
       refreshAll();
-      return;
+      return Boolean(data) || Boolean(state.completed.length || state.readingIds.length || state.upNextIds.length);
     }
     setAccountOwner(user.id);
-    return;
+    return Boolean(data) || Boolean(state.completed.length || state.readingIds.length || state.upNextIds.length);
   }
 
   if (data) {
     if (getAccountOwner() === user.id && hasPendingCloudSave(user.id)) {
       enqueueCloudSave(user.id, snapshotProgress(state));
-      return;
+      return true;
     }
     state.completed = idList(data.completed);
     state.readingIds = idList(data.reading_ids);
@@ -140,7 +140,7 @@ export async function syncProgressForUser(user, state, normalize, refreshAll) {
     setAccountOwner(user.id);
     saveLocalProgress(snapshotProgress(state));
     refreshAll();
-    return;
+    return true;
   }
 
   // No row means this account has never synced: import anonymous local progress,
@@ -154,4 +154,5 @@ export async function syncProgressForUser(user, state, normalize, refreshAll) {
   }
   setAccountOwner(user.id);
   saveProgress(state);
+  return Boolean(state.completed.length || state.readingIds.length || state.upNextIds.length);
 }

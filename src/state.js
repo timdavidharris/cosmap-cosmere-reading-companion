@@ -10,5 +10,4 @@ export const state = {
   searchQuery: "",
   viewMode: "cards",
   bookLengthDisplay: "both",
-  prioritizeStartHere: false,
 };

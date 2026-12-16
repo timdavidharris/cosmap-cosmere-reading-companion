@@ -2,13 +2,9 @@ import { COLLECTIONS, getCollectionsForWork, getStatus, getMissingPrereqs, getWo
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 import { getBookLengthDisplay } from "../lib/bookMeasurements.js";
+import { START_HERE_BOOK_IDS, START_HERE_BOOK_LABELS } from "../lib/starterBooks.js";
 
-export const START_HERE_BOOK_LABELS = Object.freeze({
-  warbreaker: "Starter · Standalone",
-  "final-empire": "Starter · Trilogy",
-  "way-of-kings": "Starter · 5-Book Epic",
-});
-export const START_HERE_BOOK_IDS = Object.freeze(Object.keys(START_HERE_BOOK_LABELS));
+export { START_HERE_BOOK_IDS, START_HERE_BOOK_LABELS };
 
 function renderStartHereBadge(book) {
   const label = START_HERE_BOOK_LABELS[book.id];
@@ -154,6 +150,46 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
   const list = getFilteredAndSortedBooks(state, books, collections);
   const summary = document.getElementById("results-summary");
   if (summary) summary.textContent = `${list.length} of ${books.length} books`;
+
+  if (state.viewMode === "timeline") {
+    const history = state.completed
+      .map((id) => books.find((book) => book.id === id))
+      .filter(Boolean);
+    if (summary) summary.textContent = `${history.length} completed work${history.length === 1 ? "" : "s"}`;
+
+    if (history.length === 0) {
+      container.innerHTML = `<div class="empty-state"><strong>No completed works yet</strong><p>When you mark a work as read, it will appear here. This is your personal reading history, not publication order or in-world chronology.</p></div>`;
+      return;
+    }
+
+    const entries = history.map((book, index) => {
+      const title = escapeHtml(book.title);
+      const id = escapeHtml(book.id);
+      return `
+        <li class="reading-timeline-item">
+          <div class="reading-timeline-position" aria-label="Reading position ${index + 1}">${index + 1}</div>
+          <div class="reading-timeline-entry">
+            <strong>${title}</strong>
+            <div class="reading-timeline-actions" aria-label="Reorder ${title}">
+              <button type="button" class="timeline-move-btn" data-history-move="${id}" data-direction="earlier" aria-label="Move ${title} up from position ${index + 1}" ${index === 0 ? "disabled" : ""}>Move up</button>
+              <button type="button" class="timeline-move-btn" data-history-move="${id}" data-direction="later" aria-label="Move ${title} down from position ${index + 1}" ${index === history.length - 1 ? "disabled" : ""}>Move down</button>
+            </div>
+          </div>
+        </li>
+      `;
+    }).join("");
+
+    container.innerHTML = `
+      <section class="reading-timeline" aria-labelledby="reading-timeline-title">
+        <div class="reading-timeline-heading">
+          <h3 id="reading-timeline-title">Your personal reading history</h3>
+          <p>Earliest read to most recently read. This is not publication order or in-world chronology.</p>
+        </div>
+        <ol class="reading-timeline-list">${entries}</ol>
+      </section>
+    `;
+    return;
+  }
 
   if (list.length === 0) {
     container.innerHTML = `<div class="empty-state"><strong>No books found</strong><p>Try another search, switch reading-status tabs, or adjust your filters.</p></div>`;

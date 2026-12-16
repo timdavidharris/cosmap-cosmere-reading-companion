@@ -57,6 +57,14 @@ describe("local progress compatibility", () => {
 });
 
 describe("authenticated progress synchronization", () => {
+  it("recognizes an existing account even when its saved progress is empty", async () => {
+    mocks.builder.maybeSingle.mockResolvedValue({ data: { completed: [], reading_ids: [], up_next_ids: [] }, error: null });
+    const state = freshState();
+    setActiveUserId("user-a");
+    await expect(syncProgressForUser({ id: "user-a" }, state, (value) => value, vi.fn())).resolves.toBe(true);
+    expect(state).toEqual(freshState());
+  });
+
   it("ignores a cloud response after the active account changes", async () => {
     const pendingRead = deferred();
     mocks.builder.maybeSingle.mockReturnValue(pendingRead.promise);
@@ -104,6 +112,17 @@ describe("authenticated progress synchronization", () => {
     const snapshots = mocks.builder.upsert.mock.calls.map(([payload]) => payload);
     expect(snapshots.map((x) => x.reading_ids)).toEqual([["warbreaker", "way-of-kings"], ["way-of-kings"]]);
     expect(snapshots[1].up_next_ids).toEqual(["elantris", "mistborn"]);
+  });
+
+  it("syncs a corrected completion-history order to the cloud unchanged", async () => {
+    const completed = ["way-of-kings", "warbreaker", "elantris"];
+    setActiveUserId("user-a");
+    saveProgress({ completed, readingIds: [], upNextIds: [] });
+    await vi.waitFor(() => expect(mocks.builder.upsert).toHaveBeenCalledOnce());
+    expect(mocks.builder.upsert).toHaveBeenCalledWith(expect.objectContaining({
+      user_id: "user-a",
+      completed,
+    }), { onConflict: "user_id" });
   });
 
   it("does not send a queued save after the active account has changed", async () => {

@@ -1,7 +1,7 @@
 import { state } from "../state.js";
 import { BOOKS, getStatus } from "../lib/catalog.js";
 import { BROWSE_CATEGORIES } from "../lib/browseCategories.js";
-import { setCompleted, toggleReading, toggleUpNext, clearProgress } from "../lib/actions.js";
+import { setCompleted, toggleReading, toggleUpNext, moveCompleted, clearProgress } from "../lib/actions.js";
 import { saveProgress } from "../lib/storage.js";
 import { refreshAll, renderContent } from "./render.js";
 import { jumpToBook } from "./jump.js";
@@ -98,7 +98,7 @@ export function bindControls() {
     notifyNewAchievements(previousCompleted, state.completed);
     checkbox.checked = true;
     saveProgress(state);
-    refreshAll();
+    refreshAll({ highlightRecommendations: !previousCompleted.includes(toggleId) });
     lockedCompletionModal.close("confirm");
   });
 
@@ -119,11 +119,35 @@ export function bindControls() {
     setCompleted(state, toggleId, event.target.checked);
     if (event.target.checked) notifyNewAchievements(previousCompleted, state.completed);
     saveProgress(state);
-    refreshAll();
+    refreshAll({ highlightRecommendations: event.target.checked && !previousCompleted.includes(toggleId) });
   });
 
   // Prerequisite and journey picks jump to a book; quick actions set reading / up next.
   document.body.addEventListener("click", (event) => {
+    const historyMoveButton = event.target.closest("[data-history-move]");
+    if (historyMoveButton) {
+      const id = historyMoveButton.dataset.historyMove;
+      const direction = historyMoveButton.dataset.direction;
+      const moved = moveCompleted(state, id, direction);
+      if (moved) {
+        saveProgress(state);
+        refreshAll();
+
+        // Re-rendering replaces the clicked control; restore keyboard focus
+        // to an available control for the same history entry.
+        const newIndex = state.completed.indexOf(id);
+        const focusDirection = (
+          (direction === "earlier" && newIndex === 0)
+          || (direction === "later" && newIndex === state.completed.length - 1)
+        ) ? (direction === "earlier" ? "later" : "earlier") : direction;
+        const focusTarget = Array.from(document.querySelectorAll("[data-history-move]"))
+          .find((button) => button.dataset.historyMove === id
+            && button.dataset.direction === focusDirection);
+        focusTarget?.focus();
+      }
+      return;
+    }
+
     const readingButton = event.target.closest("[data-reading]");
     if (readingButton) {
       toggleReading(state, readingButton.dataset.reading);
@@ -150,6 +174,16 @@ export function bindControls() {
 
   document.getElementById("confirm-clear-progress").addEventListener("click", () => {
     clearProgress(state);
+    state.activeTab = "all";
+    state.searchQuery = "";
+    state.browseCategoryFilter = "ALL";
+    state.worldFilter = "ALL";
+    state.sortBy = "readiness";
+    document.getElementById("search-input").value = "";
+    document.getElementById("browse-category-select").value = "ALL";
+    document.getElementById("world-select").value = "ALL";
+    document.getElementById("sort-select").value = "readiness";
+    setActiveControl(document.querySelectorAll(".tab-btn"), document.querySelector(".tab-btn[data-tab=all]"));
     saveProgress(state);
     refreshAll();
     clearProgressModal.close();
