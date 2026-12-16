@@ -188,7 +188,10 @@ export function renderQuickShelf(state, { highlightRecommendations = false } = {
       recommendationSection.classList.add("recommendations-new");
     }
     const announcement = document.getElementById("recommendation-announcement");
-    if (announcement) announcement.textContent = "New reading recommendations are available.";
+    if (announcement) {
+      announcement.textContent = "";
+      announcement.textContent = "New reading recommendations are available.";
+    }
   }
   previousRecommendationIds = new Set(recommendationIds);
 }
