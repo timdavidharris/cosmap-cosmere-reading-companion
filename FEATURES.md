@@ -4,17 +4,21 @@ This catalog describes user-facing capabilities currently included in The CosMap
 
 | Area | Capability | Description |
 | --- | --- | --- |
-| Reading discovery | Book catalog | Browse the Cosmere reading collection with work titles, series, worlds, publication dates, work types, and available reading-length information. |
-| Reading discovery | New-reader starting guide | Compare several suggested entry points, read their approved teasers, and jump directly to a selected work. The guide also acknowledges other valid ways to begin. |
-| Reading discovery | Curated starting path | Highlight a small set of suggested starting works without presenting one reading order as the only valid choice. |
-| Reading discovery | Search and filters | Search visible catalog information and filter by reading status, planet/system, and seven curated browse categories. |
+| Reading discovery | Book catalog | Browse the Cosmere reading collection with work titles, series, worlds, publication dates, work types, collection memberships, and available reading-length information. |
+| Reading discovery | Curated starting points | See three suggested entry points in the initial Reading Journey, with spoiler-safe teasers and actions to start reading or save a work to Up Next. Starter tags also identify these works in the full catalog. These are options, not a prescribed reading order. |
+| Reading discovery | Search and filters | Search visible catalog information, including collection titles, and filter by reading status, planet/system, and seven curated browse categories. |
 | Reading discovery | Sorting | Sort by reading readiness, in-world chronology, publication date, or estimated length. Length display and sorting respect the selected pages, audiobook-runtime, or both preference. |
-| Reading discovery | Multiple layouts | Browse works in card or table form. |
-| Reading discovery | Spoiler-safe work details | See approved teasers, work-type labels, and high-level “Why wait?” guidance. Prerequisite details and main-character information follow the app's disclosure rules. |
-| Reading readiness | Prerequisite-gated readiness | Distinguish ready and locked works using recorded prerequisite relationships, with safe prerequisite titles and guidance where available. |
+| Reading discovery | Multiple layouts | Browse works in card, table, or personal reading-history Timeline views. |
+| Reading discovery | Spoiler-safe work details | See approved teasers, work-type labels, collection membership, and high-level “Why wait?” guidance. Prerequisite details and main-character information follow the app's disclosure rules. |
+| Reading readiness | Prerequisite-gated readiness | Distinguish ready and locked works using required prerequisite relationships. Optional context and related-work relationships do not block readiness or progress. Relationship details remain subject to the app's disclosure rules. |
 | Reading progress | Completion tracking | Mark works as read and see an overall completion gauge and counts for read, ready, and locked works. |
 | Reading progress | Reading shelves | Track multiple current reads and an ordered Up Next queue; a work belongs to only one progress state at a time. |
-| Reading progress | Quick shelf | Quickly return to current reads and queued works, with additional ready-to-read suggestions. |
+| Reading progress | Reading Journey | Return to Currently Reading and Up Next, alongside eligible recommendations. Empty categories are hidden rather than filled with arbitrary unlocked works. |
+| Reading progress | Reading recommendations | Receive a same-series or same-world next-step suggestion and, when available, a different-world change-of-pace suggestion. Recommendations use the most recently completed work, exclude completed and shelved works, and only include works whose required prerequisites are met. |
+| Reading progress | Starter and recommendation actions | Add eligible starter or recommended works directly to Currently Reading or Up Next. Adding a work to Currently Reading switches the Journey from its initial starter state to the normal shelf-and-recommendation view. |
+| Reading progress | Personal reading Timeline | Review completed works in editable personal reading order, earliest first. Move completed works earlier or later without changing completion status or active shelves. The Timeline is separate from publication and in-world chronology. |
+| Reading progress | Reader achievements | Unlock achievements for cataloged worlds, series and arcs, and overall Cosmere milestones. Achievement progress is derived from completed works and updates when progress changes. |
+| Reading progress | Achievement notifications | See a dismissible notification when a reading action unlocks achievements, with an option to open the achievements view. Locked achievement identities and descriptions remain hidden; reduced-motion preferences are respected for celebration effects. |
 | Reading progress | Confirmed locked completion | Allow readers to mark a locked work as completed after an explicit warning and confirmation. |
 | Persistence and accounts | Local-first storage | Keep reading progress in browser storage without requiring an account. |
 | Persistence and accounts | Optional account sync | Support Google sign-in and per-user progress synchronization through Supabase when configured. |
@@ -23,7 +27,7 @@ This catalog describes user-facing capabilities currently included in The CosMap
 | Preferences | Light and dark themes | Start with the device's color-scheme preference and allow a saved manual theme choice. |
 | Support | In-app feedback | Open the embedded feedback form, with an external fallback link. |
 | Support | Project access | Open the CosMap GitHub project from the account menu. |
-| Experience | Responsive and accessible interface | Provide responsive layouts, semantic controls, keyboard-operable dialogs/navigation, and accessible progress announcements. |
+| Experience | Responsive and accessible interface | Provide responsive layouts, semantic controls, keyboard-operable dialogs/navigation, and accessible progress and recommendation announcements. |
 
 ## Future additions
 
