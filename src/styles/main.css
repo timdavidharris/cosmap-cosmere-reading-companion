@@ -3328,8 +3328,11 @@ button,select,input {
     justify-content: flex-end;
   }
   .journey-panel .journey-progress-gauge {
+    left: 50%;
+    right: auto;
     width: min(100%, 190px);
     height: 88px;
+    transform: translateX(-50%);
   }
   .journey-panel .journey-stat {
     min-width: 0;
