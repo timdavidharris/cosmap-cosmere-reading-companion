@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getShareImageDimensions } from "../src/lib/shareImage.js";
+import { drawShareProgressImage, getShareImageDimensions } from "../src/lib/shareImage.js";
 
 const baseData = {
   progress: { completed: 12, total: 80, percentage: 15 },
@@ -9,6 +9,55 @@ const baseData = {
 };
 
 describe("share progress image layout", () => {
+
+  it("draws an app-style semicircular progress gauge and adjacent achievement count", () => {
+    const calls = { arcs: [], labels: [] };
+    const context = {
+      beginPath() {},
+      arc(...args) { calls.arcs.push(args); },
+      fill() {},
+      stroke() {},
+      fillRect() {},
+      roundRect() {},
+      moveTo() {},
+      lineTo() {},
+      measureText(text) { return { width: String(text).length * 10 }; },
+      fillText(text) { calls.labels.push(String(text)); },
+    };
+    const canvas = { getContext: () => context };
+
+    drawShareProgressImage(canvas, {
+      ...baseData,
+      progress: { completed: 12, total: 80, percentage: 15 },
+      unlockedAchievementCount: 4,
+    });
+
+    expect(calls.arcs.some(([, , , start, end]) => start === Math.PI && end === Math.PI * 2)).toBe(true);
+    expect(calls.labels).toContain("15%");
+    expect(calls.labels).toContain("4");
+    expect(calls.labels).toContain("ACHIEVEMENTS");
+  });
+
+  it("includes the image generation date in the footer", () => {
+    const labels = [];
+    const context = {
+      beginPath() {},
+      arc() {},
+      fill() {},
+      stroke() {},
+      fillRect() {},
+      roundRect() {},
+      moveTo() {},
+      lineTo() {},
+      measureText(text) { return { width: String(text).length * 10 }; },
+      fillText(text) { labels.push(String(text)); },
+    };
+
+    drawShareProgressImage({ getContext: () => context }, baseData);
+
+    expect(labels.some((label) => /^Generated .+/.test(label))).toBe(true);
+  });
+
   it("uses a portrait share-image canvas at a consistent width", () => {
     const dimensions = getShareImageDimensions(baseData);
 
