@@ -116,6 +116,43 @@ describe("share progress image layout", () => {
     expect(hiddenCurrentReads.height).toBeLessThan(withCurrentReads.height);
   });
 
+
+  it("renders each currently-reading work in its own card", () => {
+    const cards = [];
+    const context = {
+      beginPath() {},
+      scale() {},
+      arc() {},
+      fill() {},
+      stroke() {},
+      fillRect() {},
+      roundRect(...args) { cards.push(args); },
+      moveTo() {},
+      lineTo() {},
+      measureText(text) { return { width: String(text).length * 10 }; },
+      fillText() {},
+    };
+
+    drawShareProgressImage({ getContext: () => context }, {
+      ...baseData,
+      currentlyReading: [
+        { title: "A first current read" },
+        { title: "A second current read" },
+      ],
+    });
+
+    // The first two cards are the progress and achievement summaries.
+    // Each current read should then add one independent card.
+    expect(cards.slice(2)).toHaveLength(2);
+    expect(cards.slice(2).map(([, y, width, height, radius]) => ({
+      y, width, height, radius,
+    }))).toEqual([
+      { y: expect.any(Number), width: 1024, height: 80, radius: 18 },
+      { y: expect.any(Number), width: 1024, height: 80, radius: 18 },
+    ]);
+    expect(cards[3][1]).toBeGreaterThan(cards[2][1]);
+  });
+
   it("reserves more space for longer milestone labels", () => {
     const short = getShareImageDimensions({
       ...baseData,
