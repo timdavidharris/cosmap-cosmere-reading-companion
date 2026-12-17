@@ -100,11 +100,14 @@ describe("share progress image layout", () => {
     expect(namedLabels).not.toContain("The journey so far: complete.");
   });
 
-  it("places the footer just after the disclaimer on a content-fitted image", () => {
+  it("omits the disclaimer and includes the site URL in the compact footer", () => {
     const positions = [];
+    const dividerPositions = [];
     const context = {
       beginPath() {}, scale() {}, arc() {}, fill() {}, stroke() {}, fillRect() {},
-      roundRect() {}, moveTo() {}, lineTo() {},
+      roundRect() {},
+      moveTo(x, y) { dividerPositions.push({ x, y }); },
+      lineTo() {},
       measureText(text) { return { width: String(text).length * 10 }; },
       fillText(text, x, y) { positions.push({ text: String(text), y }); },
     };
@@ -115,10 +118,11 @@ describe("share progress image layout", () => {
         type: "work", title: `Synthetic completed work ${index + 1}`, status: "Complete",
       })),
     });
-    const disclaimer = positions.find((item) => item.text.startsWith("This is my personal reading journey"));
     const footer = positions.find((item) => item.text.startsWith("THE COSMAP"));
-    expect(footer.y).toBeGreaterThan(disclaimer.y);
-    expect(footer.y - disclaimer.y).toBeLessThan(120);
+    expect(positions.some((item) => item.text.includes("personal reading journey"))).toBe(false);
+    expect(footer.text).toContain("TheCosMap.netlify.app");
+    expect(footer.y).toBeGreaterThan(dividerPositions.at(-1).y);
+    expect(footer.y - dividerPositions.at(-1).y).toBe(42);
     expect(canvas.height).toBeLessThan(1400);
   });
 
