@@ -173,52 +173,75 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   context.fillStyle = palette.headerMuted;
   context.fillText("A personal reading snapshot", HORIZONTAL_PADDING, 216);
 
-  // App-style progress overview: a semicircular gauge on the left and the
-  // unlocked-achievement count on the right. Only the unlocked count is shared.
+  // Match the app's paired progress and achievement controls: equal-sized
+  // cards, with the same surface treatment and a centered visual in each.
   const progress = data.progress;
   const completed = Math.max(0, Number(progress.completed) || 0);
   const total = Math.max(0, Number(progress.total) || 0);
   const percentage = Math.max(0, Math.min(100, Number(progress.percentage) || 0));
-  const gaugeX = 330;
-  const gaugeY = 420;
-  const gaugeRadius = 108;
+  const achievementCount = Math.max(0, Number(data.unlockedAchievementCount) || 0);
+  const summaryY = 294;
+  const summaryHeight = 166;
+  const summaryWidth = 490;
+  const leftSummaryX = HORIZONTAL_PADDING;
+  const rightSummaryX = IMAGE_WIDTH - HORIZONTAL_PADDING - summaryWidth;
+
+  roundedRect(context, leftSummaryX, summaryY, summaryWidth, summaryHeight, 18, palette.surfaceAlt, palette.border);
+  roundedRect(context, rightSummaryX, summaryY, summaryWidth, summaryHeight, 18, palette.surfaceAlt, palette.border);
+
+  const gaugeX = leftSummaryX + summaryWidth / 2;
+  const gaugeY = 426;
+  const gaugeRadius = 76;
   context.font = `700 19px ${FONT_STACK}`;
-  context.fillStyle = palette.headerMuted;
+  context.fillStyle = palette.muted;
   context.textAlign = "center";
-  context.fillText("OVERALL PROGRESS", gaugeX, 286);
+  context.fillText("OVERALL PROGRESS", gaugeX, 328);
   context.beginPath();
   context.arc(gaugeX, gaugeY, gaugeRadius, Math.PI, Math.PI * 2);
-  context.strokeStyle = "#ffffff35";
-  context.lineWidth = 22;
+  context.strokeStyle = palette.border;
+  context.lineWidth = 15;
   context.lineCap = "round";
   context.stroke();
   if (percentage > 0) {
     context.beginPath();
     context.arc(gaugeX, gaugeY, gaugeRadius, Math.PI, Math.PI + Math.PI * percentage / 100);
-    context.strokeStyle = palette.accent;
-    context.lineWidth = 22;
+    context.strokeStyle = palette.green;
+    context.lineWidth = 15;
     context.lineCap = "round";
     context.stroke();
   }
-  context.font = `700 48px ${FONT_STACK}`;
-  context.fillStyle = palette.white;
-  context.fillText(`${percentage}%`, gaugeX, 390);
-  context.font = `400 20px ${FONT_STACK}`;
-  context.fillStyle = palette.headerMuted;
-  context.fillText(`${completed} of ${total} works completed`, gaugeX, 462);
-  context.textAlign = "left";
+  context.font = `700 43px ${FONT_STACK}`;
+  context.fillStyle = palette.text;
+  context.fillText(`${percentage}%`, gaugeX, 405);
+  context.font = `400 18px ${FONT_STACK}`;
+  context.fillStyle = palette.muted;
+  context.fillText(`${completed} of ${total} works completed`, gaugeX, 448);
 
-  const achievementCount = Math.max(0, Number(data.unlockedAchievementCount) || 0);
-  roundedRect(context, 650, 322, 462, 132, 18, palette.surfaceAlt);
+  // Reuse the medal-and-ribbon mark shown by the app's achievements control.
+  const medalX = rightSummaryX + 116;
+  const medalY = 380;
+  context.beginPath();
+  context.arc(medalX, medalY - 10, 25, 0, Math.PI * 2);
+  context.strokeStyle = palette.accent;
+  context.lineWidth = 3;
+  context.stroke();
+  context.beginPath();
+  context.moveTo(medalX - 14, medalY + 9);
+  context.lineTo(medalX - 19, medalY + 49);
+  context.lineTo(medalX, medalY + 38);
+  context.lineTo(medalX + 19, medalY + 49);
+  context.lineTo(medalX + 14, medalY + 9);
+  context.stroke();
+  context.textAlign = "left";
   context.font = `700 19px ${FONT_STACK}`;
   context.fillStyle = palette.muted;
-  context.fillText("ACHIEVEMENTS", 690, 366);
-  context.font = `700 42px ${FONT_STACK}`;
+  context.fillText("ACHIEVEMENTS", rightSummaryX + 166, 350);
+  context.font = `700 43px ${FONT_STACK}`;
   context.fillStyle = palette.text;
-  context.fillText(String(achievementCount), 690, 421);
-  context.font = `400 21px ${FONT_STACK}`;
+  context.fillText(String(achievementCount), rightSummaryX + 166, 405);
+  context.font = `400 19px ${FONT_STACK}`;
   context.fillStyle = palette.muted;
-  context.fillText("unlocked", 735, 420);
+  context.fillText("unlocked", rightSummaryX + 166, 436);
 
   let y = 535;
   drawSectionLabel(context, "My reading journey", HORIZONTAL_PADDING, y, palette);
