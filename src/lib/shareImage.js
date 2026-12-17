@@ -191,7 +191,7 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   const subtitle = safeDisplayName
     ? `Shared by ${safeDisplayName}`
     : isJourneyComplete
-      ? "The Cosmere is yours to explore."
+      ? "The journey so far: complete."
       : "A personal reading snapshot";
   context.fillText(subtitle, HORIZONTAL_PADDING, 216);
 
