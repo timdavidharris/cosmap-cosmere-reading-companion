@@ -89,6 +89,26 @@ export function getMissingPrereqs(work, completed = []) {
     .filter(Boolean);
 }
 
+export function getProgressByWorkType(completed = [], works = WORKS) {
+  const completedIds = new Set(Array.isArray(completed) ? completed : []);
+  const groups = new Map();
+
+  for (const work of works) {
+    const workType = work?.workType;
+    if (typeof workType !== "string" || !workType.trim()) continue;
+
+    if (!groups.has(workType)) {
+      groups.set(workType, { workType, completed: 0, total: 0 });
+    }
+
+    const group = groups.get(workType);
+    group.total += 1;
+    if (completedIds.has(work.id)) group.completed += 1;
+  }
+
+  return [...groups.values()];
+}
+
 export function getProgressSummary(completed = []) {
   let completedCount = 0;
   let unlockedCount = 0;
