@@ -36,6 +36,7 @@ describe("share progress image layout", () => {
     expect(calls.arcs.some(([, , , start, end]) => start === Math.PI && end === Math.PI * 2)).toBe(true);
     expect(calls.labels).toContain("15%");
     expect(calls.labels).toContain("4");
+    expect(calls.labels).not.toContain("Individual milestone");
     expect(calls.labels).toContain("ACHIEVEMENTS");
     expect(calls.arcs.some(([, , radius]) => radius === 25)).toBe(true);
     expect(calls.scales).toEqual([[0.855, 0.855]]);
@@ -43,6 +44,45 @@ describe("share progress image layout", () => {
       [490, 166, 18],
       [490, 166, 18],
     ]);
+  });
+
+  it("renders an optional display name and defaults to an anonymous image", () => {
+    const labels = [];
+    const context = {
+      beginPath() {}, scale() {}, arc() {}, fill() {}, stroke() {}, fillRect() {},
+      roundRect() {}, moveTo() {}, lineTo() {},
+      measureText(text) { return { width: String(text).length * 10 }; },
+      fillText(text) { labels.push(String(text)); },
+    };
+    drawShareProgressImage({ getContext: () => context }, baseData, { displayName: "  Reader One  " });
+    expect(labels).toContain("Shared by Reader One");
+    expect(labels).not.toContain("A personal reading snapshot");
+    const anonymousLabels = [];
+    const anonymousContext = { ...context, fillText(text) { anonymousLabels.push(String(text)); } };
+    drawShareProgressImage({ getContext: () => anonymousContext }, baseData);
+    expect(anonymousLabels).toContain("A personal reading snapshot");
+  });
+
+  it("places the footer just after the disclaimer on a content-fitted image", () => {
+    const positions = [];
+    const context = {
+      beginPath() {}, scale() {}, arc() {}, fill() {}, stroke() {}, fillRect() {},
+      roundRect() {}, moveTo() {}, lineTo() {},
+      measureText(text) { return { width: String(text).length * 10 }; },
+      fillText(text, x, y) { positions.push({ text: String(text), y }); },
+    };
+    const canvas = { getContext: () => context };
+    drawShareProgressImage(canvas, {
+      ...baseData,
+      journey: Array.from({ length: 4 }, (_, index) => ({
+        type: "work", title: `Synthetic completed work ${index + 1}`, status: "Complete",
+      })),
+    });
+    const disclaimer = positions.find((item) => item.text.startsWith("This is my personal reading journey"));
+    const footer = positions.find((item) => item.text.startsWith("THE COSMAP"));
+    expect(footer.y).toBeGreaterThan(disclaimer.y);
+    expect(footer.y - disclaimer.y).toBeLessThan(120);
+    expect(canvas.height).toBeLessThan(1400);
   });
 
   it("includes the image generation date in the footer", () => {
@@ -143,14 +183,11 @@ describe("share progress image layout", () => {
 
     // The first two cards are the progress and achievement summaries.
     // Each current read should then add one independent card.
-    expect(cards.slice(2)).toHaveLength(2);
-    expect(cards.slice(2).map(([, y, width, height, radius]) => ({
-      y, width, height, radius,
-    }))).toEqual([
-      { y: expect.any(Number), width: 1024, height: 80, radius: 18 },
-      { y: expect.any(Number), width: 1024, height: 80, radius: 18 },
-    ]);
-    expect(cards[3][1]).toBeGreaterThan(cards[2][1]);
+    const currentReadCards = cards.filter(([, , width, height, radius]) => (
+      width === 1024 && height === 80 && radius === 18
+    ));
+    expect(currentReadCards).toHaveLength(2);
+    expect(currentReadCards[1][1]).toBeGreaterThan(currentReadCards[0][1]);
   });
 
   it("reserves more space for longer milestone labels", () => {

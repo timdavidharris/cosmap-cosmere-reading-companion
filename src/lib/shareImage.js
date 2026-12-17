@@ -69,27 +69,26 @@ function measureLines(context, text, maxWidth, font) {
  */
 export function getShareImageDimensions(data, { includeCurrentlyReading = true } = {}) {
   const journey = Array.isArray(data?.journey) ? data.journey : [];
-  const currentReads = includeCurrentlyReading && Array.isArray(data?.currentlyReading)
-    ? data.currentlyReading
-    : [];
-  const entryHeights = journey.map((entry) => {
-    const titleLength = safeText(entry?.type === "series" ? entry.label : entry?.title).length;
-    return Math.max(104, 94 + Math.ceil(titleLength / 34) * 36);
-  });
-  // Each currently-reading work gets its own card, with enough height for
-  // longer titles to wrap and consistent spacing between cards.
-  const currentHeights = currentReads.map((entry) => (
-    Math.max(80, 52 + Math.ceil(safeText(entry?.title).length / 58) * 28)
-  ));
-  const journeyHeight = journey.length ? 142 + entryHeights.reduce((sum, height) => sum + height + 14, 0) : 0;
+  const currentReads = includeCurrentlyReading && Array.isArray(data?.currentlyReading) ? data.currentlyReading : [];
+  const journeyHeight = journey.length
+    ? journey.reduce((sum, entry) => {
+      const title = safeText(entry?.type === "series" ? entry.label : entry?.title);
+      const lines = Math.max(1, Math.ceil(title.length / 42));
+      return sum + Math.max(132, 58 + lines * 36) + 20;
+    }, 0)
+    : 130;
   const currentHeight = currentReads.length
-    ? 118 + currentHeights.reduce((sum, height) => sum + height + 12, 0)
+    ? 16 + 28 + currentReads.reduce((sum, entry) => (
+      sum + Math.max(80, 52 + Math.ceil(safeText(entry?.title).length / 78) * 28) + 12
+    ), 0) + 8
     : 0;
-  // Keep the standard canvas portrait-sized while allowing optional sections
-  // and wrapped milestone labels to increase its height. The previous 610px
-  // base caused the 1120px minimum to mask these content-driven differences.
-  const fixedHeight = 900 + (journey.length ? 0 : 110);
-  const logicalHeight = Math.max(1120, fixedHeight + journeyHeight + currentHeight + 150);
+  let contentBottom = 590 + 32 + journeyHeight;
+  if (currentHeight) contentBottom += currentHeight;
+  const disclaimerLines = Math.max(1, Math.ceil(
+    "This is my personal reading journey, not a canonical or recommended reading order.".length / 112,
+  ));
+  const footerDateY = contentBottom + 42 + disclaimerLines * 28 + 28 + 34;
+  const logicalHeight = Math.max(920, footerDateY + 36);
   return {
     width: Math.round(IMAGE_WIDTH * IMAGE_SCALE),
     height: Math.round(logicalHeight * IMAGE_SCALE),
@@ -130,7 +129,7 @@ function drawSectionLabel(context, label, x, y, palette) {
  * Draw a share-ready PNG canvas entirely in the browser. No network requests,
  * remote assets, DOM screenshots, or server-side image processing are used.
  */
-export function drawShareProgressImage(canvas, data, { theme = "light", includeCurrentlyReading = true } = {}) {
+export function drawShareProgressImage(canvas, data, { theme = "light", includeCurrentlyReading = true, displayName = "" } = {}) {
   if (!canvas || typeof canvas.getContext !== "function") {
     throw new TypeError("A browser canvas is required to draw the share image.");
   }
@@ -139,6 +138,7 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   }
 
   const palette = PALETTES[theme] ?? PALETTES.light;
+  const safeDisplayName = safeText(displayName).replace(/[\u0000-\u001f\u007f]/g, "").slice(0, 40).trim();
   const currentReads = includeCurrentlyReading && Array.isArray(data.currentlyReading)
     ? data.currentlyReading.filter((item) => safeText(item?.title))
     : [];
@@ -182,7 +182,7 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   context.fillText("My Cosmere Reading Journey", HORIZONTAL_PADDING, 166);
   context.font = `400 25px ${FONT_STACK}`;
   context.fillStyle = palette.headerMuted;
-  context.fillText("A personal reading snapshot", HORIZONTAL_PADDING, 216);
+  context.fillText(safeDisplayName ? `Shared by ${safeDisplayName}` : "A personal reading snapshot", HORIZONTAL_PADDING, 216);
 
   // Match the app's paired progress and achievement controls: equal-sized
   // cards, with the same surface treatment and a centered visual in each.
@@ -223,10 +223,10 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   }
   context.font = `700 43px ${FONT_STACK}`;
   context.fillStyle = palette.text;
-  context.fillText(`${percentage}%`, gaugeX, 405);
+  context.fillText(`${percentage}%`, gaugeX, 396);
   context.font = `400 18px ${FONT_STACK}`;
   context.fillStyle = palette.muted;
-  context.fillText(`${completed} of ${total} works completed`, gaugeX, 448);
+  context.fillText(`${completed} of ${total} works completed`, gaugeX, 452);
 
   // Reuse the medal-and-ribbon mark shown by the app's achievements control.
   const medalX = rightSummaryX + 116;
@@ -249,12 +249,12 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   context.fillText("ACHIEVEMENTS", rightSummaryX + 166, 350);
   context.font = `700 43px ${FONT_STACK}`;
   context.fillStyle = palette.text;
-  context.fillText(String(achievementCount), rightSummaryX + 166, 405);
+  context.fillText(String(achievementCount), rightSummaryX + 166, 397);
   context.font = `400 19px ${FONT_STACK}`;
   context.fillStyle = palette.muted;
-  context.fillText("unlocked", rightSummaryX + 166, 436);
+  context.fillText("unlocked", rightSummaryX + 166, 442);
 
-  let y = 535;
+  let y = 590;
   drawSectionLabel(context, "My reading journey", HORIZONTAL_PADDING, y, palette);
   y += 32;
 
@@ -270,7 +270,7 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
       const title = isSeries ? safeText(entry.label) : safeText(entry.title);
       context.font = `600 29px ${FONT_STACK}`;
       const titleLines = wrapText(context, title, CONTENT_WIDTH - 350);
-      const rowHeight = Math.max(104, 58 + titleLines.length * 36);
+      const rowHeight = Math.max(132, 58 + titleLines.length * 36);
       roundedRect(context, HORIZONTAL_PADDING, y, CONTENT_WIDTH, rowHeight, 18, palette.surface, palette.border);
       drawWrapped(
         context,
@@ -298,8 +298,8 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
 
       context.font = `400 17px ${FONT_STACK}`;
       context.fillStyle = palette.muted;
-      context.fillText(isSeries ? entry.status : "Individual milestone", HORIZONTAL_PADDING + 30, y + rowHeight - 18);
-      y += rowHeight + 14;
+
+      y += rowHeight + 20;
     }
   }
 
@@ -336,7 +336,7 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   context.stroke();
   y += 42;
 
-  drawWrapped(
+  const disclaimerLines = drawWrapped(
     context,
     "This is my personal reading journey, not a canonical or recommended reading order.",
     HORIZONTAL_PADDING,
@@ -346,13 +346,14 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
     palette.muted,
     `400 19px ${FONT_STACK}`,
   );
+  const footerY = y + disclaimerLines * 28 + 28;
   context.font = `700 18px ${FONT_STACK}`;
   context.fillStyle = palette.accent;
-  context.fillText("THE COSMAP  ·  A SPOILER-SAFE COSMERE COMPANION", HORIZONTAL_PADDING, logicalCanvasHeight - 78);
+  context.fillText("THE COSMAP  ·  A SPOILER-SAFE COSMERE COMPANION", HORIZONTAL_PADDING, footerY);
   context.font = `400 17px ${FONT_STACK}`;
   context.fillStyle = palette.muted;
   context.textAlign = "right";
-  context.fillText(`Generated ${new Intl.DateTimeFormat(undefined, { dateStyle: "long" }).format(new Date())}`, IMAGE_WIDTH - HORIZONTAL_PADDING, logicalCanvasHeight - 44);
+  context.fillText(`Generated ${new Intl.DateTimeFormat(undefined, { dateStyle: "long" }).format(new Date())}`, IMAGE_WIDTH - HORIZONTAL_PADDING, footerY + 34);
   context.textAlign = "left";
 
   return canvas;

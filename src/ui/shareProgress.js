@@ -23,11 +23,12 @@ export function bindShareProgress() {
   const closeButton = document.getElementById("share-progress-close");
   const preview = document.getElementById("share-progress-preview");
   const includeCurrent = document.getElementById("share-progress-current");
+  const displayNameInput = document.getElementById("share-progress-name");
   const downloadButton = document.getElementById("share-progress-download");
   const shareButton = document.getElementById("share-progress-share");
   const status = document.getElementById("share-progress-status");
 
-  if (!trigger || !dialog || !closeButton || !preview || !includeCurrent
+  if (!trigger || !dialog || !closeButton || !preview || !includeCurrent || !displayNameInput
     || !downloadButton || !shareButton || !status || trigger.dataset.shareProgressBound === "true") return;
 
   trigger.dataset.shareProgressBound = "true";
@@ -60,6 +61,7 @@ export function bindShareProgress() {
         completedWorkIds: state.completed,
         readingWorkIds: state.readingIds,
         includeCurrentlyReading: includeCurrent.checked,
+        displayName: displayNameInput.value,
       });
       const blob = await createShareProgressImage(data, {
         theme: getCurrentTheme(),
@@ -85,6 +87,9 @@ export function bindShareProgress() {
   });
 
   includeCurrent.addEventListener("change", () => {
+    if (dialog.open) void generatePreview();
+  });
+  displayNameInput.addEventListener("input", () => {
     if (dialog.open) void generatePreview();
   });
 
