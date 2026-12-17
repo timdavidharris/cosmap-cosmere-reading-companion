@@ -80,7 +80,10 @@ export function getShareImageDimensions(data, { includeCurrentlyReading = true }
   ));
   const journeyHeight = journey.length ? 142 + entryHeights.reduce((sum, height) => sum + height + 14, 0) : 0;
   const currentHeight = currentReads.length ? 118 + currentHeights.reduce((sum, height) => sum + height + 8, 0) : 0;
-  const fixedHeight = 610 + (journey.length ? 0 : 110) + (currentReads.length ? 0 : 0);
+  // Keep the standard canvas portrait-sized while allowing optional sections
+  // and wrapped milestone labels to increase its height. The previous 610px
+  // base caused the 1120px minimum to mask these content-driven differences.
+  const fixedHeight = 800 + (journey.length ? 0 : 110);
   return {
     width: IMAGE_WIDTH,
     height: Math.max(1120, fixedHeight + journeyHeight + currentHeight + 150),
