@@ -1,4 +1,5 @@
 const IMAGE_WIDTH = 1200;
+const IMAGE_SCALE = 0.9;
 const HORIZONTAL_PADDING = 88;
 const CONTENT_WIDTH = IMAGE_WIDTH - HORIZONTAL_PADDING * 2;
 const FONT_STACK = 'Arial, "Helvetica Neue", sans-serif';
@@ -84,9 +85,10 @@ export function getShareImageDimensions(data, { includeCurrentlyReading = true }
   // and wrapped milestone labels to increase its height. The previous 610px
   // base caused the 1120px minimum to mask these content-driven differences.
   const fixedHeight = 900 + (journey.length ? 0 : 110);
+  const logicalHeight = Math.max(1120, fixedHeight + journeyHeight + currentHeight + 150);
   return {
-    width: IMAGE_WIDTH,
-    height: Math.max(1120, fixedHeight + journeyHeight + currentHeight + 150),
+    width: Math.round(IMAGE_WIDTH * IMAGE_SCALE),
+    height: Math.round(logicalHeight * IMAGE_SCALE),
   };
 }
 
@@ -145,6 +147,11 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
 
   const context = canvas.getContext("2d");
   if (!context) throw new Error("Canvas 2D rendering is unavailable.");
+
+  // Scale the complete composition uniformly so the exported image is less wide
+  // without changing the relative layout, typography, or spacing.
+  context.scale(IMAGE_SCALE, IMAGE_SCALE);
+  const logicalCanvasHeight = dimensions.height / IMAGE_SCALE;
 
   context.fillStyle = palette.background;
   context.fillRect(0, 0, canvas.width, canvas.height);
@@ -336,11 +343,11 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   );
   context.font = `700 18px ${FONT_STACK}`;
   context.fillStyle = palette.accent;
-  context.fillText("THE COSMAP  ·  A SPOILER-SAFE COSMERE COMPANION", HORIZONTAL_PADDING, canvas.height - 78);
+  context.fillText("THE COSMAP  ·  A SPOILER-SAFE COSMERE COMPANION", HORIZONTAL_PADDING, logicalCanvasHeight - 78);
   context.font = `400 17px ${FONT_STACK}`;
   context.fillStyle = palette.muted;
   context.textAlign = "right";
-  context.fillText(`Generated ${new Intl.DateTimeFormat(undefined, { dateStyle: "long" }).format(new Date())}`, IMAGE_WIDTH - HORIZONTAL_PADDING, canvas.height - 44);
+  context.fillText(`Generated ${new Intl.DateTimeFormat(undefined, { dateStyle: "long" }).format(new Date())}`, IMAGE_WIDTH - HORIZONTAL_PADDING, logicalCanvasHeight - 44);
   context.textAlign = "left";
 
   return canvas;
