@@ -38,7 +38,7 @@ describe("share progress image layout", () => {
     expect(calls.labels).toContain("4");
     expect(calls.labels).toContain("ACHIEVEMENTS");
     expect(calls.arcs.some(([, , radius]) => radius === 25)).toBe(true);
-    expect(calls.scales).toEqual([[0.9, 0.9]]);
+    expect(calls.scales).toEqual([[0.855, 0.855]]);
     expect(calls.cards.slice(0, 2).map(([, , width, height, radius]) => [width, height, radius])).toEqual([
       [490, 166, 18],
       [490, 166, 18],
@@ -69,8 +69,8 @@ describe("share progress image layout", () => {
   it("uses a portrait share-image canvas at a consistent width", () => {
     const dimensions = getShareImageDimensions(baseData);
 
-    expect(dimensions.width).toBe(1080);
-    expect(dimensions.height).toBeGreaterThanOrEqual(1008);
+    expect(dimensions.width).toBe(1026);
+    expect(dimensions.height).toBeGreaterThanOrEqual(958);
   });
 
   it("allocates additional height for journey milestones", () => {
