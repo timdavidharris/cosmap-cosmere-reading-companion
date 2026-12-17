@@ -83,7 +83,7 @@ export function getShareImageDimensions(data, { includeCurrentlyReading = true }
   // Keep the standard canvas portrait-sized while allowing optional sections
   // and wrapped milestone labels to increase its height. The previous 610px
   // base caused the 1120px minimum to mask these content-driven differences.
-  const fixedHeight = 800 + (journey.length ? 0 : 110);
+  const fixedHeight = 900 + (journey.length ? 0 : 110);
   return {
     width: IMAGE_WIDTH,
     height: Math.max(1120, fixedHeight + journeyHeight + currentHeight + 150),
@@ -151,7 +151,7 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
 
   // Brand header.
   context.fillStyle = palette.header;
-  context.fillRect(0, 0, IMAGE_WIDTH, 330);
+  context.fillRect(0, 0, IMAGE_WIDTH, 480);
   context.fillStyle = palette.accent;
   context.beginPath();
   context.arc(1090, 58, 170, 0, Math.PI * 2);
@@ -173,24 +173,54 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   context.fillStyle = palette.headerMuted;
   context.fillText("A personal reading snapshot", HORIZONTAL_PADDING, 216);
 
-  // Progress summary.
-  const progressY = 278;
+  // App-style progress overview: a semicircular gauge on the left and the
+  // unlocked-achievement count on the right. Only the unlocked count is shared.
   const progress = data.progress;
   const completed = Math.max(0, Number(progress.completed) || 0);
   const total = Math.max(0, Number(progress.total) || 0);
   const percentage = Math.max(0, Math.min(100, Number(progress.percentage) || 0));
-  context.font = `700 27px ${FONT_STACK}`;
-  context.fillStyle = palette.white;
-  context.fillText(`${completed} of ${total} works completed`, HORIZONTAL_PADDING, progressY);
-  context.textAlign = "right";
-  context.fillText(`${percentage}%`, IMAGE_WIDTH - HORIZONTAL_PADDING, progressY);
-  context.textAlign = "left";
-  roundedRect(context, HORIZONTAL_PADDING, 296, CONTENT_WIDTH, 12, 6, "#ffffff35");
+  const gaugeX = 330;
+  const gaugeY = 420;
+  const gaugeRadius = 108;
+  context.font = `700 19px ${FONT_STACK}`;
+  context.fillStyle = palette.headerMuted;
+  context.textAlign = "center";
+  context.fillText("OVERALL PROGRESS", gaugeX, 286);
+  context.beginPath();
+  context.arc(gaugeX, gaugeY, gaugeRadius, Math.PI, Math.PI * 2);
+  context.strokeStyle = "#ffffff35";
+  context.lineWidth = 22;
+  context.lineCap = "round";
+  context.stroke();
   if (percentage > 0) {
-    roundedRect(context, HORIZONTAL_PADDING, 296, CONTENT_WIDTH * percentage / 100, 12, 6, palette.accent);
+    context.beginPath();
+    context.arc(gaugeX, gaugeY, gaugeRadius, Math.PI, Math.PI + Math.PI * percentage / 100);
+    context.strokeStyle = palette.accent;
+    context.lineWidth = 22;
+    context.lineCap = "round";
+    context.stroke();
   }
+  context.font = `700 48px ${FONT_STACK}`;
+  context.fillStyle = palette.white;
+  context.fillText(`${percentage}%`, gaugeX, 390);
+  context.font = `400 20px ${FONT_STACK}`;
+  context.fillStyle = palette.headerMuted;
+  context.fillText(`${completed} of ${total} works completed`, gaugeX, 462);
+  context.textAlign = "left";
 
-  let y = 405;
+  const achievementCount = Math.max(0, Number(data.unlockedAchievementCount) || 0);
+  roundedRect(context, 650, 322, 462, 132, 18, palette.surfaceAlt);
+  context.font = `700 19px ${FONT_STACK}`;
+  context.fillStyle = palette.muted;
+  context.fillText("ACHIEVEMENTS", 690, 366);
+  context.font = `700 42px ${FONT_STACK}`;
+  context.fillStyle = palette.text;
+  context.fillText(String(achievementCount), 690, 421);
+  context.font = `400 21px ${FONT_STACK}`;
+  context.fillStyle = palette.muted;
+  context.fillText("unlocked", 735, 420);
+
+  let y = 535;
   drawSectionLabel(context, "My reading journey", HORIZONTAL_PADDING, y, palette);
   y += 32;
 
@@ -263,13 +293,6 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
     y += currentReads.reduce((sum, item) => sum + 52 + Math.ceil(safeText(item.title).length / 58) * 28, 24) + 20;
   }
 
-  // Achievement count only; never render achievement names or locked details.
-  roundedRect(context, HORIZONTAL_PADDING, y + 12, CONTENT_WIDTH, 94, 18, palette.surfaceAlt);
-  context.font = `700 27px ${FONT_STACK}`;
-  context.fillStyle = palette.text;
-  context.fillText(`${Math.max(0, Number(data.unlockedAchievementCount) || 0)} achievements unlocked`, HORIZONTAL_PADDING + 28, y + 70);
-  y += 146;
-
   context.strokeStyle = palette.border;
   context.lineWidth = 2;
   context.beginPath();
@@ -290,7 +313,12 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   );
   context.font = `700 18px ${FONT_STACK}`;
   context.fillStyle = palette.accent;
-  context.fillText("THE COSMAP  ·  A SPOILER-SAFE COSMERE COMPANION", HORIZONTAL_PADDING, canvas.height - 48);
+  context.fillText("THE COSMAP  ·  A SPOILER-SAFE COSMERE COMPANION", HORIZONTAL_PADDING, canvas.height - 78);
+  context.font = `400 17px ${FONT_STACK}`;
+  context.fillStyle = palette.muted;
+  context.textAlign = "right";
+  context.fillText(`Generated ${new Intl.DateTimeFormat(undefined, { dateStyle: "long" }).format(new Date())}`, IMAGE_WIDTH - HORIZONTAL_PADDING, canvas.height - 44);
+  context.textAlign = "left";
 
   return canvas;
 }
