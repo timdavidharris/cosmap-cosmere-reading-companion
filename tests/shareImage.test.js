@@ -184,10 +184,11 @@ describe("share progress image layout", () => {
     // The first two cards are the progress and achievement summaries.
     // Each current read should then add one independent card.
     const currentReadCards = cards.filter(([, , width, height, radius]) => (
-      width === 1024 && height === 80 && radius === 18
+      width === 1024 && height === 112 && radius === 18
     ));
     expect(currentReadCards).toHaveLength(2);
     expect(currentReadCards[1][1]).toBeGreaterThan(currentReadCards[0][1]);
+    expect(labels).toContain("Reading");
   });
 
   it("reserves more space for longer milestone labels", () => {
