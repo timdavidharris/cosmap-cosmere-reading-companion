@@ -79,7 +79,7 @@ export function getShareImageDimensions(data, { includeCurrentlyReading = true }
     : 130;
   const currentHeight = currentReads.length
     ? 16 + 28 + currentReads.reduce((sum, entry) => (
-      sum + Math.max(80, 52 + Math.ceil(safeText(entry?.title).length / 78) * 28) + 12
+      sum + Math.max(112, 56 + Math.ceil(safeText(entry?.title).length / 58) * 30) + 12
     ), 0) + 8
     : 0;
   let contentBottom = 590 + 32 + journeyHeight;
@@ -309,20 +309,34 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
     y += 28;
     for (const item of currentReads) {
       const title = safeText(item.title);
-      context.font = `400 23px ${FONT_STACK}`;
-      const titleLines = wrapText(context, title, CONTENT_WIDTH - 60);
-      const cardHeight = Math.max(80, 52 + titleLines.length * 28);
+      // Keep active reads close in height to journey milestones while using
+      // lighter title typography to preserve the section's secondary emphasis.
+      const titleWidth = CONTENT_WIDTH - 270;
+      context.font = `400 25px ${FONT_STACK}`;
+      const titleLines = wrapText(context, title, titleWidth);
+      const cardHeight = Math.max(112, 56 + titleLines.length * 30);
       roundedRect(context, HORIZONTAL_PADDING, y, CONTENT_WIDTH, cardHeight, 18, palette.surface, palette.border);
       drawWrapped(
         context,
         title,
         HORIZONTAL_PADDING + 30,
-        y + 52,
-        CONTENT_WIDTH - 60,
-        28,
+        y + Math.max(42, (cardHeight - titleLines.length * 30) / 2 + 24),
+        titleWidth,
+        30,
         palette.text,
-        `400 23px ${FONT_STACK}`,
+        `400 25px ${FONT_STACK}`,
       );
+
+      const pillWidth = 140;
+      const pillHeight = 44;
+      const pillX = IMAGE_WIDTH - HORIZONTAL_PADDING - pillWidth - 20;
+      const pillY = y + (cardHeight - pillHeight) / 2;
+      roundedRect(context, pillX, pillY, pillWidth, pillHeight, 22, palette.accentSoft);
+      context.font = `700 18px ${FONT_STACK}`;
+      context.fillStyle = palette.accent;
+      context.textAlign = "center";
+      context.fillText("Reading", pillX + pillWidth / 2, pillY + 28);
+      context.textAlign = "left";
       y += cardHeight + 12;
     }
     y += 8;
