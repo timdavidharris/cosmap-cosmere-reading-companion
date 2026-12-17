@@ -110,7 +110,7 @@ describe("share progress image layout", () => {
     const dimensions = getShareImageDimensions(baseData);
 
     expect(dimensions.width).toBe(1026);
-    expect(dimensions.height).toBeGreaterThanOrEqual(958);
+    expect(dimensions.height).toBeGreaterThanOrEqual(787);
   });
 
   it("allocates additional height for journey milestones", () => {

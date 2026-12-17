@@ -61,11 +61,11 @@ export function bindShareProgress() {
         completedWorkIds: state.completed,
         readingWorkIds: state.readingIds,
         includeCurrentlyReading: includeCurrent.checked,
-        displayName: displayNameInput.value,
       });
       const blob = await createShareProgressImage(data, {
         theme: getCurrentTheme(),
         includeCurrentlyReading: includeCurrent.checked,
+        displayName: displayNameInput.value,
       });
       if (requestId !== generation) return;
       imageBlob = blob;
