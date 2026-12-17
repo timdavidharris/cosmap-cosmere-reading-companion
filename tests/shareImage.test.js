@@ -11,14 +11,14 @@ const baseData = {
 describe("share progress image layout", () => {
 
   it("draws an app-style semicircular progress gauge and adjacent achievement count", () => {
-    const calls = { arcs: [], labels: [] };
+    const calls = { arcs: [], labels: [], cards: [] };
     const context = {
       beginPath() {},
       arc(...args) { calls.arcs.push(args); },
       fill() {},
       stroke() {},
       fillRect() {},
-      roundRect() {},
+      roundRect(...args) { calls.cards.push(args); },
       moveTo() {},
       lineTo() {},
       measureText(text) { return { width: String(text).length * 10 }; },
@@ -36,6 +36,11 @@ describe("share progress image layout", () => {
     expect(calls.labels).toContain("15%");
     expect(calls.labels).toContain("4");
     expect(calls.labels).toContain("ACHIEVEMENTS");
+    expect(calls.arcs.some(([, , radius]) => radius === 25)).toBe(true);
+    expect(calls.cards.slice(0, 2).map(([, , width, height, radius]) => [width, height, radius])).toEqual([
+      [490, 166, 18],
+      [490, 166, 18],
+    ]);
   });
 
   it("includes the image generation date in the footer", () => {
