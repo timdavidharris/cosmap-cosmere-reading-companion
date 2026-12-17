@@ -76,14 +76,14 @@
       </div>
     </div>
     <div class="journey-overview">
-      <div class="journey-progress" id="journey-progress" role="progressbar" aria-label="Books completed" aria-valuemin="0" aria-valuemax="35" aria-valuenow="0">
+      <button type="button" class="journey-progress" id="journey-progress" aria-label="View reading progress breakdown" aria-haspopup="dialog" aria-controls="progress-breakdown-dialog" aria-expanded="false" title="View reading progress breakdown">
         <svg class="journey-progress-gauge" viewBox="0 0 160 92" aria-hidden="true" focusable="false">
           <path class="journey-progress-track" d="M 12 80 A 68 68 0 0 1 148 80"/>
           <path class="journey-progress-fill" id="progress-fill" d="M 12 80 A 68 68 0 0 1 148 80"/>
         </svg>
-        <div class="journey-progress-value" id="progress-percent">0%</div>
-        <div class="journey-progress-count" id="progress-text">0 of 35 books read</div>
-      </div>
+        <span class="journey-progress-value" id="progress-percent">0%</span>
+        <span class="journey-progress-count" id="progress-text">0 of 35 books read</span>
+      </button>
       <button type="button" class="achievements-trigger" id="achievements-trigger" aria-label="View achievements" aria-haspopup="dialog" aria-controls="achievements-modal" title="View achievements">
         <svg class="achievements-trigger-medal" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <circle cx="12" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/>
@@ -103,6 +103,20 @@
     <div class="shelf-pills" id="shelf-pills"></div>
     <p class="journey-announcement" id="recommendation-announcement" role="status" aria-live="polite"></p>
   </section>
+<dialog class="progress-breakdown-dialog" id="progress-breakdown-dialog" aria-labelledby="progress-breakdown-title" aria-describedby="progress-breakdown-description">
+  <div class="progress-breakdown-content">
+    <div class="progress-breakdown-header">
+      <div>
+        <p class="section-kicker">Your reading progress</p>
+        <h2 id="progress-breakdown-title">Completed works by type</h2>
+        <p class="section-description" id="progress-breakdown-description">See how your completed reading is distributed across work types.</p>
+      </div>
+      <button type="button" class="feedback-close-btn" id="progress-breakdown-close" aria-label="Close progress breakdown" autofocus>×</button>
+    </div>
+    <ul class="progress-breakdown-list" id="progress-breakdown-list" aria-label="Completed works by type"></ul>
+  </div>
+</dialog>
+
 
   <section class="controls-panel library-panel" aria-labelledby="library-title">
     <div class="section-heading library-heading">

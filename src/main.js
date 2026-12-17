@@ -7,6 +7,7 @@ import { normalize } from "./lib/actions.js";
 import { populateFilterOptions, bindControls } from "./ui/controls.js";
 import { refreshAll } from "./ui/render.js";
 import { bindAchievements } from "./ui/achievements.js";
+import { bindProgressBreakdown } from "./ui/header.js";
 
 state.bookLengthDisplay = loadBookLengthPreference();
 
@@ -30,6 +31,7 @@ populateFilterOptions();
 refreshAll();
 bindControls();
 bindAchievements();
+bindProgressBreakdown();
 
 await initializeAuth(async (user) => {
   await syncProgressForUser(user, state, normalize, refreshAll);

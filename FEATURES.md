@@ -11,7 +11,7 @@ This catalog describes user-facing capabilities currently included in The CosMap
 | Reading discovery | Multiple layouts | Browse works in card, table, or personal reading-history Timeline views. |
 | Reading discovery | Spoiler-safe work details | See approved teasers, work-type labels, collection membership, and high-level “Why wait?” guidance. Prerequisite details and main-character information follow the app's disclosure rules. |
 | Reading readiness | Prerequisite-gated readiness | Distinguish ready and locked works using required prerequisite relationships. Optional context and related-work relationships do not block readiness or progress. Relationship details remain subject to the app's disclosure rules. |
-| Reading progress | Completion tracking | Mark works as read and see an overall completion gauge and counts for read, ready, and locked works. |
+| Reading progress | Completion tracking | Mark works as read and see an overall completion gauge and counts for read, ready, and locked works. Open the gauge to see completed and total works broken down by work type. |
 | Reading progress | Reading shelves | Track multiple current reads and an ordered Up Next queue; a work belongs to only one progress state at a time. |
 | Reading progress | Reading Journey | Return to Currently Reading and Up Next, alongside eligible recommendations. Empty categories are hidden rather than filled with arbitrary unlocked works. |
 | Reading progress | Reading recommendations | Receive a same-series or same-world next-step suggestion and, when available, a different-world change-of-pace suggestion. Recommendations use the most recently completed work, exclude completed and shelved works, and only include works whose required prerequisites are met. |
