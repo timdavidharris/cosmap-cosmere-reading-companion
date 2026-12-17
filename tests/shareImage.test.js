@@ -63,6 +63,40 @@ describe("share progress image layout", () => {
     expect(anonymousLabels).toContain("A personal reading snapshot");
   });
 
+  it("celebrates completed journeys while preserving display-name attribution", () => {
+    const labels = [];
+    const arcs = [];
+    const strokes = [];
+    const context = {
+      beginPath() {}, scale() {},
+      arc(...args) { arcs.push(args); },
+      fill() {},
+      stroke() { strokes.push({ style: this.strokeStyle, width: this.lineWidth }); },
+      fillRect() {}, roundRect() {}, moveTo() {}, lineTo() {},
+      measureText(text) { return { width: String(text).length * 10 }; },
+      fillText(text) { labels.push(String(text)); },
+    };
+    const completedData = {
+      ...baseData,
+      progress: { completed: 35, total: 35, percentage: 100 },
+    };
+
+    drawShareProgressImage({ getContext: () => context }, completedData);
+
+    expect(labels).toContain("The Cosmere is yours to explore.");
+    expect(arcs.some(([, , radius]) => radius === 89)).toBe(true);
+    expect(strokes).toContainEqual({ style: "#c49a55", width: 3 });
+
+    const namedLabels = [];
+    const namedContext = {
+      ...context,
+      fillText(text) { namedLabels.push(String(text)); },
+    };
+    drawShareProgressImage({ getContext: () => namedContext }, completedData, { displayName: "Reader One" });
+    expect(namedLabels).toContain("Shared by Reader One");
+    expect(namedLabels).not.toContain("The Cosmere is yours to explore.");
+  });
+
   it("places the footer just after the disclaimer on a content-fitted image", () => {
     const positions = [];
     const context = {
