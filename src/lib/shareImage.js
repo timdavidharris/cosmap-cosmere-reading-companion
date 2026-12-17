@@ -1,0 +1,328 @@
+const IMAGE_WIDTH = 1200;
+const HORIZONTAL_PADDING = 88;
+const CONTENT_WIDTH = IMAGE_WIDTH - HORIZONTAL_PADDING * 2;
+const FONT_STACK = 'Arial, "Helvetica Neue", sans-serif';
+
+const PALETTES = Object.freeze({
+  light: {
+    background: "#f3eee4",
+    surface: "#fffdf8",
+    surfaceAlt: "#eee7da",
+    border: "#d9cfbf",
+    text: "#292d29",
+    muted: "#6e756d",
+    accent: "#a9653f",
+    accentSoft: "#f1e4d9",
+    green: "#426b55",
+    greenSoft: "#e4ece6",
+    header: "#171e2c",
+    headerMuted: "#c6cbd1",
+    white: "#ffffff",
+  },
+  dark: {
+    background: "#111722",
+    surface: "#1b2432",
+    surfaceAlt: "#263244",
+    border: "#354256",
+    text: "#f0eee8",
+    muted: "#aab3bd",
+    accent: "#d28b61",
+    accentSoft: "#3a2d29",
+    green: "#8db69a",
+    greenSoft: "#263a31",
+    header: "#0b1019",
+    headerMuted: "#b9c1ca",
+    white: "#ffffff",
+  },
+});
+
+const safeText = (value) => typeof value === "string" ? value.trim() : "";
+
+function wrapText(context, text, maxWidth) {
+  const words = safeText(text).split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const lines = [];
+  let line = "";
+
+  for (const word of words) {
+    const candidate = line ? `${line} ${word}` : word;
+    if (line && context.measureText(candidate).width > maxWidth) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = candidate;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function measureLines(context, text, maxWidth, font) {
+  context.font = font;
+  return wrapText(context, text, maxWidth);
+}
+
+function getEntryHeight(context, entry) {
+  const isSeries = entry?.type === "series";
+  const title = isSeries ? safeText(entry.label) : safeText(entry?.title);
+  const titleLines = measureLines(context, title, CONTENT_WIDTH - 72, `600 29px ${FONT_STACK}`);
+  return Math.max(104, 58 + Math.max(1, titleLines.length) * 36);
+}
+
+/**
+ * Calculate a deterministic image height before drawing. Kept independent of
+ * the DOM so layout behavior can be unit-tested without a browser canvas.
+ */
+export function getShareImageDimensions(data, { includeCurrentlyReading = true } = {}) {
+  const journey = Array.isArray(data?.journey) ? data.journey : [];
+  const currentReads = includeCurrentlyReading && Array.isArray(data?.currentlyReading)
+    ? data.currentlyReading
+    : [];
+  const entryHeights = journey.map((entry) => {
+    const titleLength = safeText(entry?.type === "series" ? entry.label : entry?.title).length;
+    return Math.max(104, 94 + Math.ceil(titleLength / 34) * 36);
+  });
+  const currentHeights = currentReads.map((entry) => (
+    42 + Math.ceil(safeText(entry?.title).length / 48) * 32
+  ));
+  const journeyHeight = journey.length ? 142 + entryHeights.reduce((sum, height) => sum + height + 14, 0) : 0;
+  const currentHeight = currentReads.length ? 118 + currentHeights.reduce((sum, height) => sum + height + 8, 0) : 0;
+  const fixedHeight = 610 + (journey.length ? 0 : 110) + (currentReads.length ? 0 : 0);
+  return {
+    width: IMAGE_WIDTH,
+    height: Math.max(1120, fixedHeight + journeyHeight + currentHeight + 150),
+  };
+}
+
+function roundedRect(context, x, y, width, height, radius, fill, stroke) {
+  context.beginPath();
+  context.roundRect(x, y, width, height, radius);
+  if (fill) {
+    context.fillStyle = fill;
+    context.fill();
+  }
+  if (stroke) {
+    context.strokeStyle = stroke;
+    context.lineWidth = 2;
+    context.stroke();
+  }
+}
+
+function drawWrapped(context, text, x, y, maxWidth, lineHeight, color, font) {
+  context.font = font;
+  context.fillStyle = color;
+  const lines = wrapText(context, text, maxWidth);
+  lines.forEach((line, index) => context.fillText(line, x, y + index * lineHeight));
+  return lines.length;
+}
+
+function drawSectionLabel(context, label, x, y, palette) {
+  context.font = `700 20px ${FONT_STACK}`;
+  context.fillStyle = palette.muted;
+  context.letterSpacing = "2px";
+  context.fillText(label.toUpperCase(), x, y);
+  context.letterSpacing = "0px";
+}
+
+/**
+ * Draw a share-ready PNG canvas entirely in the browser. No network requests,
+ * remote assets, DOM screenshots, or server-side image processing are used.
+ */
+export function drawShareProgressImage(canvas, data, { theme = "light", includeCurrentlyReading = true } = {}) {
+  if (!canvas || typeof canvas.getContext !== "function") {
+    throw new TypeError("A browser canvas is required to draw the share image.");
+  }
+  if (!data || typeof data !== "object" || !data.progress || !Array.isArray(data.journey)) {
+    throw new TypeError("Valid share progress data is required.");
+  }
+
+  const palette = PALETTES[theme] ?? PALETTES.light;
+  const currentReads = includeCurrentlyReading && Array.isArray(data.currentlyReading)
+    ? data.currentlyReading.filter((item) => safeText(item?.title))
+    : [];
+  const journey = data.journey.filter((entry) => (
+    entry?.type === "series" ? safeText(entry.label) : safeText(entry?.title)
+  ));
+  const dimensions = getShareImageDimensions({ ...data, journey, currentlyReading: currentReads });
+  canvas.width = dimensions.width;
+  canvas.height = dimensions.height;
+
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Canvas 2D rendering is unavailable.");
+
+  context.fillStyle = palette.background;
+  context.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Brand header.
+  context.fillStyle = palette.header;
+  context.fillRect(0, 0, IMAGE_WIDTH, 330);
+  context.fillStyle = palette.accent;
+  context.beginPath();
+  context.arc(1090, 58, 170, 0, Math.PI * 2);
+  context.fill();
+  context.globalAlpha = 0.16;
+  context.fillStyle = palette.white;
+  context.beginPath();
+  context.arc(1090, 58, 112, 0, Math.PI * 2);
+  context.fill();
+  context.globalAlpha = 1;
+
+  context.font = `700 28px ${FONT_STACK}`;
+  context.fillStyle = palette.accent;
+  context.fillText("✧  THE COSMAP", HORIZONTAL_PADDING, 82);
+  context.font = `700 58px ${FONT_STACK}`;
+  context.fillStyle = palette.white;
+  context.fillText("My Cosmere Reading Journey", HORIZONTAL_PADDING, 166);
+  context.font = `400 25px ${FONT_STACK}`;
+  context.fillStyle = palette.headerMuted;
+  context.fillText("A personal reading snapshot", HORIZONTAL_PADDING, 216);
+
+  // Progress summary.
+  const progressY = 278;
+  const progress = data.progress;
+  const completed = Math.max(0, Number(progress.completed) || 0);
+  const total = Math.max(0, Number(progress.total) || 0);
+  const percentage = Math.max(0, Math.min(100, Number(progress.percentage) || 0));
+  context.font = `700 27px ${FONT_STACK}`;
+  context.fillStyle = palette.white;
+  context.fillText(`${completed} of ${total} works completed`, HORIZONTAL_PADDING, progressY);
+  context.textAlign = "right";
+  context.fillText(`${percentage}%`, IMAGE_WIDTH - HORIZONTAL_PADDING, progressY);
+  context.textAlign = "left";
+  roundedRect(context, HORIZONTAL_PADDING, 296, CONTENT_WIDTH, 12, 6, "#ffffff35");
+  if (percentage > 0) {
+    roundedRect(context, HORIZONTAL_PADDING, 296, CONTENT_WIDTH * percentage / 100, 12, 6, palette.accent);
+  }
+
+  let y = 405;
+  drawSectionLabel(context, "My reading journey", HORIZONTAL_PADDING, y, palette);
+  y += 32;
+
+  if (!journey.length) {
+    roundedRect(context, HORIZONTAL_PADDING, y, CONTENT_WIDTH, 104, 18, palette.surface, palette.border);
+    context.font = `400 25px ${FONT_STACK}`;
+    context.fillStyle = palette.muted;
+    context.fillText("Your completed milestones will appear here.", HORIZONTAL_PADDING + 28, y + 62);
+    y += 130;
+  } else {
+    for (const entry of journey) {
+      const isSeries = entry.type === "series";
+      const title = isSeries ? safeText(entry.label) : safeText(entry.title);
+      const titleLines = drawWrapped(
+        context,
+        title,
+        HORIZONTAL_PADDING + 30,
+        y + 48,
+        CONTENT_WIDTH - 350,
+        36,
+        palette.text,
+        `600 29px ${FONT_STACK}`,
+      );
+      const rowHeight = Math.max(104, 58 + titleLines * 36);
+      roundedRect(context, HORIZONTAL_PADDING, y, CONTENT_WIDTH, rowHeight, 18, palette.surface, palette.border);
+
+      // Repaint text above the card surface.
+      drawWrapped(
+        context,
+        title,
+        HORIZONTAL_PADDING + 30,
+        y + 48,
+        CONTENT_WIDTH - 350,
+        36,
+        palette.text,
+        `600 29px ${FONT_STACK}`,
+      );
+
+      const status = isSeries
+        ? `${Math.max(0, Number(entry.completedCount) || 0)} / ${Math.max(0, Number(entry.totalCount) || 0)} works`
+        : "Completed";
+      const statusColor = entry.status === "Complete" ? palette.green : palette.accent;
+      const pillWidth = isSeries ? 190 : 150;
+      roundedRect(context, IMAGE_WIDTH - HORIZONTAL_PADDING - pillWidth - 20, y + 28, pillWidth, 48, 22,
+        entry.status === "Complete" ? palette.greenSoft : palette.accentSoft);
+      context.font = `700 18px ${FONT_STACK}`;
+      context.fillStyle = statusColor;
+      context.textAlign = "center";
+      context.fillText(status, IMAGE_WIDTH - HORIZONTAL_PADDING - pillWidth / 2 - 20, y + 58, pillWidth - 16);
+      context.textAlign = "left";
+
+      context.font = `400 17px ${FONT_STACK}`;
+      context.fillStyle = palette.muted;
+      context.fillText(isSeries ? entry.status : "Individual milestone", HORIZONTAL_PADDING + 30, y + rowHeight - 18);
+      y += rowHeight + 14;
+    }
+  }
+
+  if (currentReads.length) {
+    y += 16;
+    drawSectionLabel(context, "Currently reading", HORIZONTAL_PADDING, y, palette);
+    y += 28;
+    roundedRect(context, HORIZONTAL_PADDING, y, CONTENT_WIDTH, currentReads.reduce((sum, item) => (
+      sum + 52 + Math.ceil(safeText(item.title).length / 58) * 28
+    ), 24), 18, palette.surface, palette.border);
+    let currentY = y + 52;
+    for (const item of currentReads) {
+      const lines = drawWrapped(
+        context,
+        item.title,
+        HORIZONTAL_PADDING + 30,
+        currentY,
+        CONTENT_WIDTH - 60,
+        28,
+        palette.text,
+        `400 23px ${FONT_STACK}`,
+      );
+      currentY += Math.max(38, lines * 28) + 10;
+    }
+    y += currentReads.reduce((sum, item) => sum + 52 + Math.ceil(safeText(item.title).length / 58) * 28, 24) + 20;
+  }
+
+  // Achievement count only; never render achievement names or locked details.
+  roundedRect(context, HORIZONTAL_PADDING, y + 12, CONTENT_WIDTH, 94, 18, palette.surfaceAlt);
+  context.font = `700 27px ${FONT_STACK}`;
+  context.fillStyle = palette.text;
+  context.fillText(`${Math.max(0, Number(data.unlockedAchievementCount) || 0)} achievements unlocked`, HORIZONTAL_PADDING + 28, y + 70);
+  y += 146;
+
+  context.strokeStyle = palette.border;
+  context.lineWidth = 2;
+  context.beginPath();
+  context.moveTo(HORIZONTAL_PADDING, y);
+  context.lineTo(IMAGE_WIDTH - HORIZONTAL_PADDING, y);
+  context.stroke();
+  y += 42;
+
+  drawWrapped(
+    context,
+    "This is my personal reading journey, not a canonical or recommended reading order.",
+    HORIZONTAL_PADDING,
+    y,
+    CONTENT_WIDTH,
+    28,
+    palette.muted,
+    `400 19px ${FONT_STACK}`,
+  );
+  context.font = `700 18px ${FONT_STACK}`;
+  context.fillStyle = palette.accent;
+  context.fillText("THE COSMAP  ·  A SPOILER-SAFE COSMERE COMPANION", HORIZONTAL_PADDING, canvas.height - 48);
+
+  return canvas;
+}
+
+export function createShareProgressImage(data, options = {}) {
+  if (typeof document === "undefined" || typeof document.createElement !== "function") {
+    return Promise.reject(new Error("Share images can only be generated in a browser."));
+  }
+  const canvas = document.createElement("canvas");
+  drawShareProgressImage(canvas, data, options);
+  return new Promise((resolve, reject) => {
+    if (typeof canvas.toBlob !== "function") {
+      reject(new Error("PNG export is not supported in this browser."));
+      return;
+    }
+    canvas.toBlob((blob) => {
+      if (blob) resolve(blob);
+      else reject(new Error("The share image could not be generated."));
+    }, "image/png");
+  });
+}
