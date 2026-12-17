@@ -22,12 +22,8 @@ export function renderProgressBreakdown(state) {
         <span>${escapeHtml(workType)}</span>
         <strong>${completed} of ${total}</strong>
       </div>
-      <div class="progress-breakdown-gauge" role="img" aria-label="${escapeHtml(workType)}: ${completed} of ${total} completed (${percentage}%).">
-        <svg viewBox="0 0 160 92" aria-hidden="true" focusable="false">
-          <path class="progress-breakdown-gauge-track" d="M 12 80 A 68 68 0 0 1 148 80" />
-          <path class="progress-breakdown-gauge-fill" d="M 12 80 A 68 68 0 0 1 148 80" pathLength="100" style="stroke-dasharray: 100; stroke-dashoffset: ${100 - percentage}" />
-        </svg>
-        <span class="progress-breakdown-gauge-value">${percentage}%</span>
+      <div class="progress-breakdown-meter" aria-hidden="true">
+        <span style="width: ${percentage}%"></span>
       </div>
     </li>`;
   }).join("");
