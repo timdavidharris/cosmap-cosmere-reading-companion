@@ -96,6 +96,21 @@ describe("share progress data preparation", () => {
     ]);
   });
 
+  it("groups the catalog's numbered works under their distinct era labels", () => {
+    const result = getShareProgressData({
+      completedWorkIds: ["final-empire", "well-of-ascension", "hero-of-ages"],
+    });
+
+    expect(result.journey).toContainEqual({
+      type: "series",
+      label: "Mistborn Era 1",
+      completedCount: 3,
+      totalCount: 5,
+      status: "In progress",
+    });
+    expect(result.journey.some(({ label }) => label === "Mistborn Era 2")).toBe(false);
+  });
+
   it("places a grouped milestone at its latest completed member in personal history", () => {
     const works = [
       work("series-a", "Series A", "Series Alpha #1"),
