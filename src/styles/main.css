@@ -3449,6 +3449,7 @@ button,select,input {
   font-variant-numeric: tabular-nums;
 }
 .progress-breakdown-meter {
+  width: 50%;
   height: 6px;
   overflow: hidden;
   border-radius: 999px;
