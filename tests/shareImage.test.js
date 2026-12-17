@@ -83,7 +83,7 @@ describe("share progress image layout", () => {
 
     drawShareProgressImage({ getContext: () => context }, completedData);
 
-    expect(labels).toContain("The Cosmere is yours to explore.");
+    expect(labels).toContain("The journey so far: complete.");
     expect(arcs.some(([, , radius]) => radius === 89)).toBe(false);
     expect(strokes.slice(0, 2)).toEqual([
       { style: "#c49a55", width: 2 },
@@ -97,7 +97,7 @@ describe("share progress image layout", () => {
     };
     drawShareProgressImage({ getContext: () => namedContext }, completedData, { displayName: "Reader One" });
     expect(namedLabels).toContain("Shared by Reader One");
-    expect(namedLabels).not.toContain("The Cosmere is yours to explore.");
+    expect(namedLabels).not.toContain("The journey so far: complete.");
   });
 
   it("places the footer just after the disclaimer on a content-fitted image", () => {
