@@ -154,7 +154,7 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   const logicalCanvasHeight = dimensions.height / IMAGE_SCALE;
 
   context.fillStyle = palette.background;
-  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.fillRect(0, 0, IMAGE_WIDTH, logicalCanvasHeight);
 
   // Brand header.
   context.fillStyle = palette.header;
