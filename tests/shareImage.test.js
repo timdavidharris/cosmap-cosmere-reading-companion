@@ -84,8 +84,11 @@ describe("share progress image layout", () => {
     drawShareProgressImage({ getContext: () => context }, completedData);
 
     expect(labels).toContain("The Cosmere is yours to explore.");
-    expect(arcs.some(([, , radius]) => radius === 89)).toBe(true);
-    expect(strokes).toContainEqual({ style: "#c49a55", width: 3 });
+    expect(arcs.some(([, , radius]) => radius === 89)).toBe(false);
+    expect(strokes.slice(0, 2)).toEqual([
+      { style: "#c49a55", width: 2 },
+      { style: "#c49a55", width: 2 },
+    ]);
 
     const namedLabels = [];
     const namedContext = {
