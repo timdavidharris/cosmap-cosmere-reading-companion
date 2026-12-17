@@ -3465,3 +3465,7 @@ button,select,input {
     padding: 18px;
   }
 }
+
+:root .journey-overview .journey-progress-value {
+  color: var(--green);
+}
