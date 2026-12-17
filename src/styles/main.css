@@ -3515,3 +3515,6 @@ button,select,input {
   .share-progress-preview-frame { min-height:160px; padding:8px; }
   .share-progress-actions > button { flex:1 1 100%; }
 }
+
+.share-progress-preview-frame img:not([hidden]) ~ .share-progress-loading { display:none; }
+.share-progress-trigger:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
