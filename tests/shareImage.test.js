@@ -159,6 +159,7 @@ describe("share progress image layout", () => {
 
   it("renders each currently-reading work in its own card", () => {
     const cards = [];
+    const labels = [];
     const context = {
       beginPath() {},
       scale() {},
@@ -170,7 +171,7 @@ describe("share progress image layout", () => {
       moveTo() {},
       lineTo() {},
       measureText(text) { return { width: String(text).length * 10 }; },
-      fillText() {},
+      fillText(text) { labels.push(String(text)); },
     };
 
     drawShareProgressImage({ getContext: () => context }, {
