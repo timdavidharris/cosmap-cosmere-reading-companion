@@ -40,10 +40,14 @@ export function getShareProgressData({
     if (!isDisplayableText(title)) return [];
 
     const series = getWorkMetadataValue(work, "series", completedIds);
+    const workType = getWorkMetadataValue(work, "workType", completedIds);
     const safeSeries = isDisplayableText(series) ? series.trim() : null;
-    const seriesGroupLabel = safeSeries && safeSeries.toLowerCase() !== "standalone"
-      ? getSeriesGroupLabel(safeSeries)
-      : null;
+    const isSystemEssay = workType === "Essay" && title.trim().endsWith(" System Essay");
+    const seriesGroupLabel = isSystemEssay
+      ? "Arcanum Unbounded System Essays"
+      : safeSeries && safeSeries.toLowerCase() !== "standalone"
+        ? getSeriesGroupLabel(safeSeries)
+        : null;
 
     return [{
       id: work.id,
