@@ -221,7 +221,9 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
     context.lineCap = "round";
     context.stroke();
   }
-  context.font = `700 43px ${FONT_STACK}`;
+  // Keep the percentage comfortably clear of the semicircular progress
+  // stroke, especially at the narrowest point near the top of the gauge.
+  context.font = `700 36px ${FONT_STACK}`;
   context.fillStyle = palette.text;
   context.fillText(`${percentage}%`, gaugeX, 396);
   context.font = `400 18px ${FONT_STACK}`;
