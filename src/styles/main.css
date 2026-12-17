@@ -3421,13 +3421,14 @@ button,select,input {
 }
 .progress-breakdown-list {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .progress-breakdown-item {
-  width: 50%;
+  width: 100%;
   display: grid;
   gap: 7px;
   padding: 11px 12px;
