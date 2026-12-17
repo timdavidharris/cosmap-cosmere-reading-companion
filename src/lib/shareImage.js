@@ -14,6 +14,7 @@ const PALETTES = Object.freeze({
     muted: "#6e756d",
     accent: "#a9653f",
     accentSoft: "#f1e4d9",
+    celebration: "#c49a55",
     green: "#426b55",
     greenSoft: "#e4ece6",
     header: "#171e2c",
@@ -29,6 +30,7 @@ const PALETTES = Object.freeze({
     muted: "#aab3bd",
     accent: "#d28b61",
     accentSoft: "#3a2d29",
+    celebration: "#e0b96e",
     green: "#8db69a",
     greenSoft: "#263a31",
     header: "#0b1019",
@@ -182,13 +184,19 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   context.fillText("My Cosmere Reading Journey", HORIZONTAL_PADDING, 166);
   context.font = `400 25px ${FONT_STACK}`;
   context.fillStyle = palette.headerMuted;
-  context.fillText(safeDisplayName ? `Shared by ${safeDisplayName}` : "A personal reading snapshot", HORIZONTAL_PADDING, 216);
-
-  // Match the app's paired progress and achievement controls: equal-sized
-  // cards, with the same surface treatment and a centered visual in each.
   const progress = data.progress;
   const completed = Math.max(0, Number(progress.completed) || 0);
   const total = Math.max(0, Number(progress.total) || 0);
+  const isJourneyComplete = total > 0 && completed >= total;
+  const subtitle = safeDisplayName
+    ? `Shared by ${safeDisplayName}`
+    : isJourneyComplete
+      ? "The Cosmere is yours to explore."
+      : "A personal reading snapshot";
+  context.fillText(subtitle, HORIZONTAL_PADDING, 216);
+
+  // Match the app's paired progress and achievement controls: equal-sized
+  // cards, with the same surface treatment and a centered visual in each.
   const percentage = Math.max(0, Math.min(100, Number(progress.percentage) || 0));
   const achievementCount = Math.max(0, Number(data.unlockedAchievementCount) || 0);
   const summaryY = 294;
@@ -207,6 +215,14 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   context.fillStyle = palette.muted;
   context.textAlign = "center";
   context.fillText("OVERALL PROGRESS", gaugeX, 328);
+  if (isJourneyComplete) {
+    context.beginPath();
+    context.arc(gaugeX, gaugeY, gaugeRadius + 13, Math.PI, Math.PI * 2);
+    context.strokeStyle = palette.celebration;
+    context.lineWidth = 3;
+    context.lineCap = "round";
+    context.stroke();
+  }
   context.beginPath();
   context.arc(gaugeX, gaugeY, gaugeRadius, Math.PI, Math.PI * 2);
   context.strokeStyle = palette.border;
