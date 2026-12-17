@@ -86,10 +86,7 @@ export function getShareImageDimensions(data, { includeCurrentlyReading = true }
     : 0;
   let contentBottom = 590 + 32 + journeyHeight;
   if (currentHeight) contentBottom += currentHeight;
-  const disclaimerLines = Math.max(1, Math.ceil(
-    "This is my personal reading journey, not a canonical or recommended reading order.".length / 112,
-  ));
-  const footerDateY = contentBottom + 42 + disclaimerLines * 28 + 28 + 34;
+  const footerDateY = contentBottom + 42 + 34;
   const logicalHeight = Math.max(920, footerDateY + 36);
   return {
     width: Math.round(IMAGE_WIDTH * IMAGE_SCALE),
@@ -361,20 +358,10 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   context.stroke();
   y += 42;
 
-  const disclaimerLines = drawWrapped(
-    context,
-    "This is my personal reading journey, not a canonical or recommended reading order.",
-    HORIZONTAL_PADDING,
-    y,
-    CONTENT_WIDTH,
-    28,
-    palette.muted,
-    `400 19px ${FONT_STACK}`,
-  );
-  const footerY = y + disclaimerLines * 28 + 28;
+  const footerY = y;
   context.font = `700 18px ${FONT_STACK}`;
   context.fillStyle = palette.accent;
-  context.fillText("THE COSMAP  ·  A SPOILER-SAFE COSMERE COMPANION", HORIZONTAL_PADDING, footerY);
+  context.fillText("THE COSMAP  ·  A SPOILER-SAFE COSMERE COMPANION  ·  TheCosMap.netlify.app", HORIZONTAL_PADDING, footerY);
   context.font = `400 17px ${FONT_STACK}`;
   context.fillStyle = palette.muted;
   context.textAlign = "right";
