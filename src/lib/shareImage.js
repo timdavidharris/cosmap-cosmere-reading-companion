@@ -205,8 +205,9 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   const leftSummaryX = HORIZONTAL_PADDING;
   const rightSummaryX = IMAGE_WIDTH - HORIZONTAL_PADDING - summaryWidth;
 
-  roundedRect(context, leftSummaryX, summaryY, summaryWidth, summaryHeight, 18, palette.surfaceAlt, palette.border);
-  roundedRect(context, rightSummaryX, summaryY, summaryWidth, summaryHeight, 18, palette.surfaceAlt, palette.border);
+  const summaryBorder = isJourneyComplete ? palette.celebration : palette.border;
+  roundedRect(context, leftSummaryX, summaryY, summaryWidth, summaryHeight, 18, palette.surfaceAlt, summaryBorder);
+  roundedRect(context, rightSummaryX, summaryY, summaryWidth, summaryHeight, 18, palette.surfaceAlt, summaryBorder);
 
   const gaugeX = leftSummaryX + summaryWidth / 2;
   const gaugeY = 426;
@@ -215,14 +216,6 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   context.fillStyle = palette.muted;
   context.textAlign = "center";
   context.fillText("OVERALL PROGRESS", gaugeX, 328);
-  if (isJourneyComplete) {
-    context.beginPath();
-    context.arc(gaugeX, gaugeY, gaugeRadius + 13, Math.PI, Math.PI * 2);
-    context.strokeStyle = palette.celebration;
-    context.lineWidth = 3;
-    context.lineCap = "round";
-    context.stroke();
-  }
   context.beginPath();
   context.arc(gaugeX, gaugeY, gaugeRadius, Math.PI, Math.PI * 2);
   context.strokeStyle = palette.border;
