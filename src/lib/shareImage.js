@@ -225,7 +225,7 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   // stroke, especially at the narrowest point near the top of the gauge.
   context.font = `700 36px ${FONT_STACK}`;
   context.fillStyle = palette.text;
-  context.fillText(`${percentage}%`, gaugeX, 396);
+  context.fillText(`${percentage}%`, gaugeX, 406);
   context.font = `400 18px ${FONT_STACK}`;
   context.fillStyle = palette.muted;
   context.fillText(`${completed} of ${total} works completed`, gaugeX, 452);
