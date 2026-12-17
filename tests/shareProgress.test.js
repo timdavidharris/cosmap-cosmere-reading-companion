@@ -96,6 +96,20 @@ describe("share progress data preparation", () => {
     ]);
   });
 
+  it("groups Arcanum Unbounded system essays into one share milestone", () => {
+    const result = getShareProgressData({
+      completedWorkIds: ["scadrial-essay", "taldain-essay"],
+    });
+
+    expect(result.journey).toEqual([{
+      type: "series",
+      label: "Arcanum Unbounded System Essays",
+      completedCount: 2,
+      totalCount: 6,
+      status: "In progress",
+    }]);
+  });
+
   it("groups the catalog's numbered works under their distinct era labels", () => {
     const result = getShareProgressData({
       completedWorkIds: ["final-empire", "well-of-ascension", "hero-of-ages"],
