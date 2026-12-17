@@ -242,7 +242,7 @@ describe("share progress image layout", () => {
       ...baseData,
       journey: [{
         type: "series",
-        label: "A particularly long series label that should wrap across multiple lines",
+        label: "A particularly long series label that should wrap across multiple lines and continue across several additional lines to verify that the generated image allocates enough vertical space for unusually long milestone titles",
         completedCount: 3,
         totalCount: 5,
       }],
