@@ -130,6 +130,7 @@ export function bindShareProgress() {
   dialog.addEventListener("close", () => {
     generation += 1;
     imageBlob = null;
+    displayNameInput.value = "";
     releasePreview();
     status.textContent = "";
     trigger.focus();
