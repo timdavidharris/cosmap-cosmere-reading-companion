@@ -1,5 +1,5 @@
 const IMAGE_WIDTH = 1200;
-const IMAGE_SCALE = 0.9;
+const IMAGE_SCALE = 0.855;
 const HORIZONTAL_PADDING = 88;
 const CONTENT_WIDTH = IMAGE_WIDTH - HORIZONTAL_PADDING * 2;
 const FONT_STACK = 'Arial, "Helvetica Neue", sans-serif';
