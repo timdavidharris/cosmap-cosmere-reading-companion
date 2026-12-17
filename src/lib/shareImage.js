@@ -76,11 +76,15 @@ export function getShareImageDimensions(data, { includeCurrentlyReading = true }
     const titleLength = safeText(entry?.type === "series" ? entry.label : entry?.title).length;
     return Math.max(104, 94 + Math.ceil(titleLength / 34) * 36);
   });
+  // Each currently-reading work gets its own card, with enough height for
+  // longer titles to wrap and consistent spacing between cards.
   const currentHeights = currentReads.map((entry) => (
-    42 + Math.ceil(safeText(entry?.title).length / 48) * 32
+    Math.max(80, 52 + Math.ceil(safeText(entry?.title).length / 58) * 28)
   ));
   const journeyHeight = journey.length ? 142 + entryHeights.reduce((sum, height) => sum + height + 14, 0) : 0;
-  const currentHeight = currentReads.length ? 118 + currentHeights.reduce((sum, height) => sum + height + 8, 0) : 0;
+  const currentHeight = currentReads.length
+    ? 118 + currentHeights.reduce((sum, height) => sum + height + 12, 0)
+    : 0;
   // Keep the standard canvas portrait-sized while allowing optional sections
   // and wrapped milestone labels to increase its height. The previous 610px
   // base caused the 1120px minimum to mask these content-driven differences.
@@ -303,24 +307,25 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
     y += 16;
     drawSectionLabel(context, "Currently reading", HORIZONTAL_PADDING, y, palette);
     y += 28;
-    roundedRect(context, HORIZONTAL_PADDING, y, CONTENT_WIDTH, currentReads.reduce((sum, item) => (
-      sum + 52 + Math.ceil(safeText(item.title).length / 58) * 28
-    ), 24), 18, palette.surface, palette.border);
-    let currentY = y + 52;
     for (const item of currentReads) {
-      const lines = drawWrapped(
+      const title = safeText(item.title);
+      context.font = `400 23px ${FONT_STACK}`;
+      const titleLines = wrapText(context, title, CONTENT_WIDTH - 60);
+      const cardHeight = Math.max(80, 52 + titleLines.length * 28);
+      roundedRect(context, HORIZONTAL_PADDING, y, CONTENT_WIDTH, cardHeight, 18, palette.surface, palette.border);
+      drawWrapped(
         context,
-        item.title,
+        title,
         HORIZONTAL_PADDING + 30,
-        currentY,
+        y + 52,
         CONTENT_WIDTH - 60,
         28,
         palette.text,
         `400 23px ${FONT_STACK}`,
       );
-      currentY += Math.max(38, lines * 28) + 10;
+      y += cardHeight + 12;
     }
-    y += currentReads.reduce((sum, item) => sum + 52 + Math.ceil(safeText(item.title).length / 58) * 28, 24) + 20;
+    y += 8;
   }
 
   context.strokeStyle = palette.border;
