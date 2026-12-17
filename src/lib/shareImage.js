@@ -74,7 +74,7 @@ export function getShareImageDimensions(data, { includeCurrentlyReading = true }
     ? journey.reduce((sum, entry) => {
       const title = safeText(entry?.type === "series" ? entry.label : entry?.title);
       const lines = Math.max(1, Math.ceil(title.length / 42));
-      return sum + Math.max(132, 58 + lines * 36) + 20;
+      return sum + Math.max(132, 58 + lines * 40) + 20;
     }, 0)
     : 130;
   const currentHeight = currentReads.length
@@ -270,7 +270,7 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
       const title = isSeries ? safeText(entry.label) : safeText(entry.title);
       context.font = `600 29px ${FONT_STACK}`;
       const titleLines = wrapText(context, title, CONTENT_WIDTH - 350);
-      const rowHeight = Math.max(132, 58 + titleLines.length * 36);
+      const rowHeight = Math.max(132, 58 + titleLines.length * 40);
       roundedRect(context, HORIZONTAL_PADDING, y, CONTENT_WIDTH, rowHeight, 18, palette.surface, palette.border);
       drawWrapped(
         context,
