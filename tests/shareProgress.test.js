@@ -8,8 +8,8 @@ const work = (id, title, series) => ({ id, title, series });
 describe("share progress data preparation", () => {
   it("groups a fully completed series as one Complete milestone", () => {
     const works = [
-      work("a", "Work A", "Series Alpha"),
-      work("b", "Work B", "Series Alpha"),
+      work("a", "Work A", "Series Alpha #1"),
+      work("b", "Work B", "Series Alpha #2"),
     ];
 
     const result = getShareProgressData({
@@ -28,8 +28,8 @@ describe("share progress data preparation", () => {
 
   it("shows partial series completion against safely displayable tracked works", () => {
     const works = [
-      work("a", "Work A", "Series Alpha"),
-      work("b", "Work B", "Series Alpha"),
+      work("a", "Work A", "Series Alpha #1"),
+      work("b", "Work B", "Series Alpha #2"),
       work("c", "Work C", "Series Alpha"),
       { id: "hidden", series: "Series Alpha" },
     ];
@@ -51,7 +51,7 @@ describe("share progress data preparation", () => {
   it("keeps standalone and single-member series works as individual milestones", () => {
     const works = [
       work("standalone", "Standalone Work", "Standalone"),
-      work("one-off", "One-off Work", "Series Only One"),
+      work("one-off", "One-off Work", "Series Only One #1"),
     ];
 
     const result = getShareProgressData({
@@ -65,12 +65,12 @@ describe("share progress data preparation", () => {
     ]);
   });
 
-  it("keeps distinct era and sub-series labels separate", () => {
+  it("keeps distinct eras and sub-series separate while grouping numbered works", () => {
     const works = [
-      work("era-one-a", "Era One A", "Mistborn Era 1"),
-      work("era-one-b", "Era One B", "Mistborn Era 1"),
-      work("era-two-a", "Era Two A", "Mistborn Era 2"),
-      work("era-two-b", "Era Two B", "Mistborn Era 2"),
+      work("era-one-a", "Era One A", "Mistborn Era 1 #1"),
+      work("era-one-b", "Era One B", "Mistborn Era 1 #2"),
+      work("era-two-a", "Era Two A", "Mistborn Era 2 #1"),
+      work("era-two-b", "Era Two B", "Mistborn Era 2 #2"),
     ];
 
     const result = getShareProgressData({
@@ -98,9 +98,9 @@ describe("share progress data preparation", () => {
 
   it("places a grouped milestone at its latest completed member in personal history", () => {
     const works = [
-      work("series-a", "Series A", "Series Alpha"),
+      work("series-a", "Series A", "Series Alpha #1"),
       work("solo", "Standalone Work", "Standalone"),
-      work("series-b", "Series B", "Series Alpha"),
+      work("series-b", "Series B", "Series Alpha #2"),
     ];
 
     const result = getShareProgressData({
@@ -116,8 +116,8 @@ describe("share progress data preparation", () => {
 
   it("does not emit a series milestone when none of its works are completed", () => {
     const works = [
-      work("a", "Work A", "Series Alpha"),
-      work("b", "Work B", "Series Alpha"),
+      work("a", "Work A", "Series Alpha #1"),
+      work("b", "Work B", "Series Alpha #2"),
     ];
 
     const result = getShareProgressData({ works, completedWorkIds: [] });
@@ -127,9 +127,9 @@ describe("share progress data preparation", () => {
 
   it("omits works whose safe title metadata is missing", () => {
     const works = [
-      work("visible-a", "Visible A", "Series Alpha"),
-      { id: "missing-title", series: "Series Alpha" },
-      work("visible-b", "Visible B", "Series Alpha"),
+      work("visible-a", "Visible A", "Series Alpha #1"),
+      { id: "missing-title", series: "Series Alpha #2" },
+      work("visible-b", "Visible B", "Series Alpha #3"),
     ];
 
     const result = getShareProgressData({
