@@ -10,6 +10,12 @@ const uniqueStrings = (values) => [...new Set(
   Array.isArray(values) ? values.filter((value) => typeof value === "string") : [],
 )];
 
+// A trailing #number identifies an individual work within a series; the
+// preceding label retains meaningful distinctions such as "Era 1" or "Era 2".
+function getSeriesGroupLabel(series) {
+  return series.replace(/\s+#\d+(?:\.\d+)?$/, "").trim();
+}
+
 /**
  * Prepare a spoiler-safe, presentation-only snapshot for the share-progress
  * feature. All catalog labels pass through the shared metadata visibility
@@ -28,39 +34,44 @@ export function getShareProgressData({
   const completedSet = new Set(completedIds);
   const completedPosition = new Map(completedIds.map((id, index) => [id, index]));
 
-  const displayableWorks = works.flatMap((work) => {
+  const displayableWorks = (Array.isArray(works) ? works : []).flatMap((work) => {
     if (!work || typeof work.id !== "string" || !work.id) return [];
     const title = getWorkMetadataValue(work, "title", completedIds);
     if (!isDisplayableText(title)) return [];
 
     const series = getWorkMetadataValue(work, "series", completedIds);
+    const safeSeries = isDisplayableText(series) ? series.trim() : null;
+    const seriesGroupLabel = safeSeries && safeSeries.toLowerCase() !== "standalone"
+      ? getSeriesGroupLabel(safeSeries)
+      : null;
+
     return [{
       id: work.id,
       title: title.trim(),
-      series: isDisplayableText(series) ? series.trim() : null,
+      series: safeSeries,
+      seriesGroupLabel: isDisplayableText(seriesGroupLabel) ? seriesGroupLabel : null,
     }];
   });
   const displayableById = new Map(displayableWorks.map((work) => [work.id, work]));
 
-  // A label becomes a milestone only when at least two safely displayable
-  // catalog works share it. "Standalone" is an explicit non-group label.
+  // Group by the catalog's series label after removing only its trailing
+  // per-work number. "Standalone" and ungrouped labels remain individual.
   const worksBySeries = new Map();
   for (const work of displayableWorks) {
-    if (!work.series || work.series.toLowerCase() === "standalone") continue;
-    if (!worksBySeries.has(work.series)) worksBySeries.set(work.series, []);
-    worksBySeries.get(work.series).push(work);
+    if (!work.seriesGroupLabel) continue;
+    if (!worksBySeries.has(work.seriesGroupLabel)) worksBySeries.set(work.seriesGroupLabel, []);
+    worksBySeries.get(work.seriesGroupLabel).push(work);
   }
   const groupedSeries = new Map(
     [...worksBySeries.entries()]
-      .filter(([, members]) => members.length >= 2)
-      .map(([label, members]) => [label, members]),
+      .filter(([, members]) => members.length >= 2),
   );
 
   const lastCompletedPositionBySeries = new Map();
   for (const id of completedIds) {
     const work = displayableById.get(id);
-    if (work && groupedSeries.has(work.series)) {
-      lastCompletedPositionBySeries.set(work.series, completedPosition.get(id));
+    if (work && groupedSeries.has(work.seriesGroupLabel)) {
+      lastCompletedPositionBySeries.set(work.seriesGroupLabel, completedPosition.get(id));
     }
   }
 
@@ -69,14 +80,16 @@ export function getShareProgressData({
     const work = displayableById.get(id);
     if (!work) continue;
 
-    const members = work.series ? groupedSeries.get(work.series) : null;
+    const members = work.seriesGroupLabel
+      ? groupedSeries.get(work.seriesGroupLabel)
+      : null;
     if (!members) {
       journey.push({ type: "work", title: work.title, status: "Complete" });
       continue;
     }
 
     // Emit the group at the position of its most recently completed member.
-    if (lastCompletedPositionBySeries.get(work.series) !== completedPosition.get(id)) continue;
+    if (lastCompletedPositionBySeries.get(work.seriesGroupLabel) !== completedPosition.get(id)) continue;
 
     const completedCount = members.reduce(
       (count, member) => count + Number(completedSet.has(member.id)),
@@ -85,7 +98,7 @@ export function getShareProgressData({
     const totalCount = members.length;
     journey.push({
       type: "series",
-      label: work.series,
+      label: work.seriesGroupLabel,
       completedCount,
       totalCount,
       status: completedCount === totalCount ? "Complete" : "In progress",
