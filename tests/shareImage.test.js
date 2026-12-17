@@ -11,9 +11,10 @@ const baseData = {
 describe("share progress image layout", () => {
 
   it("draws an app-style semicircular progress gauge and adjacent achievement count", () => {
-    const calls = { arcs: [], labels: [], cards: [] };
+    const calls = { arcs: [], labels: [], cards: [], scales: [] };
     const context = {
       beginPath() {},
+      scale(...args) { calls.scales.push(args); },
       arc(...args) { calls.arcs.push(args); },
       fill() {},
       stroke() {},
@@ -37,6 +38,7 @@ describe("share progress image layout", () => {
     expect(calls.labels).toContain("4");
     expect(calls.labels).toContain("ACHIEVEMENTS");
     expect(calls.arcs.some(([, , radius]) => radius === 25)).toBe(true);
+    expect(calls.scales).toEqual([[0.9, 0.9]]);
     expect(calls.cards.slice(0, 2).map(([, , width, height, radius]) => [width, height, radius])).toEqual([
       [490, 166, 18],
       [490, 166, 18],
@@ -47,6 +49,7 @@ describe("share progress image layout", () => {
     const labels = [];
     const context = {
       beginPath() {},
+      scale() {},
       arc() {},
       fill() {},
       stroke() {},
@@ -66,8 +69,8 @@ describe("share progress image layout", () => {
   it("uses a portrait share-image canvas at a consistent width", () => {
     const dimensions = getShareImageDimensions(baseData);
 
-    expect(dimensions.width).toBe(1200);
-    expect(dimensions.height).toBeGreaterThanOrEqual(1120);
+    expect(dimensions.width).toBe(1080);
+    expect(dimensions.height).toBeGreaterThanOrEqual(1008);
   });
 
   it("allocates additional height for journey milestones", () => {
