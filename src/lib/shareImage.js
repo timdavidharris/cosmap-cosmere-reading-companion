@@ -62,13 +62,6 @@ function measureLines(context, text, maxWidth, font) {
   return wrapText(context, text, maxWidth);
 }
 
-function getEntryHeight(context, entry) {
-  const isSeries = entry?.type === "series";
-  const title = isSeries ? safeText(entry.label) : safeText(entry?.title);
-  const titleLines = measureLines(context, title, CONTENT_WIDTH - 72, `600 29px ${FONT_STACK}`);
-  return Math.max(104, 58 + Math.max(1, titleLines.length) * 36);
-}
-
 /**
  * Calculate a deterministic image height before drawing. Kept independent of
  * the DOM so layout behavior can be unit-tested without a browser canvas.
@@ -208,20 +201,10 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
     for (const entry of journey) {
       const isSeries = entry.type === "series";
       const title = isSeries ? safeText(entry.label) : safeText(entry.title);
-      const titleLines = drawWrapped(
-        context,
-        title,
-        HORIZONTAL_PADDING + 30,
-        y + 48,
-        CONTENT_WIDTH - 350,
-        36,
-        palette.text,
-        `600 29px ${FONT_STACK}`,
-      );
-      const rowHeight = Math.max(104, 58 + titleLines * 36);
+      context.font = `600 29px ${FONT_STACK}`;
+      const titleLines = wrapText(context, title, CONTENT_WIDTH - 350);
+      const rowHeight = Math.max(104, 58 + titleLines.length * 36);
       roundedRect(context, HORIZONTAL_PADDING, y, CONTENT_WIDTH, rowHeight, 18, palette.surface, palette.border);
-
-      // Repaint text above the card surface.
       drawWrapped(
         context,
         title,
