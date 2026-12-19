@@ -89,7 +89,8 @@ export function bindShareProgress() {
   includeCurrent.addEventListener("change", () => {
     if (dialog.open) void generatePreview();
   });
-  displayNameInput.addEventListener("input", () => {
+  // Wait until the reader finishes editing the optional name before regenerating.
+  displayNameInput.addEventListener("change", () => {
     if (dialog.open) void generatePreview();
   });
 
