@@ -251,16 +251,18 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   context.lineTo(medalX + 19, medalY + 49);
   context.lineTo(medalX + 14, medalY + 9);
   context.stroke();
-  context.textAlign = "left";
+  const achievementTextCenterX = rightSummaryX + 316;
+  context.textAlign = "center";
   context.font = `700 19px ${FONT_STACK}`;
   context.fillStyle = palette.muted;
-  context.fillText("ACHIEVEMENTS", rightSummaryX + 166, 350);
+  context.fillText("ACHIEVEMENTS", achievementTextCenterX, 350);
   context.font = `700 43px ${FONT_STACK}`;
   context.fillStyle = palette.text;
-  context.fillText(String(achievementCount), rightSummaryX + 166, 397);
+  context.fillText(String(achievementCount), achievementTextCenterX, 397);
   context.font = `400 19px ${FONT_STACK}`;
   context.fillStyle = palette.muted;
-  context.fillText("unlocked", rightSummaryX + 166, 442);
+  context.fillText("unlocked", achievementTextCenterX, 442);
+  context.textAlign = "left";
 
   let y = 590;
   drawSectionLabel(context, "My reading journey", HORIZONTAL_PADDING, y, palette);
