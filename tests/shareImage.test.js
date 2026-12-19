@@ -23,9 +23,9 @@ describe("share progress image layout", () => {
       moveTo() {},
       lineTo() {},
       measureText(text) { return { width: String(text).length * 10 }; },
-      fillText(text, x) {
+      fillText(text, x, y) {
         calls.labels.push(String(text));
-        calls.alignedLabels.push({ text: String(text), x, align: context.textAlign });
+        calls.alignedLabels.push({ text: String(text), x, y, align: context.textAlign });
       },
     };
     const canvas = { getContext: () => context };
@@ -55,6 +55,7 @@ describe("share progress image layout", () => {
     expect(achievementLabels.every(({ x, align }) => (
       x === achievementLabels[0].x && align === "center"
     ))).toBe(true);
+    expect(achievementLabels.find(({ text }) => text === "4").y).toBe(404);
     expect(calls.arcs.some(([, , radius]) => radius === 25)).toBe(true);
     expect(calls.scales).toEqual([[0.855, 0.855]]);
     expect(calls.cards.slice(0, 2).map(([, , width, height, radius]) => [width, height, radius])).toEqual([
