@@ -206,13 +206,13 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   roundedRect(context, leftSummaryX, summaryY, summaryWidth, summaryHeight, 18, palette.surfaceAlt, summaryBorder);
   roundedRect(context, rightSummaryX, summaryY, summaryWidth, summaryHeight, 18, palette.surfaceAlt, summaryBorder);
 
-  const gaugeX = leftSummaryX + summaryWidth / 2;
+  const gaugeX = leftSummaryX + 142;
   const gaugeY = 426;
   const gaugeRadius = 76;
   context.font = `700 19px ${FONT_STACK}`;
   context.fillStyle = palette.muted;
   context.textAlign = "center";
-  context.fillText("OVERALL PROGRESS", gaugeX, 328);
+  context.fillText("OVERALL PROGRESS", leftSummaryX + summaryWidth / 2, 328);
   context.beginPath();
   context.arc(gaugeX, gaugeY, gaugeRadius, Math.PI, Math.PI * 2);
   context.strokeStyle = palette.border;
@@ -232,9 +232,15 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   context.font = `700 36px ${FONT_STACK}`;
   context.fillStyle = palette.text;
   context.fillText(`${percentage}%`, gaugeX, 406);
+
+  // Put the completed-works counter beside the gauge instead of beneath it.
+  const completedCounterX = leftSummaryX + 366;
+  context.font = `700 36px ${FONT_STACK}`;
+  context.fillStyle = palette.text;
+  context.fillText(`${completed} / ${total}`, completedCounterX, 402);
   context.font = `400 18px ${FONT_STACK}`;
   context.fillStyle = palette.muted;
-  context.fillText(`${completed} of ${total} works completed`, gaugeX, 452);
+  context.fillText("works completed", completedCounterX, 434);
 
   // Reuse the medal-and-ribbon mark shown by the app's achievements control.
   const medalX = rightSummaryX + 116;
