@@ -363,7 +363,7 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
     .format(new Date()).toUpperCase();
   const footerText = `THECOSMAP.NETLIFY.APP  ·  A SPOILER-SAFE COSMERE COMPANION  ·  GENERATED ${generatedDate}`;
   context.font = `700 17px ${FONT_STACK}`;
-  context.fillStyle = palette.muted;
+  context.fillStyle = palette.accent;
   context.textAlign = "center";
   context.fillText(footerText, IMAGE_WIDTH / 2, footerY, CONTENT_WIDTH);
   context.textAlign = "left";
