@@ -38,8 +38,15 @@ describe("share progress image layout", () => {
 
     expect(calls.arcs.some(([, , , start, end]) => start === Math.PI && end === Math.PI * 2)).toBe(true);
     expect(calls.labels).toContain("15%");
+    expect(calls.labels).toContain("12 / 80");
+    expect(calls.labels).toContain("works completed");
     expect(calls.labels).toContain("4");
     expect(calls.labels).not.toContain("Individual milestone");
+    const gauge = calls.arcs.find(([, , radius]) => radius === 76);
+    expect(gauge[0]).toBe(88 + 142);
+    const completedCounter = calls.alignedLabels.find(({ text }) => text === "12 / 80");
+    expect(completedCounter.x).toBe(88 + 366);
+    expect(completedCounter.x).toBeGreaterThan(gauge[0]);
     expect(calls.labels).toContain("ACHIEVEMENTS");
     const achievementLabels = calls.alignedLabels.filter(({ text }) => (
       ["ACHIEVEMENTS", "4", "unlocked"].includes(text)
