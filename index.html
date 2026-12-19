@@ -74,6 +74,9 @@
         <h2 id="journey-title">A path through the Cosmere</h2>
         <p class="section-description">Keep track of where you are and see what’s ready when you are.</p>
       </div>
+      <button type="button" class="share-progress-trigger" id="share-progress-trigger" aria-haspopup="dialog" aria-controls="share-progress-dialog">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg> Share Progress
+      </button>
     </div>
     <div class="journey-overview">
       <button type="button" class="journey-progress" id="journey-progress" aria-label="View reading progress breakdown" aria-haspopup="dialog" aria-controls="progress-breakdown-dialog" aria-expanded="false" title="View reading progress breakdown">
@@ -103,6 +106,37 @@
     <div class="shelf-pills" id="shelf-pills"></div>
     <p class="journey-announcement" id="recommendation-announcement" role="status" aria-live="polite"></p>
   </section>
+
+<dialog class="share-progress-dialog" id="share-progress-dialog" aria-labelledby="share-progress-title" aria-describedby="share-progress-description">
+  <div class="share-progress-content">
+    <div class="share-progress-header">
+      <div>
+        <p class="section-kicker">Your reading journey</p>
+        <h2 id="share-progress-title">Share your progress</h2>
+        <p class="section-description" id="share-progress-description">Preview your personal Cosmere reading journey before sharing it.</p>
+      </div>
+      <button type="button" class="feedback-close-btn" id="share-progress-close" aria-label="Close share progress"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 6-12 12"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <label class="share-progress-name-label" for="share-progress-name">Display name <span>(optional)</span></label>
+    <input class="share-progress-name-input" id="share-progress-name" type="text" maxlength="40"
+      autocomplete="off" placeholder="Leave blank to keep your image anonymous" />
+    <label class="share-progress-option" for="share-progress-current">
+      <input type="checkbox" id="share-progress-current" checked />
+      <span>Include Currently Reading</span>
+    </label>
+    <div class="share-progress-preview-frame">
+      <img id="share-progress-preview" alt="Preview of your CosMap reading journey PNG" hidden />
+      <p class="share-progress-loading">Your image preview will appear here.</p>
+    </div>
+    <p class="share-progress-status" id="share-progress-status" role="status" aria-live="polite"></p>
+    <div class="share-progress-actions">
+      <button type="button" class="share-progress-download" id="share-progress-download" disabled><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> Download PNG</button>
+      <button type="button" class="share-progress-share" id="share-progress-share" disabled><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4"/><path d="m8.7 13.3 6.6 4.4"/></svg> Share</button>
+    </div>
+    <p class="share-progress-privacy">Your image is generated in this browser. Your optional display name is used only for this image; CosMap doesn't upload it or create a public link.</p>
+  </div>
+</dialog>
+
 <dialog class="progress-breakdown-dialog" id="progress-breakdown-dialog" aria-labelledby="progress-breakdown-title" aria-describedby="progress-breakdown-description">
   <div class="progress-breakdown-content">
     <div class="progress-breakdown-header">
