@@ -38,6 +38,7 @@ describe("share progress image layout", () => {
 
     expect(calls.arcs.some(([, , , start, end]) => start === Math.PI && end === Math.PI * 2)).toBe(true);
     expect(calls.labels).toContain("15%");
+    expect(calls.alignedLabels.find(({ text }) => text === "15%").y).toBe(416);
     expect(calls.labels).toContain("12 / 80");
     expect(calls.labels).toContain("works completed");
     expect(calls.labels).toContain("4");
