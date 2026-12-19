@@ -118,9 +118,11 @@ describe("share progress image layout", () => {
         type: "work", title: `Synthetic completed work ${index + 1}`, status: "Complete",
       })),
     });
-    const footer = positions.find((item) => item.text.startsWith("THE COSMAP"));
-    expect(positions.some((item) => item.text.includes("personal reading journey"))).toBe(false);
-    expect(footer.text).toContain("TheCosMap.netlify.app");
+    const footer = positions.find((item) => item.text.startsWith("THECOSMAP.NETLIFY.APP"));
+    expect(positions.some((item) => item.text.includes("PERSONAL READING JOURNEY"))).toBe(false);
+    expect(footer.text).toContain("A SPOILER-SAFE COSMERE COMPANION");
+    expect(footer.text).toMatch(/GENERATED [A-Z]+ \\d{1,2}, \\d{4}$/);
+    expect(positions.filter((item) => item.text.includes("SPOILER-SAFE"))).toHaveLength(1);
     expect(footer.y).toBeGreaterThan(dividerPositions.at(-1).y);
     expect(footer.y - dividerPositions.at(-1).y).toBe(42);
     expect(canvas.height).toBeLessThan(1400);
@@ -144,7 +146,7 @@ describe("share progress image layout", () => {
 
     drawShareProgressImage({ getContext: () => context }, baseData);
 
-    expect(labels.some((label) => /^Generated .+/.test(label))).toBe(true);
+    expect(labels.some((label) => /^THECOSMAP.NETLIFY.APP  ·  A SPOILER-SAFE COSMERE COMPANION  ·  GENERATED [A-Z]+ \\d{1,2}, \\d{4}$/.test(label))).toBe(true);
   });
 
   it("uses a portrait share-image canvas at a consistent width", () => {
