@@ -11,7 +11,7 @@ const baseData = {
 describe("share progress image layout", () => {
 
   it("draws an app-style semicircular progress gauge and adjacent achievement count", () => {
-    const calls = { arcs: [], labels: [], cards: [], scales: [] };
+    const calls = { arcs: [], labels: [], alignedLabels: [], cards: [], scales: [] };
     const context = {
       beginPath() {},
       scale(...args) { calls.scales.push(args); },
@@ -23,7 +23,10 @@ describe("share progress image layout", () => {
       moveTo() {},
       lineTo() {},
       measureText(text) { return { width: String(text).length * 10 }; },
-      fillText(text) { calls.labels.push(String(text)); },
+      fillText(text, x) {
+        calls.labels.push(String(text));
+        calls.alignedLabels.push({ text: String(text), x, align: context.textAlign });
+      },
     };
     const canvas = { getContext: () => context };
 
@@ -38,6 +41,13 @@ describe("share progress image layout", () => {
     expect(calls.labels).toContain("4");
     expect(calls.labels).not.toContain("Individual milestone");
     expect(calls.labels).toContain("ACHIEVEMENTS");
+    const achievementLabels = calls.alignedLabels.filter(({ text }) => (
+      ["ACHIEVEMENTS", "4", "unlocked"].includes(text)
+    ));
+    expect(achievementLabels).toHaveLength(3);
+    expect(achievementLabels.every(({ x, align }) => (
+      x === achievementLabels[0].x && align === "center"
+    ))).toBe(true);
     expect(calls.arcs.some(([, , radius]) => radius === 25)).toBe(true);
     expect(calls.scales).toEqual([[0.855, 0.855]]);
     expect(calls.cards.slice(0, 2).map(([, , width, height, radius]) => [width, height, radius])).toEqual([
