@@ -3529,3 +3529,30 @@ button,select,input {
   background:var(--surface-2); color:var(--text); font:inherit; font-size:.88rem;
 }
 .share-progress-name-input:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+
+/* Keep the mobile Share Progress control compact and anchored to the journey panel. */
+@media (max-width: 600px) {
+  .journey-panel {
+    position: relative;
+  }
+  .journey-heading {
+    padding-right: 48px;
+  }
+  .share-progress-trigger {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 0;
+    gap: 0;
+    align-self: auto;
+    font-size: 0;
+  }
+  .share-progress-trigger svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+  }
+}
