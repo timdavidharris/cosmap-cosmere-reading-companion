@@ -86,8 +86,8 @@ export function getShareImageDimensions(data, { includeCurrentlyReading = true }
     : 0;
   let contentBottom = 590 + 32 + journeyHeight;
   if (currentHeight) contentBottom += currentHeight;
-  const footerDateY = contentBottom + 42 + 34;
-  const logicalHeight = Math.max(920, footerDateY + 36);
+  const footerY = contentBottom + 42;
+  const logicalHeight = Math.max(920, footerY + 36);
   return {
     width: Math.round(IMAGE_WIDTH * IMAGE_SCALE),
     height: Math.round(logicalHeight * IMAGE_SCALE),
@@ -359,13 +359,13 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   y += 42;
 
   const footerY = y;
-  context.font = `700 18px ${FONT_STACK}`;
-  context.fillStyle = palette.accent;
-  context.fillText("THE COSMAP  ·  A SPOILER-SAFE COSMERE COMPANION  ·  TheCosMap.netlify.app", HORIZONTAL_PADDING, footerY);
-  context.font = `400 17px ${FONT_STACK}`;
+  const generatedDate = new Intl.DateTimeFormat(undefined, { dateStyle: "long" })
+    .format(new Date()).toUpperCase();
+  const footerText = `THECOSMAP.NETLIFY.APP  ·  A SPOILER-SAFE COSMERE COMPANION  ·  GENERATED ${generatedDate}`;
+  context.font = `700 17px ${FONT_STACK}`;
   context.fillStyle = palette.muted;
-  context.textAlign = "right";
-  context.fillText(`Generated ${new Intl.DateTimeFormat(undefined, { dateStyle: "long" }).format(new Date())}`, IMAGE_WIDTH - HORIZONTAL_PADDING, footerY + 34);
+  context.textAlign = "center";
+  context.fillText(footerText, IMAGE_WIDTH / 2, footerY, CONTENT_WIDTH);
   context.textAlign = "left";
 
   return canvas;
