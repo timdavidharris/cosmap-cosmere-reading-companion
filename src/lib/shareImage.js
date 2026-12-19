@@ -231,7 +231,7 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   // stroke, especially at the narrowest point near the top of the gauge.
   context.font = `700 36px ${FONT_STACK}`;
   context.fillStyle = palette.text;
-  context.fillText(`${percentage}%`, gaugeX, 406);
+  context.fillText(`${percentage}%`, gaugeX, 416);
 
   // Put the completed-works counter beside the gauge instead of beneath it.
   const completedCounterX = leftSummaryX + 366;
