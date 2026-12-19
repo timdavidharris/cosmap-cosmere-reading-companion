@@ -14,7 +14,9 @@ function downloadBlob(blob) {
   document.body.append(link);
   link.click();
   link.remove();
-  URL.revokeObjectURL(url);
+  // Give the browser time to consume the object URL before releasing it.
+  // Revoking synchronously can race download handling in some browsers.
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export function bindShareProgress() {
