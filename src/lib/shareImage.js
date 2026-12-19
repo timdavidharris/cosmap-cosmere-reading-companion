@@ -264,7 +264,7 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
   context.fillText("ACHIEVEMENTS", achievementTextCenterX, 350);
   context.font = `700 43px ${FONT_STACK}`;
   context.fillStyle = palette.text;
-  context.fillText(String(achievementCount), achievementTextCenterX, 397);
+  context.fillText(String(achievementCount), achievementTextCenterX, 404);
   context.font = `400 19px ${FONT_STACK}`;
   context.fillStyle = palette.muted;
   context.fillText("unlocked", achievementTextCenterX, 442);
