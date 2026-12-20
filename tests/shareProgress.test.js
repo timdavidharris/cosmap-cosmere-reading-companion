@@ -96,18 +96,24 @@ describe("share progress data preparation", () => {
     ]);
   });
 
-  it("groups Arcanum Unbounded system essays into one share milestone", () => {
+  it("keeps system essays out of the main shared reading journey", () => {
     const result = getShareProgressData({
       completedWorkIds: ["scadrial-essay", "taldain-essay"],
     });
 
-    expect(result.journey).toEqual([{
-      type: "series",
-      label: "Arcanum Unbounded System Essays",
-      completedCount: 2,
-      totalCount: 6,
-      status: "In progress",
-    }]);
+    expect(result.journey).toEqual([]);
+    expect(result.progress.total).toBe(25);
+    expect(result.progress.completed).toBe(0);
+  });
+
+  it("omits Extras from both shared journey entries and currently-reading labels", () => {
+    const result = getShareProgressData({
+      completedWorkIds: ["scadrial-essay"],
+      readingWorkIds: ["eleventh-metal"],
+    });
+    expect(result.journey).toEqual([]);
+    expect(result.currentlyReading).toEqual([]);
+    expect(result.progress.completed).toBe(0);
   });
 
   it("groups the catalog's numbered works under their distinct era labels", () => {
