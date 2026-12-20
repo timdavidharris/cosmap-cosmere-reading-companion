@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { BOOKS, BOOK_MAP, getStatus, getMissingPrereqs, getProgressSummary } from "../src/lib/progress.js";
 import { getFilteredAndSortedBooks } from "../src/lib/filters.js";
+import { isMainProgressWork, getExtrasProgressSummary } from "../src/lib/catalog.js";
 import { formatPublicationDate, renderPrerequisitePills } from "../src/ui/bookViews.js";
 
 describe("book data integrity", () => {
@@ -40,28 +41,28 @@ describe("publication date sorting", () => {
   it("sorts all works from oldest to newest publication date", () => {
     const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "publication-oldest" });
     expect(sorted.map((book) => book.publicationDate)).toEqual(
-      [...BOOKS].map((book) => book.publicationDate).sort()
+      BOOKS.filter(isMainProgressWork).map((book) => book.publicationDate).sort()
     );
   });
 
   it("sorts all works from newest to oldest publication date", () => {
     const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "publication-newest" });
     expect(sorted.map((book) => book.publicationDate)).toEqual(
-      [...BOOKS].map((book) => book.publicationDate).sort().reverse()
+      BOOKS.filter(isMainProgressWork).map((book) => book.publicationDate).sort().reverse()
     );
   });
 
 
-  it("puts verified anthology essays first in shortest-first sorting", () => {
+  it("keeps extras out of main-work sorting while tracking them separately", () => {
     const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "shortest", bookLengthDisplay: "both" });
-    const essayIds = new Set(["scadrial-essay", "taldain-essay", "selish-essay", "threnodite-essay", "rosharan-essay", "drominad-essay"]);
-    expect(sorted.slice(0, essayIds.size).map((book) => book.id).sort()).toEqual([...essayIds].sort());
+    expect(sorted.every((book) => book.progressCategory === "main")).toBe(true);
+    expect(getExtrasProgressSummary([]).total).toBe(10);
   });
 
   it("sorts by in-world chronology without changing chronology values", () => {
     const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "chronological" });
     expect(sorted.map((book) => book.chronoOrder)).toEqual(
-      [...BOOKS].map((book) => book.chronoOrder).sort((a, b) => a - b)
+      BOOKS.filter(isMainProgressWork).map((book) => book.chronoOrder).sort((a, b) => a - b)
     );
   });
 
