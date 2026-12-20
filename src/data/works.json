@@ -2277,7 +2277,15 @@
       "Magic & Worldbuilding"
     ],
     "workType": "Novel",
-    "progressCategory": "main"
+    "progressCategory": "main",
+    "teaser": {
+      "text": "A wry, fable-like fantasy told with a storyteller's voice, blending court intrigue, moral defiance, and moments of sharp humor with heavier stakes.",
+      "review": {
+        "factualVerification": "approved",
+        "spoilerReview": "approved",
+        "approval": "approved"
+      }
+    }
   },
   {
     "id": "sunlit-man",
