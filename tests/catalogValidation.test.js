@@ -207,6 +207,22 @@ describe("target catalog validation", () => {
     ]));
   });
 
+  it("rejects short stories and essays as required prerequisites", () => {
+    for (const workType of ["Short Story", "Essay"]) {
+      const works = [
+        validWork("dependent", {
+          relationships: [{ targetId: "short-read", type: "required_prerequisite" }],
+        }),
+        validWork("short-read", { workType }),
+      ];
+      expect(validateWorksCatalog(works)).toContainEqual({
+        code: "ineligible-prerequisite-work-type",
+        recordId: "dependent",
+        path: "relationships[0].targetId",
+      });
+    }
+  });
+
   it("accepts distinct optional relationship types without treating them as prerequisite edges", () => {
     const works = [
       validWork("work-a", {

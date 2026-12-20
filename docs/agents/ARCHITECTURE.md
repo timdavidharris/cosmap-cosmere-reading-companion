@@ -39,6 +39,7 @@ Work relationships are typed catalog edges. Keep their semantics distinct:
 - `required_prerequisite` is the only relationship type used by readiness, missing-prerequisite, completion eligibility, and active-shelf eligibility.
 - `recommended_context` is optional context. It may be useful to a reader but never blocks access or progress.
 - `related_work` is informational and carries no implied reading order or access/progress effect.
+- `Short Story` and `Essay` works must never be targets of `required_prerequisite` relationships; keep short-form reading optional rather than blocking access or progress to another work.
 
 The catalog validator recognizes relationship types and checks graph integrity, but prerequisite graph checks must include only `required_prerequisite` edges. Relationship disclosure is separately controlled by `getVisibleWorkRelationships`, which hides all relationship types until the owning work is completed. Do not bypass this shared visibility boundary when exposing relationship labels or targets.
 
