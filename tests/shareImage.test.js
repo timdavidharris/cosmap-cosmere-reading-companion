@@ -70,6 +70,34 @@ describe("share progress image layout", () => {
     ]);
   });
 
+  it("uses the celebration border when the Extras collection is fully complete", () => {
+    const renderStrokeStyles = (data, theme = "light") => {
+      const strokeStyles = [];
+      const context = {
+        beginPath() {}, scale() {}, arc() {}, fill() {}, fillRect() {},
+        roundRect() {}, moveTo() {}, lineTo() {},
+        measureText(text) { return { width: String(text).length * 10 }; },
+        fillText() {},
+        stroke() { strokeStyles.push(context.strokeStyle); },
+      };
+      drawShareProgressImage({ getContext: () => context }, data, { includeExtras: true, theme });
+      return strokeStyles;
+    };
+
+    const completeData = {
+      ...baseData,
+      extrasProgress: { completed: 10, total: 10, percentage: 100 },
+    };
+    const incompleteData = {
+      ...baseData,
+      extrasProgress: { completed: 9, total: 10, percentage: 90 },
+    };
+
+    expect(renderStrokeStyles(completeData, "light")).toContain("#c49a55");
+    expect(renderStrokeStyles(completeData, "dark")).toContain("#e0b96e");
+    expect(renderStrokeStyles(incompleteData, "light")).not.toContain("#c49a55");
+  });
+
   it("omits the Extras section by default", () => {
     const labels = [];
     const context = {
