@@ -88,7 +88,7 @@ describe("derived reader achievements", () => {
     const extraWork = { id: "future-work" };
     const grownCatalog = [...WORKS, extraWork];
     const original = ACHIEVEMENTS.find(({ id }) => id === "cosmere-complete-catalog");
-    const overview = getAchievementOverview([...original.rule.eligibleWorkIds, extraWork.id], ACHIEVEMENTS, grownCatalog);
+    const overview = getAchievementOverview([...WORKS.map(({ id }) => id), extraWork.id], ACHIEVEMENTS, grownCatalog);
 
     expect(original.rule.eligibleWorkIds).not.toContain(extraWork.id);
     expect(overview.unlockedCount).toBe(ACHIEVEMENTS.length);
