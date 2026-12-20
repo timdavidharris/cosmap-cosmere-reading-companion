@@ -4,6 +4,7 @@ export const ACHIEVEMENT_CATEGORIES = Object.freeze([
   "Worlds",
   "Series & Arcs",
   "Cosmere Milestones",
+  "Extras",
 ]);
 
 // Membership is intentionally explicit: catalog growth never changes an existing rule.
@@ -32,14 +33,19 @@ const ARCANUM_UNBOUNDED = [
   "shadows-for-silence", "rosharan-essay", "edgedancer", "allomancer-jak", "drominad-essay",
 ];
 const SECRET_PROJECTS = ["tress", "yumi", "sunlit-man", "fires-of-december", "isles-of-emberdark"];
+const EXTRA_WORKS = [
+  "eleventh-metal", "scadrial-essay", "taldain-essay", "hope-of-elantris",
+  "selish-essay", "threnodite-essay", "rosharan-essay", "elsecaller-lopen",
+  "allomancer-jak", "drominad-essay",
+];
 const ELIGIBLE_COSMERE_WORKS = [
   "warbreaker", "way-of-kings", "words-of-radiance", "final-empire", "well-of-ascension",
-  "hero-of-ages", "secret-history", "eleventh-metal", "scadrial-essay", "taldain-essay",
-  "white-sand", "elantris", "hope-of-elantris", "selish-essay", "emperors-soul",
-  "threnodite-essay", "shadows-for-silence", "rosharan-essay", "elsecaller-lopen",
+  "hero-of-ages", "secret-history",
+  "white-sand", "elantris", "emperors-soul",
+  "shadows-for-silence",
   "edgedancer", "oathbringer", "dawnshard", "rhythm-of-war", "wind-and-truth",
-  "alloy-of-law", "allomancer-jak", "shadows-of-self", "bands-of-mourning", "lost-metal",
-  "tress", "yumi", "fires-of-december", "sunlit-man", "drominad-essay", "isles-of-emberdark",
+  "alloy-of-law", "shadows-of-self", "bands-of-mourning", "lost-metal",
+  "tress", "yumi", "fires-of-december", "sunlit-man", "isles-of-emberdark",
 ];
 
 const workAchievement = (id, category, title, description, workIds) => ({
@@ -64,6 +70,7 @@ export const ACHIEVEMENTS = Object.freeze([
   workAchievement("series-stormlight-novellas", "Series & Arcs", "Stormlight Novellas", "Complete both currently cataloged Stormlight novellas.", STORMLIGHT_NOVELLAS),
   workAchievement("collection-arcanum-unbounded", "Series & Arcs", "Arcanum Unbounded", "Complete every individually tracked work included in Arcanum Unbounded.", ARCANUM_UNBOUNDED),
   workAchievement("series-secret-projects", "Series & Arcs", "Secret Projects", "Complete all five currently cataloged Secret Project works.", SECRET_PROJECTS),
+  workAchievement("extras-complete", "Extras", "Extra Collector", "Complete all currently cataloged Extras and System Essays.", EXTRA_WORKS),
 
   countAchievement("cosmere-first-step", "First Step", "Complete any one eligible Cosmere work.", 1),
   countAchievement("cosmere-five-works", "Cosmere Explorer", "Complete five eligible Cosmere works.", 5),
