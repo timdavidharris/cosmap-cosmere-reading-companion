@@ -70,7 +70,7 @@ describe("book view rendering", () => {
     expect(resultsSummary.textContent).toBe("0 completed works");
   });
 
-  it("renders all catalog works as cards without retired connection or entity sections", () => {
+  it("renders main works as cards and Extras in their own library section", () => {
     stubDocument();
     expect(() => renderContent(createState("cards"))).not.toThrow();
     expect(contentArea.innerHTML).toContain('class="cards-grid"');
