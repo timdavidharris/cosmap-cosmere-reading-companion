@@ -217,7 +217,7 @@ function renderExtrasLibrary(state, books = BOOKS, collections = COLLECTIONS) {
         <span class="extras-library-progress">${progress.completed} of ${progress.total} complete</span>
       </summary>
       <p class="extras-library-description">Supplementary stories and system essays, tracked separately from your main reading progress.</p>
-      <div class="extras-library-list"><div class="extras-cards-grid">${cards}</div></div>
+      <ul class="extras-library-list">${cards}</ul>
     </details>
   `;
 }
