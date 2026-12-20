@@ -78,6 +78,10 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML.match(/class="book-card /g)).toHaveLength(25);
     expect(resultsSummary.textContent).toBe("25 of 25 books");
     expect(extrasArea.innerHTML).toContain("Extras &amp; System Essays");
+    expect(extrasArea.innerHTML).toContain('class="book-card extra-work-card status-');
+    expect(extrasArea.innerHTML).toContain('class="book-title extra-work-title"');
+    expect(extrasArea.innerHTML).toContain('class="check-label"');
+    expect(extrasArea.innerHTML).toContain('class="meta-line"');
     expect(extrasArea.innerHTML.match(/class="extra-work-row[^"]*"/g)).toHaveLength(10);
     expect(contentArea.innerHTML).not.toContain("<strong>Cosmere connections</strong>");
     expect(contentArea.innerHTML).not.toContain("<strong>Key entities:</strong>");
@@ -99,8 +103,8 @@ describe("book view rendering", () => {
   it("sorts all Essays after short stories in the Extras library", () => {
     stubDocument();
     renderContent(createState("cards"));
-    const titles = extrasArea.innerHTML.split('<span class="extra-work-title">').slice(1)
-      .map((part) => part.split("</span>")[0]);
+    const titles = extrasArea.innerHTML.split('<h3 class="book-title extra-work-title">').slice(1)
+      .map((part) => part.split("</h3>")[0]);
     const firstEssayIndex = titles.findIndex((title) => title.includes("System Essay"));
     expect(firstEssayIndex).toBeGreaterThan(0);
     expect(titles.slice(firstEssayIndex).every((title) => title.includes("System Essay"))).toBe(true);
