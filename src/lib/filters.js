@@ -1,4 +1,4 @@
-import { BOOKS, getCollectionsForWork, getStatus, getWorkMetadataValue } from "./catalog.js";
+import { BOOKS, getCollectionsForWork, getStatus, getWorkMetadataValue, isMainProgressWork } from "./catalog.js";
 import { getBrowseCategories } from "./browseCategories.js";
 import { compareBookLengths, getBookLengthDisplay } from "./bookMeasurements.js";
 
