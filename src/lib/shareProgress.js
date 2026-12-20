@@ -2,6 +2,7 @@ import {
   WORKS,
   getProgressSummary,
   getWorkMetadataValue,
+  isMainProgressWork,
 } from "./catalog.js";
 import { getAchievementOverview } from "./achievements.js";
 
@@ -35,7 +36,7 @@ export function getShareProgressData({
   const completedPosition = new Map(completedIds.map((id, index) => [id, index]));
 
   const displayableWorks = (Array.isArray(works) ? works : []).flatMap((work) => {
-    if (!work || typeof work.id !== "string" || !work.id) return [];
+    if (!work || typeof work.id !== "string" || !work.id || !isMainProgressWork(work)) return [];
     const title = getWorkMetadataValue(work, "title", completedIds);
     if (!isDisplayableText(title)) return [];
 
