@@ -86,8 +86,8 @@ describe("book view rendering", () => {
   it("sorts all Essays after short stories in the Extras library", () => {
     stubDocument();
     renderContent(createState("cards"));
-    const titles = [...extrasArea.innerHTML.matchAll(/<span class="extra-work-title">([^<]+)<\\/span>/g)]
-      .map((match) => match[1]);
+    const titles = extrasArea.innerHTML.split('<span class="extra-work-title">').slice(1)
+      .map((part) => part.split("</span>")[0]);
     const firstEssayIndex = titles.findIndex((title) => title.includes("System Essay"));
     expect(firstEssayIndex).toBeGreaterThan(0);
     expect(titles.slice(firstEssayIndex).every((title) => title.includes("System Essay"))).toBe(true);
