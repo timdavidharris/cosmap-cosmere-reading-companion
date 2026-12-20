@@ -101,9 +101,14 @@ describe("book view rendering", () => {
   it("shows prerequisite details only for locked Extras", () => {
     stubDocument();
     renderContent(createState("cards", ["final-empire"]));
-    const unlockedExtra = extrasArea.innerHTML.match(/<li class="extra-work-row[^"]*"[^>]*>[\\s\\S]*?The Eleventh Metal[\\s\\S]*?<\\/li>/)?.[0];
+    const getExtraRow = (title) => {
+      const start = extrasArea.innerHTML.indexOf(title);
+      const end = extrasArea.innerHTML.indexOf("</li>", start);
+      return extrasArea.innerHTML.slice(start, end);
+    };
+    const unlockedExtra = getExtraRow("The Eleventh Metal");
     expect(unlockedExtra).not.toContain("Requires:");
-    const lockedExtra = extrasArea.innerHTML.match(/<li class="extra-work-row[^"]*"[^>]*>[\\s\\S]*?The Scadrian System Essay[\\s\\S]*?<\\/li>/)?.[0];
+    const lockedExtra = getExtraRow("The Scadrian System Essay");
     expect(lockedExtra).toContain("Requires:");
     expect(lockedExtra).toContain("The Hero of Ages");
   });
