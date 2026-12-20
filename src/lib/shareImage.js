@@ -355,7 +355,7 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
     context.fillStyle = palette.muted;
     context.fillText("Stories, essays, and other supplementary works", HORIZONTAL_PADDING + 28, extrasCardY + 116);
     y += extrasCardHeight + 20;
-    }
+  }
 
   if (currentReads.length) {
     y += 16;
