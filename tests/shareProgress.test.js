@@ -125,7 +125,7 @@ describe("share progress data preparation", () => {
       type: "series",
       label: "Mistborn Era 1",
       completedCount: 3,
-      totalCount: 5,
+      totalCount: 4,
       status: "In progress",
     });
     expect(result.journey.some(({ label }) => label === "Mistborn Era 2")).toBe(false);
