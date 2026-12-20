@@ -20,7 +20,7 @@ export function normalize(state) {
   });
   state.upNextIds = state.upNextIds.filter((id) => {
     const book = BOOK_MAP[id];
-    if (!book || claimed.has(id) || getStatus(book, state.completed) !== "unlocked") return false;
+    if (!book || !isMainProgressWork(book) || claimed.has(id) || getStatus(book, state.completed) !== "unlocked") return false;
     claimed.add(id);
     return true;
   });
