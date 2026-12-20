@@ -8,6 +8,8 @@ import {
   WORK_MAP,
   getMissingPrereqs,
   getProgressSummary,
+  getExtrasProgressSummary,
+  isExtraWork,
   getRequiredPrerequisiteIds,
   getStatus,
   getVisibleWorkRelationships,
@@ -178,8 +180,16 @@ describe("unified catalog access", () => {
 
   it("retains progress summary totals", () => {
     const summary = getProgressSummary([]);
-    expect(summary.total).toBe(35);
-    expect(summary.completed + summary.unlocked + summary.locked).toBe(35);
+    expect(summary.total).toBe(25);
+    expect(summary.completed + summary.unlocked + summary.locked).toBe(25);
+    const extras = getExtrasProgressSummary([]);
+    expect(extras.total).toBe(10);
+    expect(extras.completed + extras.unlocked + extras.locked).toBe(10);
+    expect(WORKS.filter(isExtraWork)).toHaveLength(10);
+    expect(WORKS.filter(({ workType }) => ["Essay", "Short Story"].includes(workType))
+      .every(isExtraWork)).toBe(true);
+    expect(BOOK_MAP["fires-of-december"].workType).toBe("Novel");
+    expect(BOOK_MAP["fires-of-december"].progressCategory).toBe("main");
   });
 
   it("validates the migrated prerequisite graph without emitting catalog values", () => {
@@ -286,7 +296,7 @@ describe("collection catalog metadata", () => {
     expect(collectionWorkIds).toHaveLength(14);
     expect(new Set(collectionWorkIds).size).toBe(14);
     expect(WORKS).toHaveLength(35);
-    expect(getProgressSummary([]).total).toBe(35);
+    expect(getProgressSummary([]).total).toBe(25);
   });
 
   it("supports multiple collection memberships for a work", () => {
