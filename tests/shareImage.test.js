@@ -35,7 +35,7 @@ describe("share progress image layout", () => {
       ...baseData,
       progress: { completed: 12, total: 80, percentage: 15 },
       unlockedAchievementCount: 4,
-    });
+    }, { includeExtras: true });
 
     expect(calls.arcs.some(([, , , start, end]) => start === Math.PI && end === Math.PI * 2)).toBe(true);
     expect(calls.labels).toContain("15%");
