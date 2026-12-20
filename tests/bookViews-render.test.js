@@ -5,7 +5,7 @@ import { getBookAccessibleLabel, renderContent, renderMainCharacters } from "../
 
 const contentArea = { innerHTML: "" };
 const resultsSummary = { textContent: "" };
-const extrasArea = { innerHTML: "" };
+const extrasArea = { innerHTML: "", querySelector: () => null };
 
 function createState(viewMode, completed = []) {
   return {
@@ -27,6 +27,7 @@ describe("book view rendering", () => {
     contentArea.innerHTML = "";
     resultsSummary.textContent = "";
     extrasArea.innerHTML = "";
+    extrasArea.querySelector = () => null;
   });
 
   function stubDocument() {
@@ -81,6 +82,18 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).not.toContain("<strong>Cosmere connections</strong>");
     expect(contentArea.innerHTML).not.toContain("<strong>Key entities:</strong>");
     expect(contentArea.innerHTML).not.toContain("Key characters");
+  });
+
+  it("preserves the Extras library expanded state when content rerenders", () => {
+    stubDocument();
+    extrasArea.querySelector = () => ({ open: false });
+    renderContent(createState("cards"));
+    expect(extrasArea.innerHTML).toContain('<details class="extras-library" >');
+    expect(extrasArea.innerHTML).not.toContain('<details class="extras-library" open>');
+
+    extrasArea.querySelector = () => ({ open: true });
+    renderContent(createState("cards", ["the-final-empire"]));
+    expect(extrasArea.innerHTML).toContain('<details class="extras-library" open>');
   });
 
   it("sorts all Essays after short stories in the Extras library", () => {
