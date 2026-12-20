@@ -3721,3 +3721,15 @@ button,select,input {
     padding: 8px 10px;
   }
 }
+
+
+/* Keep the reading progress and achievements cards at an identical footprint. */
+.journey-overview .journey-progress,
+.journey-overview .achievements-trigger {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 96px;
+  min-height: 96px;
+  max-height: 96px;
+}
