@@ -175,6 +175,10 @@ function validateRelationshipGraph(records, idField, relationshipField, add) {
       if (nonEmptyString(relationship.targetId) && !byId.has(relationship.targetId)) {
         add("missing-reference", recordId, `${path}.targetId`);
       }
+      if (relationship.type === "required_prerequisite" && byId.has(relationship.targetId)
+        && ["Short Story", "Essay"].includes(byId.get(relationship.targetId).workType)) {
+        add("ineligible-prerequisite-work-type", recordId, `${path}.targetId`);
+      }
       const key = `${relationship.type}| ${relationship.targetId}`;
       if (seen.has(key)) add("duplicate-relationship", recordId, path);
       seen.add(key);
