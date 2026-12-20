@@ -166,6 +166,7 @@ function renderExtraPrerequisites(work, status, completedWorkIds = []) {
 function renderExtrasLibrary(state, books = BOOKS, collections = COLLECTIONS) {
   const container = document.getElementById("extras-area");
   if (!container) return;
+  const wasOpen = container.querySelector?.(".extras-library")?.open === true;
 
   const extras = books.filter(isExtraWork).sort((a, b) => {
     const essayOrder = Number(a.workType === "Essay") - Number(b.workType === "Essay");
@@ -209,7 +210,7 @@ function renderExtrasLibrary(state, books = BOOKS, collections = COLLECTIONS) {
   }).join("");
 
   container.innerHTML = `
-    <details class="extras-library">
+    <details class="extras-library" ${wasOpen ? "open" : ""}>
       <summary>
         <span class="extras-library-title">Extras &amp; System Essays</span>
         <span class="extras-library-progress">${progress.completed} of ${progress.total} complete</span>
