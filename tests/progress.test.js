@@ -133,7 +133,7 @@ describe("Extras library presentation", () => {
       });
       expect(nodes["content-area"].innerHTML).toContain("Warbreaker");
       expect(nodes["content-area"].innerHTML).not.toContain("Scadrian System Essay");
-      expect(nodes["results-summary"].textContent).toBe("1 completed main work");
+      expect(nodes["results-summary"].textContent).toBe("1 completed work");
     } finally {
       if (previousDocument === undefined) delete globalThis.document;
       else globalThis.document = previousDocument;
