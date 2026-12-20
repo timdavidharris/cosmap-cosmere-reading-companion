@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getAchievementOverview } from "../src/lib/achievements.js";
-import { getProgressSummary } from "../src/lib/catalog.js";
+import { getExtrasProgressSummary, getProgressSummary } from "../src/lib/catalog.js";
 import { getShareProgressData } from "../src/lib/shareProgress.js";
 
 const work = (id, title, series) => ({ id, title, series });
@@ -104,6 +104,7 @@ describe("share progress data preparation", () => {
     expect(result.journey).toEqual([]);
     expect(result.progress.total).toBe(25);
     expect(result.progress.completed).toBe(0);
+    expect(result.extrasProgress).toEqual({ completed: 2, total: 10, percentage: 20 });
   });
 
   it("omits Extras from both shared journey entries and currently-reading labels", () => {
@@ -114,6 +115,7 @@ describe("share progress data preparation", () => {
     expect(result.journey).toEqual([]);
     expect(result.currentlyReading).toEqual([]);
     expect(result.progress.completed).toBe(0);
+    expect(result.extrasProgress).toEqual({ completed: 1, total: 10, percentage: 10 });
   });
 
   it("groups the catalog's numbered works under their distinct era labels", () => {
@@ -214,10 +216,17 @@ describe("share progress data preparation", () => {
       total: progress.total,
       percentage: Math.round((progress.completed / progress.total) * 100),
     });
+    const extrasProgress = getExtrasProgressSummary(completedWorkIds);
+    expect(result.extrasProgress).toEqual({
+      completed: extrasProgress.completed,
+      total: extrasProgress.total,
+      percentage: Math.round((extrasProgress.completed / extrasProgress.total) * 100),
+    });
     expect(result.unlockedAchievementCount).toBe(achievements.unlockedCount);
     expect(Object.keys(result)).toEqual([
       "progress",
       "journey",
+      "extrasProgress",
       "unlockedAchievementCount",
       "currentlyReading",
     ]);
