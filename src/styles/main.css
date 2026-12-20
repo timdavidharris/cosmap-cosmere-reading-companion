@@ -2016,8 +2016,13 @@ button,select,input {
 :root[data-theme="dark"] .badge-world {
   color:#c6b2dc;
 }
-:root[data-theme="dark"] .badge-locked, :root[data-theme="dark"] .badge-completed {
+:root[data-theme="dark"] .badge-locked {
   color:#c0c8c0;
+}
+:root[data-theme="dark"] .badge-completed {
+  color:#d4ddd4;
+  background:rgba(154,187,159,.16);
+  border:1px solid rgba(154,187,159,.28);
 }
 :root[data-theme="dark"] th {
   background:#1b1f1d;
