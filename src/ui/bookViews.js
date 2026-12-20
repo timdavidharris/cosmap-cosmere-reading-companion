@@ -1,4 +1,4 @@
-import { COLLECTIONS, getCollectionsForWork, getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getWhyWaitOptions, getApprovedTeaser, hasMainCharacterRoster, BOOKS } from "../lib/catalog.js";
+import { COLLECTIONS, getCollectionsForWork, getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getWhyWaitOptions, getApprovedTeaser, hasMainCharacterRoster, getExtrasProgressSummary, isExtraWork, isMainProgressWork, BOOKS } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 import { getBookLengthDisplay } from "../lib/bookMeasurements.js";
@@ -145,17 +145,57 @@ function renderBookLength(book, state) {
   return `<span class="book-length" title="${escapeHtml(display.title)}" aria-label="Book length: ${escapeHtml(display.text)}">${escapeHtml(display.text)}</span>`;
 }
 
+function renderExtrasLibrary(state, books = BOOKS) {
+  const container = document.getElementById("extras-area");
+  if (!container) return;
+
+  const extras = books.filter(isExtraWork).sort((a, b) => a.browseOrder - b.browseOrder);
+  if (extras.length === 0) {
+    container.innerHTML = "";
+    return;
+  }
+
+  const progress = getExtrasProgressSummary(state.completed);
+  const rows = extras.map((work) => {
+    const status = getStatus(work, state.completed);
+    return `
+      <li class="extra-work-row">
+        <label class="extra-work-check">
+          <input type="checkbox" data-toggle="${escapeHtml(work.id)}" ${status === "completed" ? "checked" : ""} aria-label="${escapeHtml(getBookAccessibleLabel(work, state.completed))}" />
+          <span class="extra-work-title">${escapeHtml(work.title)}</span>
+        </label>
+        <span class="extra-work-type">${escapeHtml(work.workType)}</span>
+        ${renderBookLength(work, state)}
+        <span class="extra-work-status">${status === "completed" ? "Read" : status === "locked" ? "Locked" : "Ready to read"}</span>
+      </li>
+    `;
+  }).join("");
+
+  container.innerHTML = `
+    <details class="extras-library">
+      <summary>
+        <span class="extras-library-title">Extras &amp; System Essays</span>
+        <span class="extras-library-progress">${progress.completed} of ${progress.total} complete</span>
+      </summary>
+      <p class="extras-library-description">Supplementary stories and system essays, tracked separately from your main reading progress.</p>
+      <ul class="extras-library-list">${rows}</ul>
+    </details>
+  `;
+}
+
 export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
   const container = document.getElementById("content-area");
-  const list = getFilteredAndSortedBooks(state, books, collections);
+  const mainWorks = books.filter(isMainProgressWork);
+  renderExtrasLibrary(state, books);
+  const list = getFilteredAndSortedBooks(state, mainWorks, collections);
   const summary = document.getElementById("results-summary");
-  if (summary) summary.textContent = `${list.length} of ${books.length} books`;
+  if (summary) summary.textContent = `${list.length} of ${mainWorks.length} books`;
 
   if (state.viewMode === "timeline") {
     const history = state.completed
-      .map((id) => books.find((book) => book.id === id))
+      .map((id) => mainWorks.find((book) => book.id === id))
       .filter(Boolean);
-    if (summary) summary.textContent = `${history.length} completed work${history.length === 1 ? "" : "s"}`;
+    if (summary) summary.textContent = `${history.length} completed main work${history.length === 1 ? "" : "s"}`;
 
     if (history.length === 0) {
       container.innerHTML = `<div class="empty-state"><strong>No completed works yet</strong><p>When you mark a work as read, it will appear here. This is your personal reading history, not publication order or in-world chronology.</p></div>`;
@@ -192,7 +232,7 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
   }
 
   if (list.length === 0) {
-    container.innerHTML = `<div class="empty-state"><strong>No books found</strong><p>Try another search, switch reading-status tabs, or adjust your filters.</p></div>`;
+    container.innerHTML = `<div class="empty-state"><strong>No main works found</strong><p>Try another search, switch reading-status tabs, or adjust your filters.</p></div>`;
     return;
   }
 
