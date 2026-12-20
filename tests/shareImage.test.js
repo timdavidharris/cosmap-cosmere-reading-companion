@@ -4,6 +4,7 @@ import { drawShareProgressImage, getShareImageDimensions } from "../src/lib/shar
 const baseData = {
   progress: { completed: 12, total: 80, percentage: 15 },
   journey: [],
+  extrasProgress: { completed: 3, total: 10, percentage: 30 },
   unlockedAchievementCount: 3,
   currentlyReading: [],
 };
@@ -41,6 +42,10 @@ describe("share progress image layout", () => {
     expect(calls.alignedLabels.find(({ text }) => text === "15%").y).toBe(416);
     expect(calls.labels).toContain("12 / 80");
     expect(calls.labels).toContain("works completed");
+    expect(calls.labels).toContain("BEYOND THE MAIN JOURNEY");
+    expect(calls.labels).toContain("Extras collection");
+    expect(calls.labels).toContain("3 of 10 complete");
+    expect(calls.labels).toContain("Stories, essays, and other supplementary works");
     expect(calls.labels).toContain("4");
     expect(calls.labels).not.toContain("Individual milestone");
     const gauge = calls.arcs.find(([, , radius]) => radius === 76);
@@ -173,6 +178,13 @@ describe("share progress image layout", () => {
 
     expect(dimensions.width).toBe(1026);
     expect(dimensions.height).toBeGreaterThanOrEqual(787);
+  });
+
+  it("always reserves space for the Extras collection, independently of main milestones", () => {
+    const withoutExtras = getShareImageDimensions({ ...baseData, extrasProgress: undefined });
+    const withExtras = getShareImageDimensions(baseData);
+    expect(withExtras.height).toBe(withoutExtras.height);
+    expect(withExtras.height).toBeGreaterThan(787);
   });
 
   it("allocates additional height for journey milestones", () => {
