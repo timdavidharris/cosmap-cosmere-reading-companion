@@ -167,7 +167,10 @@ function renderExtrasLibrary(state, books = BOOKS, collections = COLLECTIONS) {
   const container = document.getElementById("extras-area");
   if (!container) return;
 
-  const extras = books.filter(isExtraWork).sort((a, b) => a.browseOrder - b.browseOrder);
+  const extras = books.filter(isExtraWork).sort((a, b) => {
+    const essayOrder = Number(a.workType === "Essay") - Number(b.workType === "Essay");
+    return essayOrder || a.browseOrder - b.browseOrder;
+  });
   if (extras.length === 0) {
     container.innerHTML = "";
     return;
