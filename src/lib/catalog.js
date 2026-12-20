@@ -89,11 +89,20 @@ export function getMissingPrereqs(work, completed = []) {
     .filter(Boolean);
 }
 
+export function isExtraWork(work) {
+  return work?.progressCategory === "extra";
+}
+
+export function isMainProgressWork(work) {
+  return !isExtraWork(work);
+}
+
 export function getProgressByWorkType(completed = [], works = WORKS) {
   const completedIds = new Set(Array.isArray(completed) ? completed : []);
   const groups = new Map();
 
   for (const work of works) {
+    if (!isMainProgressWork(work)) continue;
     const workType = work?.workType;
     if (typeof workType !== "string" || !workType.trim()) continue;
 
@@ -110,11 +119,19 @@ export function getProgressByWorkType(completed = [], works = WORKS) {
 }
 
 export function getProgressSummary(completed = []) {
+  return getProgressSummaryForWorks(completed, WORKS.filter(isMainProgressWork));
+}
+
+export function getExtrasProgressSummary(completed = []) {
+  return getProgressSummaryForWorks(completed, WORKS.filter(isExtraWork));
+}
+
+function getProgressSummaryForWorks(completed = [], works = []) {
   let completedCount = 0;
   let unlockedCount = 0;
   let lockedCount = 0;
 
-  for (const work of WORKS) {
+  for (const work of works) {
     const status = getStatus(work, completed);
     if (status === "completed") completedCount += 1;
     else if (status === "unlocked") unlockedCount += 1;
@@ -122,7 +139,7 @@ export function getProgressSummary(completed = []) {
   }
 
   return {
-    total: WORKS.length,
+    total: works.length,
     completed: completedCount,
     unlocked: unlockedCount,
     locked: lockedCount,
@@ -186,6 +203,7 @@ const METADATA_VISIBILITY = Object.freeze({
   title: "always",
   series: "always",
   workType: "always",
+  progressCategory: "always",
   world: "always",
   publicationDate: "always",
   publicationDatePrecision: "always",
