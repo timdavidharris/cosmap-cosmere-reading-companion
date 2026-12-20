@@ -126,13 +126,14 @@ describe("unlockHints (spoiler-safe 'Why wait?' notes)", () => {
 describe("shared progress summary", () => {
   it("counts completed, unlocked, and locked works consistently", () => {
     const summary = getProgressSummary([]);
-    expect(summary.total).toBe(BOOKS.length);
+    expect(summary.total).toBe(25);
     expect(summary.completed).toBe(0);
     expect(summary.unlocked + summary.locked).toBe(summary.total);
 
     const completed = getProgressSummary(["warbreaker"]);
     expect(completed.completed).toBe(1);
     expect(completed.total).toBe(completed.completed + completed.unlocked + completed.locked);
+    expect(getExtrasProgressSummary([]).total).toBe(10);
   });
 });
 
