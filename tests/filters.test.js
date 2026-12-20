@@ -8,11 +8,11 @@ const createState = (overrides = {}) => ({
   sortBy: "readiness", viewMode: "cards", ...overrides,
 });
 
-describe("full-catalog browsing", () => {
-  it("always includes the full catalog when no user filters are active", () => {
+describe("main catalog browsing", () => {
+  it("includes all main works when no user filters are active", () => {
     expect(getFilteredAndSortedBooks(createState())).toHaveLength(25);
   });
-  it("does not apply a legacy starter-only flag to catalog results", () => {
+  it("does not apply a legacy starter-only flag to main catalog results", () => {
     expect(getFilteredAndSortedBooks(createState({ starterOnly: true }))).toHaveLength(25);
   });
   it("keeps search and browse filters working across main works", () => {
