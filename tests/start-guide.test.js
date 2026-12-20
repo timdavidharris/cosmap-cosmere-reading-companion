@@ -32,7 +32,7 @@ describe("starter entry-point tags", () => {
       "way-of-kings": "Starter · 5-Book Epic",
     });
   });
-  it("shows starter tags on cards while the full catalog remains present", () => {
+  it("shows starter tags on cards while all main works remain present", () => {
     stubDocument(); renderContent(stateFor("cards"));
     expect(contentArea.innerHTML.match(/badge-start-here/g)).toHaveLength(3);
     expect(getFilteredAndSortedBooks(stateFor("cards"))).toHaveLength(25);
