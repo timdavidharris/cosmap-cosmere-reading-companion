@@ -83,6 +83,31 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).not.toContain("Key characters");
   });
 
+  it("restores Extra context without displaying teasers", () => {
+    stubDocument();
+    renderContent(createState("cards"));
+    const extras = extrasArea.innerHTML;
+    expect(extras).toContain("Scadrial");
+    expect(extras).toContain("Short Story");
+    expect(extras).toContain("Mistborn Era 1");
+    expect(extras).toContain("Published 2011");
+    expect(extras).toContain("22 pages");
+    expect(extras).toContain("Requires:");
+    expect(extras).toContain("The Final Empire");
+    expect(extras).not.toContain("book-teaser");
+    expect(extras).not.toContain("A wry, fable-like fantasy");
+  });
+
+  it("shows prerequisite details only for locked Extras", () => {
+    stubDocument();
+    renderContent(createState("cards", ["final-empire"]));
+    const unlockedExtra = extrasArea.innerHTML.match(/<li class="extra-work-row[^"]*"[^>]*>[\\s\\S]*?The Eleventh Metal[\\s\\S]*?<\\/li>/)?.[0];
+    expect(unlockedExtra).not.toContain("Requires:");
+    const lockedExtra = extrasArea.innerHTML.match(/<li class="extra-work-row[^"]*"[^>]*>[\\s\\S]*?The Scadrian System Essay[\\s\\S]*?<\\/li>/)?.[0];
+    expect(lockedExtra).toContain("Requires:");
+    expect(lockedExtra).toContain("The Hero of Ages");
+  });
+
   it("renders explicit work types for graphic novels and essays in cards and table view", () => {
     stubDocument();
     const graphicNovel = BOOKS.find((work) => work.id === "white-sand");
