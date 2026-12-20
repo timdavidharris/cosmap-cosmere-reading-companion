@@ -70,6 +70,19 @@ describe("share progress image layout", () => {
     ]);
   });
 
+  it("omits the Extras section by default", () => {
+    const labels = [];
+    const context = {
+      beginPath() {}, scale() {}, arc() {}, fill() {}, stroke() {}, fillRect() {},
+      roundRect() {}, moveTo() {}, lineTo() {},
+      measureText(text) { return { width: String(text).length * 10 }; },
+      fillText(text) { labels.push(String(text)); },
+    };
+    drawShareProgressImage({ getContext: () => context }, baseData);
+    expect(labels).not.toContain("BEYOND THE MAIN JOURNEY");
+    expect(labels).not.toContain("Extras collection");
+  });
+
   it("renders an optional display name and defaults to an anonymous image", () => {
     const labels = [];
     const context = {
@@ -180,11 +193,11 @@ describe("share progress image layout", () => {
     expect(dimensions.height).toBeGreaterThanOrEqual(787);
   });
 
-  it("always reserves space for the Extras collection, independently of main milestones", () => {
-    const withoutExtras = getShareImageDimensions({ ...baseData, extrasProgress: undefined });
-    const withExtras = getShareImageDimensions(baseData);
-    expect(withExtras.height).toBe(withoutExtras.height);
-    expect(withExtras.height).toBeGreaterThan(787);
+  it("reserves space for the Extras collection only when selected", () => {
+    const withoutExtras = getShareImageDimensions(baseData);
+    const withExtras = getShareImageDimensions(baseData, { includeExtras: true });
+    expect(withExtras.height).toBeGreaterThan(withoutExtras.height);
+    expect(withExtras.height - withoutExtras.height).toBe(Math.round(220 * 0.855));
   });
 
   it("allocates additional height for journey milestones", () => {
