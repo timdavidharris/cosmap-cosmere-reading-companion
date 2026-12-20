@@ -285,6 +285,10 @@ export function validateWorksCatalog(works, collections = []) {
     else if (!WORK_TYPES.has(work.workType)) add("invalid-work-type", id, "workType");
     if (!Object.hasOwn(work, "progressCategory")) add("missing-progress-category", id, "progressCategory");
     else if (!PROGRESS_CATEGORIES.has(work.progressCategory)) add("invalid-progress-category", id, "progressCategory");
+    else if (WORK_TYPES.has(work.workType)
+      && work.progressCategory !== (["Essay", "Short Story"].includes(work.workType) ? "extra" : "main")) {
+      add("progress-category-work-type-mismatch", id, "progressCategory");
+    }
     validateOptionalField(work, "series", "string", id, add);
     if (Object.hasOwn(work, "moods")) add("legacy-field", id, "moods");
     if (!Object.hasOwn(work, "browseCategories")) {
