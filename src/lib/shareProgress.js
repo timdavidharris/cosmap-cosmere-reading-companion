@@ -30,6 +30,7 @@ export function getShareProgressData({
   completedWorkIds = [],
   readingWorkIds = [],
   includeCurrentlyReading = true,
+  includeExtras = false,
   works = WORKS,
 } = {}) {
   const completedIds = uniqueStrings(completedWorkIds);
@@ -131,13 +132,13 @@ export function getShareProgressData({
         : 0,
     },
     journey,
-    extrasProgress: {
+    extrasProgress: includeExtras ? {
       completed: extrasProgress.completed,
       total: extrasProgress.total,
       percentage: extrasProgress.total > 0
         ? Math.round((extrasProgress.completed / extrasProgress.total) * 100)
         : 0,
-    },
+    } : null,
     unlockedAchievementCount: achievements.unlockedCount,
     currentlyReading,
   };
