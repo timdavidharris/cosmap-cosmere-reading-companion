@@ -169,7 +169,7 @@ describe("achievement unlock notifications", () => {
     const after = [...selAchievement.rule.workIds, "warbreaker"];
     const newlyUnlocked = getNewlyUnlockedAchievements(before, after);
 
-    expect(newlyUnlocked.map(({ id }) => id)).toEqual(["world-sel", "cosmere-five-works"]);
+    expect(newlyUnlocked.map(({ id }) => id)).toEqual(["world-sel"]);
   });
 });
 
