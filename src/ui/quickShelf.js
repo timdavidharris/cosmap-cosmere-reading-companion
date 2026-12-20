@@ -151,8 +151,11 @@ export function renderJourneyContent(state, {
 }
 
 export function shouldShowPickUpHeader(state) {
-  return state.completed.some((id) => isMainProgressWork(BOOKS.find((book) => book.id === id)))
-    || state.readingIds.some((id) => isMainProgressWork(BOOKS.find((book) => book.id === id)));
+  const isMainOrUnknown = (id) => {
+    const work = BOOKS.find((book) => book.id === id);
+    return !work || isMainProgressWork(work);
+  };
+  return state.completed.some(isMainOrUnknown) || state.readingIds.some(isMainOrUnknown);
 }
 
 let previousRecommendationIds = new Set();
