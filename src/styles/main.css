@@ -3602,38 +3602,42 @@ button,select,input {
   border-top: 1px solid var(--border);
 }
 .extra-work-row {
-  display: grid;
-  grid-template-columns: minmax(180px, 1fr) minmax(90px, 130px) minmax(72px, auto) minmax(82px, auto);
-  align-items: center;
-  gap: 12px;
-  padding: 10px 18px;
+  padding: 13px 18px;
   border-bottom: 1px solid var(--border);
   font-size: .88rem;
 }
 .extra-work-row:last-child { border-bottom: 0; }
-.extra-work-check {
+.extra-work-main { display: grid; gap: 7px; min-width: 0; }
+.extra-work-heading, .extra-work-check, .extra-work-tags, .extra-work-context {
   display: flex;
   align-items: center;
-  gap: 9px;
-  min-width: 0;
-  cursor: pointer;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.extra-work-title { font-weight: 600; }
-.extra-work-type, .extra-work-status {
+.extra-work-heading { justify-content: space-between; }
+.extra-work-check { min-width: 0; cursor: pointer; gap: 9px; }
+.extra-work-title { font-weight: 650; }
+.extra-work-tags .badge { font-size: .72rem; padding: 3px 8px; }
+.extra-work-context {
+  gap: 6px 14px;
   color: var(--text-muted);
+  font-size: .78rem;
+}
+.extra-work-context > * { margin: 0; }
+.extra-work-context .book-length { font-size: .78rem; }
+.extra-work-series, .extra-work-collections { color: var(--text-muted); }
+.extra-work-prerequisites {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 10px;
   font-size: .8rem;
 }
-.extra-work-row .book-length { font-size: .8rem; }
+.extra-work-prerequisites > strong { color: var(--text-muted); }
+.extra-work-prerequisites .prereq-pills { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.extra-work-prerequisites .prereq-pill { font-size: .76rem; padding: 3px 9px; }
 @media (max-width: 620px) {
-  .extra-work-row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px 10px;
-    padding: 11px 14px;
-  }
-  .extra-work-check { grid-column: 1; }
-  .extra-work-type { grid-column: 1; padding-left: 25px; }
-  .extra-work-row .book-length { grid-column: 2; grid-row: 1; }
-  .extra-work-status { grid-column: 2; grid-row: 2; text-align: right; }
+  .extra-work-row { padding: 12px 14px; }
   .extras-library > summary { padding: 13px 14px; }
   .extras-library-progress { font-size: .76rem; }
 }
