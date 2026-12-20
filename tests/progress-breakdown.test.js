@@ -9,7 +9,7 @@ afterEach(() => {
 });
 
 describe("completed work breakdown by type", () => {
-  it("includes every canonical work type, including types with no completions", () => {
+  it("includes every main work type, including types with no completions", () => {
     const breakdown = getProgressByWorkType([]);
     const expectedTypes = new Set(WORKS.filter(({ progressCategory }) => progressCategory === "main").map(({ workType }) => workType));
 
@@ -40,7 +40,7 @@ describe("completed work breakdown by type", () => {
     const breakdown = getProgressByWorkType(completedIds);
 
     expect(breakdown.reduce((sum, { completed }) => sum + completed, 0)).toBe(completedIds.length);
-    expect(breakdown.reduce((sum, { total }) => sum + total, 0)).toBe(WORKS.length);
+    expect(breakdown.reduce((sum, { total }) => sum + total, 0)).toBe(25);
   });
 });
 
