@@ -113,7 +113,7 @@ export function renderCardPrerequisiteSection(book, status, missing, completedWo
 
   return `
     <div class="lore-box">
-      <strong>Requires Groundwork From:</strong>
+      <strong>Requires:</strong>
       ${renderPrerequisitePills(missing)}
       ${renderWhyWait(book, completedWorkIds)}
     </div>
@@ -189,7 +189,7 @@ function renderExtrasLibrary(state, books = BOOKS, collections = COLLECTIONS) {
                   ${statusLabel(work, status, state)}
                   <span class="badge badge-world">${escapeHtml(work.world)}</span>
                 </div>
-                <h3 class="book-title">${escapeHtml(work.title)}</h3>
+                <h3 class="book-title extra-work-title">${escapeHtml(work.title)}</h3>
                 ${renderSeriesMetadata(work)}
                 ${renderCollectionMetadata(work, collections)}
                 ${renderWorkType(work, state.completed)}
