@@ -3694,3 +3694,30 @@ button,select,input {
     text-align: center;
   }
 }
+
+
+/* Give the reading-status summary the same outer card treatment as its siblings. */
+.journey-overview .journey-stats {
+  box-sizing: border-box;
+  min-height: 88px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.journey-overview .journey-stats .journey-stat {
+  min-width: 0;
+  padding: 6px 3px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.journey-overview .journey-stats .journey-stat + .journey-stat {
+  border-left: 1px solid var(--border);
+}
+@media (max-width: 760px) {
+  .journey-overview .journey-stats {
+    min-height: 84px;
+    padding: 8px 10px;
+  }
+}
