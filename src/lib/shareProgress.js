@@ -1,5 +1,6 @@
 import {
   WORKS,
+  getExtrasProgressSummary,
   getProgressSummary,
   getWorkMetadataValue,
   isMainProgressWork,
@@ -118,6 +119,7 @@ export function getShareProgressData({
   // Reuse the application's authoritative calculations. Only the unlocked
   // count crosses this boundary; locked achievement identities/copy do not.
   const progress = getProgressSummary(completedIds);
+  const extrasProgress = getExtrasProgressSummary(completedIds);
   const achievements = getAchievementOverview(completedIds);
 
   return {
@@ -129,6 +131,13 @@ export function getShareProgressData({
         : 0,
     },
     journey,
+    extrasProgress: {
+      completed: extrasProgress.completed,
+      total: extrasProgress.total,
+      percentage: extrasProgress.total > 0
+        ? Math.round((extrasProgress.completed / extrasProgress.total) * 100)
+        : 0,
+    },
     unlockedAchievementCount: achievements.unlockedCount,
     currentlyReading,
   };
