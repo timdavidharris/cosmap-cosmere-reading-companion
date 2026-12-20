@@ -335,7 +335,9 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
       : 0;
     const extrasCardY = y;
     const extrasCardHeight = 144;
-    roundedRect(context, HORIZONTAL_PADDING, extrasCardY, CONTENT_WIDTH, extrasCardHeight, 18, palette.surface, palette.border);
+    const isExtrasComplete = extrasTotal > 0 && extrasCompleted >= extrasTotal;
+    const extrasBorder = isExtrasComplete ? palette.celebration : palette.border;
+    roundedRect(context, HORIZONTAL_PADDING, extrasCardY, CONTENT_WIDTH, extrasCardHeight, 18, palette.surface, extrasBorder);
     context.font = `700 27px ${FONT_STACK}`;
     context.fillStyle = palette.text;
     context.fillText("Extras collection", HORIZONTAL_PADDING + 28, extrasCardY + 42);
