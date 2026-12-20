@@ -65,8 +65,11 @@ export function getReadingRecommendations(completedWorkIds = [], {
     return { continueJourney: null, changeOfPace: null };
   }
 
+  const mainCompletedIds = completedWorkIds.filter((id) => works.some((work) => work.id === id && isMainProgressWork(work)));
+  if (mainCompletedIds.length === 0) return { continueJourney: null, changeOfPace: null };
+
   const completedIds = new Set(completedWorkIds);
-  const lastCompletedId = completedWorkIds[completedWorkIds.length - 1];
+  const lastCompletedId = mainCompletedIds[mainCompletedIds.length - 1];
   const anchor = works.find((work) => work.id === lastCompletedId);
   if (!anchor) return { continueJourney: null, changeOfPace: null };
 
@@ -76,7 +79,7 @@ export function getReadingRecommendations(completedWorkIds = [], {
     ...(Array.isArray(upNextIds) ? upNextIds : []),
   ]);
   const eligible = works
-    .filter((work) => work?.id && !reservedIds.has(work.id))
+    .filter((work) => work?.id && isMainProgressWork(work) && !reservedIds.has(work.id))
     .filter((work) => getStatus(work, completedWorkIds) === "unlocked")
     .sort(compareCatalogOrder);
 
