@@ -63,7 +63,7 @@ describe("target catalog validation", () => {
       });
     expect(validateWorksCatalog([
       validWork("graphic-work", { workType: "Graphic Novel" }),
-      validWork("essay-work", { workType: "Essay" }),
+      validWork("essay-work", { workType: "Essay", progressCategory: "extra" }),
     ])).toEqual([]);
   });
 
