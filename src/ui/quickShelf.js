@@ -1,4 +1,4 @@
-import { BOOKS, getStatus, getProgressSummary, getWorkMetadataValue, getApprovedTeaser } from "../lib/catalog.js";
+import { BOOKS, getStatus, getProgressSummary, getExtrasProgressSummary, getWorkMetadataValue, getApprovedTeaser, isMainProgressWork } from "../lib/catalog.js";
 import { getReadingRecommendations } from "../lib/recommendations.js";
 import { START_HERE_BOOK_IDS, START_HERE_BOOK_LABELS } from "../lib/starterBooks.js";
 import { escapeHtml } from "../lib/html.js";
@@ -121,12 +121,13 @@ export function renderJourneyContent(state, {
   const available = new Map(books.map((book) => [book.id, book]));
   const currentlyReading = state.readingIds
     .map((id) => available.get(id))
-    .filter((book) => book && getStatus(book, state.completed) === "unlocked");
+    .filter((book) => book && isMainProgressWork(book) && getStatus(book, state.completed) === "unlocked");
   const upNext = state.upNextIds
     .map((id) => available.get(id))
-    .filter((book) => book && getStatus(book, state.completed) === "unlocked");
+    .filter((book) => book && isMainProgressWork(book) && getStatus(book, state.completed) === "unlocked");
 
-  const showStarterEntries = state.completed.length === 0 && state.readingIds.length === 0;
+  const hasMainCompletion = state.completed.some((id) => isMainProgressWork(available.get(id)));
+  const showStarterEntries = !hasMainCompletion && currentlyReading.length === 0;
   const recommendationCards = showStarterEntries ? [] : [
     recommendations.continueJourney
       ? renderRecommendationCard(recommendations.continueJourney, "Continue your journey", available.get(recommendations.continueJourney.workId), state)
@@ -150,7 +151,8 @@ export function renderJourneyContent(state, {
 }
 
 export function shouldShowPickUpHeader(state) {
-  return state.completed.length > 0 || state.readingIds.length > 0;
+  return state.completed.some((id) => isMainProgressWork(BOOKS.find((book) => book.id === id)))
+    || state.readingIds.some((id) => isMainProgressWork(BOOKS.find((book) => book.id === id)));
 }
 
 let previousRecommendationIds = new Set();
@@ -161,6 +163,7 @@ export function renderQuickShelf(state, { highlightRecommendations = false } = {
   if (shelfHeader) shelfHeader.hidden = !shouldShowPickUpHeader(state);
   const stats = document.getElementById("journey-stats");
   const progress = getProgressSummary(state.completed);
+  const extras = getExtrasProgressSummary(state.completed);
   const recommendations = getReadingRecommendations(state.completed, {
     readingIds: state.readingIds,
     upNextIds: state.upNextIds,
@@ -170,6 +173,7 @@ export function renderQuickShelf(state, { highlightRecommendations = false } = {
     { label: "Read", value: progress.completed, className: "stat-read" },
     { label: "Ready", value: progress.unlocked, className: "stat-ready" },
     { label: "To unlock", value: progress.locked, className: "stat-locked" },
+    { label: "Extras", value: `${extras.completed}/${extras.total}`, className: "stat-extras" },
   ].map((item) => `<div class="journey-stat ${item.className}"><strong>${item.value}</strong><span>${item.label}</span></div>`).join("");
 
   const recommendationIds = [
