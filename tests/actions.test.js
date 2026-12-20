@@ -26,6 +26,23 @@ describe("setCompleted", () => {
     expect(s.upNextIds).toEqual(["way-of-kings"]);
   });
 
+  it("keeps Extras out of the primary reading and Up Next shelves", () => {
+    const state = fresh();
+    toggleReading(state, "scadrial-essay");
+    toggleUpNext(state, "eleventh-metal");
+    expect(state.readingIds).toEqual([]);
+    expect(state.upNextIds).toEqual([]);
+
+    const imported = {
+      completed: [],
+      readingIds: ["scadrial-essay", "warbreaker"],
+      upNextIds: ["eleventh-metal", "way-of-kings"],
+    };
+    normalize(imported);
+    expect(imported.readingIds).toEqual(["warbreaker"]);
+    expect(imported.upNextIds).toEqual(["way-of-kings"]);
+  });
+
   it("clears reading when un-reading a prerequisite re-locks the book", () => {
     const s = { ...fresh(), completed: ["warbreaker", "way-of-kings"], readingIds: ["words-of-radiance"] };
     normalize(s);

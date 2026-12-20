@@ -22,6 +22,7 @@ const VISIBILITY_TYPES = new Set([
 ]);
 const AUDIO_TYPES = new Set(["standard_audiobook", "dramatized_adaptation"]);
 const WORK_TYPES = new Set(["Novel", "Epic Novel", "Novella", "Short Story", "Essay", "Graphic Novel"]);
+const PROGRESS_CATEGORIES = new Set(["main", "extra"]);
 const DATE_PRECISIONS = new Set(["year", "month", "day"]);
 const MEASUREMENT_CONFIDENCE = new Set(["high", "medium", "low"]);
 const MEASUREMENT_SOURCE_TYPES = new Set(["official", "corroborated_secondary", "maintainer_supplied_transcription", "retailer"]);
@@ -286,6 +287,12 @@ export function validateWorksCatalog(works, collections = []) {
     }
     if (!Object.hasOwn(work, "workType")) add("missing-work-type", id, "workType");
     else if (!WORK_TYPES.has(work.workType)) add("invalid-work-type", id, "workType");
+    if (!Object.hasOwn(work, "progressCategory")) add("missing-progress-category", id, "progressCategory");
+    else if (!PROGRESS_CATEGORIES.has(work.progressCategory)) add("invalid-progress-category", id, "progressCategory");
+    else if (WORK_TYPES.has(work.workType)
+      && work.progressCategory !== (["Essay", "Short Story"].includes(work.workType) ? "extra" : "main")) {
+      add("progress-category-work-type-mismatch", id, "progressCategory");
+    }
     validateOptionalField(work, "series", "string", id, add);
     if (Object.hasOwn(work, "moods")) add("legacy-field", id, "moods");
     if (!Object.hasOwn(work, "browseCategories")) {

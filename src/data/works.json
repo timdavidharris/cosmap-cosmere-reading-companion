@@ -64,7 +64,8 @@
       "Mystery & Intrigue",
       "Magic & Worldbuilding"
     ],
-    "workType": "Novel"
+    "workType": "Novel",
+    "progressCategory": "main"
   },
   {
     "id": "way-of-kings",
@@ -130,7 +131,8 @@
     "browseCategories": [
       "Magic & Worldbuilding"
     ],
-    "workType": "Epic Novel"
+    "workType": "Epic Novel",
+    "progressCategory": "main"
   },
   {
     "id": "words-of-radiance",
@@ -205,7 +207,8 @@
     "browseCategories": [
       "Magic & Worldbuilding"
     ],
-    "workType": "Epic Novel"
+    "workType": "Epic Novel",
+    "progressCategory": "main"
   },
   {
     "id": "final-empire",
@@ -274,7 +277,8 @@
       "Adventure & Action",
       "Magic & Worldbuilding"
     ],
-    "workType": "Novel"
+    "workType": "Novel",
+    "progressCategory": "main"
   },
   {
     "id": "well-of-ascension",
@@ -349,7 +353,8 @@
       "Mystery & Intrigue",
       "Adventure & Action"
     ],
-    "workType": "Novel"
+    "workType": "Novel",
+    "progressCategory": "main"
   },
   {
     "id": "hero-of-ages",
@@ -423,7 +428,8 @@
       "Dark & Intense",
       "Magic & Worldbuilding"
     ],
-    "workType": "Novel"
+    "workType": "Novel",
+    "progressCategory": "main"
   },
   {
     "id": "secret-history",
@@ -496,7 +502,8 @@
       "Magic & Worldbuilding",
       "Short Reads"
     ],
-    "workType": "Novella"
+    "workType": "Novella",
+    "progressCategory": "main"
   },
   {
     "id": "eleventh-metal",
@@ -563,7 +570,8 @@
           "transcriptionDate": "2026-12-07"
         }
       ]
-    }
+    },
+    "progressCategory": "extra"
   },
   {
     "id": "scadrial-essay",
@@ -626,7 +634,8 @@
           "approximate": true
         }
       ]
-    }
+    },
+    "progressCategory": "extra"
   },
   {
     "id": "taldain-essay",
@@ -684,7 +693,8 @@
           "approximate": true
         }
       ]
-    }
+    },
+    "progressCategory": "extra"
   },
   {
     "id": "white-sand",
@@ -749,7 +759,8 @@
     "browseCategories": [
       "Adventure & Action"
     ],
-    "workType": "Graphic Novel"
+    "workType": "Graphic Novel",
+    "progressCategory": "main"
   },
   {
     "id": "elantris",
@@ -814,7 +825,8 @@
     "browseCategories": [
       "Mystery & Intrigue"
     ],
-    "workType": "Novel"
+    "workType": "Novel",
+    "progressCategory": "main"
   },
   {
     "id": "hope-of-elantris",
@@ -881,7 +893,8 @@
           "transcriptionDate": "2026-12-07"
         }
       ]
-    }
+    },
+    "progressCategory": "extra"
   },
   {
     "id": "selish-essay",
@@ -944,7 +957,8 @@
           "approximate": true
         }
       ]
-    }
+    },
+    "progressCategory": "extra"
   },
   {
     "id": "emperors-soul",
@@ -1009,7 +1023,8 @@
       "Character-Driven",
       "Magic & Worldbuilding"
     ],
-    "workType": "Novella"
+    "workType": "Novella",
+    "progressCategory": "main"
   },
   {
     "id": "threnodite-essay",
@@ -1067,7 +1082,8 @@
           "approximate": true
         }
       ]
-    }
+    },
+    "progressCategory": "extra"
   },
   {
     "id": "shadows-for-silence",
@@ -1131,7 +1147,8 @@
           "transcriptionDate": "2026-12-07"
         }
       ]
-    }
+    },
+    "progressCategory": "main"
   },
   {
     "id": "rosharan-essay",
@@ -1194,7 +1211,8 @@
           "approximate": true
         }
       ]
-    }
+    },
+    "progressCategory": "extra"
   },
   {
     "id": "elsecaller-lopen",
@@ -1246,7 +1264,8 @@
     "browseCategories": [
       "Short Reads"
     ],
-    "workType": "Short Story"
+    "workType": "Short Story",
+    "progressCategory": "extra"
   },
   {
     "id": "edgedancer",
@@ -1315,7 +1334,8 @@
       "Character-Driven",
       "Short Reads"
     ],
-    "workType": "Novella"
+    "workType": "Novella",
+    "progressCategory": "main"
   },
   {
     "id": "oathbringer",
@@ -1397,7 +1417,8 @@
     "browseCategories": [
       "Magic & Worldbuilding"
     ],
-    "workType": "Epic Novel"
+    "workType": "Epic Novel",
+    "progressCategory": "main"
   },
   {
     "id": "dawnshard",
@@ -1468,7 +1489,8 @@
       "Magic & Worldbuilding",
       "Adventure & Action"
     ],
-    "workType": "Novella"
+    "workType": "Novella",
+    "progressCategory": "main"
   },
   {
     "id": "rhythm-of-war",
@@ -1557,7 +1579,8 @@
     "browseCategories": [
       "Magic & Worldbuilding"
     ],
-    "workType": "Epic Novel"
+    "workType": "Epic Novel",
+    "progressCategory": "main"
   },
   {
     "id": "wind-and-truth",
@@ -1633,7 +1656,8 @@
       "Dark & Intense",
       "Magic & Worldbuilding"
     ],
-    "workType": "Epic Novel"
+    "workType": "Epic Novel",
+    "progressCategory": "main"
   },
   {
     "id": "alloy-of-law",
@@ -1704,7 +1728,8 @@
       "Short Reads",
       "Magic & Worldbuilding"
     ],
-    "workType": "Novel"
+    "workType": "Novel",
+    "progressCategory": "main"
   },
   {
     "id": "allomancer-jak",
@@ -1770,7 +1795,8 @@
           "transcriptionDate": "2026-12-07"
         }
       ]
-    }
+    },
+    "progressCategory": "extra"
   },
   {
     "id": "shadows-of-self",
@@ -1840,7 +1866,8 @@
       "Mystery & Intrigue",
       "Dark & Intense"
     ],
-    "workType": "Novel"
+    "workType": "Novel",
+    "progressCategory": "main"
   },
   {
     "id": "bands-of-mourning",
@@ -1916,7 +1943,8 @@
       "Adventure & Action",
       "Magic & Worldbuilding"
     ],
-    "workType": "Novel"
+    "workType": "Novel",
+    "progressCategory": "main"
   },
   {
     "id": "lost-metal",
@@ -2004,7 +2032,8 @@
       "Dark & Intense",
       "Magic & Worldbuilding"
     ],
-    "workType": "Novel"
+    "workType": "Novel",
+    "progressCategory": "main"
   },
   {
     "id": "tress",
@@ -2098,7 +2127,8 @@
       "Light & Heartwarming",
       "Magic & Worldbuilding"
     ],
-    "workType": "Novel"
+    "workType": "Novel",
+    "progressCategory": "main"
   },
   {
     "id": "yumi",
@@ -2182,7 +2212,8 @@
       "Light & Heartwarming",
       "Magic & Worldbuilding"
     ],
-    "workType": "Novel"
+    "workType": "Novel",
+    "progressCategory": "main"
   },
   {
     "id": "fires-of-december",
@@ -2195,7 +2226,7 @@
     ],
     "publicationDate": "2026-10-06",
     "browseOrder": 32,
-    "legacyWorld": "Cosmere",
+    "legacyWorld": "Miral",
     "relationships": [
       {
         "targetId": "wind-and-truth",
@@ -2245,7 +2276,16 @@
     "browseCategories": [
       "Magic & Worldbuilding"
     ],
-    "workType": "Short Story"
+    "workType": "Novel",
+    "progressCategory": "main",
+    "teaser": {
+      "text": "A wry, fable-like fantasy told with a storyteller's voice, blending court intrigue, moral defiance, and moments of sharp humor with heavier stakes.",
+      "review": {
+        "factualVerification": "approved",
+        "spoilerReview": "approved",
+        "approval": "approved"
+      }
+    }
   },
   {
     "id": "sunlit-man",
@@ -2328,7 +2368,8 @@
       "Dark & Intense",
       "Magic & Worldbuilding"
     ],
-    "workType": "Novel"
+    "workType": "Novel",
+    "progressCategory": "main"
   },
   {
     "id": "drominad-essay",
@@ -2387,7 +2428,8 @@
           "approximate": true
         }
       ]
-    }
+    },
+    "progressCategory": "extra"
   },
   {
     "id": "isles-of-emberdark",
@@ -2464,6 +2506,7 @@
       "Magic & Worldbuilding",
       "Adventure & Action"
     ],
-    "workType": "Novel"
+    "workType": "Novel",
+    "progressCategory": "main"
   }
 ]

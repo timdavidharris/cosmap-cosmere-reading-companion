@@ -1,4 +1,4 @@
-import { BOOKS, getCollectionsForWork, getStatus, getWorkMetadataValue } from "./catalog.js";
+import { BOOKS, getCollectionsForWork, getStatus, getWorkMetadataValue, isMainProgressWork } from "./catalog.js";
 import { getBrowseCategories } from "./browseCategories.js";
 import { compareBookLengths, getBookLengthDisplay } from "./bookMeasurements.js";
 
@@ -28,6 +28,7 @@ export function getFilteredAndSortedBooks(state, books = BOOKS, collections) {
   const q = state.searchQuery.trim().toLowerCase();
 
   const filtered = books.filter((b) => {
+    if (!isMainProgressWork(b)) return false;
     const st = getStatus(b, state.completed);
     if (state.activeTab === "unlocked" && st !== "unlocked") return false;
     if (state.activeTab === "unread" && st === "completed") return false;

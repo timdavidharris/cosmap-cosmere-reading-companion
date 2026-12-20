@@ -1,11 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { getAchievementOverview } from "../src/lib/achievements.js";
-import { getProgressSummary } from "../src/lib/catalog.js";
+import { getExtrasProgressSummary, getProgressSummary } from "../src/lib/catalog.js";
 import { getShareProgressData } from "../src/lib/shareProgress.js";
 
 const work = (id, title, series) => ({ id, title, series });
 
 describe("share progress data preparation", () => {
+  it("omits Extras progress unless explicitly requested", () => {
+    expect(getShareProgressData({ completedWorkIds: ["scadrial-essay"] }).extrasProgress).toBeNull();
+    expect(getShareProgressData({ completedWorkIds: ["scadrial-essay"], includeExtras: true }).extrasProgress.completed).toBe(1);
+  });
+
   it("groups a fully completed series as one Complete milestone", () => {
     const works = [
       work("a", "Work A", "Series Alpha #1"),
@@ -96,18 +101,28 @@ describe("share progress data preparation", () => {
     ]);
   });
 
-  it("groups Arcanum Unbounded system essays into one share milestone", () => {
+  it("keeps system essays out of the main shared reading journey", () => {
     const result = getShareProgressData({
       completedWorkIds: ["scadrial-essay", "taldain-essay"],
+      includeExtras: true,
     });
 
-    expect(result.journey).toEqual([{
-      type: "series",
-      label: "Arcanum Unbounded System Essays",
-      completedCount: 2,
-      totalCount: 6,
-      status: "In progress",
-    }]);
+    expect(result.journey).toEqual([]);
+    expect(result.progress.total).toBe(25);
+    expect(result.progress.completed).toBe(0);
+    expect(result.extrasProgress).toEqual({ completed: 2, total: 10, percentage: 20 });
+  });
+
+  it("omits Extras from both shared journey entries and currently-reading labels", () => {
+    const result = getShareProgressData({
+      completedWorkIds: ["scadrial-essay"],
+      readingWorkIds: ["eleventh-metal"],
+      includeExtras: true,
+    });
+    expect(result.journey).toEqual([]);
+    expect(result.currentlyReading).toEqual([]);
+    expect(result.progress.completed).toBe(0);
+    expect(result.extrasProgress).toEqual({ completed: 1, total: 10, percentage: 10 });
   });
 
   it("groups the catalog's numbered works under their distinct era labels", () => {
@@ -119,7 +134,7 @@ describe("share progress data preparation", () => {
       type: "series",
       label: "Mistborn Era 1",
       completedCount: 3,
-      totalCount: 5,
+      totalCount: 4,
       status: "In progress",
     });
     expect(result.journey.some(({ label }) => label === "Mistborn Era 2")).toBe(false);
@@ -199,7 +214,7 @@ describe("share progress data preparation", () => {
 
   it("reuses authoritative progress and achievement calculations without exposing achievement details", () => {
     const completedWorkIds = ["final-empire", "well-of-ascension"];
-    const result = getShareProgressData({ completedWorkIds });
+    const result = getShareProgressData({ completedWorkIds, includeExtras: true });
     const progress = getProgressSummary(completedWorkIds);
     const achievements = getAchievementOverview(completedWorkIds);
 
@@ -208,10 +223,17 @@ describe("share progress data preparation", () => {
       total: progress.total,
       percentage: Math.round((progress.completed / progress.total) * 100),
     });
+    const extrasProgress = getExtrasProgressSummary(completedWorkIds);
+    expect(result.extrasProgress).toEqual({
+      completed: extrasProgress.completed,
+      total: extrasProgress.total,
+      percentage: Math.round((extrasProgress.completed / extrasProgress.total) * 100),
+    });
     expect(result.unlockedAchievementCount).toBe(achievements.unlockedCount);
     expect(Object.keys(result)).toEqual([
       "progress",
       "journey",
+      "extrasProgress",
       "unlockedAchievementCount",
       "currentlyReading",
     ]);

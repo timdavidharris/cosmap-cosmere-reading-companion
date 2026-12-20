@@ -4,6 +4,7 @@ import { drawShareProgressImage, getShareImageDimensions } from "../src/lib/shar
 const baseData = {
   progress: { completed: 12, total: 80, percentage: 15 },
   journey: [],
+  extrasProgress: { completed: 3, total: 10, percentage: 30 },
   unlockedAchievementCount: 3,
   currentlyReading: [],
 };
@@ -34,13 +35,17 @@ describe("share progress image layout", () => {
       ...baseData,
       progress: { completed: 12, total: 80, percentage: 15 },
       unlockedAchievementCount: 4,
-    });
+    }, { includeExtras: true });
 
     expect(calls.arcs.some(([, , , start, end]) => start === Math.PI && end === Math.PI * 2)).toBe(true);
     expect(calls.labels).toContain("15%");
     expect(calls.alignedLabels.find(({ text }) => text === "15%").y).toBe(416);
     expect(calls.labels).toContain("12 / 80");
     expect(calls.labels).toContain("works completed");
+    expect(calls.labels).toContain("BEYOND THE MAIN JOURNEY");
+    expect(calls.labels).toContain("Extras collection");
+    expect(calls.labels).toContain("3 of 10 complete");
+    expect(calls.labels).toContain("Stories, essays, and other supplementary works");
     expect(calls.labels).toContain("4");
     expect(calls.labels).not.toContain("Individual milestone");
     const gauge = calls.arcs.find(([, , radius]) => radius === 76);
@@ -63,6 +68,47 @@ describe("share progress image layout", () => {
       [490, 166, 18],
       [490, 166, 18],
     ]);
+  });
+
+  it("uses the celebration border when the Extras collection is fully complete", () => {
+    const renderStrokeStyles = (data, theme = "light") => {
+      const strokeStyles = [];
+      const context = {
+        beginPath() {}, scale() {}, arc() {}, fill() {}, fillRect() {},
+        roundRect() {}, moveTo() {}, lineTo() {},
+        measureText(text) { return { width: String(text).length * 10 }; },
+        fillText() {},
+        stroke() { strokeStyles.push(context.strokeStyle); },
+      };
+      drawShareProgressImage({ getContext: () => context }, data, { includeExtras: true, theme });
+      return strokeStyles;
+    };
+
+    const completeData = {
+      ...baseData,
+      extrasProgress: { completed: 10, total: 10, percentage: 100 },
+    };
+    const incompleteData = {
+      ...baseData,
+      extrasProgress: { completed: 9, total: 10, percentage: 90 },
+    };
+
+    expect(renderStrokeStyles(completeData, "light")).toContain("#c49a55");
+    expect(renderStrokeStyles(completeData, "dark")).toContain("#e0b96e");
+    expect(renderStrokeStyles(incompleteData, "light")).not.toContain("#c49a55");
+  });
+
+  it("omits the Extras section by default", () => {
+    const labels = [];
+    const context = {
+      beginPath() {}, scale() {}, arc() {}, fill() {}, stroke() {}, fillRect() {},
+      roundRect() {}, moveTo() {}, lineTo() {},
+      measureText(text) { return { width: String(text).length * 10 }; },
+      fillText(text) { labels.push(String(text)); },
+    };
+    drawShareProgressImage({ getContext: () => context }, baseData);
+    expect(labels).not.toContain("BEYOND THE MAIN JOURNEY");
+    expect(labels).not.toContain("Extras collection");
   });
 
   it("renders an optional display name and defaults to an anonymous image", () => {
@@ -173,6 +219,13 @@ describe("share progress image layout", () => {
 
     expect(dimensions.width).toBe(1026);
     expect(dimensions.height).toBeGreaterThanOrEqual(787);
+  });
+
+  it("reserves space for the Extras collection only when selected", () => {
+    const withoutExtras = getShareImageDimensions(baseData);
+    const withExtras = getShareImageDimensions(baseData, { includeExtras: true });
+    expect(withExtras.height).toBeGreaterThan(withoutExtras.height);
+    expect(withExtras.height - withoutExtras.height).toBeGreaterThan(0);
   });
 
   it("allocates additional height for journey milestones", () => {

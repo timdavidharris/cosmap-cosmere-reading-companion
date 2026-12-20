@@ -10,8 +10,8 @@ import {
 } from "../src/lib/achievements.js";
 
 describe("derived reader achievements", () => {
-  it("defines exactly the three approved categories", () => {
-    expect(ACHIEVEMENT_CATEGORIES).toEqual(["Worlds", "Series & Arcs", "Cosmere Milestones"]);
+  it("defines the four approved achievement categories", () => {
+    expect(ACHIEVEMENT_CATEGORIES).toEqual(["Worlds", "Series & Arcs", "Cosmere Milestones", "Extras"]);
     expect(new Set(ACHIEVEMENTS.map(({ category }) => category))).toEqual(new Set(ACHIEVEMENT_CATEGORIES));
   });
 
@@ -35,6 +35,19 @@ describe("derived reader achievements", () => {
     expect(one.unlockedCount).toBe(1);
     expect(five.unlocked.some(({ id }) => id === "cosmere-five-works")).toBe(true);
     expect(five.unlockedCount).toBe(2);
+  });
+
+  it("keeps Extras out of main milestones and awards a separate Extras completion achievement", () => {
+    const extrasAchievement = ACHIEVEMENTS.find(({ id }) => id === "extras-complete");
+    expect(extrasAchievement.category).toBe("Extras");
+    expect(extrasAchievement.rule.workIds).toHaveLength(10);
+
+    const allExtras = getAchievementOverview(extrasAchievement.rule.workIds);
+    expect(allExtras.unlocked.some(({ id }) => id === "extras-complete")).toBe(true);
+    expect(allExtras.unlocked.some(({ id }) => id === "cosmere-first-step")).toBe(false);
+
+    const mainMilestone = getAchievementOverview(["scadrial-essay", "eleventh-metal"]);
+    expect(mainMilestone.unlocked.some(({ id }) => id === "cosmere-first-step")).toBe(false);
   });
 
   it("is retroactive and relocks when a completion is reversed", () => {
@@ -75,7 +88,7 @@ describe("derived reader achievements", () => {
     const extraWork = { id: "future-work" };
     const grownCatalog = [...WORKS, extraWork];
     const original = ACHIEVEMENTS.find(({ id }) => id === "cosmere-complete-catalog");
-    const overview = getAchievementOverview([...original.rule.eligibleWorkIds, extraWork.id], ACHIEVEMENTS, grownCatalog);
+    const overview = getAchievementOverview([...WORKS.map(({ id }) => id), extraWork.id], ACHIEVEMENTS, grownCatalog);
 
     expect(original.rule.eligibleWorkIds).not.toContain(extraWork.id);
     expect(overview.unlockedCount).toBe(ACHIEVEMENTS.length);
@@ -156,7 +169,7 @@ describe("achievement unlock notifications", () => {
     const after = [...selAchievement.rule.workIds, "warbreaker"];
     const newlyUnlocked = getNewlyUnlockedAchievements(before, after);
 
-    expect(newlyUnlocked.map(({ id }) => id)).toEqual(["world-sel", "cosmere-five-works"]);
+    expect(newlyUnlocked.map(({ id }) => id)).toEqual(["world-sel"]);
   });
 });
 

@@ -1,4 +1,4 @@
-import { BOOK_MAP, getStatus } from "./progress.js";
+import { BOOK_MAP, getStatus, isMainProgressWork } from "./catalog.js";
 
 // Progress is normalized centrally so every UI action follows the same rules.
 // A book may be completed, currently reading, or up next—but never more than one.
@@ -14,13 +14,13 @@ export function normalize(state) {
   const claimed = new Set(state.completed);
   state.readingIds = state.readingIds.filter((id) => {
     const book = BOOK_MAP[id];
-    if (!book || claimed.has(id) || getStatus(book, state.completed) !== "unlocked") return false;
+    if (!book || !isMainProgressWork(book) || claimed.has(id) || getStatus(book, state.completed) !== "unlocked") return false;
     claimed.add(id);
     return true;
   });
   state.upNextIds = state.upNextIds.filter((id) => {
     const book = BOOK_MAP[id];
-    if (!book || claimed.has(id) || getStatus(book, state.completed) !== "unlocked") return false;
+    if (!book || !isMainProgressWork(book) || claimed.has(id) || getStatus(book, state.completed) !== "unlocked") return false;
     claimed.add(id);
     return true;
   });
@@ -66,7 +66,7 @@ export function moveCompleted(state, id, direction) {
 }
 
 function toggleShelf(state, id, shelf, otherShelf) {
-  if (!BOOK_MAP[id]) return;
+  if (!isMainProgressWork(BOOK_MAP[id])) return;
 
   normalize(state);
 

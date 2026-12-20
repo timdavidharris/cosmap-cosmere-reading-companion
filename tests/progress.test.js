@@ -1,7 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { BOOKS, BOOK_MAP, getStatus, getMissingPrereqs, getProgressSummary } from "../src/lib/progress.js";
 import { getFilteredAndSortedBooks } from "../src/lib/filters.js";
-import { formatPublicationDate, renderPrerequisitePills } from "../src/ui/bookViews.js";
+import { isMainProgressWork, getExtrasProgressSummary } from "../src/lib/catalog.js";
+import { formatPublicationDate, renderPrerequisitePills, renderContent } from "../src/ui/bookViews.js";
 
 describe("book data integrity", () => {
   it("has unique ids", () => {
@@ -37,31 +38,31 @@ describe("publication date sorting", () => {
     searchQuery: "",
   };
 
-  it("sorts all works from oldest to newest publication date", () => {
+  it("sorts main works from oldest to newest publication date", () => {
     const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "publication-oldest" });
     expect(sorted.map((book) => book.publicationDate)).toEqual(
-      [...BOOKS].map((book) => book.publicationDate).sort()
+      BOOKS.filter(isMainProgressWork).map((book) => book.publicationDate).sort()
     );
   });
 
-  it("sorts all works from newest to oldest publication date", () => {
+  it("sorts main works from newest to oldest publication date", () => {
     const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "publication-newest" });
     expect(sorted.map((book) => book.publicationDate)).toEqual(
-      [...BOOKS].map((book) => book.publicationDate).sort().reverse()
+      BOOKS.filter(isMainProgressWork).map((book) => book.publicationDate).sort().reverse()
     );
   });
 
 
-  it("puts verified anthology essays first in shortest-first sorting", () => {
+  it("keeps extras out of main-work sorting while tracking them separately", () => {
     const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "shortest", bookLengthDisplay: "both" });
-    const essayIds = new Set(["scadrial-essay", "taldain-essay", "selish-essay", "threnodite-essay", "rosharan-essay", "drominad-essay"]);
-    expect(sorted.slice(0, essayIds.size).map((book) => book.id).sort()).toEqual([...essayIds].sort());
+    expect(sorted.every((book) => book.progressCategory === "main")).toBe(true);
+    expect(getExtrasProgressSummary([]).total).toBe(10);
   });
 
-  it("sorts by in-world chronology without changing chronology values", () => {
+  it("sorts main works by in-world chronology without changing chronology values", () => {
     const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "chronological" });
     expect(sorted.map((book) => book.chronoOrder)).toEqual(
-      [...BOOKS].map((book) => book.chronoOrder).sort((a, b) => a - b)
+      BOOKS.filter(isMainProgressWork).map((book) => book.chronoOrder).sort((a, b) => a - b)
     );
   });
 
@@ -72,6 +73,73 @@ describe("publication date sorting", () => {
   });
 });
 
+
+describe("Extras library presentation", () => {
+  it("renders Extras in their own compact section, outside the main work cards", () => {
+    const nodes = {
+      "content-area": { innerHTML: "" },
+      "extras-area": { innerHTML: "" },
+      "results-summary": { textContent: "" },
+    };
+    const previousDocument = globalThis.document;
+    globalThis.document = { getElementById: (id) => nodes[id] ?? null };
+    try {
+      renderContent({
+        completed: [],
+        readingIds: [],
+        upNextIds: [],
+        activeTab: "all",
+        browseCategoryFilter: "ALL",
+        worldFilter: "ALL",
+        searchQuery: "",
+        sortBy: "readiness",
+        viewMode: "cards",
+        bookLengthDisplay: "both",
+      });
+
+      expect(nodes["extras-area"].innerHTML).toContain("Extras &amp; System Essays");
+      expect(nodes["extras-area"].innerHTML).toContain("The Scadrian System Essay");
+      expect(nodes["extras-area"].innerHTML).toContain("The Eleventh Metal");
+      expect(nodes["extras-area"].innerHTML).toContain("0 of 10 complete");
+      expect(nodes["content-area"].innerHTML).not.toContain("The Scadrian System Essay");
+      expect(nodes["content-area"].innerHTML).toContain("Fires of December");
+      expect(nodes["results-summary"].textContent).toBe("25 of 25 books");
+    } finally {
+      if (previousDocument === undefined) delete globalThis.document;
+      else globalThis.document = previousDocument;
+    }
+  });
+
+  it("keeps Extras out of the personal main-reading Timeline", () => {
+    const nodes = {
+      "content-area": { innerHTML: "" },
+      "extras-area": { innerHTML: "" },
+      "results-summary": { textContent: "" },
+    };
+    const previousDocument = globalThis.document;
+    globalThis.document = { getElementById: (id) => nodes[id] ?? null };
+    try {
+      renderContent({
+        completed: ["scadrial-essay", "warbreaker"],
+        readingIds: [],
+        upNextIds: [],
+        activeTab: "all",
+        browseCategoryFilter: "ALL",
+        worldFilter: "ALL",
+        searchQuery: "",
+        sortBy: "readiness",
+        viewMode: "timeline",
+        bookLengthDisplay: "both",
+      });
+      expect(nodes["content-area"].innerHTML).toContain("Warbreaker");
+      expect(nodes["content-area"].innerHTML).not.toContain("Scadrian System Essay");
+      expect(nodes["results-summary"].textContent).toBe("1 completed work");
+    } finally {
+      if (previousDocument === undefined) delete globalThis.document;
+      else globalThis.document = previousDocument;
+    }
+  });
+});
 
 describe("publication date display precision", () => {
   it("shows month-only publication dates without implying a specific day", () => {
@@ -125,13 +193,14 @@ describe("unlockHints (spoiler-safe 'Why wait?' notes)", () => {
 describe("shared progress summary", () => {
   it("counts completed, unlocked, and locked works consistently", () => {
     const summary = getProgressSummary([]);
-    expect(summary.total).toBe(BOOKS.length);
+    expect(summary.total).toBe(25);
     expect(summary.completed).toBe(0);
     expect(summary.unlocked + summary.locked).toBe(summary.total);
 
     const completed = getProgressSummary(["warbreaker"]);
     expect(completed.completed).toBe(1);
     expect(completed.total).toBe(completed.completed + completed.unlocked + completed.locked);
+    expect(getExtrasProgressSummary([]).total).toBe(10);
   });
 });
 

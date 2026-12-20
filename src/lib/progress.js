@@ -5,5 +5,8 @@ export {
   getStatus,
   getMissingPrereqs,
   getProgressSummary,
+  getExtrasProgressSummary,
+  isExtraWork,
+  isMainProgressWork,
   validatePrerequisiteGraph,
 } from "./catalog.js";

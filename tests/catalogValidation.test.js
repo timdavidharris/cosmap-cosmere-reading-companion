@@ -9,6 +9,7 @@ const validWork = (id, overrides = {}) => ({
   relationships: [],
   browseCategories: [],
   workType: "Novel",
+  progressCategory: "main",
   unlockHints: ["setting-magic"],
   ...overrides,
 });
@@ -62,8 +63,35 @@ describe("target catalog validation", () => {
       });
     expect(validateWorksCatalog([
       validWork("graphic-work", { workType: "Graphic Novel" }),
-      validWork("essay-work", { workType: "Essay" }),
+      validWork("essay-work", { workType: "Essay", progressCategory: "extra" }),
     ])).toEqual([]);
+  });
+
+  it("requires an explicit main or extra progress category", () => {
+    const missing = validWork("missing-progress-category");
+    delete missing.progressCategory;
+    expect(validateWorksCatalog([missing])).toContainEqual({
+      code: "missing-progress-category",
+      recordId: "missing-progress-category",
+      path: "progressCategory",
+    });
+    expect(validateWorksCatalog([validWork("invalid-progress-category", { progressCategory: "supplemental" })]))
+      .toContainEqual({
+        code: "invalid-progress-category",
+        recordId: "invalid-progress-category",
+        path: "progressCategory",
+      });
+    expect(validateWorksCatalog([
+      validWork("main-work", { progressCategory: "main" }),
+      validWork("extra-work", { workType: "Essay", progressCategory: "extra" }),
+    ])).toEqual([]);
+    expect(validateWorksCatalog([
+      validWork("essay-in-main", { workType: "Essay", progressCategory: "main" }),
+      validWork("novel-in-extras", { workType: "Novel", progressCategory: "extra" }),
+    ]).map(({ code }) => code)).toEqual([
+      "progress-category-work-type-mismatch",
+      "progress-category-work-type-mismatch",
+    ]);
   });
 
   it("keeps series optional and rejects retired catalog fields", () => {

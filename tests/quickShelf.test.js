@@ -33,6 +33,9 @@ describe("reading journey section headings", () => {
     expect(shouldShowPickUpHeader(makeState())).toBe(false);
     expect(shouldShowPickUpHeader(makeState({ upNextIds: ["warbreaker"] }))).toBe(false);
   });
+  it("does not show the main journey header when only Extras are completed", () => {
+    expect(shouldShowPickUpHeader(makeState({ completed: ["scadrial-essay"] }))).toBe(false);
+  });
   it("shows Pick up where you left off after reading starts or a work is completed", () => {
     expect(shouldShowPickUpHeader(makeState({ readingIds: ["reading-work"] }))).toBe(true);
     expect(shouldShowPickUpHeader(makeState({ completed: ["reading-work"] }))).toBe(true);

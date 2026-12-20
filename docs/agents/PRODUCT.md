@@ -18,6 +18,10 @@ Readers at different stages of familiarity with the books, including newcomers w
 - **Respect progress and privacy:** make progress usable locally and support account-backed sync when configured.
 - **Focused scope:** improve navigation and confidence without turning the app into a spoiler encyclopedia.
 
+## Main works and Extras
+
+The primary reading journey tracks novels, epic novels, novellas, and graphic novels. Essays and short stories are supplementary Extras: they remain discoverable and individually completable in a dedicated library section, with a separate progress count and completion achievement. Extras do not inflate the main progress gauge or appear in primary Up Next/recommendation shelves. Literary form and progress classification are separate catalog concepts.
+
 ## Product language
 
 Prefer neutral, practical descriptions such as “ready to read,” “requires groundwork,” and “suggested starting path.” Avoid marketing copy that promises a universally correct reading order. Do not expose advanced lore as a reward for simply opening a locked item.

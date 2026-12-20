@@ -1,4 +1,4 @@
-import { COLLECTIONS, getCollectionsForWork, getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getWhyWaitOptions, getApprovedTeaser, hasMainCharacterRoster, BOOKS } from "../lib/catalog.js";
+import { COLLECTIONS, getCollectionsForWork, getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getWhyWaitOptions, getApprovedTeaser, hasMainCharacterRoster, getExtrasProgressSummary, isExtraWork, isMainProgressWork, BOOKS } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 import { getBookLengthDisplay } from "../lib/bookMeasurements.js";
@@ -145,15 +145,94 @@ function renderBookLength(book, state) {
   return `<span class="book-length" title="${escapeHtml(display.title)}" aria-label="Book length: ${escapeHtml(display.text)}">${escapeHtml(display.text)}</span>`;
 }
 
+function renderExtraPrerequisites(work, status, completedWorkIds = []) {
+  if (status !== "locked") return "";
+  const missing = getMissingPrereqs(work, completedWorkIds);
+  if (missing.length === 0) return "";
+  return `
+    <div class="lore-box extra-work-prerequisites">
+      <strong>Requires:</strong>
+      ${renderPrerequisitePills(missing)}
+    </div>
+  `;
+}
+
+function renderExtrasLibrary(state, books = BOOKS, collections = COLLECTIONS) {
+  const container = document.getElementById("extras-area");
+  if (!container) return;
+  const wasOpen = container.querySelector?.(".extras-library")?.open === true;
+
+  const extras = books.filter(isExtraWork).sort((a, b) => {
+    const essayOrder = Number(a.workType === "Essay") - Number(b.workType === "Essay");
+    return essayOrder || a.browseOrder - b.browseOrder;
+  });
+  if (extras.length === 0) {
+    container.innerHTML = "";
+    return;
+  }
+
+  const progress = getExtrasProgressSummary(state.completed);
+  const cards = extras.map((work) => {
+    const status = getStatus(work, state.completed);
+    const publicationYear = typeof work.publicationDate === "string"
+      ? work.publicationDate.slice(0, 4)
+      : "";
+    const cardClass = status === "completed" ? "status-completed" : `status-${status}`;
+
+    return `
+      <li class="extra-work-row">
+        <article class="book-card extra-work-card ${cardClass}" id="book-${escapeHtml(work.id)}">
+          <div class="book-card-main">
+            <div class="card-top">
+              <div class="book-heading">
+                <div class="badges">
+                  ${statusLabel(work, status, state)}
+                  <span class="badge badge-world">${escapeHtml(work.world)}</span>
+                </div>
+                <h3 class="book-title extra-work-title">${escapeHtml(work.title)}</h3>
+                ${renderSeriesMetadata(work)}
+                ${renderCollectionMetadata(work, collections)}
+                ${renderWorkType(work, state.completed)}
+              </div>
+              <label class="check-label">
+                <input type="checkbox" data-toggle="${escapeHtml(work.id)}" ${status === "completed" ? "checked" : ""} aria-label="${escapeHtml(getBookAccessibleLabel(work, state.completed))}" />
+                <span>Read</span>
+              </label>
+            </div>
+            <div class="meta-line">
+              ${renderBookLength(work, state)}
+              ${publicationYear ? `<span>Published ${escapeHtml(publicationYear)}</span>` : ""}
+            </div>
+            ${renderExtraPrerequisites(work, status, state.completed)}
+          </div>
+        </article>
+      </li>
+    `;
+  }).join("");
+
+  container.innerHTML = `
+    <details class="extras-library" ${wasOpen ? "open" : ""}>
+      <summary>
+        <span class="extras-library-title">Extras &amp; System Essays</span>
+        <span class="extras-library-progress">${progress.completed} of ${progress.total} complete</span>
+      </summary>
+      <p class="extras-library-description">Supplementary stories and system essays, tracked separately from your main reading progress.</p>
+      <ul class="extras-library-list">${cards}</ul>
+    </details>
+  `;
+}
+
 export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
   const container = document.getElementById("content-area");
-  const list = getFilteredAndSortedBooks(state, books, collections);
+  const mainWorks = books.filter(isMainProgressWork);
+  renderExtrasLibrary(state, books, collections);
+  const list = getFilteredAndSortedBooks(state, mainWorks, collections);
   const summary = document.getElementById("results-summary");
-  if (summary) summary.textContent = `${list.length} of ${books.length} books`;
+  if (summary) summary.textContent = `${list.length} of ${mainWorks.length} books`;
 
   if (state.viewMode === "timeline") {
     const history = state.completed
-      .map((id) => books.find((book) => book.id === id))
+      .map((id) => mainWorks.find((book) => book.id === id))
       .filter(Boolean);
     if (summary) summary.textContent = `${history.length} completed work${history.length === 1 ? "" : "s"}`;
 
@@ -192,7 +271,7 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
   }
 
   if (list.length === 0) {
-    container.innerHTML = `<div class="empty-state"><strong>No books found</strong><p>Try another search, switch reading-status tabs, or adjust your filters.</p></div>`;
+    container.innerHTML = `<div class="empty-state"><strong>No main works found</strong><p>Try another search, switch reading-status tabs, or adjust your filters.</p></div>`;
     return;
   }
 

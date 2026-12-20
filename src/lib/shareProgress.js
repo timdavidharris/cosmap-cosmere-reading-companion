@@ -1,7 +1,9 @@
 import {
   WORKS,
+  getExtrasProgressSummary,
   getProgressSummary,
   getWorkMetadataValue,
+  isMainProgressWork,
 } from "./catalog.js";
 import { getAchievementOverview } from "./achievements.js";
 
@@ -28,6 +30,7 @@ export function getShareProgressData({
   completedWorkIds = [],
   readingWorkIds = [],
   includeCurrentlyReading = true,
+  includeExtras = false,
   works = WORKS,
 } = {}) {
   const completedIds = uniqueStrings(completedWorkIds);
@@ -35,19 +38,15 @@ export function getShareProgressData({
   const completedPosition = new Map(completedIds.map((id, index) => [id, index]));
 
   const displayableWorks = (Array.isArray(works) ? works : []).flatMap((work) => {
-    if (!work || typeof work.id !== "string" || !work.id) return [];
+    if (!work || typeof work.id !== "string" || !work.id || !isMainProgressWork(work)) return [];
     const title = getWorkMetadataValue(work, "title", completedIds);
     if (!isDisplayableText(title)) return [];
 
     const series = getWorkMetadataValue(work, "series", completedIds);
-    const workType = getWorkMetadataValue(work, "workType", completedIds);
     const safeSeries = isDisplayableText(series) ? series.trim() : null;
-    const isSystemEssay = workType === "Essay" && title.trim().endsWith(" System Essay");
-    const seriesGroupLabel = isSystemEssay
-      ? "Arcanum Unbounded System Essays"
-      : safeSeries && safeSeries.toLowerCase() !== "standalone"
-        ? getSeriesGroupLabel(safeSeries)
-        : null;
+    const seriesGroupLabel = safeSeries && safeSeries.toLowerCase() !== "standalone"
+      ? getSeriesGroupLabel(safeSeries)
+      : null;
 
     return [{
       id: work.id,
@@ -121,6 +120,7 @@ export function getShareProgressData({
   // Reuse the application's authoritative calculations. Only the unlocked
   // count crosses this boundary; locked achievement identities/copy do not.
   const progress = getProgressSummary(completedIds);
+  const extrasProgress = getExtrasProgressSummary(completedIds);
   const achievements = getAchievementOverview(completedIds);
 
   return {
@@ -132,6 +132,13 @@ export function getShareProgressData({
         : 0,
     },
     journey,
+    extrasProgress: includeExtras ? {
+      completed: extrasProgress.completed,
+      total: extrasProgress.total,
+      percentage: extrasProgress.total > 0
+        ? Math.round((extrasProgress.completed / extrasProgress.total) * 100)
+        : 0,
+    } : null,
     unlockedAchievementCount: achievements.unlockedCount,
     currentlyReading,
   };

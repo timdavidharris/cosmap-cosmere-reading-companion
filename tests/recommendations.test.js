@@ -8,12 +8,14 @@ const work = (id, {
   pages,
   audioHours,
   workType = "Novel",
+  progressCategory = ["Essay", "Short Story"].includes(workType) ? "extra" : "main",
   relationships = [],
 } = {}) => ({
   id,
   title: id,
   series,
   workType,
+  progressCategory,
   world,
   browseOrder,
   relationships,
@@ -48,6 +50,18 @@ describe("reading recommendations", () => {
         basis: "different-world",
         meaningfullyDifferentLength: false,
       },
+    });
+  });
+
+  it("uses the latest completed main work as its anchor when an Extra was completed afterward", () => {
+    const works = [
+      work("anchor", { series: "Sample Series #1" }),
+      work("extra", { series: "Sample Series", workType: "Essay" }),
+      work("next", { series: "Sample Series #2" }),
+    ];
+    expect(getReadingRecommendations(["anchor", "extra"], { works }).continueJourney).toEqual({
+      workId: "next",
+      basis: "same-series",
     });
   });
 
@@ -104,7 +118,7 @@ describe("reading recommendations", () => {
     });
   });
 
-  it("allows an essay as change of pace when it is the only eligible different-world candidate", () => {
+  it("does not recommend an essay when it is the only eligible different-world candidate", () => {
     const works = [
       work("anchor", { series: "Anchor Series", pages: 400 }),
       work("essay", {
@@ -115,11 +129,7 @@ describe("reading recommendations", () => {
       }),
     ];
 
-    expect(getReadingRecommendations(["anchor"], { works }).changeOfPace).toEqual({
-      workId: "essay",
-      basis: "different-world",
-      meaningfullyDifferentLength: true,
-    });
+    expect(getReadingRecommendations(["anchor"], { works }).changeOfPace).toBeNull();
   });
 
   it("uses audio duration when page measurements are not comparable", () => {

@@ -85,7 +85,7 @@
           <path class="journey-progress-fill" id="progress-fill" d="M 12 80 A 68 68 0 0 1 148 80"/>
         </svg>
         <span class="journey-progress-value" id="progress-percent">0%</span>
-        <span class="journey-progress-count" id="progress-text">0 of 35 books read</span>
+        <span class="journey-progress-count" id="progress-text">0 of 25 main works read</span>
       </button>
       <button type="button" class="achievements-trigger" id="achievements-trigger" aria-label="View achievements" aria-haspopup="dialog" aria-controls="achievements-modal" title="View achievements">
         <svg class="achievements-trigger-medal" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -94,12 +94,12 @@
         </svg>
         <span class="achievements-trigger-copy">
           <span class="achievements-trigger-label">Achievements</span>
-          <span class="achievements-counts"><span id="achievements-unlocked-count">0 unlocked</span><span id="achievements-locked-count">16 locked</span></span>
+          <span class="achievements-counts"><span id="achievements-unlocked-count">0 unlocked</span><span id="achievements-locked-count">17 locked</span></span>
         </span>
       </button>
+      <div class="journey-stats" id="journey-stats" aria-label="Reading status summary"></div>
     </div>
-    <div class="journey-stats" id="journey-stats" aria-label="Reading status summary"></div>
-    <div class="quick-shelf-header" id="quick-shelf-header">
+<div class="quick-shelf-header" id="quick-shelf-header">
       <h3>Pick up where you left off</h3>
       <span id="shelf-subtitle">Your curated shelves and next suggestions</span>
     </div>
@@ -123,6 +123,10 @@
     <label class="share-progress-option" for="share-progress-current">
       <input type="checkbox" id="share-progress-current" checked />
       <span>Include Currently Reading</span>
+    </label>
+    <label class="share-progress-option" for="share-progress-extras">
+      <input type="checkbox" id="share-progress-extras" />
+      <span>Include Extras</span>
     </label>
     <div class="share-progress-preview-frame">
       <img id="share-progress-preview" alt="Preview of your CosMap reading journey PNG" hidden />
@@ -229,6 +233,7 @@
     <p id="results-summary" aria-live="polite"></p>
   </div>
   <main id="content-area"></main>
+  <section id="extras-area" aria-label="Supplementary works"></section>
   <footer class="app-disclaimer">The CosMap is an unofficial, fan-created project and is not affiliated with, sponsored by, or endorsed by Brandon Sanderson, Dragonsteel Entertainment, or any publisher. The Cosmere and all associated intellectual property belong to their respective rights holders. This project is intended for informational and entertainment purposes.</footer>
 </div>
 <dialog class="achievements-modal" id="achievements-modal" aria-labelledby="achievements-modal-title">

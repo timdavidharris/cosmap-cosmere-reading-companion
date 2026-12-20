@@ -5,6 +5,7 @@ import { getBookAccessibleLabel, renderContent, renderMainCharacters } from "../
 
 const contentArea = { innerHTML: "" };
 const resultsSummary = { textContent: "" };
+const extrasArea = { innerHTML: "", querySelector: () => null };
 
 function createState(viewMode, completed = []) {
   return {
@@ -25,6 +26,8 @@ describe("book view rendering", () => {
     vi.unstubAllGlobals();
     contentArea.innerHTML = "";
     resultsSummary.textContent = "";
+    extrasArea.innerHTML = "";
+    extrasArea.querySelector = () => null;
   });
 
   function stubDocument() {
@@ -32,6 +35,7 @@ describe("book view rendering", () => {
       getElementById(id) {
         if (id === "content-area") return contentArea;
         if (id === "results-summary") return resultsSummary;
+        if (id === "extras-area") return extrasArea;
         return null;
       },
     });
@@ -67,15 +71,101 @@ describe("book view rendering", () => {
     expect(resultsSummary.textContent).toBe("0 completed works");
   });
 
-  it("renders all catalog works as cards without retired connection or entity sections", () => {
+  it("renders main works as cards and Extras in their own library section", () => {
     stubDocument();
     expect(() => renderContent(createState("cards"))).not.toThrow();
     expect(contentArea.innerHTML).toContain('class="cards-grid"');
-    expect(contentArea.innerHTML.match(/class="book-card /g)).toHaveLength(BOOKS.length);
-    expect(resultsSummary.textContent).toBe(`${BOOKS.length} of ${BOOKS.length} books`);
+    expect(contentArea.innerHTML.match(/class="book-card /g)).toHaveLength(25);
+    expect(resultsSummary.textContent).toBe("25 of 25 books");
+    expect(extrasArea.innerHTML).toContain("Extras &amp; System Essays");
+    expect(extrasArea.innerHTML).toContain('class="book-card extra-work-card status-');
+    expect(extrasArea.innerHTML).toContain('class="book-title extra-work-title"');
+    expect(extrasArea.innerHTML).toContain('class="check-label"');
+    expect(extrasArea.innerHTML).toContain('class="meta-line"');
+    expect(extrasArea.innerHTML.match(/class="extra-work-row[^"]*"/g)).toHaveLength(10);
     expect(contentArea.innerHTML).not.toContain("<strong>Cosmere connections</strong>");
     expect(contentArea.innerHTML).not.toContain("<strong>Key entities:</strong>");
     expect(contentArea.innerHTML).not.toContain("Key characters");
+  });
+
+  it("preserves the Extras library expanded state when content rerenders", () => {
+    stubDocument();
+    extrasArea.querySelector = () => ({ open: false });
+    renderContent(createState("cards"));
+    expect(extrasArea.innerHTML).toContain('<details class="extras-library" >');
+    expect(extrasArea.innerHTML).not.toContain('<details class="extras-library" open>');
+
+    extrasArea.querySelector = () => ({ open: true });
+    renderContent(createState("cards", ["the-final-empire"]));
+    expect(extrasArea.innerHTML).toContain('<details class="extras-library" open>');
+  });
+
+  it("sorts all Essays after short stories in the Extras library", () => {
+    stubDocument();
+    renderContent(createState("cards"));
+    const titles = extrasArea.innerHTML.split('<h3 class="book-title extra-work-title">').slice(1)
+      .map((part) => part.split("</h3>")[0]);
+    const firstEssayIndex = titles.findIndex((title) => title.includes("System Essay"));
+    expect(firstEssayIndex).toBeGreaterThan(0);
+    expect(titles.slice(firstEssayIndex).every((title) => title.includes("System Essay"))).toBe(true);
+  });
+
+  it("restores Extra context without displaying teasers", () => {
+    stubDocument();
+    renderContent(createState("cards"));
+    const extras = extrasArea.innerHTML;
+    expect(extras).toContain("Scadrial");
+    expect(extras).toContain("Short Story");
+    expect(extras).toContain("Mistborn Era 1");
+    expect(extras).toContain("Published 2011");
+    expect(extras).toContain("22 pages");
+    expect(extras).toContain("Requires:");
+    expect(extras).toContain("The Final Empire");
+    expect(extras).not.toContain("book-teaser");
+    expect(extras).not.toContain("A wry, fable-like fantasy");
+  });
+
+  it("never displays approved teasers in the Extras library", () => {
+    stubDocument();
+    const extra = {
+      id: "synthetic-extra",
+      title: "Synthetic Extra",
+      world: "Synthetic",
+      workType: "Short Story",
+      progressCategory: "extra",
+      publicationDate: "2020-01-01",
+      publicationDatePrecision: "day",
+      browseOrder: 1,
+      relationships: [],
+      measurements: {},
+      browseCategories: [],
+      teaser: {
+        text: "Approved teaser that must stay hidden here.",
+        review: {
+          factualVerification: "approved",
+          spoilerReview: "approved",
+          approval: "approved",
+        },
+      },
+    };
+    renderContent(createState("cards"), [extra]);
+    expect(extrasArea.innerHTML).toContain("Synthetic Extra");
+    expect(extrasArea.innerHTML).not.toContain("Approved teaser that must stay hidden here.");
+  });
+
+  it("shows prerequisite details only for locked Extras", () => {
+    stubDocument();
+    renderContent(createState("cards", ["final-empire"]));
+    const getExtraRow = (title) => {
+      const start = extrasArea.innerHTML.indexOf(title);
+      const end = extrasArea.innerHTML.indexOf("</li>", start);
+      return extrasArea.innerHTML.slice(start, end);
+    };
+    const unlockedExtra = getExtraRow("The Eleventh Metal");
+    expect(unlockedExtra).not.toContain("Requires:");
+    const lockedExtra = getExtraRow("The Scadrian System Essay");
+    expect(lockedExtra).toContain("Requires:");
+    expect(lockedExtra).toContain("The Hero of Ages");
   });
 
   it("renders explicit work types for graphic novels and essays in cards and table view", () => {
@@ -85,11 +175,11 @@ describe("book view rendering", () => {
 
     renderContent(createState("cards"), [graphicNovel, essay]);
     expect(contentArea.innerHTML).toContain('aria-label="Work type: Graphic Novel">Graphic Novel</div>');
-    expect(contentArea.innerHTML).toContain('aria-label="Work type: Essay">Essay</div>');
+    expect(extrasArea.innerHTML).toContain("Essay");
 
     renderContent(createState("list"), [graphicNovel, essay]);
     expect(contentArea.innerHTML).toContain('aria-label="Work type: Graphic Novel">Graphic Novel</div>');
-    expect(contentArea.innerHTML).toContain('aria-label="Work type: Essay">Essay</div>');
+    expect(extrasArea.innerHTML).toContain("Essay");
   });
 
   it("prefers print page counts in Pages mode and falls back to complete audio when pages are missing", () => {
@@ -125,19 +215,19 @@ describe("book view rendering", () => {
     const essayIds = ["scadrial-essay", "taldain-essay", "selish-essay", "threnodite-essay", "rosharan-essay", "drominad-essay"];
     const essays = essayIds.map((id) => BOOKS.find((work) => work.id === id));
     renderContent({ ...createState("cards"), bookLengthDisplay: "pages" }, essays);
-    expect(contentArea.innerHTML.match(/4 pages/g)?.length).toBeGreaterThanOrEqual(6);
-    expect(contentArea.innerHTML).not.toContain("anthology");
+    expect(extrasArea.innerHTML.match(/4 pages/g)?.length).toBeGreaterThanOrEqual(6);
+    expect(extrasArea.innerHTML).not.toContain("anthology");
     renderContent({ ...createState("list"), bookLengthDisplay: "pages" }, essays);
-    expect(contentArea.innerHTML.match(/4 pages/g)?.length).toBeGreaterThanOrEqual(6);
-    expect(contentArea.innerHTML).not.toContain("anthology");
+    expect(extrasArea.innerHTML.match(/4 pages/g)?.length).toBeGreaterThanOrEqual(6);
+    expect(extrasArea.innerHTML).not.toContain("anthology");
   });
 
   it("prefers standard audiobook runtimes and falls back to pages when audio is missing", () => {
     stubDocument();
     renderContent({ ...createState("cards"), bookLengthDisplay: "audiobook" });
     expect(contentArea.innerHTML).toContain("audiobook");
-    const combo = contentArea.innerHTML.match(/<article class="book-card [^"]+" id="book-elsecaller-lopen">([\s\S]*?)<\/article>/);
-    expect(combo?.[1]).toContain("144 pages");
+    expect(extrasArea.innerHTML).toContain("Elsecaller");
+    expect(extrasArea.innerHTML).toContain("144 pages");
   });
 
 
@@ -148,10 +238,10 @@ describe("book view rendering", () => {
     const expected = ["~4m audiobook", "~4m audiobook", "~3m audiobook", "~4m audiobook", "~2m audiobook", "~5m audiobook"];
 
     renderContent({ ...createState("cards"), bookLengthDisplay: "audiobook" }, essays);
-    for (const runtime of expected) expect(contentArea.innerHTML).toContain(runtime);
+    for (const runtime of expected) expect(extrasArea.innerHTML).toContain(runtime);
     renderContent({ ...createState("list"), bookLengthDisplay: "audiobook" }, essays);
-    for (const runtime of expected) expect(contentArea.innerHTML).toContain(runtime);
-    expect(contentArea.innerHTML).not.toContain("anthology");
+    for (const runtime of expected) expect(extrasArea.innerHTML).toContain(runtime);
+    expect(extrasArea.innerHTML).not.toContain("anthology");
   });
 
   it("shows both available measurements in Both mode and in table view", () => {
@@ -164,8 +254,9 @@ describe("book view rendering", () => {
   it("retains prerequisite guidance and renders details only for cards with meaningful content", () => {
     stubDocument();
     renderContent(createState("cards"));
-    const lockedCount = BOOKS.filter((book) => getStatus(book, []) === "locked").length;
-    const detailsCount = BOOKS.filter((book) => getStatus(book, []) === "locked" || hasMainCharacterRoster(book)).length;
+    const mainWorks = BOOKS.filter((book) => book.progressCategory === "main");
+    const lockedCount = mainWorks.filter((book) => getStatus(book, []) === "locked").length;
+    const detailsCount = mainWorks.filter((book) => getStatus(book, []) === "locked" || hasMainCharacterRoster(book)).length;
     expect(contentArea.innerHTML.match(/class="lore-box"/g) ?? []).toHaveLength(lockedCount);
     expect(contentArea.innerHTML.match(/<details class="book-details">/g) ?? []).toHaveLength(detailsCount);
     expect(contentArea.innerHTML).toContain("Why wait?");
@@ -215,7 +306,7 @@ describe("book view rendering", () => {
     stubDocument();
     renderContent(createState("list"));
     expect(contentArea.innerHTML).toContain('class="list-table-wrap"');
-    expect(contentArea.innerHTML.match(/<tr id="book-/g)).toHaveLength(BOOKS.length);
+    expect(contentArea.innerHTML.match(/<tr id="book-/g)).toHaveLength(25);
     expect(contentArea.innerHTML).toContain("<th>Prerequisites</th>");
     expect(contentArea.innerHTML).not.toContain("Connections / Why wait?");
     expect(contentArea.innerHTML).not.toContain("tie-in-cell");

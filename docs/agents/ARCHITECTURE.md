@@ -11,7 +11,7 @@ CosMap is a browser application built with vanilla JavaScript ES modules and Vit
 - `src/data/works.json`: canonical structured work catalog and metadata. Treat values as potentially spoiler-bearing; consult [SPOILER_POLICY.md](SPOILER_POLICY.md) before inspecting them.
 - `src/lib/catalog.js`: unified catalog loading, relationship resolution, readiness, and policy-aware metadata access.
 - `src/lib/catalogValidation.js`: spoiler-neutral structural validator for the canonical catalog model.
-- `src/lib/progress.js`: catalog access, prerequisite-based status, missing prerequisites, and progress summaries.
+- `src/lib/progress.js`: compatibility exports for catalog access, prerequisite-based status, missing prerequisites, and main/Extras progress summaries.
 - `src/lib/actions.js`: normalized progress transitions and mutually exclusive reading shelves.
 - `src/lib/filters.js`, `src/lib/browseCategories.js`, `src/lib/browseCategoryTaxonomy.js`: filtering, sorting, and canonical browse-category access.
 - `src/lib/storage.js`: local-first persistence and per-user cloud progress synchronization.
@@ -31,6 +31,10 @@ CosMap is a browser application built with vanilla JavaScript ES modules and Vit
 - Supabase progress is scoped to the authenticated user by row-level security.
 - Book metadata is data, not a trusted source of truth. Follow [DATA_GUIDELINES.md](DATA_GUIDELINES.md) for changes.
 - Preserve spoiler gating consistently across every rendering mode and navigation path.
+
+## Progress classification
+
+Catalog records explicitly declare `progressCategory` as `main` or `extra`. Literary form remains in `workType`. Main progress summaries, browse results, and recommendations exclude Extras; a separate Extras summary and library section retain completion tracking. Completion IDs remain in the same persisted collection for compatibility, and prerequisite relationships continue to determine readiness independent of progress category.
 
 ## Reading relationship contract
 
