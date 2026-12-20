@@ -5,6 +5,7 @@ import { getBookAccessibleLabel, renderContent, renderMainCharacters } from "../
 
 const contentArea = { innerHTML: "" };
 const resultsSummary = { textContent: "" };
+const extrasArea = { innerHTML: "" };
 
 function createState(viewMode, completed = []) {
   return {
@@ -25,6 +26,7 @@ describe("book view rendering", () => {
     vi.unstubAllGlobals();
     contentArea.innerHTML = "";
     resultsSummary.textContent = "";
+    extrasArea.innerHTML = "";
   });
 
   function stubDocument() {
@@ -32,6 +34,7 @@ describe("book view rendering", () => {
       getElementById(id) {
         if (id === "content-area") return contentArea;
         if (id === "results-summary") return resultsSummary;
+        if (id === "extras-area") return extrasArea;
         return null;
       },
     });
@@ -71,8 +74,10 @@ describe("book view rendering", () => {
     stubDocument();
     expect(() => renderContent(createState("cards"))).not.toThrow();
     expect(contentArea.innerHTML).toContain('class="cards-grid"');
-    expect(contentArea.innerHTML.match(/class="book-card /g)).toHaveLength(BOOKS.length);
-    expect(resultsSummary.textContent).toBe(`${BOOKS.length} of ${BOOKS.length} books`);
+    expect(contentArea.innerHTML.match(/class="book-card /g)).toHaveLength(25);
+    expect(resultsSummary.textContent).toBe("25 of 25 books");
+    expect(extrasArea.innerHTML).toContain("Extras &amp; System Essays");
+    expect(extrasArea.innerHTML.match(/class="extra-work-row"/g)).toHaveLength(10);
     expect(contentArea.innerHTML).not.toContain("<strong>Cosmere connections</strong>");
     expect(contentArea.innerHTML).not.toContain("<strong>Key entities:</strong>");
     expect(contentArea.innerHTML).not.toContain("Key characters");
@@ -85,11 +90,11 @@ describe("book view rendering", () => {
 
     renderContent(createState("cards"), [graphicNovel, essay]);
     expect(contentArea.innerHTML).toContain('aria-label="Work type: Graphic Novel">Graphic Novel</div>');
-    expect(contentArea.innerHTML).toContain('aria-label="Work type: Essay">Essay</div>');
+    expect(extrasArea.innerHTML).toContain("Essay");
 
     renderContent(createState("list"), [graphicNovel, essay]);
     expect(contentArea.innerHTML).toContain('aria-label="Work type: Graphic Novel">Graphic Novel</div>');
-    expect(contentArea.innerHTML).toContain('aria-label="Work type: Essay">Essay</div>');
+    expect(extrasArea.innerHTML).toContain("Essay");
   });
 
   it("prefers print page counts in Pages mode and falls back to complete audio when pages are missing", () => {
@@ -125,11 +130,11 @@ describe("book view rendering", () => {
     const essayIds = ["scadrial-essay", "taldain-essay", "selish-essay", "threnodite-essay", "rosharan-essay", "drominad-essay"];
     const essays = essayIds.map((id) => BOOKS.find((work) => work.id === id));
     renderContent({ ...createState("cards"), bookLengthDisplay: "pages" }, essays);
-    expect(contentArea.innerHTML.match(/4 pages/g)?.length).toBeGreaterThanOrEqual(6);
-    expect(contentArea.innerHTML).not.toContain("anthology");
+    expect(extrasArea.innerHTML.match(/4 pages/g)?.length).toBeGreaterThanOrEqual(6);
+    expect(extrasArea.innerHTML).not.toContain("anthology");
     renderContent({ ...createState("list"), bookLengthDisplay: "pages" }, essays);
-    expect(contentArea.innerHTML.match(/4 pages/g)?.length).toBeGreaterThanOrEqual(6);
-    expect(contentArea.innerHTML).not.toContain("anthology");
+    expect(extrasArea.innerHTML.match(/4 pages/g)?.length).toBeGreaterThanOrEqual(6);
+    expect(extrasArea.innerHTML).not.toContain("anthology");
   });
 
   it("prefers standard audiobook runtimes and falls back to pages when audio is missing", () => {
@@ -148,10 +153,10 @@ describe("book view rendering", () => {
     const expected = ["~4m audiobook", "~4m audiobook", "~3m audiobook", "~4m audiobook", "~2m audiobook", "~5m audiobook"];
 
     renderContent({ ...createState("cards"), bookLengthDisplay: "audiobook" }, essays);
-    for (const runtime of expected) expect(contentArea.innerHTML).toContain(runtime);
+    for (const runtime of expected) expect(extrasArea.innerHTML).toContain(runtime);
     renderContent({ ...createState("list"), bookLengthDisplay: "audiobook" }, essays);
-    for (const runtime of expected) expect(contentArea.innerHTML).toContain(runtime);
-    expect(contentArea.innerHTML).not.toContain("anthology");
+    for (const runtime of expected) expect(extrasArea.innerHTML).toContain(runtime);
+    expect(extrasArea.innerHTML).not.toContain("anthology");
   });
 
   it("shows both available measurements in Both mode and in table view", () => {
@@ -164,8 +169,9 @@ describe("book view rendering", () => {
   it("retains prerequisite guidance and renders details only for cards with meaningful content", () => {
     stubDocument();
     renderContent(createState("cards"));
-    const lockedCount = BOOKS.filter((book) => getStatus(book, []) === "locked").length;
-    const detailsCount = BOOKS.filter((book) => getStatus(book, []) === "locked" || hasMainCharacterRoster(book)).length;
+    const mainWorks = BOOKS.filter((book) => book.progressCategory === "main");
+    const lockedCount = mainWorks.filter((book) => getStatus(book, []) === "locked").length;
+    const detailsCount = mainWorks.filter((book) => getStatus(book, []) === "locked" || hasMainCharacterRoster(book)).length;
     expect(contentArea.innerHTML.match(/class="lore-box"/g) ?? []).toHaveLength(lockedCount);
     expect(contentArea.innerHTML.match(/<details class="book-details">/g) ?? []).toHaveLength(detailsCount);
     expect(contentArea.innerHTML).toContain("Why wait?");
@@ -215,7 +221,7 @@ describe("book view rendering", () => {
     stubDocument();
     renderContent(createState("list"));
     expect(contentArea.innerHTML).toContain('class="list-table-wrap"');
-    expect(contentArea.innerHTML.match(/<tr id="book-/g)).toHaveLength(BOOKS.length);
+    expect(contentArea.innerHTML.match(/<tr id="book-/g)).toHaveLength(25);
     expect(contentArea.innerHTML).toContain("<th>Prerequisites</th>");
     expect(contentArea.innerHTML).not.toContain("Connections / Why wait?");
     expect(contentArea.innerHTML).not.toContain("tie-in-cell");
