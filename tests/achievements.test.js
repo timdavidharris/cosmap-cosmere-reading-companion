@@ -10,7 +10,7 @@ import {
 } from "../src/lib/achievements.js";
 
 describe("derived reader achievements", () => {
-  it("defines exactly the three approved categories", () => {
+  it("defines the four approved achievement categories", () => {
     expect(ACHIEVEMENT_CATEGORIES).toEqual(["Worlds", "Series & Arcs", "Cosmere Milestones", "Extras"]);
     expect(new Set(ACHIEVEMENTS.map(({ category }) => category))).toEqual(new Set(ACHIEVEMENT_CATEGORIES));
   });
