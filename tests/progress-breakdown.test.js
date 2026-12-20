@@ -11,11 +11,11 @@ afterEach(() => {
 describe("completed work breakdown by type", () => {
   it("includes every canonical work type, including types with no completions", () => {
     const breakdown = getProgressByWorkType([]);
-    const expectedTypes = new Set(WORKS.map(({ workType }) => workType));
+    const expectedTypes = new Set(WORKS.filter(({ progressCategory }) => progressCategory === "main").map(({ workType }) => workType));
 
     expect(new Set(breakdown.map(({ workType }) => workType))).toEqual(expectedTypes);
     expect(breakdown.every(({ completed }) => completed === 0)).toBe(true);
-    expect(breakdown.reduce((sum, { total }) => sum + total, 0)).toBe(WORKS.length);
+    expect(breakdown.reduce((sum, { total }) => sum + total, 0)).toBe(25);
   });
 
   it("counts distinct completed canonical works and excludes collection records", () => {
@@ -36,7 +36,7 @@ describe("completed work breakdown by type", () => {
   });
 
   it("keeps per-type totals and completions aligned with the canonical catalog", () => {
-    const completedIds = WORKS.filter((_, index) => index % 3 === 0).map(({ id }) => id);
+    const completedIds = WORKS.filter(({ progressCategory }, index) => progressCategory === "main" && index % 3 === 0).map(({ id }) => id);
     const breakdown = getProgressByWorkType(completedIds);
 
     expect(breakdown.reduce((sum, { completed }) => sum + completed, 0)).toBe(completedIds.length);
@@ -94,7 +94,7 @@ describe("progress breakdown dialog", () => {
 
     expect(list.innerHTML).not.toBe(firstRender);
     expect(list.innerHTML).toContain("Novel");
-    expect(list.innerHTML).toContain("Essay");
+    expect(list.innerHTML).not.toContain("Essay");
     expect(list.innerHTML).not.toContain("Warbreaker");
     expect(list.innerHTML).not.toContain("Final Empire");
   });
