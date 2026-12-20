@@ -94,7 +94,7 @@ export function isExtraWork(work) {
 }
 
 export function isMainProgressWork(work) {
-  return !isExtraWork(work);
+  return Boolean(work) && !isExtraWork(work);
 }
 
 export function getProgressByWorkType(completed = [], works = WORKS) {
