@@ -1,4 +1,4 @@
-import { WORKS, getStatus, getWorkMetadataValue } from "./catalog.js";
+import { WORKS, getStatus, getWorkMetadataValue, isMainProgressWork } from "./catalog.js";
 
 const MEANINGFUL_LENGTH_RATIO = 1.5;
 const LENGTH_KINDS = ["pages", "audio"];
