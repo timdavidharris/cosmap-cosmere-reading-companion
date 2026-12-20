@@ -145,19 +145,13 @@ function renderBookLength(book, state) {
   return `<span class="book-length" title="${escapeHtml(display.title)}" aria-label="Book length: ${escapeHtml(display.text)}">${escapeHtml(display.text)}</span>`;
 }
 
-function renderExtraStatus(status) {
-  if (status === "completed") return '<span class="badge badge-completed">Read</span>';
-  if (status === "locked") return '<span class="badge badge-locked">Locked</span>';
-  return '<span class="badge badge-unlocked">Ready to read</span>';
-}
-
 function renderExtraPrerequisites(work, status, completedWorkIds = []) {
   if (status !== "locked") return "";
   const missing = getMissingPrereqs(work, completedWorkIds);
   if (missing.length === 0) return "";
   return `
-    <div class="extra-work-prerequisites">
-      <strong>Requires:</strong>
+    <div class="lore-box extra-work-prerequisites">
+      <strong>Requires Groundwork From:</strong>
       ${renderPrerequisitePills(missing)}
     </div>
   `;
@@ -178,33 +172,40 @@ function renderExtrasLibrary(state, books = BOOKS, collections = COLLECTIONS) {
   }
 
   const progress = getExtrasProgressSummary(state.completed);
-  const rows = extras.map((work) => {
+  const cards = extras.map((work) => {
     const status = getStatus(work, state.completed);
     const publicationYear = typeof work.publicationDate === "string"
       ? work.publicationDate.slice(0, 4)
       : "";
+    const cardClass = status === "completed" ? "status-completed" : `status-${status}`;
+
     return `
-      <li class="extra-work-row ${status === "completed" ? "extra-work-completed" : status === "locked" ? "extra-work-locked" : ""}">
-        <div class="extra-work-main">
-          <div class="extra-work-heading">
-            <label class="extra-work-check">
-              <input type="checkbox" data-toggle="${escapeHtml(work.id)}" ${status === "completed" ? "checked" : ""} aria-label="${escapeHtml(getBookAccessibleLabel(work, state.completed))}" />
-              <span class="extra-work-title">${escapeHtml(work.title)}</span>
-            </label>
-            ${renderExtraStatus(status)}
+      <li class="extra-work-row">
+        <article class="book-card extra-work-card ${cardClass}" id="book-${escapeHtml(work.id)}">
+          <div class="book-card-main">
+            <div class="card-top">
+              <div class="book-heading">
+                <div class="badges">
+                  ${statusLabel(work, status, state)}
+                  <span class="badge badge-world">${escapeHtml(work.world)}</span>
+                </div>
+                <h3 class="book-title">${escapeHtml(work.title)}</h3>
+                ${renderSeriesMetadata(work)}
+                ${renderCollectionMetadata(work, collections)}
+                ${renderWorkType(work, state.completed)}
+              </div>
+              <label class="check-label">
+                <input type="checkbox" data-toggle="${escapeHtml(work.id)}" ${status === "completed" ? "checked" : ""} aria-label="${escapeHtml(getBookAccessibleLabel(work, state.completed))}" />
+                <span>Read</span>
+              </label>
+            </div>
+            <div class="meta-line">
+              ${renderBookLength(work, state)}
+              ${publicationYear ? `<span>Published ${escapeHtml(publicationYear)}</span>` : ""}
+            </div>
+            ${renderExtraPrerequisites(work, status, state.completed)}
           </div>
-          <div class="extra-work-tags">
-            <span class="badge badge-work-type">${escapeHtml(work.workType)}</span>
-            <span class="badge badge-world">${escapeHtml(work.world)}</span>
-          </div>
-          <div class="extra-work-context">
-            ${renderSeriesMetadata(work, "extra-work-series")}
-            ${renderCollectionMetadata(work, collections, "extra-work-collections")}
-            ${publicationYear ? `<span class="extra-work-publication">Published ${escapeHtml(publicationYear)}</span>` : ""}
-            ${renderBookLength(work, state)}
-          </div>
-          ${renderExtraPrerequisites(work, status, state.completed)}
-        </div>
+        </article>
       </li>
     `;
   }).join("");
@@ -216,7 +217,7 @@ function renderExtrasLibrary(state, books = BOOKS, collections = COLLECTIONS) {
         <span class="extras-library-progress">${progress.completed} of ${progress.total} complete</span>
       </summary>
       <p class="extras-library-description">Supplementary stories and system essays, tracked separately from your main reading progress.</p>
-      <ul class="extras-library-list">${rows}</ul>
+      <div class="extras-library-list"><div class="extras-cards-grid">${cards}</div></div>
     </details>
   `;
 }
