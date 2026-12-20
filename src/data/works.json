@@ -2423,10 +2423,6 @@
       {
         "targetId": "sunlit-man",
         "type": "required_prerequisite"
-      },
-      {
-        "targetId": "drominad-essay",
-        "type": "required_prerequisite"
       }
     ],
     "measurements": {
