@@ -8,6 +8,7 @@ const work = (id, {
   pages,
   audioHours,
   workType = "Novel",
+  progressCategory = ["Essay", "Short Story"].includes(workType) ? "extra" : "main",
   relationships = [],
 } = {}) => ({
   id,
