@@ -70,6 +70,15 @@ Keep print page counts in `measurements.pages` and audio durations in `measureme
 - Do not add work-specific variants to preserve nuance. If a legacy explanation cannot be represented safely and accurately by an existing option, omit that detail and flag the coverage question for maintainer review.
 
 
+## Canonical progress classification
+
+Every catalog work must also declare `progressCategory`, independently of its literary form:
+
+- `main`: included in the primary reading journey, progress gauge, and main completion milestones.
+- `extra`: tracked in the separate Extras & System Essays library and Extras completion achievement.
+
+The current product rule assigns every `Essay` and `Short Story` to `extra`; `Novel`, `Epic Novel`, `Novella`, and `Graphic Novel` are `main`. Store the value explicitly on every record and validate it. Do not infer progress category from measurements, series membership, or browse categories. Existing prerequisite edges retain their established readiness behavior regardless of progress category.
+
 ## Canonical work types
 
 Every catalog work must have an explicit `workType` selected from this controlled vocabulary:
