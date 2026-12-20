@@ -25,12 +25,13 @@ export function bindShareProgress() {
   const closeButton = document.getElementById("share-progress-close");
   const preview = document.getElementById("share-progress-preview");
   const includeCurrent = document.getElementById("share-progress-current");
+  const includeExtras = document.getElementById("share-progress-extras");
   const displayNameInput = document.getElementById("share-progress-name");
   const downloadButton = document.getElementById("share-progress-download");
   const shareButton = document.getElementById("share-progress-share");
   const status = document.getElementById("share-progress-status");
 
-  if (!trigger || !dialog || !closeButton || !preview || !includeCurrent || !displayNameInput
+  if (!trigger || !dialog || !closeButton || !preview || !includeCurrent || !includeExtras || !displayNameInput
     || !downloadButton || !shareButton || !status || trigger.dataset.shareProgressBound === "true") return;
 
   trigger.dataset.shareProgressBound = "true";
@@ -42,6 +43,7 @@ export function bindShareProgress() {
     downloadButton.disabled = busy || !imageBlob;
     shareButton.disabled = busy || !imageBlob;
     includeCurrent.disabled = busy;
+    includeExtras.disabled = busy;
     preview.setAttribute("aria-busy", String(busy));
     if (busy) status.textContent = "Preparing your reading journey image…";
   };
@@ -63,10 +65,12 @@ export function bindShareProgress() {
         completedWorkIds: state.completed,
         readingWorkIds: state.readingIds,
         includeCurrentlyReading: includeCurrent.checked,
+        includeExtras: includeExtras.checked,
       });
       const blob = await createShareProgressImage(data, {
         theme: getCurrentTheme(),
         includeCurrentlyReading: includeCurrent.checked,
+        includeExtras: includeExtras.checked,
         displayName: displayNameInput.value,
       });
       if (requestId !== generation) return;
@@ -89,6 +93,9 @@ export function bindShareProgress() {
   });
 
   includeCurrent.addEventListener("change", () => {
+    if (dialog.open) void generatePreview();
+  });
+  includeExtras.addEventListener("change", () => {
     if (dialog.open) void generatePreview();
   });
   // Wait until the reader finishes editing the optional name before regenerating.
