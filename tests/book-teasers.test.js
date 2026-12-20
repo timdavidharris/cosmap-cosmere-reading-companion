@@ -18,6 +18,7 @@ const work = (teaserValue) => ({
   id: "synthetic-work",
   title: "Synthetic Work",
   workType: "Novel",
+  progressCategory: "main",
   relationships: [],
   world: "Synthetic World",
   length: "Synthetic length",
