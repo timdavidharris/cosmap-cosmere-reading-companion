@@ -3629,22 +3629,67 @@ button,select,input {
   .extras-library-list { grid-template-columns: minmax(0, 1fr); padding: 12px; gap: 12px; }
 }
 
+/* Balance the three journey overview cards on desktop. */
+.journey-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+}
+.journey-overview .journey-progress,
+.journey-overview .journey-stats,
+.journey-overview .achievements-trigger {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+.journey-overview .journey-progress {
+  height: 88px;
+}
+.journey-overview .journey-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: center;
+  gap: 7px;
+}
+.journey-overview .journey-stat {
+  min-width: 0;
+  padding: 8px 6px;
+}
+.journey-overview .achievements-trigger {
+  min-height: 88px;
+}
+@media (max-width: 760px) {
+  .journey-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .journey-overview .journey-progress {
+    width: 100%;
+    min-width: 0;
+  }
+  .journey-overview .journey-stats {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .journey-overview .achievements-trigger {
+    min-height: 84px;
+  }
+}
 /* Keep all four reading-status summaries in one row on mobile. */
 @media (max-width: 760px) {
-  .journey-stats,
-  .journey-panel > .journey-stats {
+  .journey-overview .journey-stats {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     width: 100%;
     gap: 6px;
   }
-  .journey-stats .journey-stat,
-  .journey-panel > .journey-stats .journey-stat {
+  .journey-overview .journey-stats .journey-stat {
     min-width: 0;
     padding: 8px 3px;
   }
-  .journey-stats .journey-stat span,
-  .journey-panel > .journey-stats .journey-stat span {
+  .journey-overview .journey-stats .journey-stat span {
     font-size: .62rem;
     text-align: center;
   }
