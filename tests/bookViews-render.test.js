@@ -98,6 +98,34 @@ describe("book view rendering", () => {
     expect(extras).not.toContain("A wry, fable-like fantasy");
   });
 
+  it("never displays approved teasers in the Extras library", () => {
+    stubDocument();
+    const extra = {
+      id: "synthetic-extra",
+      title: "Synthetic Extra",
+      world: "Synthetic",
+      workType: "Short Story",
+      progressCategory: "extra",
+      publicationDate: "2020-01-01",
+      publicationDatePrecision: "day",
+      browseOrder: 1,
+      relationships: [],
+      measurements: {},
+      browseCategories: [],
+      teaser: {
+        text: "Approved teaser that must stay hidden here.",
+        review: {
+          factualVerification: "approved",
+          spoilerReview: "approved",
+          approval: "approved",
+        },
+      },
+    };
+    renderContent(createState("cards"), [extra]);
+    expect(extrasArea.innerHTML).toContain("Synthetic Extra");
+    expect(extrasArea.innerHTML).not.toContain("Approved teaser that must stay hidden here.");
+  });
+
   it("shows prerequisite details only for locked Extras", () => {
     stubDocument();
     renderContent(createState("cards", ["final-empire"]));
