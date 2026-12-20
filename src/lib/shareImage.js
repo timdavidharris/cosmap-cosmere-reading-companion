@@ -3,6 +3,7 @@ const IMAGE_SCALE = 0.855;
 const HORIZONTAL_PADDING = 88;
 const CONTENT_WIDTH = IMAGE_WIDTH - HORIZONTAL_PADDING * 2;
 const FONT_STACK = 'Arial, "Helvetica Neue", sans-serif';
+const EXTRAS_SECTION_HEIGHT = 220;
 
 const PALETTES = Object.freeze({
   light: {
@@ -84,7 +85,7 @@ export function getShareImageDimensions(data, { includeCurrentlyReading = true }
       sum + Math.max(112, 56 + Math.ceil(safeText(entry?.title).length / 58) * 30) + 12
     ), 0) + 8
     : 0;
-  let contentBottom = 590 + 32 + journeyHeight;
+  let contentBottom = 590 + 32 + journeyHeight + EXTRAS_SECTION_HEIGHT;
   if (currentHeight) contentBottom += currentHeight;
   const footerY = contentBottom + 42;
   const logicalHeight = Math.max(920, footerY + 36);
@@ -318,6 +319,40 @@ export function drawShareProgressImage(canvas, data, { theme = "light", includeC
       y += rowHeight + 20;
     }
   }
+
+  // Keep supplementary works visible as a distinct collection, without
+  // mixing them into the main reading journey or its completion percentage.
+  y += 12;
+  drawSectionLabel(context, "Beyond the main journey", HORIZONTAL_PADDING, y, palette);
+  y += 26;
+  const extras = data.extrasProgress ?? { completed: 0, total: 0 };
+  const extrasCompleted = Math.max(0, Number(extras.completed) || 0);
+  const extrasTotal = Math.max(0, Number(extras.total) || 0);
+  const extrasPercentage = extrasTotal > 0
+    ? Math.max(0, Math.min(100, extrasCompleted / extrasTotal * 100))
+    : 0;
+  const extrasCardY = y;
+  const extrasCardHeight = 144;
+  roundedRect(context, HORIZONTAL_PADDING, extrasCardY, CONTENT_WIDTH, extrasCardHeight, 18, palette.surface, palette.border);
+  context.font = `700 27px ${FONT_STACK}`;
+  context.fillStyle = palette.text;
+  context.fillText("Extras collection", HORIZONTAL_PADDING + 28, extrasCardY + 42);
+  context.font = `700 23px ${FONT_STACK}`;
+  context.fillStyle = palette.green;
+  context.textAlign = "right";
+  context.fillText(`${extrasCompleted} of ${extrasTotal} complete`, IMAGE_WIDTH - HORIZONTAL_PADDING - 28, extrasCardY + 42);
+  context.textAlign = "left";
+  const extrasBarX = HORIZONTAL_PADDING + 28;
+  const extrasBarY = extrasCardY + 62;
+  const extrasBarWidth = CONTENT_WIDTH - 56;
+  roundedRect(context, extrasBarX, extrasBarY, extrasBarWidth, 12, 6, palette.surfaceAlt);
+  if (extrasPercentage > 0) {
+    roundedRect(context, extrasBarX, extrasBarY, extrasBarWidth * extrasPercentage / 100, 12, 6, palette.green);
+  }
+  context.font = `400 18px ${FONT_STACK}`;
+  context.fillStyle = palette.muted;
+  context.fillText("Stories, essays, and other supplementary works", HORIZONTAL_PADDING + 28, extrasCardY + 116);
+  y += extrasCardHeight + 20;
 
   if (currentReads.length) {
     y += 16;
