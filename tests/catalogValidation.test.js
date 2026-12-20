@@ -85,6 +85,13 @@ describe("target catalog validation", () => {
       validWork("main-work", { progressCategory: "main" }),
       validWork("extra-work", { workType: "Essay", progressCategory: "extra" }),
     ])).toEqual([]);
+    expect(validateWorksCatalog([
+      validWork("essay-in-main", { workType: "Essay", progressCategory: "main" }),
+      validWork("novel-in-extras", { workType: "Novel", progressCategory: "extra" }),
+    ]).map(({ code }) => code)).toEqual([
+      "progress-category-work-type-mismatch",
+      "progress-category-work-type-mismatch",
+    ]);
   });
 
   it("keeps series optional and rejects retired catalog fields", () => {
