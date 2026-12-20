@@ -53,6 +53,18 @@ describe("reading recommendations", () => {
     });
   });
 
+  it("uses the latest completed main work as its anchor when an Extra was completed afterward", () => {
+    const works = [
+      work("anchor", { series: "Sample Series #1" }),
+      work("extra", { series: "Sample Series", workType: "Essay" }),
+      work("next", { series: "Sample Series #2" }),
+    ];
+    expect(getReadingRecommendations(["anchor", "extra"], { works }).continueJourney).toEqual({
+      workId: "next",
+      basis: "same-series",
+    });
+  });
+
   it("falls back to an eligible work in the same world when no same-series work exists", () => {
     const works = [
       work("anchor", { series: "Sample Series #1" }),
