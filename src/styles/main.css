@@ -3556,3 +3556,83 @@ button,select,input {
     flex: 0 0 18px;
   }
 }
+
+
+/* Supplementary Extras library */
+.extras-library {
+  margin: 18px 0 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+.extras-library > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  cursor: pointer;
+  list-style: none;
+}
+.extras-library > summary::-webkit-details-marker { display: none; }
+.extras-library > summary::after {
+  content: "+";
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  margin-left: 4px;
+}
+.extras-library[open] > summary::after { content: "−"; }
+.extras-library-title { font-weight: 700; }
+.extras-library-progress {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: .82rem;
+  white-space: nowrap;
+}
+.extras-library-description {
+  padding: 0 18px 12px;
+  color: var(--text-muted);
+  font-size: .86rem;
+}
+.extras-library-list {
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+.extra-work-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(90px, 130px) minmax(72px, auto) minmax(82px, auto);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--border);
+  font-size: .88rem;
+}
+.extra-work-row:last-child { border-bottom: 0; }
+.extra-work-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  cursor: pointer;
+}
+.extra-work-title { font-weight: 600; }
+.extra-work-type, .extra-work-status {
+  color: var(--text-muted);
+  font-size: .8rem;
+}
+.extra-work-row .book-length { font-size: .8rem; }
+@media (max-width: 620px) {
+  .extra-work-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 10px;
+    padding: 11px 14px;
+  }
+  .extra-work-check { grid-column: 1; }
+  .extra-work-type { grid-column: 1; padding-left: 25px; }
+  .extra-work-row .book-length { grid-column: 2; grid-row: 1; }
+  .extra-work-status { grid-column: 2; grid-row: 2; text-align: right; }
+  .extras-library > summary { padding: 13px 14px; }
+  .extras-library-progress { font-size: .76rem; }
+}
