@@ -195,7 +195,7 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
     const history = state.completed
       .map((id) => mainWorks.find((book) => book.id === id))
       .filter(Boolean);
-    if (summary) summary.textContent = `${history.length} completed main work${history.length === 1 ? "" : "s"}`;
+    if (summary) summary.textContent = `${history.length} completed work${history.length === 1 ? "" : "s"}`;
 
     if (history.length === 0) {
       container.innerHTML = `<div class="empty-state"><strong>No completed works yet</strong><p>When you mark a work as read, it will appear here. This is your personal reading history, not publication order or in-world chronology.</p></div>`;
