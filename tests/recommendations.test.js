@@ -14,6 +14,7 @@ const work = (id, {
   title: id,
   series,
   workType,
+  progressCategory,
   world,
   browseOrder,
   relationships,
@@ -104,7 +105,7 @@ describe("reading recommendations", () => {
     });
   });
 
-  it("allows an essay as change of pace when it is the only eligible different-world candidate", () => {
+  it("does not recommend an essay when it is the only eligible different-world candidate", () => {
     const works = [
       work("anchor", { series: "Anchor Series", pages: 400 }),
       work("essay", {
@@ -115,11 +116,7 @@ describe("reading recommendations", () => {
       }),
     ];
 
-    expect(getReadingRecommendations(["anchor"], { works }).changeOfPace).toEqual({
-      workId: "essay",
-      basis: "different-world",
-      meaningfullyDifferentLength: true,
-    });
+    expect(getReadingRecommendations(["anchor"], { works }).changeOfPace).toBeNull();
   });
 
   it("uses audio duration when page measurements are not comparable", () => {
