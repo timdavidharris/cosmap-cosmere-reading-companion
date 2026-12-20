@@ -145,7 +145,25 @@ function renderBookLength(book, state) {
   return `<span class="book-length" title="${escapeHtml(display.title)}" aria-label="Book length: ${escapeHtml(display.text)}">${escapeHtml(display.text)}</span>`;
 }
 
-function renderExtrasLibrary(state, books = BOOKS) {
+function renderExtraStatus(status) {
+  if (status === "completed") return '<span class="badge badge-completed">Read</span>';
+  if (status === "locked") return '<span class="badge badge-locked">Locked</span>';
+  return '<span class="badge badge-unlocked">Ready to read</span>';
+}
+
+function renderExtraPrerequisites(work, status, completedWorkIds = []) {
+  if (status !== "locked") return "";
+  const missing = getMissingPrereqs(work, completedWorkIds);
+  if (missing.length === 0) return "";
+  return `
+    <div class="extra-work-prerequisites">
+      <strong>Requires:</strong>
+      ${renderPrerequisitePills(missing)}
+    </div>
+  `;
+}
+
+function renderExtrasLibrary(state, books = BOOKS, collections = COLLECTIONS) {
   const container = document.getElementById("extras-area");
   if (!container) return;
 
@@ -158,15 +176,31 @@ function renderExtrasLibrary(state, books = BOOKS) {
   const progress = getExtrasProgressSummary(state.completed);
   const rows = extras.map((work) => {
     const status = getStatus(work, state.completed);
+    const publicationYear = typeof work.publicationDate === "string"
+      ? work.publicationDate.slice(0, 4)
+      : "";
     return `
-      <li class="extra-work-row">
-        <label class="extra-work-check">
-          <input type="checkbox" data-toggle="${escapeHtml(work.id)}" ${status === "completed" ? "checked" : ""} aria-label="${escapeHtml(getBookAccessibleLabel(work, state.completed))}" />
-          <span class="extra-work-title">${escapeHtml(work.title)}</span>
-        </label>
-        <span class="extra-work-type">${escapeHtml(work.workType)}</span>
-        ${renderBookLength(work, state)}
-        <span class="extra-work-status">${status === "completed" ? "Read" : status === "locked" ? "Locked" : "Ready to read"}</span>
+      <li class="extra-work-row ${status === "completed" ? "extra-work-completed" : status === "locked" ? "extra-work-locked" : ""}">
+        <div class="extra-work-main">
+          <div class="extra-work-heading">
+            <label class="extra-work-check">
+              <input type="checkbox" data-toggle="${escapeHtml(work.id)}" ${status === "completed" ? "checked" : ""} aria-label="${escapeHtml(getBookAccessibleLabel(work, state.completed))}" />
+              <span class="extra-work-title">${escapeHtml(work.title)}</span>
+            </label>
+            ${renderExtraStatus(status)}
+          </div>
+          <div class="extra-work-tags">
+            <span class="badge badge-work-type">${escapeHtml(work.workType)}</span>
+            <span class="badge badge-world">${escapeHtml(work.world)}</span>
+          </div>
+          <div class="extra-work-context">
+            ${renderSeriesMetadata(work, "extra-work-series")}
+            ${renderCollectionMetadata(work, collections, "extra-work-collections")}
+            ${publicationYear ? `<span class="extra-work-publication">Published ${escapeHtml(publicationYear)}</span>` : ""}
+            ${renderBookLength(work, state)}
+          </div>
+          ${renderExtraPrerequisites(work, status, state.completed)}
+        </div>
       </li>
     `;
   }).join("");
@@ -186,7 +220,7 @@ function renderExtrasLibrary(state, books = BOOKS) {
 export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
   const container = document.getElementById("content-area");
   const mainWorks = books.filter(isMainProgressWork);
-  renderExtrasLibrary(state, books);
+  renderExtrasLibrary(state, books, collections);
   const list = getFilteredAndSortedBooks(state, mainWorks, collections);
   const summary = document.getElementById("results-summary");
   if (summary) summary.textContent = `${list.length} of ${mainWorks.length} books`;
