@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { BOOKS, BOOK_MAP, getStatus, getMissingPrereqs, getProgressSummary } from "../src/lib/progress.js";
 import { getFilteredAndSortedBooks } from "../src/lib/filters.js";
 import { isMainProgressWork, getExtrasProgressSummary } from "../src/lib/catalog.js";
-import { formatPublicationDate, renderPrerequisitePills } from "../src/ui/bookViews.js";
+import { formatPublicationDate, renderPrerequisitePills, renderContent } from "../src/ui/bookViews.js";
 
 describe("book data integrity", () => {
   it("has unique ids", () => {
@@ -73,6 +73,73 @@ describe("publication date sorting", () => {
   });
 });
 
+
+describe("Extras library presentation", () => {
+  it("renders Extras in their own compact section, outside the main work cards", () => {
+    const nodes = {
+      "content-area": { innerHTML: "" },
+      "extras-area": { innerHTML: "" },
+      "results-summary": { textContent: "" },
+    };
+    const previousDocument = globalThis.document;
+    globalThis.document = { getElementById: (id) => nodes[id] ?? null };
+    try {
+      renderContent({
+        completed: [],
+        readingIds: [],
+        upNextIds: [],
+        activeTab: "all",
+        browseCategoryFilter: "ALL",
+        worldFilter: "ALL",
+        searchQuery: "",
+        sortBy: "readiness",
+        viewMode: "cards",
+        bookLengthDisplay: "both",
+      });
+
+      expect(nodes["extras-area"].innerHTML).toContain("Extras &amp; System Essays");
+      expect(nodes["extras-area"].innerHTML).toContain("The Scadrian System Essay");
+      expect(nodes["extras-area"].innerHTML).toContain("The Eleventh Metal");
+      expect(nodes["extras-area"].innerHTML).toContain("0 of 10 complete");
+      expect(nodes["content-area"].innerHTML).not.toContain("The Scadrian System Essay");
+      expect(nodes["content-area"].innerHTML).toContain("Fires of December");
+      expect(nodes["results-summary"].textContent).toBe("25 of 25 books");
+    } finally {
+      if (previousDocument === undefined) delete globalThis.document;
+      else globalThis.document = previousDocument;
+    }
+  });
+
+  it("keeps Extras out of the personal main-reading Timeline", () => {
+    const nodes = {
+      "content-area": { innerHTML: "" },
+      "extras-area": { innerHTML: "" },
+      "results-summary": { textContent: "" },
+    };
+    const previousDocument = globalThis.document;
+    globalThis.document = { getElementById: (id) => nodes[id] ?? null };
+    try {
+      renderContent({
+        completed: ["scadrial-essay", "warbreaker"],
+        readingIds: [],
+        upNextIds: [],
+        activeTab: "all",
+        browseCategoryFilter: "ALL",
+        worldFilter: "ALL",
+        searchQuery: "",
+        sortBy: "readiness",
+        viewMode: "timeline",
+        bookLengthDisplay: "both",
+      });
+      expect(nodes["content-area"].innerHTML).toContain("Warbreaker");
+      expect(nodes["content-area"].innerHTML).not.toContain("Scadrian System Essay");
+      expect(nodes["results-summary"].textContent).toBe("1 completed main work");
+    } finally {
+      if (previousDocument === undefined) delete globalThis.document;
+      else globalThis.document = previousDocument;
+    }
+  });
+});
 
 describe("publication date display precision", () => {
   it("shows month-only publication dates without implying a specific day", () => {
