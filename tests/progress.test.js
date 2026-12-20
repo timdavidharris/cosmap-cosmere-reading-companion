@@ -38,14 +38,14 @@ describe("publication date sorting", () => {
     searchQuery: "",
   };
 
-  it("sorts all works from oldest to newest publication date", () => {
+  it("sorts main works from oldest to newest publication date", () => {
     const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "publication-oldest" });
     expect(sorted.map((book) => book.publicationDate)).toEqual(
       BOOKS.filter(isMainProgressWork).map((book) => book.publicationDate).sort()
     );
   });
 
-  it("sorts all works from newest to oldest publication date", () => {
+  it("sorts main works from newest to oldest publication date", () => {
     const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "publication-newest" });
     expect(sorted.map((book) => book.publicationDate)).toEqual(
       BOOKS.filter(isMainProgressWork).map((book) => book.publicationDate).sort().reverse()
@@ -59,7 +59,7 @@ describe("publication date sorting", () => {
     expect(getExtrasProgressSummary([]).total).toBe(10);
   });
 
-  it("sorts by in-world chronology without changing chronology values", () => {
+  it("sorts main works by in-world chronology without changing chronology values", () => {
     const sorted = getFilteredAndSortedBooks({ ...state, sortBy: "chronological" });
     expect(sorted.map((book) => book.chronoOrder)).toEqual(
       BOOKS.filter(isMainProgressWork).map((book) => book.chronoOrder).sort((a, b) => a - b)
