@@ -77,7 +77,7 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML.match(/class="book-card /g)).toHaveLength(25);
     expect(resultsSummary.textContent).toBe("25 of 25 books");
     expect(extrasArea.innerHTML).toContain("Extras &amp; System Essays");
-    expect(extrasArea.innerHTML.match(/class="extra-work-row"/g)).toHaveLength(10);
+    expect(extrasArea.innerHTML.match(/class="extra-work-row[^"]*"/g)).toHaveLength(10);
     expect(contentArea.innerHTML).not.toContain("<strong>Cosmere connections</strong>");
     expect(contentArea.innerHTML).not.toContain("<strong>Key entities:</strong>");
     expect(contentArea.innerHTML).not.toContain("Key characters");
