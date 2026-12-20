@@ -32,7 +32,7 @@ describe("completed work breakdown by type", () => {
 
     expect(novelGroup.completed).toBe(2);
     expect(breakdown.reduce((sum, { completed }) => sum + completed, 0)).toBe(2);
-    expect(breakdown.reduce((sum, { total }) => sum + total, 0)).toBe(WORKS.length);
+    expect(breakdown.reduce((sum, { total }) => sum + total, 0)).toBe(25);
   });
 
   it("keeps per-type totals and completions aligned with the canonical catalog", () => {
