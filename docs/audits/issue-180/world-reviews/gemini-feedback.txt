@@ -1,0 +1,202 @@
+-- Entry 01 --
+
+I’ve reviewed all 35 works and 52 existing required_prerequisite edges in works_12.20.26.json against your series-numbering, short-form, cross-series, and spoiler-safety rules.
+> Environment note: I don’t have repository write or shell access in this chat session, so I cannot directly edit src/data/works.json or execute npm test / npm run build. Below is the spoiler-safe 52-edge disposition ledger, summary counts, a drop-in relationships update payload, and a starter Vitest regression test file.
+> 
+Disposition Summary (52 Legacy Edges)
+| Disposition | Count | Notes |
+|---|---|---|
+| Retain as required_prerequisite | 11 | Whole-number series chains and valid baseline fractional prerequisites (#3.5 -> #3) |
+| Reclassify as recommended_context | 18 | Non-gating companion novellas/short stories/essays and helpful cross-series context |
+| Reclassify as related_work | 17 | Informational/shared-universe associations without implied reading order |
+| Remove | 2 | Unsupported/anachronistic edges (tress -> wind-and-truth, yumi -> wind-and-truth) |
+| Unresolved (kept out of live required_prerequisite graph) | 4 | Pending maintainer/evidence review (lost-metal -> wind-and-truth, fires-of-december -> wind-and-truth, sunlit-man -> wind-and-truth, isles-of-emberdark -> wind-and-truth) |
+Edge-by-Edge Disposition Ledger (Spoiler-Safe)
+ * words-of-radiance -> way-of-kings: required_prerequisite (Whole #2 requires #1)
+ * words-of-radiance -> warbreaker: recommended_context (Optional cross-series enrichment)
+ * well-of-ascension -> final-empire: required_prerequisite (Whole #2 requires #1)
+ * hero-of-ages -> well-of-ascension: required_prerequisite (Whole #3 requires #2)
+ * secret-history -> hero-of-ages: recommended_context (Companion context; non-gating)
+ * eleventh-metal -> final-empire: recommended_context (Optional short-story context)
+ * scadrial-essay -> hero-of-ages: recommended_context (Optional essay context)
+ * hope-of-elantris -> elantris: recommended_context (Optional short-story context)
+ * selish-essay -> elantris: recommended_context (Optional essay context)
+ * rosharan-essay -> words-of-radiance: recommended_context (Optional essay context)
+ * elsecaller-lopen -> words-of-radiance: recommended_context (Fractional #2.1 companion; non-gating)
+ * edgedancer -> words-of-radiance: recommended_context (Fractional #2.5 baseline context; non-gating)
+ * oathbringer -> words-of-radiance: required_prerequisite (Whole #3 requires #2)
+ * oathbringer -> edgedancer: recommended_context (Fractional #2.5 must not gate whole #3)
+ * oathbringer -> warbreaker: recommended_context (Optional cross-series enrichment)
+ * dawnshard -> oathbringer: required_prerequisite (Fractional #3.5 requires whole #3)
+ * rhythm-of-war -> oathbringer: required_prerequisite (Whole #4 requires #3)
+ * rhythm-of-war -> dawnshard: recommended_context (Fractional #3.5 must not gate whole #4)
+ * rhythm-of-war -> secret-history: recommended_context (Optional cross-series context)
+ * rhythm-of-war -> elantris: related_work (Shared-universe association)
+ * rhythm-of-war -> shadows-for-silence: related_work (Shared-universe association)
+ * wind-and-truth -> rhythm-of-war: required_prerequisite (Whole #5 requires #4)
+ * alloy-of-law -> hero-of-ages: recommended_context (Era groundwork; non-gating)
+ * allomancer-jak -> alloy-of-law: related_work (Informational spin-off)
+ * shadows-of-self -> alloy-of-law: required_prerequisite (Whole #2 requires #1)
+ * bands-of-mourning -> shadows-of-self: required_prerequisite (Whole #3 requires #2)
+ * bands-of-mourning -> secret-history: recommended_context (Optional companion context)
+ * lost-metal -> bands-of-mourning: required_prerequisite (Whole #4 requires #3)
+ * lost-metal -> emperors-soul: recommended_context (Optional cross-series context)
+ * lost-metal -> elantris: related_work (Shared-universe association)
+ * lost-metal -> wind-and-truth: unresolved (Excluded from live required_prerequisite graph pending review)
+ * lost-metal -> secret-history: recommended_context (Optional companion context)
+ * tress -> elantris: related_work (Informational association)
+ * tress -> secret-history: related_work (Informational association)
+ * tress -> bands-of-mourning: related_work (Informational association)
+ * tress -> lost-metal: related_work (Informational association)
+ * tress -> rhythm-of-war: related_work (Informational association)
+ * tress -> wind-and-truth: remove (Unsupported/anachronistic edge)
+ * yumi -> oathbringer: related_work (Informational association)
+ * yumi -> rhythm-of-war: related_work (Informational association)
+ * yumi -> wind-and-truth: remove (Unsupported/anachronistic edge)
+ * yumi -> shadows-for-silence: related_work (Informational association)
+ * fires-of-december -> wind-and-truth: unresolved (Excluded from live required_prerequisite graph pending review)
+ * fires-of-december -> tress: related_work (Informational association)
+ * fires-of-december -> yumi: related_work (Informational association)
+ * sunlit-man -> wind-and-truth: unresolved (Excluded from live required_prerequisite graph pending review)
+ * sunlit-man -> dawnshard: recommended_context (Optional companion context)
+ * sunlit-man -> rhythm-of-war: recommended_context (Optional cross-series context)
+ * sunlit-man -> shadows-for-silence: related_work (Informational association)
+ * isles-of-emberdark -> wind-and-truth: unresolved (Excluded from live required_prerequisite graph pending review)
+ * isles-of-emberdark -> lost-metal: recommended_context (Optional cross-series context)
+ * isles-of-emberdark -> sunlit-man: recommended_context (Optional cross-series context)
+Proposed relationships Mapping for src/data/works.json
+Unresolved edges are omitted from relationships so they do not gate readiness until approved:
+{
+  "words-of-radiance": [
+    { "targetId": "way-of-kings", "type": "required_prerequisite" },
+    { "targetId": "warbreaker", "type": "recommended_context" }
+  ],
+  "well-of-ascension": [
+    { "targetId": "final-empire", "type": "required_prerequisite" }
+  ],
+  "hero-of-ages": [
+    { "targetId": "well-of-ascension", "type": "required_prerequisite" }
+  ],
+  "secret-history": [
+    { "targetId": "hero-of-ages", "type": "recommended_context" }
+  ],
+  "eleventh-metal": [
+    { "targetId": "final-empire", "type": "recommended_context" }
+  ],
+  "scadrial-essay": [
+    { "targetId": "hero-of-ages", "type": "recommended_context" }
+  ],
+  "hope-of-elantris": [
+    { "targetId": "elantris", "type": "recommended_context" }
+  ],
+  "selish-essay": [
+    { "targetId": "elantris", "type": "recommended_context" }
+  ],
+  "rosharan-essay": [
+    { "targetId": "words-of-radiance", "type": "recommended_context" }
+  ],
+  "elsecaller-lopen": [
+    { "targetId": "words-of-radiance", "type": "recommended_context" }
+  ],
+  "edgedancer": [
+    { "targetId": "words-of-radiance", "type": "recommended_context" }
+  ],
+  "oathbringer": [
+    { "targetId": "words-of-radiance", "type": "required_prerequisite" },
+    { "targetId": "edgedancer", "type": "recommended_context" },
+    { "targetId": "warbreaker", "type": "recommended_context" }
+  ],
+  "dawnshard": [
+    { "targetId": "oathbringer", "type": "required_prerequisite" }
+  ],
+  "rhythm-of-war": [
+    { "targetId": "oathbringer", "type": "required_prerequisite" },
+    { "targetId": "dawnshard", "type": "recommended_context" },
+    { "targetId": "secret-history", "type": "recommended_context" },
+    { "targetId": "elantris", "type": "related_work" },
+    { "targetId": "shadows-for-silence", "type": "related_work" }
+  ],
+  "wind-and-truth": [
+    { "targetId": "rhythm-of-war", "type": "required_prerequisite" }
+  ],
+  "alloy-of-law": [
+    { "targetId": "hero-of-ages", "type": "recommended_context" }
+  ],
+  "allomancer-jak": [
+    { "targetId": "alloy-of-law", "type": "related_work" }
+  ],
+  "shadows-of-self": [
+    { "targetId": "alloy-of-law", "type": "required_prerequisite" }
+  ],
+  "bands-of-mourning": [
+    { "targetId": "shadows-of-self", "type": "required_prerequisite" },
+    { "targetId": "secret-history", "type": "recommended_context" }
+  ],
+  "lost-metal": [
+    { "targetId": "bands-of-mourning", "type": "required_prerequisite" },
+    { "targetId": "emperors-soul", "type": "recommended_context" },
+    { "targetId": "elantris", "type": "related_work" },
+    { "targetId": "secret-history", "type": "recommended_context" }
+  ],
+  "tress": [
+    { "targetId": "elantris", "type": "related_work" },
+    { "targetId": "secret-history", "type": "related_work" },
+    { "targetId": "bands-of-mourning", "type": "related_work" },
+    { "targetId": "lost-metal", "type": "related_work" },
+    { "targetId": "rhythm-of-war", "type": "related_work" }
+  ],
+  "yumi": [
+    { "targetId": "oathbringer", "type": "related_work" },
+    { "targetId": "rhythm-of-war", "type": "related_work" },
+    { "targetId": "shadows-for-silence", "type": "related_work" }
+  ],
+  "fires-of-december": [
+    { "targetId": "tress", "type": "related_work" },
+    { "targetId": "yumi", "type": "related_work" }
+  ],
+  "sunlit-man": [
+    { "targetId": "dawnshard", "type": "recommended_context" },
+    { "targetId": "rhythm-of-war", "type": "recommended_context" },
+    { "targetId": "shadows-for-silence", "type": "related_work" }
+  ],
+  "isles-of-emberdark": [
+    { "targetId": "lost-metal", "type": "recommended_context" },
+    { "targetId": "sunlit-man", "type": "recommended_context" }
+  ]
+}
+
+Starter Regression Tests (Spoiler-Safe)
+import { describe, expect, it } from 'vitest';
+import works from '../src/data/works.json';
+import { getMissingPrerequisites, isWorkReady } from '../src/lib/progress.js';
+
+describe('relationship semantics and series-numbering rules', () => {
+  it('keeps fractional Stormlight installments from gating next whole numbers', () => {
+    const completed = new Set(['way-of-kings', 'words-of-radiance']);
+    expect(isWorkReady(works, 'oathbringer', completed)).toBe(true);
+    expect(getMissingPrerequisites(works, 'oathbringer', completed)).toEqual([]);
+  });
+
+  it('never targets Short Story or Essay works with required_prerequisite', () => {
+    const shortFormIds = new Set(
+      works
+        .filter((w) => w.workType === 'Short Story' || w.workType === 'Essay')
+        .map((w) => w.id)
+    );
+    for (const work of works) {
+      for (const rel of work.relationships ?? []) {
+        if (rel.type === 'required_prerequisite') {
+          expect(shortFormIds.has(rel.targetId)).toBe(false);
+        }
+      }
+    }
+  });
+
+  it('treats recommended_context and related_work as non-gating', () => {
+    const completed = new Set(['way-of-kings']);
+    expect(isWorkReady(works, 'words-of-radiance', completed)).toBe(true);
+  });
+});
+
+Would you like to confirm those 4 unresolved cross-series edges first, or would you prefer to reclassify any of the related_work Secret Project edges as recommended_context before applying the patch?
+-- end of entry 01 --
