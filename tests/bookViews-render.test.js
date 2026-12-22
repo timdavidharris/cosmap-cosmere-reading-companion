@@ -137,7 +137,7 @@ describe("book view rendering", () => {
 
     renderContent(createState("list", [work.id]), [visibleWork]);
     expect(contentArea.innerHTML).toContain("<th>Reading connections</th>");
-    const tableRow = contentArea.innerHTML.match(/<tr id="book-synthetic-relationships"[^>]*>([\\s\\S]*?)<\\/tr>/)?.[1] ?? "";
+    const tableRow = contentArea.innerHTML.split('<tr id="book-synthetic-relationships"')[1]?.split("</tr>")[0] ?? "";
     expect(tableRow).not.toContain("Reading connections");
     expect(tableRow).toContain('data-jump="elantris"');
   });
