@@ -81,9 +81,9 @@ All 52 current edges are recorded below. Existing type is `required_prerequisite
 | E180-040 | Yumi and the Nightmare Painter | Rhythm of War | required_prerequisite | recommended_context | Approved | Explicit optional additional context decision. |
 | E180-041 | Yumi and the Nightmare Painter | Wind and Truth | required_prerequisite | unresolved | Unresolved | Karissa marked unsure/discuss; Gemini proposed removal. Await maintainer disposition. |
 | E180-042 | Yumi and the Nightmare Painter | Shadows for Silence in the Forests of Hell | required_prerequisite | remove | Approved | Explicit row-level instruction to remove this relationship. |
-| E180-043 | Fires of December | Wind and Truth | required_prerequisite | unresolved | Unresolved | Gemini-only unresolved candidate; no Karissa disposition located. |
-| E180-044 | Fires of December | Tress of the Emerald Sea | required_prerequisite | unresolved | Unresolved | Gemini proposed related work; no maintainer disposition located. |
-| E180-045 | Fires of December | Yumi and the Nightmare Painter | required_prerequisite | unresolved | Unresolved | Gemini proposed related work; no maintainer disposition located. |
+| E180-043 | Fires of December | Wind and Truth | required_prerequisite | remove | Approved | Gemini-only suggestion; no Karissa recommendation or maintainer-approved basis. Do not carry it forward. |
+| E180-044 | Fires of December | Tress of the Emerald Sea | required_prerequisite | remove | Approved | Gemini-only suggestion; no Karissa recommendation or maintainer-approved basis. Do not carry it forward. |
+| E180-045 | Fires of December | Yumi and the Nightmare Painter | required_prerequisite | remove | Approved | Gemini-only suggestion; no Karissa recommendation or maintainer-approved basis. Do not carry it forward. |
 | E180-046 | The Sunlit Man | Wind and Truth | required_prerequisite | recommended_context | Approved | Explicit decision: recommended context, not required; preserves the maintainer's preferred reading order. |
 | E180-047 | The Sunlit Man | Dawnshard | required_prerequisite | recommended_context | Approved | Explicit decision: useful optional context, not required. |
 | E180-048 | The Sunlit Man | Rhythm of War | required_prerequisite | required_prerequisite | Approved | Explicit decision to retain as required groundwork. |
@@ -107,16 +107,14 @@ These decisions call for edges that are not currently present in `works.json`. T
 | ADD-180-007 | Isles of the Emberdark | The Sunlit Man | recommended_context | Approved | Explicit optional far-future context decision. |
 | ADD-180-008 | Isles of the Emberdark | Wind and Truth | recommended_context | Approved | Explicit optional far-future context decision. |
 
-## Secret Project numbering proposals — not approved
+## Secret Project series treatment
 
-The earlier mechanical inventory deliberately treated Secret Project sequence relationships as proposals pending review. Keep that boundary. These are not included in the 52 legacy edges and must not be promoted to required prerequisites solely because of the displayed series numbering.
+- The Secret Projects are **not a required numbered reading sequence**. Readers do not need to read them in a 1–5 order.
+- Do not create prerequisite edges between Secret Projects solely from series numbering, publication order, or placement in the collection.
+- Apply only the individual required-prerequisite and recommended-context relationships explicitly recorded in Karissa's decisions and later maintainer clarifications.
+- Do not carry forward Gemini-only Secret Project relationship suggestions as unresolved candidates or approved recommendations without separate maintainer direction.
 
-| Proposal ID | Dependent work | Referenced work | Proposed type | Status |
-|---|---|---|---|---|
-| SP-180-001 | Yumi and the Nightmare Painter | Tress of the Emerald Sea | required_prerequisite | Proposed |
-| SP-180-002 | The Sunlit Man | Yumi and the Nightmare Painter | required_prerequisite | Proposed |
-| SP-180-003 | Fires of December | The Sunlit Man | required_prerequisite | Proposed |
-| SP-180-004 | Isles of the Emberdark | Fires of December | required_prerequisite | Proposed |
+This replaces the earlier mechanical sequence proposals. There are no pending approvals for a blanket Secret Project reading order.
 
 ## Special handling: Sixth of the Dusk
 
@@ -136,7 +134,7 @@ This is an explicit catalog/editorial decision, not a pending relationship propo
 4. A Short Story or Essay must never be the **referenced/target work** of a `required_prerequisite` edge. Short-form works may themselves require eligible prior works.
 5. Outside approved series rules, a required cross-series edge needs a genuine narrative dependency. Shared world, cameo, chronology, publication order, or enrichment alone is insufficient.
 6. Optional context and related-work edges never gate readiness. Unresolved legacy edges must be removed from the live required-prerequisite graph until a type is approved.
-7. Secret Project sequence edges remain proposals unless separately approved.
+7. Secret Project numbering does not establish reading order; only individually approved requirements and recommendations apply.
 
 ## Source reconciliation and limitations
 
@@ -159,7 +157,7 @@ The earlier #25 evidence register is an aggregate field-level source, not edge-s
 - [x] Separate catalog direction (dependent work → referenced work) from prerequisite-first prose direction.
 - [x] Reconcile explicit maintainer decisions and the approved series-numbering baseline.
 - [x] Record approved additions separately from existing edges.
-- [x] Keep Secret Project sequence edges explicitly proposed, not approved.
+- [x] Confirm Secret Projects do not require a 1–5 reading order; retain only individually approved Karissa/maintainer relationships.
 - [x] Record Sixth of the Dusk's no-prerequisite/no-recommendation treatment.
 - [ ] Resolve all **Needs review** and **Unresolved** rows with the maintainer.
 - [ ] Reconcile any edge-specific evidence from prior #66/#107 artifacts if available; do not treat #25's aggregate `prereqs` row as edge-level evidence.
