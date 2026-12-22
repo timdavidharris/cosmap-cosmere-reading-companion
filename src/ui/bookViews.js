@@ -60,7 +60,7 @@ export function renderTeaser(book) {
 
 const RELATIONSHIP_GROUPS = [
   { type: "required_prerequisite", label: "Required prerequisites" },
-  { type: "recommended_context", label: "Recommended context:" },
+  { type: "recommended_context", label: "Recommended context" },
   { type: "related_work", label: "Related works" },
 ];
 
