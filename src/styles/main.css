@@ -3760,21 +3760,3 @@ button,select,input {
   padding: 0;
   list-style: none;
 }
-.relationship-link {
-  /* Match the existing required-prerequisite pill treatment. */
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  color: #f3c677;
-  font-size: .76rem;
-  padding: 3px 8px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-.relationship-link:hover {
-  background: var(--surface-hover);
-  border-color: var(--accent);
-}
-.relationship-link:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
