@@ -420,4 +420,52 @@ describe("numbered series prerequisite validation", () => {
     expect(codes).toContain("fractional-prerequisite-chain");
     expect(codes).toContain("fractional-prerequisite-gates-whole-installment");
   });
+
+  it("rejects direct Secret Project sequence edges while preserving other explicit relationships", () => {
+    const numberedSequence = [
+      validWork("secret-project-1", { series: "Secret Project #1" }),
+      validWork("secret-project-2", {
+        series: "Secret Project #2",
+        relationships: [{ targetId: "secret-project-1", type: "required_prerequisite" }],
+      }),
+    ];
+    expect(validateWorksCatalog(numberedSequence)).toContainEqual({
+      code: "secret-project-sequence-prerequisite",
+      recordId: "secret-project-2",
+      path: "relationships",
+    });
+
+    const individuallyRelated = [
+      validWork("secret-project-1", { series: "Secret Project #1" }),
+      validWork("secret-project-2", { series: "Secret Project #2" }),
+      validWork("secret-project-3", {
+        series: "Secret Project #3",
+        relationships: [{ targetId: "secret-project-1", type: "required_prerequisite" }],
+      }),
+    ];
+    expect(validateWorksCatalog(individuallyRelated).map(({ code }) => code))
+      .not.toContain("secret-project-sequence-prerequisite");
+  });
+
+  it("requires the approved Era 1 entry prerequisite for Mistborn Era 2 #1", () => {
+    const worksWithoutEntryGate = [
+      validWork("hero-of-ages"),
+      validWork("alloy-of-law", { series: "Mistborn Era 2 #1" }),
+    ];
+    expect(validateWorksCatalog(worksWithoutEntryGate)).toContainEqual({
+      code: "missing-era-entry-prerequisite",
+      recordId: "alloy-of-law",
+      path: "relationships",
+    });
+
+    const worksWithEntryGate = [
+      validWork("hero-of-ages"),
+      validWork("alloy-of-law", {
+        series: "Mistborn Era 2 #1",
+        relationships: [{ targetId: "hero-of-ages", type: "required_prerequisite" }],
+      }),
+    ];
+    expect(validateWorksCatalog(worksWithEntryGate).map(({ code }) => code))
+      .not.toContain("missing-era-entry-prerequisite");
+  });
 });
