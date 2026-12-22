@@ -126,18 +126,20 @@ describe("book view rendering", () => {
       browseOrder: 1,
     };
     renderContent(createState("cards"), [visibleWork]);
-    expect(contentArea.innerHTML).toContain("Reading connections");
+    expect(contentArea.innerHTML).not.toContain("Reading connections");
     expect(contentArea.innerHTML).toContain("Recommended context");
     expect(contentArea.innerHTML).not.toContain("Required prerequisites");
     expect(contentArea.innerHTML).not.toContain("Related works");
 
     renderContent(createState("cards", [work.id]), [visibleWork]);
-    expect(contentArea.innerHTML).toContain("Reading connections");
+    expect(contentArea.innerHTML).not.toContain("Reading connections");
     expect(contentArea.innerHTML).toContain("Recommended context");
 
     renderContent(createState("list", [work.id]), [visibleWork]);
     expect(contentArea.innerHTML).toContain("<th>Reading connections</th>");
-    expect(contentArea.innerHTML).toContain('data-jump="elantris"');
+    const tableRow = contentArea.innerHTML.match(/<tr id="book-synthetic-relationships"[^>]*>([\\s\\S]*?)<\\/tr>/)?.[1] ?? "";
+    expect(tableRow).not.toContain("Reading connections");
+    expect(tableRow).toContain('data-jump="elantris"');
   });
 
   it("preserves the Extras library expanded state when content rerenders", () => {
