@@ -2,6 +2,14 @@
 
 Record durable product and technical decisions here. Keep entries concise, spoiler-safe, and focused on the decision and its rationale. Add new decisions at the top.
 
+## 2026-12-22 — CosMap editorial authority and proportionate research
+
+- **Decision:** CosMap is an opinionated, curated reading companion; it does not claim there is one universally correct way to read the Cosmere. The project maintainers, including Karissa, are the final editorial decision-makers for CosMap's recommendations, prerequisite judgments, and product point of view.
+- **Decision:** Official author/publisher guidance, publication history, and fan/community perspectives inform editorial decisions but do not automatically determine them. Agents must not override an approved editorial decision merely because another source or community opinion disagrees. Surface meaningful new conflicts for maintainer consideration rather than silently reversing an approved decision.
+- **Decision:** Keep factual claims distinct from editorial recommendations. Factual claims require evidence proportionate to their importance; editorial recommendations require a clear rationale and maintainer approval, not external validation or community consensus.
+- **Decision:** Scale research effort to the stakes. Routine metadata generally needs one credible source; corroboration is appropriate when ambiguity, risk, or a meaningful dispute warrants it. Consequential factual claims and readiness-gating changes receive stronger evidence and review, without a blanket multiple-source quota.
+- **Rationale:** CosMap should be confident and transparent about its own editorial point of view while respecting that readers may choose different paths. Research should inform decisions, not become an unnecessary barrier to routine work or a mechanism for outsourcing the product's judgment. Approved by the maintainers on 2026-12-22.
+
 ## 2026-12-12 — Simplify project maintenance
 
 - **Decision:** Do not maintain numbered application releases, a changelog, or a separate roadmap document. Git history, pull requests, and issues provide the change record; the Roadmap GitHub issue and its linked issues provide planning context.
