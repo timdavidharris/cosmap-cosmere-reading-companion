@@ -90,7 +90,6 @@ export function renderWorkRelationships(book, completedWorkIds = []) {
 
   return groups
     ? `<section class="work-relationships lore-box" aria-label="Reading connections">
-        <strong>Reading connections</strong>
         ${groups}
       </section>`
     : "";
