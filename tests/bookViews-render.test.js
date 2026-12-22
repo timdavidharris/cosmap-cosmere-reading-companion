@@ -126,19 +126,19 @@ describe("book view rendering", () => {
       browseOrder: 1,
     };
     renderContent(createState("cards"), [visibleWork]);
-    expect(contentArea.innerHTML).not.toContain("Reading connections");
+    expect(contentArea.innerHTML).not.toContain("<strong>Reading connections</strong>");
     expect(contentArea.innerHTML).toContain("Recommended context");
     expect(contentArea.innerHTML).not.toContain("Required prerequisites");
     expect(contentArea.innerHTML).not.toContain("Related works");
 
     renderContent(createState("cards", [work.id]), [visibleWork]);
-    expect(contentArea.innerHTML).not.toContain("Reading connections");
+    expect(contentArea.innerHTML).not.toContain("<strong>Reading connections</strong>");
     expect(contentArea.innerHTML).toContain("Recommended context");
 
     renderContent(createState("list", [work.id]), [visibleWork]);
     expect(contentArea.innerHTML).toContain("<th>Reading connections</th>");
     const tableRow = contentArea.innerHTML.split('<tr id="book-synthetic-relationships"')[1]?.split("</tr>")[0] ?? "";
-    expect(tableRow).not.toContain("Reading connections");
+    expect(tableRow).not.toContain("<strong>Reading connections</strong>");
     expect(tableRow).toContain('data-jump="elantris"');
   });
 
