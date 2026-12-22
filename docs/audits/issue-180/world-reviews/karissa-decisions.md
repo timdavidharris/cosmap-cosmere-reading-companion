@@ -30,6 +30,35 @@ These are the decisions to carry into the Issue #180 review and proposed catalog
 | Oathbringer → Yumi and the Nightmare Painter | `required_prerequisite` | Required so readers encounter Design before Yumi. |
 | Rhythm of War → Yumi and the Nightmare Painter | `recommended_context` | Further optional familiarity with Design. |
 
+### Scadrial and Sel supplementary-work relationships
+
+| Source → target | Decision | Notes |
+| --- | --- | --- |
+| The Final Empire → The Eleventh Metal | `recommended_context` | Karissa's explicit row-level disposition. |
+| The Hero of Ages → The Scadrian System Essay | `required_prerequisite` | Karissa's explicit row-level disposition. The essay is the dependent work, not a required-prerequisite target. |
+| Elantris → The Hope of Elantris | `required_prerequisite` | Karissa's explicit row-level disposition. The short story is the dependent work, not a required-prerequisite target. |
+| Elantris → The Selish System Essay | `required_prerequisite` | Karissa's explicit row-level disposition. The essay is the dependent work, not a required-prerequisite target. |
+| The Alloy of Law → Allomancer Jak and the Pits of Eltania | `required_prerequisite` | Karissa's explicit row-level disposition. The short story is the dependent work, not a required-prerequisite target. |
+| Mistborn: Secret History → The Bands of Mourning | `recommended_context` | Karissa's explicit row-level disposition. |
+| The Emperor's Soul → The Lost Metal | `required_prerequisite` | Karissa's explicit row-level disposition. |
+| Elantris → The Lost Metal | `required_prerequisite` | Karissa's explicit row-level disposition. |
+| Mistborn: Secret History → The Lost Metal | `required_prerequisite` | Explicit maintainer decision, also consistent with Karissa's review. |
+| Wind and Truth → The Lost Metal | `remove` | Karissa agreed this should not feed into The Lost Metal. |
+
+### Hoid's Travails
+
+| Source → target | Decision | Notes |
+| --- | --- | --- |
+| Mistborn: Secret History → Tress of the Emerald Sea | `recommended_context` | Karissa's explicit row-level disposition; optional only. |
+| The Bands of Mourning → Tress of the Emerald Sea | `related_work` | Karissa agreed with the follow-up recommendation. |
+| The Lost Metal → Tress of the Emerald Sea | `related_work` | Karissa agreed with the follow-up recommendation. |
+| Rhythm of War → Tress of the Emerald Sea | `related_work` | Karissa agreed with the follow-up recommendation. |
+| Wind and Truth → Tress of the Emerald Sea | `remove` | Karissa agreed with the follow-up recommendation. |
+| Oathbringer → Yumi and the Nightmare Painter | `required_prerequisite` | Karissa's final direction: readers should meet Design before Yumi. |
+| Rhythm of War → Yumi and the Nightmare Painter | `recommended_context` | Optional further familiarity with Design. |
+| Wind and Truth → Yumi and the Nightmare Painter | `remove` | Karissa agreed with the follow-up recommendation to remove this relationship. |
+| Shadows for Silence in the Forests of Hell → Yumi and the Nightmare Painter | `remove` | Explicit row-level removal. |
+
 ### The Sunlit Man
 
 | Source → target | Decision | Notes |
@@ -99,8 +128,8 @@ A connection may be enjoyable or interesting without improving reading order eno
 
 Karissa's original review table contains additional row-level dispositions and several entries marked **Unsure / discuss**. This file does not silently promote those into final decisions. In particular:
 
-- The proposed Tress relationships to The Bands of Mourning, The Lost Metal, Rhythm of War, and Wind and Truth were discussed, but only Elantris → Tress is included above as a current positive recommendation.
-- The proposed Yumi relationships to Oathbringer and Rhythm of War were resolved above; Wind and Truth is not to be added.
+- Tress's relationships to The Bands of Mourning, The Lost Metal, Rhythm of War, and Wind and Truth are resolved above as related work, related work, related work, and remove respectively; Mistborn: Secret History remains optional recommended context.
+- Yumi's relationships to Oathbringer, Rhythm of War, Wind and Truth, and Shadows for Silence are resolved above.
 - The Secret Projects are not a numbered reading sequence for CosMap. Readers do not need to read them in 1–5 order, and series numbering must not create prerequisite edges.
 - For Secret Project works, use only the individual required-prerequisite and recommended-context relationships listed in the current-decision tables or added by later explicit maintainer clarification. Do not invent sequence edges or adopt Gemini-only suggestions as pending recommendations.
 - Do not treat Gemini's proposed ledger as Karissa's approval. Gemini's feedback is a separate review input.
