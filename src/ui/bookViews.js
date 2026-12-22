@@ -89,7 +89,7 @@ export function renderWorkRelationships(book, completedWorkIds = []) {
   }).join("");
 
   return groups
-    ? `<section class="work-relationships chars-line" aria-label="Reading connections">
+    ? `<section class="work-relationships lore-box" aria-label="Reading connections">
         <strong>Reading connections</strong>
         ${groups}
       </section>`
