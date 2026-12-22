@@ -218,7 +218,7 @@ function validateNumberedSeriesPrerequisites(works, add) {
     if (!isRecord(work) || !nonEmptyString(work.series)) continue;
     // Secret Projects are intentionally independent for reading-order purposes.
     if (work.series.startsWith("Secret Project #")) continue;
-    const match = work.series.match(/^(.*) #(\\d+)(?:\\.(\\d+))?$/);
+    const match = work.series.match(/^(.*) #(\d+)(?:\.(\d+))?$/);
     if (!match) continue;
 
     const [, seriesName, whole, fraction] = match;
@@ -229,7 +229,7 @@ function validateNumberedSeriesPrerequisites(works, add) {
 
   for (const [seriesName, installments] of numberedWorks) {
     for (const work of installments.values()) {
-      const match = work.series.match(/^(.*) #(\\d+)(?:\\.(\\d+))?$/);
+      const match = work.series.match(/^(.*) #(\d+)(?:\.(\d+))?$/);
       const whole = Number(match[2]);
       const fraction = match[3];
       const expectedKey = `${seriesName}|${fraction ? whole : whole - 1}`;
@@ -251,7 +251,7 @@ function validateNumberedSeriesPrerequisites(works, add) {
           ? [...installments.values()].find((candidate) => candidate.id === edge.targetId)
           : undefined;
         if (!target) continue;
-        const targetMatch = target.series.match(/^(.*) #(\\d+)(?:\\.(\\d+))?$/);
+        const targetMatch = target.series.match(/^(.*) #(\d+)(?:\.(\d+))?$/);
         const targetWhole = Number(targetMatch[2]);
         const targetFraction = targetMatch[3];
 
