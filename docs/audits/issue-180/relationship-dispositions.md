@@ -153,7 +153,7 @@ The earlier #25 evidence register is an aggregate field-level source, not edge-s
 
 ## Historical evidence reconciliation (#66, #107, and #25)
 
-The retained historical artifacts were checked on the frozen reference snapshot. They are useful evidence inputs, but their authority and coverage are narrower than the Issue #180 editorial disposition ledger.
+The earlier #66, #107, and #25 artifacts provide historical evidence inputs for this reconciliation. Their authority and coverage are narrower than the Issue #180 editorial disposition ledger.
 
 ### #66 — structural inventory only
 
