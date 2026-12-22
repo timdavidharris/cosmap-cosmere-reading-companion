@@ -211,6 +211,61 @@ function validateRelationshipGraph(records, idField, relationshipField, add) {
   for (const id of byId.keys()) visit(id);
 }
 
+function validateNumberedSeriesPrerequisites(works, add) {
+  const numberedWorks = new Map();
+
+  for (const work of works) {
+    if (!isRecord(work) || !nonEmptyString(work.series)) continue;
+    // Secret Projects are intentionally independent for reading-order purposes.
+    if (work.series.startsWith("Secret Project #")) continue;
+    const match = work.series.match(/^(.*) #(\\d+)(?:\\.(\\d+))?$/);
+    if (!match) continue;
+
+    const [, seriesName, whole, fraction] = match;
+    const key = `${seriesName}|${whole}${fraction ? `.${fraction}` : ""}`;
+    if (!numberedWorks.has(seriesName)) numberedWorks.set(seriesName, new Map());
+    numberedWorks.get(seriesName).set(key, work);
+  }
+
+  for (const [seriesName, installments] of numberedWorks) {
+    for (const work of installments.values()) {
+      const match = work.series.match(/^(.*) #(\\d+)(?:\\.(\\d+))?$/);
+      const whole = Number(match[2]);
+      const fraction = match[3];
+      const expectedKey = `${seriesName}|${fraction ? whole : whole - 1}`;
+      const expected = fraction || whole > 1 ? installments.get(expectedKey) : null;
+      const required = Array.isArray(work.relationships)
+        ? work.relationships.filter((edge) => edge?.type === "required_prerequisite")
+        : [];
+
+      if (fraction || whole > 1) {
+        if (!expected) {
+          add("missing-series-installment", work.id, "series");
+        } else if (!required.some((edge) => edge.targetId === expected.id)) {
+          add("missing-series-prerequisite", work.id, "relationships");
+        }
+      }
+
+      for (const edge of required) {
+        const target = installments.size
+          ? [...installments.values()].find((candidate) => candidate.id === edge.targetId)
+          : undefined;
+        if (!target) continue;
+        const targetMatch = target.series.match(/^(.*) #(\\d+)(?:\\.(\\d+))?$/);
+        const targetWhole = Number(targetMatch[2]);
+        const targetFraction = targetMatch[3];
+
+        if (fraction && targetFraction) {
+          add("fractional-prerequisite-chain", work.id, "relationships");
+        }
+        if (!fraction && whole === targetWhole + 1 && targetFraction) {
+          add("fractional-prerequisite-gates-whole-installment", work.id, "relationships");
+        }
+      }
+    }
+  }
+}
+
 function validateProvenance(item, recordId, path, add) {
   if (item.source !== undefined && !nonEmptyString(item.source)) {
     add("invalid-source-note", recordId, `${path}.source`);
@@ -358,6 +413,7 @@ export function validateWorksCatalog(works, collections = []) {
   const workIds = new Set(works.filter(isRecord).map((work) => work.id).filter(nonEmptyString));
   validateVisibilityForWorks(works, workIds, add);
   validateRelationshipGraph(works, "id", "relationships", add);
+  validateNumberedSeriesPrerequisites(works, add);
 
   if (Array.isArray(collections)) {
     const collectionIds = new Set();
