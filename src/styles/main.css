@@ -3744,7 +3744,8 @@ button,select,input {
   display: grid;
   gap: 0;
 }
-.relationship-group > strong {
+.relationship-group > strong,
+.extra-work-prerequisites > strong {
   color: var(--accent);
   display: block;
   margin-bottom: 3px;
