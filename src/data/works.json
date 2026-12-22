@@ -2414,6 +2414,16 @@
           "sourceType": "official",
           "basis": "edition",
           "auditDate": "2026-12-10"
+        },
+        {
+          "value": 480,
+          "edition": "Dragonsteel premium hardcover ISBN 9781938570506",
+          "source": "https://www.dragonsteelbooks.com/collections/all/products/isles-of-the-emberdark-dragonsteel-premium-edition",
+          "verificationStatus": "verified",
+          "confidence": "high",
+          "sourceType": "official",
+          "basis": "edition",
+          "auditDate": "2026-12-22"
         }
       ],
       "audio": [
