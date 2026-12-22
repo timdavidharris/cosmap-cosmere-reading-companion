@@ -101,7 +101,7 @@ describe("book view rendering", () => {
     };
 
     const beforeCompletion = renderWorkRelationships(work, []);
-    expect(beforeCompletion).toContain("Recommended context");
+    expect(beforeCompletion).toContain("<strong>Recommended context:</strong>");
     expect(beforeCompletion).toContain('class="work-relationships lore-box"');
     expect(beforeCompletion).toContain('class="prereq-pill"');
     expect(beforeCompletion).not.toContain('class="relationship-link"');
@@ -110,7 +110,7 @@ describe("book view rendering", () => {
     expect(beforeCompletion).not.toContain("Related works");
     const visible = renderWorkRelationships(work, [work.id]);
     expect(visible).toContain("Required prerequisites");
-    expect(visible).toContain("Recommended context");
+    expect(visible).toContain("<strong>Recommended context:</strong>");
     expect(visible).toContain("Related works");
     expect(visible).toContain('data-jump="way-of-kings"');
     expect(visible).toContain('data-jump="warbreaker"');
@@ -127,7 +127,7 @@ describe("book view rendering", () => {
     };
     renderContent(createState("cards"), [visibleWork]);
     expect(contentArea.innerHTML).not.toContain("<strong>Reading connections</strong>");
-    expect(contentArea.innerHTML).toContain("Recommended context");
+    expect(contentArea.innerHTML).toContain("<strong>Recommended context:</strong>");
     expect(contentArea.innerHTML).not.toContain("Required prerequisites");
     expect(contentArea.innerHTML).not.toContain("Related works");
 
