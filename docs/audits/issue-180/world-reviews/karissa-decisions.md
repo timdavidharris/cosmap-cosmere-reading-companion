@@ -124,7 +124,7 @@ A connection may be enjoyable or interesting without improving reading order eno
 - Mistborn Era 2 requires Mistborn Era 1.
 - These series rules coexist with cross-series editorial decisions; do not infer prerequisites solely from shared world or universe.
 
-## Items not settled by this synthesis
+## Review boundaries and interpretation
 
 Karissa's original review table contains additional row-level dispositions and several entries marked **Unsure / discuss**. This file does not silently promote those into final decisions. In particular:
 
