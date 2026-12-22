@@ -88,7 +88,7 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).not.toContain("Key characters");
   });
 
-  it("shows each relationship type only after its owning work is completed", () => {
+  it("always shows recommended context and gates other relationship types until completion", () => {
     const work = {
       id: "synthetic-relationships",
       title: "Synthetic Relationships",
@@ -100,7 +100,11 @@ describe("book view rendering", () => {
       ],
     };
 
-    expect(renderWorkRelationships(work, [])).toBe("");
+    const beforeCompletion = renderWorkRelationships(work, []);
+    expect(beforeCompletion).toContain("Recommended context");
+    expect(beforeCompletion).toContain('data-jump="warbreaker"');
+    expect(beforeCompletion).not.toContain("Required prerequisites");
+    expect(beforeCompletion).not.toContain("Related works");
     const visible = renderWorkRelationships(work, [work.id]);
     expect(visible).toContain("Required prerequisites");
     expect(visible).toContain("Recommended context");
@@ -119,7 +123,10 @@ describe("book view rendering", () => {
       browseOrder: 1,
     };
     renderContent(createState("cards"), [visibleWork]);
-    expect(contentArea.innerHTML).not.toContain("Reading connections");
+    expect(contentArea.innerHTML).toContain("Reading connections");
+    expect(contentArea.innerHTML).toContain("Recommended context");
+    expect(contentArea.innerHTML).not.toContain("Required prerequisites");
+    expect(contentArea.innerHTML).not.toContain("Related works");
 
     renderContent(createState("cards", [work.id]), [visibleWork]);
     expect(contentArea.innerHTML).toContain("Reading connections");
