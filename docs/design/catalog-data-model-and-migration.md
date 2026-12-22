@@ -422,7 +422,7 @@ The active canonical `works.json` catalog now represents print pagination and au
 - Only supported, reviewed measurements are populated. Missing or unresolved claims remain absent; the grouped two-story record remains unmeasured pending its identity/progress disposition.
 - Reader preference controls only presentation. It is stored locally and does not enter progress synchronization.
 
-This activation consumes the spoiler-neutral #108 evidence handoff; it does not repeat research or alter stable work IDs, prerequisite edges, or reading progress.
+The activation did not alter stable work IDs, prerequisite edges, or reading progress.
 
 
 ## 9. Subsequent decision — canonical browse categories (Issue #145)
@@ -452,7 +452,7 @@ Issue [#154](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/
 - Retained: identity/title, series and legacy-world labels, publication date and precision, browse order/categories, and in-world chronology.
 - Retained with their existing spoiler-aware access rules: teaser, Why wait? option IDs, main-character metadata, and typed relationships.
 - Retained structured page/audio measurements and their evidence/provenance metadata.
-- Relocated free-text measurement notes from active measurement entries to the internal audit record `docs/audits/2026-12-12-measurement-notes-relocation.md`.
+- Retired free-text measurement notes; the active catalog retains structured measurements and their evidence/provenance metadata.
 - Removed the Suggested Starting Path sort option. The separate curated Start Here guide remains explicit and independent of catalog ordering fields.
 
 This cleanup does not change work IDs, progress storage, prerequisite edges, chronology values, browse order, browse categories, publication dates, or measurement claims.
