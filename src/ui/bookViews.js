@@ -80,8 +80,9 @@ export function renderWorkRelationships(book, completedWorkIds = []) {
       .filter(Boolean);
     if (targets.length === 0) return "";
 
+    const heading = type === "recommended_context" ? `${label}:` : label;
     return `<div class="relationship-group">
-      <strong>${label}</strong>
+      <strong>${heading}</strong>
       <ul>${targets.map((target) => (
         `<li><button type="button" class="prereq-pill" data-jump="${escapeHtml(target.id)}">${escapeHtml(target.title)}</button></li>`
       )).join("")}</ul>
