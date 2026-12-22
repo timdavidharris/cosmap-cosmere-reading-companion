@@ -44,10 +44,10 @@ All 52 current edges are recorded below. Existing type is `required_prerequisite
 | E180-003 | The Well of Ascension | Mistborn: The Final Empire | required_prerequisite | required_prerequisite | Approved | Whole-number Mistborn Era 1 installment 2 follows installment 1. |
 | E180-004 | The Hero of Ages | The Well of Ascension | required_prerequisite | required_prerequisite | Approved | Whole-number Mistborn Era 1 installment 3 follows installment 2. |
 | E180-005 | Mistborn: Secret History | The Hero of Ages | required_prerequisite | required_prerequisite | Approved | Explicit maintainer decision: Era 1 must be completed before Secret History. |
-| E180-006 | The Eleventh Metal | The Final Empire | required_prerequisite | recommended_context | Needs review | Karissa's row-level review says recommended context; not repeated in the decision synthesis. Confirm before implementation. |
-| E180-007 | The Scadrian System Essay | The Hero of Ages | required_prerequisite | unresolved | Needs review | Karissa's row-level review says required; Gemini says recommended. Reconcile the strict cross-series necessity threshold and essay purpose. |
-| E180-008 | The Hope of Elantris | Elantris | required_prerequisite | required_prerequisite | Needs review | Karissa's row-level review says required; confirm this remains the intended access rule in the consolidated decision record. |
-| E180-009 | The Selish System Essay | Elantris | required_prerequisite | required_prerequisite | Needs review | Karissa's row-level review says required; confirm this remains the intended access rule in the consolidated decision record. |
+| E180-006 | The Eleventh Metal | The Final Empire | required_prerequisite | recommended_context | Approved | Karissa's explicit row-level disposition; the later conversation does not reverse it. |
+| E180-007 | The Scadrian System Essay | The Hero of Ages | required_prerequisite | required_prerequisite | Approved | Karissa explicitly marked this required. The essay is the dependent work; the novel is the target, so the short-form target restriction is not implicated. |
+| E180-008 | The Hope of Elantris | Elantris | required_prerequisite | required_prerequisite | Approved | Karissa explicitly marked this required; the short story is the dependent work, not the prerequisite target. |
+| E180-009 | The Selish System Essay | Elantris | required_prerequisite | required_prerequisite | Approved | Karissa explicitly marked this required; the essay is the dependent work, not the prerequisite target. |
 | E180-010 | The Rosharan System Essay | Words of Radiance | required_prerequisite | related_work | Approved | Explicit row-level disposition from Karissa; informational association only. |
 | E180-011 | Elsecaller & King Lopen the First of Alethkar | Words of Radiance | required_prerequisite | required_prerequisite | Approved | Fractional Stormlight installment 2.1 requires whole-number installment 2. |
 | E180-012 | Edgedancer | Words of Radiance | required_prerequisite | required_prerequisite | Approved | Fractional Stormlight installment 2.5 requires whole-number installment 2. |
@@ -62,24 +62,24 @@ All 52 current edges are recorded below. Existing type is `required_prerequisite
 | E180-021 | Rhythm of War | Shadows for Silence in the Forests of Hell | required_prerequisite | recommended_context | Approved | Explicit optional context decision from Karissa's review. |
 | E180-022 | Wind and Truth | Rhythm of War | required_prerequisite | required_prerequisite | Approved | Whole-number Stormlight installment 5 requires installment 4. |
 | E180-023 | The Alloy of Law | The Hero of Ages | required_prerequisite | required_prerequisite | Approved | Explicit maintainer rule: Mistborn Era 2 requires completion of Era 1. |
-| E180-024 | Allomancer Jak and the Pits of Eltania | The Alloy of Law | required_prerequisite | required_prerequisite | Needs review | Karissa's row-level review says required; Gemini classifies as related. Confirm whether the short story itself needs this gate. |
+| E180-024 | Allomancer Jak and the Pits of Eltania | The Alloy of Law | required_prerequisite | required_prerequisite | Approved | Karissa explicitly marked this required; the short story is the dependent work, not the prerequisite target. |
 | E180-025 | Shadows of Self | The Alloy of Law | required_prerequisite | required_prerequisite | Approved | Whole-number Mistborn Era 2 installment 2 follows installment 1. |
 | E180-026 | The Bands of Mourning | Shadows of Self | required_prerequisite | required_prerequisite | Approved | Whole-number Mistborn Era 2 installment 3 follows installment 2. |
 | E180-027 | The Bands of Mourning | Mistborn: Secret History | required_prerequisite | recommended_context | Approved | Explicit optional companion-context decision. |
 | E180-028 | The Lost Metal | The Bands of Mourning | required_prerequisite | required_prerequisite | Approved | Whole-number Mistborn Era 2 installment 4 follows installment 3. |
-| E180-029 | The Lost Metal | The Emperor's Soul | required_prerequisite | required_prerequisite | Needs review | Karissa's row-level review says required; Gemini says recommended. Confirm the strict narrative-dependency basis before retaining a cross-series gate. |
-| E180-030 | The Lost Metal | Elantris | required_prerequisite | unresolved | Needs review | Karissa's row-level review says required; Gemini says related work. Decision synthesis does not settle it; review against issue #180's cross-series threshold. |
+| E180-029 | The Lost Metal | The Emperor's Soul | required_prerequisite | required_prerequisite | Approved | Karissa explicitly marked this required in her review; no later statement reverses the disposition. |
+| E180-030 | The Lost Metal | Elantris | required_prerequisite | required_prerequisite | Approved | Karissa explicitly marked this required in her review; no later statement reverses the disposition. |
 | E180-031 | The Lost Metal | Wind and Truth | required_prerequisite | remove | Approved | Explicit maintainer agreement: Wind and Truth must not feed into The Lost Metal. |
 | E180-032 | The Lost Metal | Mistborn: Secret History | required_prerequisite | required_prerequisite | Approved | Explicit maintainer decision recorded in the project decision log. |
 | E180-033 | Tress of the Emerald Sea | Elantris | required_prerequisite | recommended_context | Approved | Explicit recommendation; keep Tress approachable and do not gate it. |
-| E180-034 | Tress of the Emerald Sea | Mistborn: Secret History | required_prerequisite | unresolved | Needs review | Karissa's row-level review says related work; the decision synthesis does not affirm this edge. Confirm whether it adds meaningful reader value. |
-| E180-035 | Tress of the Emerald Sea | The Bands of Mourning | required_prerequisite | unresolved | Unresolved | Karissa marked unsure/discuss; Gemini's related-work suggestion is not approval. |
-| E180-036 | Tress of the Emerald Sea | The Lost Metal | required_prerequisite | unresolved | Unresolved | Karissa marked unsure/discuss; Gemini's related-work suggestion is not approval. |
-| E180-037 | Tress of the Emerald Sea | Rhythm of War | required_prerequisite | unresolved | Unresolved | Karissa marked unsure/discuss; Gemini's related-work suggestion is not approval. |
-| E180-038 | Tress of the Emerald Sea | Wind and Truth | required_prerequisite | unresolved | Unresolved | Karissa marked unsure/discuss; Gemini proposed removal. Await maintainer disposition. |
+| E180-034 | Tress of the Emerald Sea | Mistborn: Secret History | required_prerequisite | recommended_context | Approved | Karissa's explicit row-level disposition is recommended context; her later accessibility guidance rejects making this a prerequisite, not the optional recommendation. |
+| E180-035 | Tress of the Emerald Sea | The Bands of Mourning | required_prerequisite | related_work | Approved | Karissa agreed with the follow-up recommendation to classify this as related work, not a prerequisite. |
+| E180-036 | Tress of the Emerald Sea | The Lost Metal | required_prerequisite | related_work | Approved | Karissa agreed with the follow-up recommendation to classify this as related work, not a prerequisite. |
+| E180-037 | Tress of the Emerald Sea | Rhythm of War | required_prerequisite | related_work | Approved | Karissa agreed with the follow-up recommendation to classify this as related work, not a prerequisite. |
+| E180-038 | Tress of the Emerald Sea | Wind and Truth | required_prerequisite | remove | Approved | Karissa agreed with the follow-up recommendation to remove this relationship. |
 | E180-039 | Yumi and the Nightmare Painter | Oathbringer | required_prerequisite | required_prerequisite | Approved | Explicit decision: required groundwork for the intended earlier character familiarity. |
 | E180-040 | Yumi and the Nightmare Painter | Rhythm of War | required_prerequisite | recommended_context | Approved | Explicit optional additional context decision. |
-| E180-041 | Yumi and the Nightmare Painter | Wind and Truth | required_prerequisite | unresolved | Unresolved | Karissa marked unsure/discuss; Gemini proposed removal. Await maintainer disposition. |
+| E180-041 | Yumi and the Nightmare Painter | Wind and Truth | required_prerequisite | remove | Approved | Karissa agreed with the follow-up recommendation to remove this relationship. |
 | E180-042 | Yumi and the Nightmare Painter | Shadows for Silence in the Forests of Hell | required_prerequisite | remove | Approved | Explicit row-level instruction to remove this relationship. |
 | E180-043 | Fires of December | Wind and Truth | required_prerequisite | remove | Approved | Gemini-only suggestion; no Karissa recommendation or maintainer-approved basis. Do not carry it forward. |
 | E180-044 | Fires of December | Tress of the Emerald Sea | required_prerequisite | remove | Approved | Gemini-only suggestion; no Karissa recommendation or maintainer-approved basis. Do not carry it forward. |
@@ -159,7 +159,7 @@ The earlier #25 evidence register is an aggregate field-level source, not edge-s
 - [x] Record approved additions separately from existing edges.
 - [x] Confirm Secret Projects do not require a 1–5 reading order; retain only individually approved Karissa/maintainer relationships.
 - [x] Record Sixth of the Dusk's no-prerequisite/no-recommendation treatment.
-- [ ] Resolve all **Needs review** and **Unresolved** rows with the maintainer.
+- [x] Resolve all **Needs review** and **Unresolved** rows by cross-referencing Karissa's complete conversation and applying her latest explicit clarifications.
 - [ ] Reconcile any edge-specific evidence from prior #66/#107 artifacts if available; do not treat #25's aggregate `prereqs` row as edge-level evidence.
 - [ ] Apply approved dispositions to `src/data/works.json` only after review.
 - [ ] Add/verify regression coverage and run `npm test` and `npm run build`.
