@@ -213,18 +213,51 @@ function validateRelationshipGraph(records, idField, relationshipField, add) {
 
 function validateNumberedSeriesPrerequisites(works, add) {
   const numberedWorks = new Map();
+  const secretProjectWorks = new Map();
+  const worksById = new Map(
+    works.filter((work) => isRecord(work) && nonEmptyString(work.id))
+      .map((work) => [work.id, work]),
+  );
 
   for (const work of works) {
     if (!isRecord(work) || !nonEmptyString(work.series)) continue;
-    // Secret Projects are intentionally independent for reading-order purposes.
-    if (work.series.startsWith("Secret Project #")) continue;
+
+    const secretProjectMatch = work.series.match(/^Secret Project #(\d+)$/);
+    if (secretProjectMatch) {
+      secretProjectWorks.set(Number(secretProjectMatch[1]), work);
+      continue;
+    }
+
     const match = work.series.match(/^(.*) #(\d+)(?:\.(\d+))?$/);
     if (!match) continue;
 
     const [, seriesName, whole, fraction] = match;
-    const key = `${seriesName}|${whole}${fraction ? `.${fraction}` : ""}`;
+    const key = seriesName + "|" + whole + (fraction ? "." + fraction : "");
     if (!numberedWorks.has(seriesName)) numberedWorks.set(seriesName, new Map());
     numberedWorks.get(seriesName).set(key, work);
+  }
+
+  // Secret Project numbering is identification, not a reading sequence.
+  // Reject only direct predecessor-number edges; other explicit relationships remain valid.
+  for (const [number, work] of secretProjectWorks) {
+    const required = Array.isArray(work.relationships)
+      ? work.relationships.filter((edge) => edge?.type === "required_prerequisite")
+      : [];
+    const previousInstallment = secretProjectWorks.get(number - 1);
+    if (previousInstallment && required.some((edge) => edge.targetId === previousInstallment.id)) {
+      add("secret-project-sequence-prerequisite", work.id, "relationships");
+    }
+  }
+
+  // The first Mistborn Era 2 novel has an explicit cross-series entry gate.
+  const eraTwoEntry = works.find((work) => isRecord(work) && work.series === "Mistborn Era 2 #1");
+  if (eraTwoEntry) {
+    const required = Array.isArray(eraTwoEntry.relationships)
+      ? eraTwoEntry.relationships.filter((edge) => edge?.type === "required_prerequisite")
+      : [];
+    if (!required.some((edge) => edge.targetId === "hero-of-ages")) {
+      add("missing-era-entry-prerequisite", eraTwoEntry.id, "relationships");
+    }
   }
 
   for (const [seriesName, installments] of numberedWorks) {
@@ -232,7 +265,7 @@ function validateNumberedSeriesPrerequisites(works, add) {
       const match = work.series.match(/^(.*) #(\d+)(?:\.(\d+))?$/);
       const whole = Number(match[2]);
       const fraction = match[3];
-      const expectedKey = `${seriesName}|${fraction ? whole : whole - 1}`;
+      const expectedKey = seriesName + "|" + (fraction ? whole : whole - 1);
       const expected = fraction || whole > 1 ? installments.get(expectedKey) : null;
       const required = Array.isArray(work.relationships)
         ? work.relationships.filter((edge) => edge?.type === "required_prerequisite")
@@ -247,11 +280,10 @@ function validateNumberedSeriesPrerequisites(works, add) {
       }
 
       for (const edge of required) {
-        const target = installments.size
-          ? [...installments.values()].find((candidate) => candidate.id === edge.targetId)
-          : undefined;
-        if (!target) continue;
+        const target = worksById.get(edge.targetId);
+        if (!target || target.series?.replace(/ #.*$/, "") !== seriesName) continue;
         const targetMatch = target.series.match(/^(.*) #(\d+)(?:\.(\d+))?$/);
+        if (!targetMatch) continue;
         const targetWhole = Number(targetMatch[2]);
         const targetFraction = targetMatch[3];
 
@@ -265,7 +297,6 @@ function validateNumberedSeriesPrerequisites(works, add) {
     }
   }
 }
-
 function validateProvenance(item, recordId, path, add) {
   if (item.source !== undefined && !nonEmptyString(item.source)) {
     add("invalid-source-note", recordId, `${path}.source`);
