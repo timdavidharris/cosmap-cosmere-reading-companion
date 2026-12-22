@@ -423,17 +423,18 @@ describe("numbered series prerequisite validation", () => {
 
   it("rejects direct Secret Project sequence edges while preserving other explicit relationships", () => {
     const numberedSequence = [
-      validWork("secret-project-1", { series: "Secret Project #1" }),
+      validWork("secret-project-1", {
+        series: "Secret Project #1",
+        relationships: [{ targetId: "secret-project-2", type: "required_prerequisite" }],
+      }),
       validWork("secret-project-2", {
         series: "Secret Project #2",
         relationships: [{ targetId: "secret-project-1", type: "required_prerequisite" }],
       }),
     ];
-    expect(validateWorksCatalog(numberedSequence)).toContainEqual({
-      code: "secret-project-sequence-prerequisite",
-      recordId: "secret-project-2",
-      path: "relationships",
-    });
+    expect(validateWorksCatalog(numberedSequence).filter(
+      ({ code }) => code === "secret-project-sequence-prerequisite",
+    )).toHaveLength(2);
 
     const individuallyRelated = [
       validWork("secret-project-1", { series: "Secret Project #1" }),
