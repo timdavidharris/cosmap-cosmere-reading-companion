@@ -43,7 +43,7 @@
           "verificationStatus": "verified",
           "evidenceId": "108-A01",
           "confidence": "high",
-          "sourceType": "corroborated_secondary",
+          "sourceType": "retailer",
           "basis": "complete_recording",
           "auditDate": "2026-12-10"
         }
