@@ -157,11 +157,11 @@
     "legacyWorld": "Roshar",
     "relationships": [
       {
-        "targetId": "way-of-kings",
-        "type": "required_prerequisite"
+        "targetId": "warbreaker",
+        "type": "recommended_context"
       },
       {
-        "targetId": "warbreaker",
+        "targetId": "way-of-kings",
         "type": "required_prerequisite"
       }
     ],
@@ -528,7 +528,7 @@
     "relationships": [
       {
         "targetId": "final-empire",
-        "type": "required_prerequisite"
+        "type": "recommended_context"
       }
     ],
     "mainCharacters": [
@@ -1172,7 +1172,7 @@
     "relationships": [
       {
         "targetId": "words-of-radiance",
-        "type": "required_prerequisite"
+        "type": "related_work"
       }
     ],
     "mainCharacters": [],
@@ -1360,15 +1360,15 @@
     "legacyWorld": "Roshar",
     "relationships": [
       {
-        "targetId": "words-of-radiance",
-        "type": "required_prerequisite"
-      },
-      {
         "targetId": "edgedancer",
-        "type": "required_prerequisite"
+        "type": "recommended_context"
       },
       {
         "targetId": "warbreaker",
+        "type": "recommended_context"
+      },
+      {
+        "targetId": "words-of-radiance",
         "type": "required_prerequisite"
       }
     ],
@@ -1515,24 +1515,24 @@
     "legacyWorld": "Roshar",
     "relationships": [
       {
+        "targetId": "dawnshard",
+        "type": "recommended_context"
+      },
+      {
+        "targetId": "elantris",
+        "type": "recommended_context"
+      },
+      {
         "targetId": "oathbringer",
         "type": "required_prerequisite"
       },
       {
-        "targetId": "dawnshard",
-        "type": "required_prerequisite"
-      },
-      {
         "targetId": "secret-history",
-        "type": "required_prerequisite"
-      },
-      {
-        "targetId": "elantris",
-        "type": "required_prerequisite"
+        "type": "recommended_context"
       },
       {
         "targetId": "shadows-for-silence",
-        "type": "required_prerequisite"
+        "type": "recommended_context"
       }
     ],
     "measurements": {
@@ -1892,11 +1892,11 @@
     "legacyWorld": "Scadrial",
     "relationships": [
       {
-        "targetId": "shadows-of-self",
-        "type": "required_prerequisite"
+        "targetId": "secret-history",
+        "type": "recommended_context"
       },
       {
-        "targetId": "secret-history",
+        "targetId": "shadows-of-self",
         "type": "required_prerequisite"
       }
     ],
@@ -1973,15 +1973,11 @@
         "type": "required_prerequisite"
       },
       {
-        "targetId": "emperors-soul",
-        "type": "required_prerequisite"
-      },
-      {
         "targetId": "elantris",
         "type": "required_prerequisite"
       },
       {
-        "targetId": "wind-and-truth",
+        "targetId": "emperors-soul",
         "type": "required_prerequisite"
       },
       {
@@ -2059,28 +2055,24 @@
     "legacyWorld": "Lumar",
     "relationships": [
       {
-        "targetId": "elantris",
-        "type": "required_prerequisite"
-      },
-      {
-        "targetId": "secret-history",
-        "type": "required_prerequisite"
-      },
-      {
         "targetId": "bands-of-mourning",
-        "type": "required_prerequisite"
+        "type": "related_work"
+      },
+      {
+        "targetId": "elantris",
+        "type": "recommended_context"
       },
       {
         "targetId": "lost-metal",
-        "type": "required_prerequisite"
+        "type": "related_work"
       },
       {
         "targetId": "rhythm-of-war",
-        "type": "required_prerequisite"
+        "type": "related_work"
       },
       {
-        "targetId": "wind-and-truth",
-        "type": "required_prerequisite"
+        "targetId": "secret-history",
+        "type": "recommended_context"
       }
     ],
     "measurements": {
@@ -2154,20 +2146,16 @@
     "legacyWorld": "Komashi",
     "relationships": [
       {
+        "targetId": "edgedancer",
+        "type": "recommended_context"
+      },
+      {
         "targetId": "oathbringer",
         "type": "required_prerequisite"
       },
       {
         "targetId": "rhythm-of-war",
-        "type": "required_prerequisite"
-      },
-      {
-        "targetId": "wind-and-truth",
-        "type": "required_prerequisite"
-      },
-      {
-        "targetId": "shadows-for-silence",
-        "type": "required_prerequisite"
+        "type": "recommended_context"
       }
     ],
     "measurements": {
@@ -2227,20 +2215,7 @@
     "publicationDate": "2026-10-06",
     "browseOrder": 32,
     "legacyWorld": "Miral",
-    "relationships": [
-      {
-        "targetId": "wind-and-truth",
-        "type": "required_prerequisite"
-      },
-      {
-        "targetId": "tress",
-        "type": "required_prerequisite"
-      },
-      {
-        "targetId": "yumi",
-        "type": "required_prerequisite"
-      }
-    ],
+    "relationships": [],
     "measurements": {
       "pages": [
         {
@@ -2311,12 +2286,8 @@
     "legacyWorld": "Canticle",
     "relationships": [
       {
-        "targetId": "wind-and-truth",
-        "type": "required_prerequisite"
-      },
-      {
         "targetId": "dawnshard",
-        "type": "required_prerequisite"
+        "type": "recommended_context"
       },
       {
         "targetId": "rhythm-of-war",
@@ -2324,7 +2295,11 @@
       },
       {
         "targetId": "shadows-for-silence",
-        "type": "required_prerequisite"
+        "type": "recommended_context"
+      },
+      {
+        "targetId": "wind-and-truth",
+        "type": "recommended_context"
       }
     ],
     "measurements": {
@@ -2455,16 +2430,44 @@
     "legacyWorld": "First of the Sun",
     "relationships": [
       {
-        "targetId": "wind-and-truth",
+        "targetId": "dawnshard",
         "type": "required_prerequisite"
+      },
+      {
+        "targetId": "edgedancer",
+        "type": "recommended_context"
       },
       {
         "targetId": "lost-metal",
         "type": "required_prerequisite"
       },
       {
+        "targetId": "secret-history",
+        "type": "recommended_context"
+      },
+      {
+        "targetId": "shadows-for-silence",
+        "type": "recommended_context"
+      },
+      {
         "targetId": "sunlit-man",
-        "type": "required_prerequisite"
+        "type": "recommended_context"
+      },
+      {
+        "targetId": "sunlit-man",
+        "type": "recommended_context"
+      },
+      {
+        "targetId": "tress",
+        "type": "recommended_context"
+      },
+      {
+        "targetId": "wind-and-truth",
+        "type": "recommended_context"
+      },
+      {
+        "targetId": "wind-and-truth",
+        "type": "recommended_context"
       }
     ],
     "measurements": {
