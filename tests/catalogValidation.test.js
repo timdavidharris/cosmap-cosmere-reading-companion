@@ -360,3 +360,64 @@ describe("collection containment validation", () => {
     expect(validateWorksCatalog([validWork("work-a")], collections)).toEqual([]);
   });
 });
+
+
+describe("numbered series prerequisite validation", () => {
+  it("requires whole-number and fractional installments from the correct whole-number predecessor", () => {
+    const works = [
+      validWork("series-1", { series: "Synthetic Series #1" }),
+      validWork("series-2", {
+        series: "Synthetic Series #2",
+        relationships: [{ targetId: "series-1", type: "required_prerequisite" }],
+      }),
+      validWork("series-2-1", {
+        series: "Synthetic Series #2.1",
+        relationships: [{ targetId: "series-2", type: "required_prerequisite" }],
+      }),
+      validWork("series-2-5", {
+        series: "Synthetic Series #2.5",
+        relationships: [{ targetId: "series-2", type: "required_prerequisite" }],
+      }),
+      validWork("series-3", {
+        series: "Synthetic Series #3",
+        relationships: [{ targetId: "series-2", type: "required_prerequisite" }],
+      }),
+      validWork("series-3-5", {
+        series: "Synthetic Series #3.5",
+        relationships: [{ targetId: "series-3", type: "required_prerequisite" }],
+      }),
+      validWork("series-4", {
+        series: "Synthetic Series #4",
+        relationships: [{ targetId: "series-3", type: "required_prerequisite" }],
+      }),
+      validWork("secret-project-1", { series: "Secret Project #1" }),
+      validWork("secret-project-2", { series: "Secret Project #2" }),
+    ];
+
+    expect(validateWorksCatalog(works)).toEqual([]);
+  });
+
+  it("rejects missing sequence prerequisites and fractional installment gates or chains", () => {
+    const works = [
+      validWork("series-1", { series: "Synthetic Series #1" }),
+      validWork("series-2", { series: "Synthetic Series #2" }),
+      validWork("series-2-1", {
+        series: "Synthetic Series #2.1",
+        relationships: [{ targetId: "series-2-5", type: "required_prerequisite" }],
+      }),
+      validWork("series-2-5", {
+        series: "Synthetic Series #2.5",
+        relationships: [{ targetId: "series-2", type: "required_prerequisite" }],
+      }),
+      validWork("series-3", {
+        series: "Synthetic Series #3",
+        relationships: [{ targetId: "series-2-5", type: "required_prerequisite" }],
+      }),
+    ];
+
+    const codes = validateWorksCatalog(works).map(({ code }) => code);
+    expect(codes).toContain("missing-series-prerequisite");
+    expect(codes).toContain("fractional-prerequisite-chain");
+    expect(codes).toContain("fractional-prerequisite-gates-whole-installment");
+  });
+});
