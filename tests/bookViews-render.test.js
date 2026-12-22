@@ -120,7 +120,8 @@ describe("book view rendering", () => {
     expect(extras).toContain("Published 2011");
     expect(extras).toContain("22 pages");
     expect(extras).toContain("Requires:");
-    expect(extras).toContain("The Final Empire");
+    expect(extras).toContain('data-jump="elantris">Elantris</button>');
+    expect(extras).not.toContain('data-jump="final-empire"');
     expect(extras).not.toContain("book-teaser");
     expect(extras).not.toContain("A wry, fable-like fantasy");
   });
