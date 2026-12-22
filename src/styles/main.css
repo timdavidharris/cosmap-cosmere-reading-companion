@@ -3742,37 +3742,39 @@ button,select,input {
 }
 .relationship-group {
   display: grid;
-  gap: 4px;
+  gap: 0;
 }
 .relationship-group > strong {
-  color: var(--text-muted);
+  color: var(--accent);
+  display: block;
+  margin-bottom: 3px;
   font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .03em;
 }
 .relationship-group ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 12px;
+  gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .relationship-link {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--accent);
-  font: inherit;
-  font-size: .84rem;
-  text-align: left;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  /* Match the existing required-prerequisite pill treatment. */
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: #f3c677;
+  font-size: .76rem;
+  padding: 3px 8px;
+  border-radius: 6px;
   cursor: pointer;
 }
 .relationship-link:hover {
-  color: var(--text);
+  background: var(--surface-hover);
+  border-color: var(--accent);
 }
 .relationship-link:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 2px;
 }
