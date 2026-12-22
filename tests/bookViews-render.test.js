@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BOOKS, getStatus, getWorkMetadataValue, hasMainCharacterRoster } from "../src/lib/catalog.js";
 import { getBookSearchText, getFilteredAndSortedBooks } from "../src/lib/filters.js";
-import { getBookAccessibleLabel, renderContent, renderMainCharacters } from "../src/ui/bookViews.js";
+import { getBookAccessibleLabel, renderContent, renderMainCharacters, renderWorkRelationships } from "../src/ui/bookViews.js";
 
 const contentArea = { innerHTML: "" };
 const resultsSummary = { textContent: "" };
@@ -86,6 +86,47 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).not.toContain("<strong>Cosmere connections</strong>");
     expect(contentArea.innerHTML).not.toContain("<strong>Key entities:</strong>");
     expect(contentArea.innerHTML).not.toContain("Key characters");
+  });
+
+  it("shows each relationship type only after its owning work is completed", () => {
+    const work = {
+      id: "synthetic-relationships",
+      title: "Synthetic Relationships",
+      relationships: [
+        { targetId: "way-of-kings", type: "required_prerequisite" },
+        { targetId: "warbreaker", type: "recommended_context" },
+        { targetId: "elantris", type: "related_work" },
+      ],
+    };
+
+    expect(renderWorkRelationships(work, [])).toBe("");
+    const visible = renderWorkRelationships(work, [work.id]);
+    expect(visible).toContain("Required prerequisites");
+    expect(visible).toContain("Recommended context");
+    expect(visible).toContain("Related works");
+    expect(visible).toContain('data-jump="way-of-kings"');
+    expect(visible).toContain('data-jump="warbreaker"');
+    expect(visible).toContain('data-jump="elantris"');
+
+    stubDocument();
+    const visibleWork = {
+      ...work,
+      publicationDate: "2000-01-01",
+      publicationDatePrecision: "day",
+      measurements: {},
+      browseCategories: [],
+      browseOrder: 1,
+    };
+    renderContent(createState("cards"), [visibleWork]);
+    expect(contentArea.innerHTML).not.toContain("Reading connections");
+
+    renderContent(createState("cards", [work.id]), [visibleWork]);
+    expect(contentArea.innerHTML).toContain("Reading connections");
+    expect(contentArea.innerHTML).toContain("Recommended context");
+
+    renderContent(createState("list", [work.id]), [visibleWork]);
+    expect(contentArea.innerHTML).toContain("<th>Reading connections</th>");
+    expect(contentArea.innerHTML).toContain('data-jump="elantris"');
   });
 
   it("preserves the Extras library expanded state when content rerenders", () => {
