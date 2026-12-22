@@ -153,22 +153,22 @@ The earlier #25 evidence register is an aggregate field-level source, not edge-s
 
 ## Historical evidence reconciliation (#66, #107, and #25)
 
-The retained historical artifacts were checked on the frozen reference snapshot. They are useful evidence inputs, but their authority and coverage are narrower than the Issue #180 editorial disposition ledger.
+The earlier #66, #107, and #25 artifacts provide historical evidence inputs for this reconciliation. Their authority and coverage are narrower than the Issue #180 editorial disposition ledger.
 
 ### #66 — structural inventory only
 
-- The #66 source manifest and structural reconciliation establish the historical 35-work / 52-edge snapshot and stable traversal-order references.
-- The #66 disposition ledger deliberately deferred all 52 edges; it did not approve semantic relationship types.
+- The #66 source manifest (`docs/audits/2026-12-09-issue-66-source-baseline-manifest.md`) and structural reconciliation (`docs/audits/2026-12-09-issue-66-structural-evidence-reconciliation.md`) establish the historical 35-work / 52-edge snapshot and stable traversal-order references.
+- The #66 disposition ledger (`docs/audits/2026-12-10-issue-66-disposition-ledger.md`) deliberately deferred all 52 edges; it did not approve semantic relationship types.
 - #66's completion and candidate-baseline work did not authorize catalog cutover or replace later editorial decisions.
 
 ### #107 — retired without a completed standalone audit
 
-- The original #107 issue proposed edge-by-edge factual/semantic evidence work, but it was administratively closed during the 2026-12-11 backlog reset. Its archive entry explicitly says closure did not mean all proposed tasks were complete.
+- The original #107 issue proposed edge-by-edge factual/semantic evidence work, but it was administratively closed during the 2026-12-11 backlog reset. That administrative closure does not establish that the proposed audit was completed.
 - No separate completed #107 audit artifact was found in the retained audit directory. The actual edge-level evidence work is preserved under #25, especially PRs #96, #97, and #98.
 
 ### #25 — retained edge-level evidence
 
-- The structured register `docs/audits/2026-12-09-issue-25-relationship-evidence.json` contains a 52-edge snapshot. The follow-up in `docs/audits/2026-12-10-issue-25-relationship-evidence-followup.md` records the final research checkpoint.
+- The structured register `docs/audits/2026-12-09-issue-25-relationship-evidence.json` contains a 52-edge snapshot. The reconciliation narrative (`docs/audits/2026-12-10-issue-25-relationship-evidence-reconciliation.md`) documents the research method and staged review; the follow-up (`docs/audits/2026-12-10-issue-25-relationship-evidence-followup.md`) records the final research checkpoint.
 - The register's final structured state is: 42 factual claims verified, 8 needing verification, 2 disputed; 15 proposed recommended-context classifications, 24 proposed related-work classifications, 2 proposed required-prerequisite classifications, and 11 unresolved semantic classifications. All 52 spoiler-review statuses remain `not_reviewed`.
 - These are historical research statuses and proposals, not maintainer approvals. The later decisions recorded in this Issue #180 ledger and Karissa's decision synthesis govern editorial classification where they explicitly decide a relationship. The evidence register remains relevant for factual confidence and unresolved research gaps; it must not silently override a later maintainer decision or be described as if it had approved one.
 - The older evidence checkpoint's aggregate counts differ slightly from the final JSON register and PR summaries. Use the final structured JSON values above for machine-readable status, and retain the narrative follow-up's explicit unresolved cases rather than inferring classifications from aggregate counts.
