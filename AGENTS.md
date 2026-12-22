@@ -30,5 +30,6 @@ Consult specialized guidance when the task involves it:
 6. Do not guess about canon, prerequisites, chronology, or technical behavior. Verify consequential claims and record uncertainty where relevant.
 7. Keep changes scoped, run appropriate tests, and report exact outcomes. Do not claim a check passed unless it was actually run.
 8. Assign every pull request you open to the maintainer's GitHub account, `timdavidharris`, so it appears in the maintainer's assigned PR list. Do not assign it to the agent account.
+9. Treat approved CosMap editorial decisions as authoritative product direction. Research and community perspectives inform those decisions but do not override them; distinguish editorial recommendations from factual claims and ask the maintainers when intent is unclear.
 
 When instructions conflict, follow the stricter applicable spoiler-safety requirement and ask the maintainer when product intent is unclear.

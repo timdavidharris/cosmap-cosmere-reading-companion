@@ -24,6 +24,10 @@ Use this workflow only for substantial research (for example, broad catalog cove
 5. Before resuming, inspect existing records and continue unfinished work rather than repeating completed research.
 6. Before handoff, reconcile coverage and ensure accepted findings have provenance.
 
+Scale research overhead to the scope and risk. Routine metadata checks and small factual questions generally need only a credible source and a concise note when the result matters; they do not need a ledger, inventory, audit, or multiple sources by default. More consequential factual claims and readiness-gating changes deserve stronger evidence and review. Seek corroboration when it meaningfully increases confidence, not to satisfy a universal source-count rule.
+
+For editorial questions, distinguish CosMap's recommendation from factual claims about canon or author intent. The maintainers' approved editorial decisions are authoritative for the product. Official sources and community perspectives can inform those decisions and should be surfaced when materially relevant, but they do not automatically override the maintainers' judgment. Do not keep researching merely to find consensus after the maintainers have made a clear editorial decision. Ask for maintainer direction if a new material concern arises; do not silently reverse an approved decision.
+
 Use [DATA_GUIDELINES.md](DATA_GUIDELINES.md) for data-research standards. Dedicated research files may contain spoilers as authorized by [SPOILER_POLICY.md](SPOILER_POLICY.md); ordinary coordination, branch names, commits, and pull requests remain spoiler-safe. Routine implementation and small factual checks do not require a research ledger.
 
 ## Issue hierarchy
