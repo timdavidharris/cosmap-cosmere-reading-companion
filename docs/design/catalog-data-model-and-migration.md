@@ -416,7 +416,7 @@ This document records the design decisions that preceded implementation. The can
 
 The active canonical `works.json` catalog now represents print pagination and audio duration independently under `measurements.pages` and `measurements.audio`. The former combined `length` display string and untyped numeric `hours` field have been removed from active work records; they are not fallback sources.
 
-- Page entries retain their edition, source, evidence reference, confidence, source type, audit date, and whether the value is a complete edition extent or a contained anthology section.
+- Page entries retain their edition, source reference, confidence, source type, audit date, and whether the value is a complete edition extent or a contained anthology section.
 - Audio entries retain an explicit `standard_audiobook` or `dramatized_adaptation` type, runtime in decimal hours, recording basis, source, and provenance.
 - A contained-section measurement is explicitly labeled as such in reader-facing display. It is not represented as a standalone edition or as a collection's total length.
 - Only supported, reviewed measurements are populated. Missing or unresolved claims remain absent; the grouped two-story record remains unmeasured pending its identity/progress disposition.
@@ -451,7 +451,7 @@ Issue [#154](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/
 - Removed from active work records: `vibe`, `era`, `format`, `recommendationGroup`, and `startingPathOrder`.
 - Retained: identity/title, series and legacy-world labels, publication date and precision, browse order/categories, and in-world chronology.
 - Retained with their existing spoiler-aware access rules: teaser, Why wait? option IDs, main-character metadata, and typed relationships.
-- Retained structured page/audio measurements and their evidence/provenance metadata.
+- Retained structured page/audio measurements and their available source/provenance metadata.
 - Retired free-text measurement notes; the active catalog retains structured measurements and their evidence/provenance metadata.
 - Removed the Suggested Starting Path sort option. The separate curated Start Here guide remains explicit and independent of catalog ordering fields.
 
