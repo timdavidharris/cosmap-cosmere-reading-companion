@@ -92,6 +92,7 @@ describe("book view rendering", () => {
     const work = {
       id: "synthetic-relationships",
       title: "Synthetic Relationships",
+      progressCategory: "main",
       relationships: [
         { targetId: "way-of-kings", type: "required_prerequisite" },
         { targetId: "warbreaker", type: "recommended_context" },
