@@ -34,7 +34,8 @@ Inspect the current `relationships` entries for every work above, including rela
 
 | Source work ID | Target work ID | Current type | Proposed type / disposition | Status | Evidence and rationale |
 |---|---|---|---|---|---|
-| `isles-of-emberdark` | `dawnshard` | not_in_legacy_inventory | `required_prerequisite` | needs_review | Approved editorial decision: Dawnshard is the required work to establish meaningful Sleepless familiarity before Isles. Gemini's comparative assessment identifies Dawnshard as the clearest explanation of Sleepless mechanics, Aimia, and significance; Edgedancer remains recommended context as an earlier character touchpoint. Verify the underlying lore claims against the project source hierarchy before implementation. |
+| `isles-of-emberdark` | `dawnshard` | not_in_legacy_inventory | `required_prerequisite` | needs_review | Approved editorial decision: Dawnshard is the required work to establish meaningful Sleepless familiarity before Isles. Gemini's comparative assessment identifies Dawnshard as the clearest explanation of Sleepless mechanics, Aimia, and significance. Verify the underlying lore claims against the project source hierarchy before implementation. |
+| `isles-of-emberdark` | `edgedancer` | not_in_legacy_inventory | `recommended_context` | needs_review | Karissa explicitly included Edgedancer as recommended context for Isles. It remains useful as an earlier character touchpoint, while Dawnshard fulfills the required Sleepless-familiarity role. Verify the underlying lore claims against the project source hierarchy before implementation. |
 
 Allowed review statuses: `not_started`, `in_progress`, `verified`, `needs_review`, `not_applicable`.
 
@@ -44,7 +45,8 @@ Record only decisions reached during this world review. Distinguish approved dec
 
 | Source work ID | Target work ID | Decision | Approval status | Rationale / evidence reference |
 |---|---|---|---|---|
-| `isles-of-emberdark` | `dawnshard` | `required_prerequisite` | approved | Maintainer decision (2026-12-21): Dawnshard satisfies the requirement that readers encounter and understand the Sleepless before Isles. Its fuller explanation makes it the appropriate required work; Edgedancer remains `recommended_context`. Research verification remains open in the relationship review. |
+| `isles-of-emberdark` | `dawnshard` | `required_prerequisite` | approved | Maintainer decision (2026-12-21): Dawnshard satisfies the requirement that readers encounter and understand the Sleepless before Isles. Its fuller explanation makes it the appropriate required work. Research verification remains open in the relationship review. |
+| `isles-of-emberdark` | `edgedancer` | `recommended_context` | approved | Karissa's explicit preference: Edgedancer is useful optional context for Isles, but is not the work that fulfills the required Sleepless-familiarity rule. |
 
 ## Evidence log
 
@@ -53,6 +55,7 @@ For each consequential prerequisite claim, record the actual finding, source URL
 | Claim / edge | Finding | Source URL | Section / locator | Date checked | Source class | Uncertainty |
 |---|---|---|---|---|---|---|
 | `isles-of-emberdark` → `dawnshard` | Gemini's supplied comparison says Dawnshard provides the clearest account of Sleepless swarm behavior, their connection to Aimia, and their significance; Edgedancer is an earlier direct character encounter but less explanatory. | Not supplied; Gemini research summary provided by maintainer in project conversation | “How the Works Compare” and “Takeaway for CosMap” | 2026-12-21 | Secondary-source synthesis / editorial input | Supporting primary and secondary references have not yet been independently checked. The relationship decision is approved, but evidence verification remains open. |
+| `isles-of-emberdark` → `edgedancer` | Karissa's explicit decision is to retain Edgedancer as recommended context for Isles; Gemini's comparison characterizes it as an earlier Sleepless character touchpoint. | Not supplied; Karissa's feedback and Gemini research summary in project conversation | Karissa's latest feedback; “How the Works Compare” | 2026-12-21 | Maintainer editorial decision / secondary-source synthesis | Supporting lore references have not yet been independently checked. |
 
 ## Open questions
 
