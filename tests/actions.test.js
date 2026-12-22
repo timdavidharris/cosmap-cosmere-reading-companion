@@ -46,7 +46,7 @@ describe("setCompleted", () => {
   it("clears reading when un-reading a prerequisite re-locks the book", () => {
     const s = { ...fresh(), completed: ["warbreaker", "way-of-kings"], readingIds: ["words-of-radiance"] };
     normalize(s);
-    setCompleted(s, "warbreaker", false);
+    setCompleted(s, "way-of-kings", false);
     expect(s.readingIds).toEqual([]);
   });
 });

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BOOKS, getStatus, getWorkMetadataValue, hasMainCharacterRoster } from "../src/lib/catalog.js";
 import { getBookSearchText, getFilteredAndSortedBooks } from "../src/lib/filters.js";
-import { getBookAccessibleLabel, renderContent, renderMainCharacters } from "../src/ui/bookViews.js";
+import { getBookAccessibleLabel, renderContent, renderMainCharacters, renderWorkRelationships } from "../src/ui/bookViews.js";
 
 const contentArea = { innerHTML: "" };
 const resultsSummary = { textContent: "" };
@@ -88,6 +88,60 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).not.toContain("Key characters");
   });
 
+  it("always shows recommended context and gates other relationship types until completion", () => {
+    const work = {
+      id: "synthetic-relationships",
+      title: "Synthetic Relationships",
+      progressCategory: "main",
+      relationships: [
+        { targetId: "way-of-kings", type: "required_prerequisite" },
+        { targetId: "warbreaker", type: "recommended_context" },
+        { targetId: "elantris", type: "related_work" },
+      ],
+    };
+
+    const beforeCompletion = renderWorkRelationships(work, []);
+    expect(beforeCompletion).toContain("<strong>Recommended context:</strong>");
+    expect(beforeCompletion).toContain('class="work-relationships lore-box"');
+    expect(beforeCompletion).toContain('class="prereq-pill"');
+    expect(beforeCompletion).not.toContain('class="relationship-link"');
+    expect(beforeCompletion).toContain('data-jump="warbreaker"');
+    expect(beforeCompletion).not.toContain("Required prerequisites");
+    expect(beforeCompletion).not.toContain("Related works");
+    const visible = renderWorkRelationships(work, [work.id]);
+    expect(visible).toContain("Required prerequisites");
+    expect(visible).toContain("<strong>Recommended context:</strong>");
+    expect(visible).toContain("Related works");
+    expect(visible).toContain('data-jump="way-of-kings"');
+    expect(visible).toContain('data-jump="warbreaker"');
+    expect(visible).toContain('data-jump="elantris"');
+
+    stubDocument();
+    const visibleWork = {
+      ...work,
+      publicationDate: "2000-01-01",
+      publicationDatePrecision: "day",
+      measurements: {},
+      browseCategories: [],
+      browseOrder: 1,
+    };
+    renderContent(createState("cards"), [visibleWork]);
+    expect(contentArea.innerHTML).not.toContain("<strong>Reading connections</strong>");
+    expect(contentArea.innerHTML).toContain("<strong>Recommended context:</strong>");
+    expect(contentArea.innerHTML).not.toContain("Required prerequisites");
+    expect(contentArea.innerHTML).not.toContain("Related works");
+
+    renderContent(createState("cards", [work.id]), [visibleWork]);
+    expect(contentArea.innerHTML).not.toContain("<strong>Reading connections</strong>");
+    expect(contentArea.innerHTML).toContain("Recommended context");
+
+    renderContent(createState("list", [work.id]), [visibleWork]);
+    expect(contentArea.innerHTML).toContain("<th>Reading connections</th>");
+    const tableRow = contentArea.innerHTML.split('<tr id="book-synthetic-relationships"')[1]?.split("</tr>")[0] ?? "";
+    expect(tableRow).not.toContain("<strong>Reading connections</strong>");
+    expect(tableRow).toContain('data-jump="elantris"');
+  });
+
   it("preserves the Extras library expanded state when content rerenders", () => {
     stubDocument();
     extrasArea.querySelector = () => ({ open: false });
@@ -120,7 +174,8 @@ describe("book view rendering", () => {
     expect(extras).toContain("Published 2011");
     expect(extras).toContain("22 pages");
     expect(extras).toContain("Requires:");
-    expect(extras).toContain("The Final Empire");
+    expect(extras).toContain('data-jump="elantris">Elantris</button>');
+    expect(extras).toContain('data-jump="final-empire"');
     expect(extras).not.toContain("book-teaser");
     expect(extras).not.toContain("A wry, fable-like fantasy");
   });

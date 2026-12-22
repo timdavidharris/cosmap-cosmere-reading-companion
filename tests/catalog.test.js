@@ -136,15 +136,16 @@ describe("unified catalog access", () => {
     expect(getMissingPrereqs(item, ["warbreaker"])).toEqual([]);
   });
 
-  it("keeps every relationship type behind the owning work's completion boundary", () => {
+  it("always shows recommended context while gating other relationships until completion", () => {
     const item = work("work-c", [
       { targetId: "work-a", type: "required_prerequisite" },
       { targetId: "work-b", type: "recommended_context" },
       { targetId: "work-d", type: "related_work" },
     ]);
+    const recommended = [item.relationships[1]];
 
-    expect(getVisibleWorkRelationships(item, [])).toEqual([]);
-    expect(getVisibleWorkRelationships(item, ["work-a"])).toEqual([]);
+    expect(getVisibleWorkRelationships(item, [])).toEqual(recommended);
+    expect(getVisibleWorkRelationships(item, ["work-a"])).toEqual(recommended);
     expect(getVisibleWorkRelationships(item, ["work-c"])).toEqual(item.relationships);
   });
 

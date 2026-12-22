@@ -211,6 +211,97 @@ function validateRelationshipGraph(records, idField, relationshipField, add) {
   for (const id of byId.keys()) visit(id);
 }
 
+function validateNumberedSeriesPrerequisites(works, add) {
+  const numberedWorks = new Map();
+  const secretProjectWorks = new Map();
+  const worksById = new Map(
+    works.filter((work) => isRecord(work) && nonEmptyString(work.id))
+      .map((work) => [work.id, work]),
+  );
+
+  for (const work of works) {
+    if (!isRecord(work) || !nonEmptyString(work.series)) continue;
+
+    const secretProjectMatch = work.series.match(/^Secret Project #(\d+)$/);
+    if (secretProjectMatch) {
+      secretProjectWorks.set(Number(secretProjectMatch[1]), work);
+      continue;
+    }
+
+    const match = work.series.match(/^(.*) #(\d+)(?:\.(\d+))?$/);
+    if (!match) continue;
+
+    const [, seriesName, whole, fraction] = match;
+    const key = seriesName + "|" + whole + (fraction ? "." + fraction : "");
+    if (!numberedWorks.has(seriesName)) numberedWorks.set(seriesName, new Map());
+    numberedWorks.get(seriesName).set(key, work);
+  }
+
+  // Secret Project numbering is identification, not a reading sequence.
+  // Reject direct edges between adjacent numbers in either direction; other
+  // individually reviewed relationships between projects remain valid.
+  for (const [number, work] of secretProjectWorks) {
+    const required = Array.isArray(work.relationships)
+      ? work.relationships.filter((edge) => edge?.type === "required_prerequisite")
+      : [];
+    const adjacentInstallments = [
+      secretProjectWorks.get(number - 1),
+      secretProjectWorks.get(number + 1),
+    ].filter(Boolean);
+    if (required.some((edge) => adjacentInstallments.some((adjacent) => adjacent.id === edge.targetId))) {
+      add("secret-project-sequence-prerequisite", work.id, "relationships");
+    }
+  }
+
+  // The first Mistborn Era 2 novel has an explicit cross-series entry gate.
+  const eraTwoEntry = works.find((work) => isRecord(work) && work.series === "Mistborn Era 2 #1");
+  if (eraTwoEntry) {
+    const required = Array.isArray(eraTwoEntry.relationships)
+      ? eraTwoEntry.relationships.filter((edge) => edge?.type === "required_prerequisite")
+      : [];
+    if (!required.some((edge) => edge.targetId === "hero-of-ages")) {
+      add("missing-era-entry-prerequisite", eraTwoEntry.id, "relationships");
+    }
+  }
+
+  for (const [seriesName, installments] of numberedWorks) {
+    for (const work of installments.values()) {
+      const match = work.series.match(/^(.*) #(\d+)(?:\.(\d+))?$/);
+      const whole = Number(match[2]);
+      const fraction = match[3];
+      const expectedKey = seriesName + "|" + (fraction ? whole : whole - 1);
+      const expected = fraction || whole > 1 ? installments.get(expectedKey) : null;
+      const required = Array.isArray(work.relationships)
+        ? work.relationships.filter((edge) => edge?.type === "required_prerequisite")
+        : [];
+
+      if (fraction || whole > 1) {
+        if (!expected) {
+          add("missing-series-installment", work.id, "series");
+        } else if (!required.some((edge) => edge.targetId === expected.id)) {
+          add("missing-series-prerequisite", work.id, "relationships");
+        }
+      }
+
+      for (const edge of required) {
+        const target = worksById.get(edge.targetId);
+        if (typeof target?.series !== "string"
+          || target.series.replace(/ #.*$/, "") !== seriesName) continue;
+        const targetMatch = target.series.match(/^(.*) #(\d+)(?:\.(\d+))?$/);
+        if (!targetMatch) continue;
+        const targetWhole = Number(targetMatch[2]);
+        const targetFraction = targetMatch[3];
+
+        if (fraction && targetFraction) {
+          add("fractional-prerequisite-chain", work.id, "relationships");
+        }
+        if (!fraction && whole === targetWhole + 1 && targetFraction) {
+          add("fractional-prerequisite-gates-whole-installment", work.id, "relationships");
+        }
+      }
+    }
+  }
+}
 function validateProvenance(item, recordId, path, add) {
   if (item.source !== undefined && !nonEmptyString(item.source)) {
     add("invalid-source-note", recordId, `${path}.source`);
@@ -358,6 +449,7 @@ export function validateWorksCatalog(works, collections = []) {
   const workIds = new Set(works.filter(isRecord).map((work) => work.id).filter(nonEmptyString));
   validateVisibilityForWorks(works, workIds, add);
   validateRelationshipGraph(works, "id", "relationships", add);
+  validateNumberedSeriesPrerequisites(works, add);
 
   if (Array.isArray(collections)) {
     const collectionIds = new Set();

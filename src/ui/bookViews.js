@@ -1,4 +1,4 @@
-import { COLLECTIONS, getCollectionsForWork, getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getWhyWaitOptions, getApprovedTeaser, hasMainCharacterRoster, getExtrasProgressSummary, isExtraWork, isMainProgressWork, BOOKS } from "../lib/catalog.js";
+import { COLLECTIONS, getCollectionsForWork, getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getWhyWaitOptions, getApprovedTeaser, hasMainCharacterRoster, getExtrasProgressSummary, isExtraWork, isMainProgressWork, getVisibleWorkRelationships, getWorkById, BOOKS } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 import { getBookLengthDisplay } from "../lib/bookMeasurements.js";
@@ -56,6 +56,44 @@ export function renderWorkType(book, completedWorkIds = []) {
 export function renderTeaser(book) {
   const teaser = getApprovedTeaser(book);
   return teaser ? `<p class="book-teaser">${escapeHtml(teaser)}</p>` : "";
+}
+
+const RELATIONSHIP_GROUPS = [
+  { type: "required_prerequisite", label: "Required prerequisites" },
+  { type: "recommended_context", label: "Recommended context" },
+  { type: "related_work", label: "Related works" },
+];
+
+/**
+ * Relationship names and jump targets come only from the catalog's shared
+ * completion-gated visibility boundary. Keep optional relationships distinct
+ * from required prerequisites in every view.
+ */
+export function renderWorkRelationships(book, completedWorkIds = []) {
+  const relationships = getVisibleWorkRelationships(book, completedWorkIds);
+  if (relationships.length === 0) return "";
+
+  const groups = RELATIONSHIP_GROUPS.map(({ type, label }) => {
+    const targets = relationships
+      .filter((relationship) => relationship.type === type)
+      .map((relationship) => getWorkById(relationship.targetId))
+      .filter(Boolean);
+    if (targets.length === 0) return "";
+
+    const heading = type === "recommended_context" ? `${label}:` : label;
+    return `<div class="relationship-group">
+      <strong>${heading}</strong>
+      <ul>${targets.map((target) => (
+        `<li><button type="button" class="prereq-pill" data-jump="${escapeHtml(target.id)}">${escapeHtml(target.title)}</button></li>`
+      )).join("")}</ul>
+    </div>`;
+  }).join("");
+
+  return groups
+    ? `<section class="work-relationships lore-box" aria-label="Reading connections">
+        ${groups}
+      </section>`
+    : "";
 }
 
 /** Main-character disclosure is owned by the catalog access boundary. */
@@ -204,6 +242,7 @@ function renderExtrasLibrary(state, books = BOOKS, collections = COLLECTIONS) {
               ${publicationYear ? `<span>Published ${escapeHtml(publicationYear)}</span>` : ""}
             </div>
             ${renderExtraPrerequisites(work, status, state.completed)}
+            ${renderWorkRelationships(work, state.completed)}
           </div>
         </article>
       </li>
@@ -283,6 +322,7 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
       const whyWaitHtml = status === "locked"
         ? renderWhyWait(book, state.completed, { includeHeading: false })
         : "";
+      const relationshipsHtml = renderWorkRelationships(book, state.completed);
 
       return `
         <tr id="book-${book.id}" class="${status === "completed" ? "row-completed" : ""}">
@@ -295,6 +335,7 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
           <td>${formatPublicationDate(book)}</td>
           <td>${renderBrowseCategories(book, state.completed)}</td>
           <td>${prereqHtml}</td>
+          <td>${relationshipsHtml}</td>
           <td class="why-wait-cell">${whyWaitHtml}</td>
           <td>${renderMainCharacters(book, state.completed)}</td>
         </tr>
@@ -304,7 +345,7 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
     container.innerHTML = `
       <div class="list-table-wrap">
         <table>
-          <thead><tr><th>Read</th><th>Book</th><th>Teaser</th><th>Status</th><th>World</th><th>Length</th><th>Published</th><th>Browse categories</th><th>Prerequisites</th><th>Why wait?</th><th>Main characters</th></tr></thead>
+          <thead><tr><th>Read</th><th>Book</th><th>Teaser</th><th>Status</th><th>World</th><th>Length</th><th>Published</th><th>Browse categories</th><th>Prerequisites</th><th>Reading connections</th><th>Why wait?</th><th>Main characters</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
@@ -319,12 +360,14 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
     const isUpNext = status !== "completed" && state.upNextIds.includes(book.id);
     const cardClass = isReading ? "status-reading" : isUpNext ? "status-upnext" : `status-${status}`;
     const prerequisiteSection = renderCardPrerequisiteSection(book, status, missing, state.completed);
+    const relationshipsSection = renderWorkRelationships(book, state.completed);
     const mainCharacters = renderMainCharacters(book, state.completed);
-    const detailsSection = prerequisiteSection || mainCharacters
+    const detailsSection = prerequisiteSection || relationshipsSection || mainCharacters
       ? `<details class="book-details">
           <summary>Book details <span aria-hidden="true">＋</span></summary>
           <div class="book-details-content">
             ${prerequisiteSection}
+            ${relationshipsSection}
             ${mainCharacters}
           </div>
         </details>`

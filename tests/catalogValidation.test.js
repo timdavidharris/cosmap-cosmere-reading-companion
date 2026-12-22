@@ -360,3 +360,113 @@ describe("collection containment validation", () => {
     expect(validateWorksCatalog([validWork("work-a")], collections)).toEqual([]);
   });
 });
+
+
+describe("numbered series prerequisite validation", () => {
+  it("requires whole-number and fractional installments from the correct whole-number predecessor", () => {
+    const works = [
+      validWork("series-1", { series: "Synthetic Series #1" }),
+      validWork("series-2", {
+        series: "Synthetic Series #2",
+        relationships: [{ targetId: "series-1", type: "required_prerequisite" }],
+      }),
+      validWork("series-2-1", {
+        series: "Synthetic Series #2.1",
+        relationships: [{ targetId: "series-2", type: "required_prerequisite" }],
+      }),
+      validWork("series-2-5", {
+        series: "Synthetic Series #2.5",
+        relationships: [{ targetId: "series-2", type: "required_prerequisite" }],
+      }),
+      validWork("series-3", {
+        series: "Synthetic Series #3",
+        relationships: [{ targetId: "series-2", type: "required_prerequisite" }],
+      }),
+      validWork("series-3-5", {
+        series: "Synthetic Series #3.5",
+        relationships: [{ targetId: "series-3", type: "required_prerequisite" }],
+      }),
+      validWork("series-4", {
+        series: "Synthetic Series #4",
+        relationships: [{ targetId: "series-3", type: "required_prerequisite" }],
+      }),
+      validWork("secret-project-1", { series: "Secret Project #1" }),
+      validWork("secret-project-2", { series: "Secret Project #2" }),
+    ];
+
+    expect(validateWorksCatalog(works)).toEqual([]);
+  });
+
+  it("rejects missing sequence prerequisites and fractional installment gates or chains", () => {
+    const works = [
+      validWork("series-1", { series: "Synthetic Series #1" }),
+      validWork("series-2", { series: "Synthetic Series #2" }),
+      validWork("series-2-1", {
+        series: "Synthetic Series #2.1",
+        relationships: [{ targetId: "series-2-5", type: "required_prerequisite" }],
+      }),
+      validWork("series-2-5", {
+        series: "Synthetic Series #2.5",
+        relationships: [{ targetId: "series-2", type: "required_prerequisite" }],
+      }),
+      validWork("series-3", {
+        series: "Synthetic Series #3",
+        relationships: [{ targetId: "series-2-5", type: "required_prerequisite" }],
+      }),
+    ];
+
+    const codes = validateWorksCatalog(works).map(({ code }) => code);
+    expect(codes).toContain("missing-series-prerequisite");
+    expect(codes).toContain("fractional-prerequisite-chain");
+    expect(codes).toContain("fractional-prerequisite-gates-whole-installment");
+  });
+
+  it("rejects direct Secret Project sequence edges while preserving other explicit relationships", () => {
+    const numberedSequence = [
+      validWork("secret-project-1", {
+        series: "Secret Project #1",
+        relationships: [{ targetId: "secret-project-2", type: "required_prerequisite" }],
+      }),
+      validWork("secret-project-2", {
+        series: "Secret Project #2",
+        relationships: [{ targetId: "secret-project-1", type: "required_prerequisite" }],
+      }),
+    ];
+    expect(validateWorksCatalog(numberedSequence).filter(
+      ({ code }) => code === "secret-project-sequence-prerequisite",
+    )).toHaveLength(2);
+
+    const individuallyRelated = [
+      validWork("secret-project-1", { series: "Secret Project #1" }),
+      validWork("secret-project-2", { series: "Secret Project #2" }),
+      validWork("secret-project-3", {
+        series: "Secret Project #3",
+        relationships: [{ targetId: "secret-project-1", type: "required_prerequisite" }],
+      }),
+    ];
+    expect(validateWorksCatalog(individuallyRelated).map(({ code }) => code))
+      .not.toContain("secret-project-sequence-prerequisite");
+  });
+
+  it("requires the approved Era 1 entry prerequisite for Mistborn Era 2 #1", () => {
+    const worksWithoutEntryGate = [
+      validWork("hero-of-ages"),
+      validWork("alloy-of-law", { series: "Mistborn Era 2 #1" }),
+    ];
+    expect(validateWorksCatalog(worksWithoutEntryGate)).toContainEqual({
+      code: "missing-era-entry-prerequisite",
+      recordId: "alloy-of-law",
+      path: "relationships",
+    });
+
+    const worksWithEntryGate = [
+      validWork("hero-of-ages"),
+      validWork("alloy-of-law", {
+        series: "Mistborn Era 2 #1",
+        relationships: [{ targetId: "hero-of-ages", type: "required_prerequisite" }],
+      }),
+    ];
+    expect(validateWorksCatalog(worksWithEntryGate).map(({ code }) => code))
+      .not.toContain("missing-era-entry-prerequisite");
+  });
+});

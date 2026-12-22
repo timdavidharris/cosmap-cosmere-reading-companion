@@ -3733,3 +3733,37 @@ button,select,input {
   min-height: 96px;
   max-height: 96px;
 }
+
+
+/* Completion-gated, typed reading relationships. */
+.work-relationships {
+  display: grid;
+  gap: 10px;
+}
+.relationship-group {
+  display: grid;
+  gap: 0;
+}
+.relationship-group > strong,
+.extra-work-prerequisites > strong {
+  color: var(--accent);
+  display: block;
+  margin-bottom: 3px;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+.relationship-group ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Keep the locked Extras prerequisite label as bright as relationship headings. */
+.extra-work-card.status-locked .extra-work-prerequisites > strong {
+  color: var(--accent);
+  opacity: 1;
+}
