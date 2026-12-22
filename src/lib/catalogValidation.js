@@ -238,13 +238,17 @@ function validateNumberedSeriesPrerequisites(works, add) {
   }
 
   // Secret Project numbering is identification, not a reading sequence.
-  // Reject only direct predecessor-number edges; other explicit relationships remain valid.
+  // Reject direct edges between adjacent numbers in either direction; other
+  // individually reviewed relationships between projects remain valid.
   for (const [number, work] of secretProjectWorks) {
     const required = Array.isArray(work.relationships)
       ? work.relationships.filter((edge) => edge?.type === "required_prerequisite")
       : [];
-    const previousInstallment = secretProjectWorks.get(number - 1);
-    if (previousInstallment && required.some((edge) => edge.targetId === previousInstallment.id)) {
+    const adjacentInstallments = [
+      secretProjectWorks.get(number - 1),
+      secretProjectWorks.get(number + 1),
+    ].filter(Boolean);
+    if (required.some((edge) => adjacentInstallments.some((adjacent) => adjacent.id === edge.targetId))) {
       add("secret-project-sequence-prerequisite", work.id, "relationships");
     }
   }
