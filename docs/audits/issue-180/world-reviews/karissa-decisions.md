@@ -101,10 +101,15 @@ Karissa's original review table contains additional row-level dispositions and s
 
 - The proposed Tress relationships to The Bands of Mourning, The Lost Metal, Rhythm of War, and Wind and Truth were discussed, but only Elantris → Tress is included above as a current positive recommendation.
 - The proposed Yumi relationships to Oathbringer and Rhythm of War were resolved above; Wind and Truth is not to be added.
-- Any remaining Secret Project connections not listed in the current-decision tables should remain outside the approved relationship set until explicitly dispositioned.
+- The Secret Projects are not a numbered reading sequence for CosMap. Readers do not need to read them in 1–5 order, and series numbering must not create prerequisite edges.
+- For Secret Project works, use only the individual required-prerequisite and recommended-context relationships listed in the current-decision tables or added by later explicit maintainer clarification. Do not invent sequence edges or adopt Gemini-only suggestions as pending recommendations.
 - Do not treat Gemini's proposed ledger as Karissa's approval. Gemini's feedback is a separate review input.
 
 When a new explicit maintainer clarification arrives, update the relevant row here and add a short note in the history below if it supersedes a prior decision. Preserve the original feedback file.
+
+## Secret Project reading order
+
+The Secret Projects are independent for reading-order purposes. Do not impose a 1–5 sequence or infer prerequisite edges from their numbering. Apply only the specific requirements and recommendations listed in this document, plus later explicit maintainer clarifications.
 
 ## Decision history
 
