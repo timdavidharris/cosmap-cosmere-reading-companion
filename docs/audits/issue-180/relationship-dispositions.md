@@ -151,6 +151,41 @@ Reviewed inputs:
 
 The earlier #25 evidence register is an aggregate field-level source, not edge-specific proof. This ledger therefore does not claim that each candidate has been independently source-verified. The unresolved and needs-review rows remain visible for maintainer decision rather than being silently inferred from legacy types or Gemini's suggestions.
 
+## Historical evidence reconciliation (#66, #107, and #25)
+
+The retained historical artifacts were checked on the frozen reference snapshot. They are useful evidence inputs, but their authority and coverage are narrower than the Issue #180 editorial disposition ledger.
+
+### #66 — structural inventory only
+
+- The #66 source manifest and structural reconciliation establish the historical 35-work / 52-edge snapshot and stable traversal-order references.
+- The #66 disposition ledger deliberately deferred all 52 edges; it did not approve semantic relationship types.
+- #66's completion and candidate-baseline work did not authorize catalog cutover or replace later editorial decisions.
+
+### #107 — retired without a completed standalone audit
+
+- The original #107 issue proposed edge-by-edge factual/semantic evidence work, but it was administratively closed during the 2026-12-11 backlog reset. Its archive entry explicitly says closure did not mean all proposed tasks were complete.
+- No separate completed #107 audit artifact was found in the retained audit directory. The actual edge-level evidence work is preserved under #25, especially PRs #96, #97, and #98.
+
+### #25 — retained edge-level evidence
+
+- The structured register `docs/audits/2026-12-09-issue-25-relationship-evidence.json` contains a 52-edge snapshot. The follow-up in `docs/audits/2026-12-10-issue-25-relationship-evidence-followup.md` records the final research checkpoint.
+- The register's final structured state is: 42 factual claims verified, 8 needing verification, 2 disputed; 15 proposed recommended-context classifications, 24 proposed related-work classifications, 2 proposed required-prerequisite classifications, and 11 unresolved semantic classifications. All 52 spoiler-review statuses remain `not_reviewed`.
+- These are historical research statuses and proposals, not maintainer approvals. The later decisions recorded in this Issue #180 ledger and Karissa's decision synthesis govern editorial classification where they explicitly decide a relationship. The evidence register remains relevant for factual confidence and unresolved research gaps; it must not silently override a later maintainer decision or be described as if it had approved one.
+- The older evidence checkpoint's aggregate counts differ slightly from the final JSON register and PR summaries. Use the final structured JSON values above for machine-readable status, and retain the narrative follow-up's explicit unresolved cases rather than inferring classifications from aggregate counts.
+
+### Edge identity reconciliation
+
+The evidence register's edge references were assigned to the earlier catalog snapshot in traversal order. The current catalog still has 52 edges, but one relationship was added after that snapshot and one older relationship is no longer present. Therefore, positional E180/edge-NNN mapping is no longer safe after the insertion point.
+
+- **51 current edges** match historical evidence entries by exact dependent-work ID plus referenced-work ID.
+- **One current edge** (`lost-metal` → `secret-history`) was added after the evidence snapshot and has no edge-specific record in that register. Its required status is separately supported by the maintainer decision log; do not claim it was verified by #25's edge evidence.
+- **One historical edge** (`isles-of-emberdark` → `drominad-essay`) is absent from the current catalog snapshot and must not be carried forward.
+- The current E180 row IDs after the added Lost Metal relationship do not correspond positionally to the older #25 `edge-NNN` IDs. Reconcile those records by the exact work-ID pair, not by row number.
+
+### Consequence for Issue #180
+
+The historical research is now reconciled as far as its retained evidence permits. It does not create additional unresolved editorial decisions: the current Issue #180 dispositions remain the maintainer-approved editorial record. However, the newly added Lost Metal → Secret History edge has no matching #25 evidence record, and several other historical evidence entries remain factually uncertain or semantically proposed/unresolved. Preserve that distinction in any implementation notes and do not label the entire 52-edge set as independently source-verified.
+
 ## Handoff checklist
 
 - [x] Enumerate all 52 current catalog edges individually with stable neutral IDs.
@@ -160,7 +195,7 @@ The earlier #25 evidence register is an aggregate field-level source, not edge-s
 - [x] Confirm Secret Projects do not require a 1–5 reading order; retain only individually approved Karissa/maintainer relationships.
 - [x] Record Sixth of the Dusk's no-prerequisite/no-recommendation treatment.
 - [x] Resolve all **Needs review** and **Unresolved** rows by cross-referencing Karissa's complete conversation and applying her latest explicit clarifications.
-- [ ] Reconcile any edge-specific evidence from prior #66/#107 artifacts if available; do not treat #25's aggregate `prereqs` row as edge-level evidence.
+- [x] Reconcile retained #66/#107 history and #25 edge-level evidence; map historical records by exact work-ID pairs, not stale traversal-order IDs. Record the one post-snapshot edge without an edge-specific #25 evidence record and preserve factual uncertainty separately from editorial approval.
 - [ ] Apply approved dispositions to `src/data/works.json` only after review.
 - [ ] Add/verify regression coverage and run `npm test` and `npm run build`.
 
