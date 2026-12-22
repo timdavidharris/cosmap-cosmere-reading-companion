@@ -83,7 +83,7 @@ export function renderWorkRelationships(book, completedWorkIds = []) {
     return `<div class="relationship-group">
       <strong>${label}</strong>
       <ul>${targets.map((target) => (
-        `<li><button type="button" class="relationship-link" data-jump="${escapeHtml(target.id)}">${escapeHtml(target.title)}</button></li>`
+        `<li><button type="button" class="prereq-pill" data-jump="${escapeHtml(target.id)}">${escapeHtml(target.title)}</button></li>`
       )).join("")}</ul>
     </div>`;
   }).join("");
