@@ -102,6 +102,8 @@ describe("book view rendering", () => {
 
     const beforeCompletion = renderWorkRelationships(work, []);
     expect(beforeCompletion).toContain("Recommended context");
+    expect(beforeCompletion).toContain('class="work-relationships lore-box"');
+    expect(beforeCompletion).toContain('class="relationship-link"');
     expect(beforeCompletion).toContain('data-jump="warbreaker"');
     expect(beforeCompletion).not.toContain("Required prerequisites");
     expect(beforeCompletion).not.toContain("Related works");
