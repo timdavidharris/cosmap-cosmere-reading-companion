@@ -242,21 +242,25 @@ export function getWorkMetadataValue(work, field, completedWorkIds = []) {
 }
 
 /**
- * Relationship labels and jump targets are hidden until the owning work has
- * been completed. Returning an empty array keeps hidden edges out of the DOM.
+ * Recommended-context links are reading suggestions, not spoiler-bearing
+ * dependencies, so they are always available for discovery. Other relationship
+ * labels and jump targets remain hidden until the owning work is completed.
  */
 export function getVisibleWorkRelationships(work, completedWorkIds = []) {
   if (!work) return [];
-  return getVisibleMetadataValue(
-    {
-      value: getWorkRelationships(work),
-      visibility: { type: "after_completion", workId: work.id },
-    },
-    {
-      completedWorkIds,
-      requiredPrerequisiteIds: getRequiredPrerequisiteIds(work),
-    },
-  ) ?? [];
+  const relationships = getWorkRelationships(work);
+  const completionGate = {
+    value: true,
+    visibility: { type: "after_completion", workId: work.id },
+  };
+  const otherRelationshipsVisible = isMetadataVisible(completionGate, {
+    completedWorkIds,
+    requiredPrerequisiteIds: getRequiredPrerequisiteIds(work),
+  });
+
+  return relationships.filter((relationship) => (
+    relationship?.type === "recommended_context" || otherRelationshipsVisible
+  ));
 }
 
 export function getVisibleWorkPrerequisites(work) {
