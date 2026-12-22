@@ -157,8 +157,8 @@ The earlier #66, #107, and #25 artifacts provide historical evidence inputs for 
 
 ### #66 — structural inventory only
 
-- The #66 source manifest and structural reconciliation establish the historical 35-work / 52-edge snapshot and stable traversal-order references.
-- The #66 disposition ledger deliberately deferred all 52 edges; it did not approve semantic relationship types.
+- The #66 source manifest (`docs/audits/2026-12-09-issue-66-source-baseline-manifest.md`) and structural reconciliation (`docs/audits/2026-12-09-issue-66-structural-evidence-reconciliation.md`) establish the historical 35-work / 52-edge snapshot and stable traversal-order references.
+- The #66 disposition ledger (`docs/audits/2026-12-10-issue-66-disposition-ledger.md`) deliberately deferred all 52 edges; it did not approve semantic relationship types.
 - #66's completion and candidate-baseline work did not authorize catalog cutover or replace later editorial decisions.
 
 ### #107 — retired without a completed standalone audit
