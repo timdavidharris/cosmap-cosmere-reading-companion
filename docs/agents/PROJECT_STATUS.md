@@ -1,11 +1,10 @@
 # Project status
 
-_Last reviewed: 2026-12-12_
+_Last reviewed: 2026-12-22_
 
 ## Current baseline
 
 - Repository default and sole active integration branch: `main`.
-- Frozen strict-spoiler-policy reference snapshot: [`reference/frozen-strict-spoiler-policy`](https://github.com/timdavidharris/cosmap-cosmere-reading-companion/tree/reference/frozen-strict-spoiler-policy). This branch preserves the former `feature/48-spoiler-policy` branch at its final commit for historical reference; it is read-only and is not a development or integration target.
 - Application: vanilla JavaScript + Vite browser app.
 
 ## Current capabilities
