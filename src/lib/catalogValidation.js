@@ -281,7 +281,8 @@ function validateNumberedSeriesPrerequisites(works, add) {
 
       for (const edge of required) {
         const target = worksById.get(edge.targetId);
-        if (!target || target.series?.replace(/ #.*$/, "") !== seriesName) continue;
+        if (typeof target?.series !== "string"
+          || target.series.replace(/ #.*$/, "") !== seriesName) continue;
         const targetMatch = target.series.match(/^(.*) #(\d+)(?:\.(\d+))?$/);
         if (!targetMatch) continue;
         const targetWhole = Number(targetMatch[2]);
