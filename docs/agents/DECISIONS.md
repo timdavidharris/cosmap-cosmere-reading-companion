@@ -20,9 +20,9 @@ Record durable product and technical decisions here. Keep entries concise, spoil
 ## 2026-12-12 — Preserve authorized spoiler-bearing research artifacts
 
 - **Decision:** Dedicated internal research artifacts in this repository may contain full Cosmere spoilers when they are within the agreed research scope. The maintainer has explicitly authorized this repository-wide practice; agents do not need to request permission again solely because a finding is spoiler-bearing.
-- **Decision:** Preserve actual research findings, provenance, access dates, dispositions, and uncertainty in a persistent ledger on the working Git branch. For substantial investigations, maintain a companion Markdown audit with methodology, coverage, exceptions, and handoff status.
+- **Decision:** For substantial investigations, preserve actual research findings, provenance, access dates, dispositions, and uncertainty in a persistent ledger on the working Git branch when a durable, resumable record is warranted. Maintain a companion Markdown audit when it materially improves methodology, coverage, exception tracking, or handoff clarity.
 - **Decision:** Keep ordinary issue/PR coordination, commit messages, routine conversation, synthetic tests, and reader-facing application surfaces spoiler-safe. Research authorization does not bypass application disclosure policy or spoiler-gating requirements.
-- **Rationale:** Research must be resumable and independently auditable; source URLs alone do not preserve what was found. Separating dedicated research records from ordinary coordination artifacts retains useful findings without unnecessarily exposing them in routine development or to readers. Approved by the maintainer on 2026-12-12.
+- **Rationale:** Research must be resumable and independently auditable when its scope warrants a durable record; source URLs alone do not preserve what was found. Separating dedicated research records from ordinary coordination artifacts retains useful findings without unnecessarily exposing them in routine development or to readers. The 2026-12-22 decision on proportionate research clarifies that ledgers and audits are tools to use when justified by scope and risk, not universal requirements. Approved by the maintainer on 2026-12-12.
 
 ## 2026-12-10 — Require Mistborn: Secret History before The Lost Metal (#25)
 
