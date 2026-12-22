@@ -163,7 +163,7 @@ The earlier #66, #107, and #25 artifacts provide historical evidence inputs for 
 
 ### #107 — retired without a completed standalone audit
 
-- The original #107 issue proposed edge-by-edge factual/semantic evidence work, but it was administratively closed during the 2026-12-11 backlog reset. Its archive entry explicitly says closure did not mean all proposed tasks were complete.
+- The original #107 issue proposed edge-by-edge factual/semantic evidence work, but it was administratively closed during the 2026-12-11 backlog reset. That administrative closure does not establish that the proposed audit was completed.
 - No separate completed #107 audit artifact was found in the retained audit directory. The actual edge-level evidence work is preserved under #25, especially PRs #96, #97, and #98.
 
 ### #25 — retained edge-level evidence
