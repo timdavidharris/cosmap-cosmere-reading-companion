@@ -2,6 +2,7 @@
 :root[data-design-preview="atlas"] {
   --atlas-ink: #243b34;
   --atlas-evergreen: #29483c;
+  --atlas-header: #29483c;
   --atlas-copper: #a86d48;
   --atlas-linen: #f4efe5;
   --atlas-rule: #d8d0c1;
@@ -10,9 +11,7 @@
 }
 
 :root[data-design-preview="atlas"] body {
-  background:
-    linear-gradient(90deg, transparent 0, transparent calc(50% - 1px), rgba(116, 128, 107, .045) 50%, transparent calc(50% + 1px)),
-    var(--bg);
+  background: radial-gradient(ellipse at 10% 0%, rgba(169, 109, 72, .06), transparent 36rem), var(--bg);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -21,7 +20,7 @@
 }
 
 :root[data-design-preview="atlas"] .app-header {
-  background: var(--atlas-evergreen);
+  background: var(--atlas-header);
   border: 0;
   border-radius: 4px;
   box-shadow: none;
@@ -357,7 +356,7 @@
 }
 
 :root[data-design-preview="atlas"] .app-header.is-scrolled {
-  background: rgba(41, 72, 60, .97);
+  background: rgba(23, 37, 29, .97);
 }
 
 :root[data-design-preview="atlas"] .atlas-preview-notice {
@@ -384,6 +383,7 @@
 :root[data-theme="dark"][data-design-preview="atlas"] {
   --atlas-ink: #e4e9df;
   --atlas-evergreen: #9abb9f;
+  --atlas-header: #17251d;
   --atlas-copper: #d6a17d;
   --atlas-linen: #202521;
   --atlas-rule: #3a443d;
