@@ -59,7 +59,7 @@ export function renderTeaser(book) {
 }
 
 const RELATIONSHIP_GROUPS = [
-  { type: "required_prerequisite", label: "Required prerequisites" },
+  { type: "required_prerequisite", label: "Requires groundwork from:" },
   { type: "recommended_context", label: "Recommended context" },
   { type: "related_work", label: "Related works" },
 ];
@@ -189,7 +189,7 @@ function renderExtraPrerequisites(work, status, completedWorkIds = []) {
   if (missing.length === 0) return "";
   return `
     <div class="lore-box extra-work-prerequisites">
-      <strong>Requires:</strong>
+      <strong>Requires groundwork from:</strong>
       ${renderPrerequisitePills(missing)}
     </div>
   `;
