@@ -318,7 +318,9 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
     const rows = list.map((book) => {
       const status = getStatus(book, state.completed);
       const missing = getMissingPrereqs(book, state.completed);
-      const prereqHtml = `<div class="table-prerequisite-group"><strong>Requires groundwork from:</strong>${renderPrerequisitePills(missing)}</div>`;
+      const prereqHtml = document.documentElement.dataset.designPreview === "atlas" && missing.length > 0
+        ? `<div class="table-prerequisite-group"><strong>Requires groundwork from:</strong>${renderPrerequisitePills(missing)}</div>`
+        : renderPrerequisitePills(missing);
       const whyWaitHtml = status === "locked"
         ? renderWhyWait(book, state.completed, { includeHeading: false })
         : "";
