@@ -106,10 +106,10 @@ describe("book view rendering", () => {
     expect(beforeCompletion).toContain('class="prereq-pill"');
     expect(beforeCompletion).not.toContain('class="relationship-link"');
     expect(beforeCompletion).toContain('data-jump="warbreaker"');
-    expect(beforeCompletion).not.toContain("Required prerequisites");
+    expect(beforeCompletion).not.toContain("Requires groundwork from:");
     expect(beforeCompletion).not.toContain("Related works");
     const visible = renderWorkRelationships(work, [work.id]);
-    expect(visible).toContain("Required prerequisites");
+    expect(visible).toContain("Requires groundwork from:");
     expect(visible).toContain("<strong>Recommended context:</strong>");
     expect(visible).toContain("Related works");
     expect(visible).toContain('data-jump="way-of-kings"');
@@ -128,7 +128,7 @@ describe("book view rendering", () => {
     renderContent(createState("cards"), [visibleWork]);
     expect(contentArea.innerHTML).not.toContain("<strong>Reading connections</strong>");
     expect(contentArea.innerHTML).toContain("<strong>Recommended context:</strong>");
-    expect(contentArea.innerHTML).not.toContain("Required prerequisites");
+    expect(contentArea.innerHTML).not.toContain("Requires groundwork from:");
     expect(contentArea.innerHTML).not.toContain("Related works");
 
     renderContent(createState("cards", [work.id]), [visibleWork]);
@@ -173,7 +173,7 @@ describe("book view rendering", () => {
     expect(extras).toContain("Mistborn Era 1");
     expect(extras).toContain("Published 2011");
     expect(extras).toContain("22 pages");
-    expect(extras).toContain("Requires:");
+    expect(extras).toContain("Requires groundwork from:");
     expect(extras).toContain('data-jump="elantris">Elantris</button>');
     expect(extras).toContain('data-jump="final-empire"');
     expect(extras).not.toContain("book-teaser");
@@ -217,9 +217,9 @@ describe("book view rendering", () => {
       return extrasArea.innerHTML.slice(start, end);
     };
     const unlockedExtra = getExtraRow("The Eleventh Metal");
-    expect(unlockedExtra).not.toContain("Requires:");
+    expect(unlockedExtra).not.toContain("Requires groundwork from:");
     const lockedExtra = getExtraRow("The Scadrian System Essay");
-    expect(lockedExtra).toContain("Requires:");
+    expect(lockedExtra).toContain("Requires groundwork from:");
     expect(lockedExtra).toContain("The Hero of Ages");
   });
 
