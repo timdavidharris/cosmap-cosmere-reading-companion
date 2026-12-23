@@ -32,6 +32,7 @@ describe("book view rendering", () => {
 
   function stubDocument() {
     vi.stubGlobal("document", {
+      documentElement: { dataset: {} },
       getElementById(id) {
         if (id === "content-area") return contentArea;
         if (id === "results-summary") return resultsSummary;
@@ -40,6 +41,20 @@ describe("book view rendering", () => {
       },
     });
   }
+
+  it("adds a labeled groundwork container to Atlas table rows only", () => {
+    stubDocument();
+    const lockedBook = BOOKS.find((book) => getStatus(book, []) === "locked");
+
+    document.documentElement.dataset.designPreview = "atlas";
+    renderContent(createState("list"), [lockedBook]);
+    expect(contentArea.innerHTML).toContain('class="table-prerequisite-group"');
+    expect(contentArea.innerHTML).toContain("Requires groundwork from:");
+
+    document.documentElement.dataset.designPreview = "";
+    renderContent(createState("list"), [lockedBook]);
+    expect(contentArea.innerHTML).not.toContain('class="table-prerequisite-group"');
+  });
 
   it("renders Timeline in completion-history order with controls and completed works only", () => {
     stubDocument();
