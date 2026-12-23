@@ -81,7 +81,7 @@ export function renderWorkRelationships(book, completedWorkIds = []) {
     if (targets.length === 0) return "";
 
     const heading = type === "recommended_context" ? `${label}:` : label;
-    return `<div class="relationship-group">
+    return `<div class="relationship-group" data-relationship-type="${type}">
       <strong>${heading}</strong>
       <ul>${targets.map((target) => (
         `<li><button type="button" class="prereq-pill" data-jump="${escapeHtml(target.id)}">${escapeHtml(target.title)}</button></li>`
@@ -318,7 +318,7 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
     const rows = list.map((book) => {
       const status = getStatus(book, state.completed);
       const missing = getMissingPrereqs(book, state.completed);
-      const prereqHtml = renderPrerequisitePills(missing);
+      const prereqHtml = `<div class="table-prerequisite-group"><strong>Requires groundwork from:</strong>${renderPrerequisitePills(missing)}</div>`;
       const whyWaitHtml = status === "locked"
         ? renderWhyWait(book, state.completed, { includeHeading: false })
         : "";
