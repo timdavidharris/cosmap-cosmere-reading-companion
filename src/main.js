@@ -1,4 +1,5 @@
 import "./styles/main.css";
+import { isAtlasPreviewEnabled } from "./lib/designPreview.js";
 import { state } from "./state.js";
 import { loadProgress, syncProgressForUser } from "./lib/storage.js";
 import { loadBookLengthPreference } from "./lib/bookMeasurements.js";
@@ -9,6 +10,25 @@ import { refreshAll } from "./ui/render.js";
 import { bindAchievements } from "./ui/achievements.js";
 import { bindProgressBreakdown } from "./ui/header.js";
 import { bindShareProgress } from "./ui/shareProgress.js";
+
+const atlasPreviewEnabled = isAtlasPreviewEnabled(window.location.search);
+if (atlasPreviewEnabled) {
+  document.documentElement.dataset.designPreview = "atlas";
+  await import("./styles/atlas.css");
+
+  const notice = document.createElement("aside");
+  notice.className = "atlas-preview-notice";
+  notice.setAttribute("aria-label", "Design preview notice");
+  const message = document.createElement("span");
+  message.textContent = "Atlas preview · experimental design direction";
+  const exitLink = document.createElement("a");
+  const standardUrl = new URL(window.location.href);
+  standardUrl.searchParams.delete("design-preview");
+  exitLink.href = standardUrl.toString();
+  exitLink.textContent = "Return to standard CosMap";
+  notice.append(message, exitLink);
+  document.querySelector(".container")?.prepend(notice);
+}
 
 state.bookLengthDisplay = loadBookLengthPreference();
 
