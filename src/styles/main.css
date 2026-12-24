@@ -1544,13 +1544,6 @@ button,select,input {
   font-size: 1.35rem;
   transition: background .15s ease,border-color .15s ease;
 }
-.brand-mark {
-  display: block;
-  width: 1.35em;
-  height: 1.35em;
-  flex: 0 0 auto;
-  object-fit: contain;
-}
 .account-avatar::-webkit-details-marker {
   display: none;
 }
