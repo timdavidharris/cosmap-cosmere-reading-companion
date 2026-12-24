@@ -254,7 +254,7 @@
 }
 
 :root[data-design-preview="atlas"] .book-title {
-  font-size: 1.32rem;
+  font-size: 1.52rem;
   line-height: 1.2;
 }
 
@@ -362,18 +362,18 @@
 
 :root[data-design-preview="atlas"] .app-header.is-scrolled {
   min-height: 0;
-  padding: 8px 20px;
+  padding: 9px 23px;
   background: rgba(23, 37, 29, .97);
 }
 
 :root[data-design-preview="atlas"] .app-header.is-scrolled .title-block h1 {
-  font-size: clamp(1.375rem, 3.3vw, 1.705rem);
+  font-size: clamp(1.58rem, 3.8vw, 1.96rem);
 }
 
 :root[data-design-preview="atlas"] .app-header.is-scrolled .account-avatar {
-  width: 40px;
-  height: 40px;
-  flex-basis: 40px;
+  width: 46px;
+  height: 46px;
+  flex-basis: 46px;
 }
 
 :root[data-design-preview="atlas"] .atlas-preview-notice {
@@ -488,15 +488,15 @@
     padding: 18px;
   }
   :root[data-design-preview="atlas"] .app-header.is-scrolled {
-    padding: 7px 13px;
+    padding: 8px 15px;
   }
   :root[data-design-preview="atlas"] .app-header.is-scrolled .title-block h1 {
     font-size: 1.32rem;
   }
   :root[data-design-preview="atlas"] .app-header.is-scrolled .account-avatar {
-    width: 38px;
-    height: 38px;
-    flex-basis: 38px;
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
   }
   :root[data-design-preview="atlas"] .journey-panel,
   :root[data-design-preview="atlas"] .library-panel {
