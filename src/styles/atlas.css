@@ -362,18 +362,18 @@
 
 :root[data-design-preview="atlas"] .app-header.is-scrolled {
   min-height: 0;
-  padding: 7px 18px;
+  padding: 8px 20px;
   background: rgba(23, 37, 29, .97);
 }
 
 :root[data-design-preview="atlas"] .app-header.is-scrolled .title-block h1 {
-  font-size: clamp(1.25rem, 3vw, 1.55rem);
+  font-size: clamp(1.375rem, 3.3vw, 1.705rem);
 }
 
 :root[data-design-preview="atlas"] .app-header.is-scrolled .account-avatar {
-  width: 36px;
-  height: 36px;
-  flex-basis: 36px;
+  width: 40px;
+  height: 40px;
+  flex-basis: 40px;
 }
 
 :root[data-design-preview="atlas"] .atlas-preview-notice {
@@ -488,15 +488,15 @@
     padding: 18px;
   }
   :root[data-design-preview="atlas"] .app-header.is-scrolled {
-    padding: 6px 12px;
+    padding: 7px 13px;
   }
   :root[data-design-preview="atlas"] .app-header.is-scrolled .title-block h1 {
-    font-size: 1.2rem;
+    font-size: 1.32rem;
   }
   :root[data-design-preview="atlas"] .app-header.is-scrolled .account-avatar {
-    width: 34px;
-    height: 34px;
-    flex-basis: 34px;
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
   }
   :root[data-design-preview="atlas"] .journey-panel,
   :root[data-design-preview="atlas"] .library-panel {
