@@ -1,5 +1,5 @@
-/* Opt-in Cartographer's Atlas preview. All rules are scoped to the preview root. */
-:root[data-design-preview="atlas"] {
+/* Cartographer's Atlas visual system. */
+:root {
   --atlas-ink: #243b34;
   --atlas-evergreen: #29483c;
   --atlas-header: #29483c;
@@ -10,21 +10,21 @@
   --shadow-soft: 0 5px 18px rgba(47, 57, 46, .045);
 }
 
-:root[data-design-preview="atlas"] body {
+:root body {
   background: radial-gradient(ellipse at 10% 0%, rgba(169, 109, 72, .06), transparent 36rem), var(--bg);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 /* Keep the header height change from triggering scroll-anchoring feedback at the collapse threshold. */
-:root[data-design-preview="atlas"] body {
+:root body {
   overflow-anchor: none;
 }
 
-:root[data-design-preview="atlas"] .container {
+:root .container {
   max-width: 1240px;
 }
 
-:root[data-design-preview="atlas"] .app-header {
+:root .app-header {
   background: var(--atlas-header);
   border: 0;
   border-radius: 4px;
@@ -33,7 +33,7 @@
   padding: 25px 30px;
 }
 
-:root[data-design-preview="atlas"] .app-header::after {
+:root .app-header::after {
   width: 210px;
   height: 210px;
   right: -55px;
@@ -42,7 +42,7 @@
   box-shadow: 0 0 0 12px rgba(237, 226, 205, .045), 0 0 0 28px rgba(237, 226, 205, .025);
 }
 
-:root[data-design-preview="atlas"] .title-block h1 {
+:root .title-block h1 {
   color: #fbf7ed;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(2rem, 5vw, 2.65rem);
@@ -50,24 +50,20 @@
   letter-spacing: -.055em;
 }
 
-:root[data-design-preview="atlas"] .title-block h1 span {
-  color: #d6ad82;
-  font-size: .82em;
-}
 
-:root[data-design-preview="atlas"] .title-block p {
+:root .title-block p {
   color: #d7ded4;
   letter-spacing: .025em;
 }
 
-:root[data-design-preview="atlas"] .account-avatar {
+:root .account-avatar {
   background: rgba(255,255,255,.08);
   border-color: rgba(255,255,255,.25);
   color: #f7f1e6;
 }
 
-:root[data-design-preview="atlas"] .journey-panel,
-:root[data-design-preview="atlas"] .library-panel {
+:root .journey-panel,
+:root .library-panel {
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -75,114 +71,114 @@
   padding: 22px 4px;
 }
 
-:root[data-design-preview="atlas"] .journey-panel {
+:root .journey-panel {
   border-bottom: 1px solid var(--atlas-rule);
 }
 
-:root[data-design-preview="atlas"] .section-kicker {
+:root .section-kicker {
   color: var(--atlas-copper);
   letter-spacing: .16em;
 }
 
-:root[data-design-preview="atlas"] .section-heading h2,
-:root[data-design-preview="atlas"] .results-heading h2,
-:root[data-design-preview="atlas"] .empty-state strong {
+:root .section-heading h2,
+:root .results-heading h2,
+:root .empty-state strong {
   color: var(--atlas-ink);
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 500;
   letter-spacing: -.035em;
 }
 
-:root[data-design-preview="atlas"] .journey-heading {
+:root .journey-heading {
   align-items: flex-end;
 }
 
-:root[data-design-preview="atlas"] .journey-overview {
+:root .journey-overview {
   border-top: 1px solid var(--atlas-rule);
   border-bottom: 1px solid var(--atlas-rule);
   padding: 14px 0;
 }
 
-:root[data-design-preview="atlas"] .journey-progress {
+:root .journey-progress {
   color: var(--atlas-evergreen);
 }
 
-:root[data-design-preview="atlas"] .journey-progress-fill {
+:root .journey-progress-fill {
   stroke: var(--atlas-evergreen);
 }
 
-:root[data-design-preview="atlas"] .journey-progress-track {
+:root .journey-progress-track {
   stroke: #d8d0c1;
 }
 
-:root[data-design-preview="atlas"] .journey-progress-value,
-:root[data-design-preview="atlas"] .journey-stat strong {
+:root .journey-progress-value,
+:root .journey-stat strong {
   color: var(--atlas-evergreen);
   font-family: Georgia, "Times New Roman", serif;
 }
 
-:root[data-design-preview="atlas"] .journey-stat {
+:root .journey-stat {
   background: transparent;
   border: 0;
   border-left: 1px solid var(--atlas-rule);
   border-radius: 0;
 }
 
-:root[data-design-preview="atlas"] .achievements-trigger {
+:root .achievements-trigger {
   border-left: 1px solid var(--atlas-rule);
   border-radius: 0;
 }
 
-:root[data-design-preview="atlas"] .quick-shelf-header h3 {
+:root .quick-shelf-header h3 {
   color: var(--atlas-ink);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1rem;
   font-weight: 500;
 }
 
-:root[data-design-preview="atlas"] .journey-pick {
+:root .journey-pick {
   background: rgba(255, 253, 248, .58);
   border: 1px solid var(--atlas-rule);
   border-radius: 4px;
   box-shadow: none;
 }
 
-:root[data-design-preview="atlas"] .journey-pick:hover {
+:root .journey-pick:hover {
   border-color: var(--atlas-evergreen);
   background: var(--surface);
   transform: none;
 }
 
-:root[data-design-preview="atlas"] .journey-pick strong,
-:root[data-design-preview="atlas"] .book-title {
+:root .journey-pick strong,
+:root .book-title {
   color: var(--atlas-ink);
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 500;
   letter-spacing: -.018em;
 }
 
-:root[data-design-preview="atlas"] .library-panel {
+:root .library-panel {
   border-bottom: 1px solid var(--atlas-rule);
 }
 
-:root[data-design-preview="atlas"] .search-field,
-:root[data-design-preview="atlas"] .library-panel select,
-:root[data-design-preview="atlas"] .more-filters,
-:root[data-design-preview="atlas"] .tabs-row {
+:root .search-field,
+:root .library-panel select,
+:root .more-filters,
+:root .tabs-row {
   border-radius: 3px;
 }
 
-:root[data-design-preview="atlas"] .search-field {
+:root .search-field {
   background: var(--surface);
   border-color: var(--atlas-rule);
 }
 
-:root[data-design-preview="atlas"] .tabs-row {
+:root .tabs-row {
   border-bottom-color: var(--atlas-rule);
   gap: 4px;
 }
 
-:root[data-design-preview="atlas"] .tab-btn {
+:root .tab-btn {
   background: transparent;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -191,42 +187,42 @@
   padding: 9px 12px;
 }
 
-:root[data-design-preview="atlas"] .tab-btn.active {
+:root .tab-btn.active {
   background: transparent;
   border-bottom-color: var(--atlas-evergreen);
   color: var(--atlas-evergreen);
 }
 
-:root[data-design-preview="atlas"] .tab-count {
+:root .tab-count {
   background: var(--surface-2);
   border-radius: 3px;
   color: var(--text-muted);
 }
 
-:root[data-design-preview="atlas"] .more-filters {
+:root .more-filters {
   border-top-color: var(--atlas-rule);
 }
 
-:root[data-design-preview="atlas"] .view-toggle {
+:root .view-toggle {
   border: 1px solid var(--atlas-rule);
   border-radius: 3px;
 }
 
-:root[data-design-preview="atlas"] .view-btn.active {
+:root .view-btn.active {
   background: var(--atlas-evergreen);
   color: #fff;
 }
 
-:root[data-design-preview="atlas"] .results-heading {
+:root .results-heading {
   border-bottom: 1px solid var(--atlas-rule);
   padding-bottom: 9px;
 }
 
-:root[data-design-preview="atlas"] .cards-grid {
+:root .cards-grid {
   gap: 18px;
 }
 
-:root[data-design-preview="atlas"] .book-card {
+:root .book-card {
   background: var(--surface);
   border: 1px solid var(--atlas-rule);
   border-radius: 4px;
@@ -234,41 +230,41 @@
   padding: 18px;
 }
 
-:root[data-design-preview="atlas"] .book-card:hover {
+:root .book-card:hover {
   border-color: #aeb6a6;
   box-shadow: 0 5px 16px rgba(47, 57, 46, .055);
   transform: none;
 }
 
-:root[data-design-preview="atlas"] .book-card.status-locked {
+:root .book-card.status-locked {
   background: var(--surface-2);
 }
 
-:root[data-design-preview="atlas"] .book-card .badges {
+:root .book-card .badges {
   gap: 5px;
 }
 
-:root[data-design-preview="atlas"] .book-card .badge {
+:root .book-card .badge {
   border-radius: 2px;
   letter-spacing: .035em;
 }
 
-:root[data-design-preview="atlas"] .book-title {
+:root .book-title {
   font-size: 1.52rem;
   line-height: 1.2;
 }
 
-:root[data-design-preview="atlas"] .book-details {
+:root .book-details {
   border-top: 1px solid var(--atlas-rule);
 }
 
-:root[data-design-preview="atlas"] .book-details summary {
+:root .book-details summary {
   color: var(--atlas-evergreen);
   letter-spacing: .035em;
 }
 
-:root[data-design-preview="atlas"] .lore-box,
-:root[data-design-preview="atlas"] .work-relationships {
+:root .lore-box,
+:root .work-relationships {
   background: #f1ede3;
   border: 1px solid #d8d0c1;
   border-left: 3px solid var(--atlas-copper);
@@ -276,44 +272,44 @@
   padding: 11px 13px;
 }
 
-:root[data-design-preview="atlas"] .relationship-group {
+:root .relationship-group {
   padding: 2px 0;
 }
 
-:root[data-design-preview="atlas"] .relationship-group + .relationship-group {
+:root .relationship-group + .relationship-group {
   border-top: 1px solid #d8d0c1;
   margin-top: 7px;
   padding-top: 9px;
 }
 
-:root[data-design-preview="atlas"] .relationship-group[data-relationship-type="required_prerequisite"] > strong,
-:root[data-design-preview="atlas"] .table-prerequisite-group > strong {
+:root .relationship-group[data-relationship-type="required_prerequisite"] > strong,
+:root .table-prerequisite-group > strong {
   color: #80502f;
 }
 
-:root[data-design-preview="atlas"] .relationship-group[data-relationship-type="recommended_context"] > strong {
+:root .relationship-group[data-relationship-type="recommended_context"] > strong {
   color: #426b55;
 }
 
-:root[data-design-preview="atlas"] .prereq-pill {
+:root .prereq-pill {
   background: rgba(255,255,255,.58);
   border: 1px solid #cfc6b6;
   border-radius: 3px;
   color: var(--text);
 }
 
-:root[data-design-preview="atlas"] .list-table-wrap {
+:root .list-table-wrap {
   background: var(--surface);
   border: 1px solid var(--atlas-rule);
   border-radius: 3px;
   box-shadow: none;
 }
 
-:root[data-design-preview="atlas"] .list-table-wrap table {
+:root .list-table-wrap table {
   min-width: 920px;
 }
 
-:root[data-design-preview="atlas"] th {
+:root th {
   background: #e9e3d7;
   color: #46564a;
   font-size: .68rem;
@@ -321,83 +317,64 @@
   text-transform: uppercase;
 }
 
-:root[data-design-preview="atlas"] th,
-:root[data-design-preview="atlas"] td {
+:root th,
+:root td {
   border-color: var(--atlas-rule);
 }
 
-:root[data-design-preview="atlas"] td {
+:root td {
   vertical-align: top;
 }
 
-:root[data-design-preview="atlas"] .table-prerequisite-group {
+:root .table-prerequisite-group {
   background: #f1ede3;
   border: 1px solid #d8d0c1;
   border-left: 3px solid var(--atlas-copper);
   padding: 8px;
 }
 
-:root[data-design-preview="atlas"] .table-prerequisite-group > strong {
+:root .table-prerequisite-group > strong {
   display: block;
   font-size: .68rem;
   margin-bottom: 5px;
 }
 
-:root[data-design-preview="atlas"] .empty-state,
-:root[data-design-preview="atlas"] .reading-timeline-entry {
+:root .empty-state,
+:root .reading-timeline-entry {
   background: var(--surface);
   border: 1px solid var(--atlas-rule);
   border-radius: 4px;
   box-shadow: none;
 }
 
-:root[data-design-preview="atlas"] .reading-timeline-position {
+:root .reading-timeline-position {
   background: var(--atlas-evergreen);
 }
 
-:root[data-design-preview="atlas"] .extras-library {
+:root .extras-library {
   border-top: 1px solid var(--atlas-rule);
   border-radius: 0;
 }
 
-:root[data-design-preview="atlas"] .app-header.is-scrolled {
+:root .app-header.is-scrolled {
   min-height: 0;
   padding: 9px 23px;
   background: rgba(23, 37, 29, .97);
 }
 
-:root[data-design-preview="atlas"] .app-header.is-scrolled .title-block h1 {
+:root .app-header.is-scrolled .title-block h1 {
   font-size: clamp(1.58rem, 3.8vw, 1.96rem);
 }
 
-:root[data-design-preview="atlas"] .app-header.is-scrolled .account-avatar {
+:root .app-header.is-scrolled .account-avatar {
   width: 46px;
   height: 46px;
   flex-basis: 46px;
 }
 
-:root[data-design-preview="atlas"] .atlas-preview-notice {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin: 0 0 12px;
-  padding: 8px 12px;
-  background: #e9e3d7;
-  border: 1px solid var(--atlas-rule);
-  border-left: 3px solid var(--atlas-copper);
-  color: #46564a;
-  font-size: .78rem;
-}
 
-:root[data-design-preview="atlas"] .atlas-preview-notice a {
-  color: #29483c;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 
-:root[data-theme="dark"][data-design-preview="atlas"] {
+:root[data-theme="dark"] {
   --atlas-ink: #e4e9df;
   --atlas-evergreen: #9abb9f;
   --atlas-header: #17251d;
@@ -406,115 +383,103 @@
   --atlas-rule: #3a443d;
 }
 
-:root[data-theme="dark"][data-design-preview="atlas"] body {
+:root[data-theme="dark"] body {
   background: #090c0a;
 }
 
-:root[data-theme="dark"][data-design-preview="atlas"] .journey-pick,
-:root[data-theme="dark"][data-design-preview="atlas"] .book-card,
-:root[data-theme="dark"][data-design-preview="atlas"] .list-table-wrap,
-:root[data-theme="dark"][data-design-preview="atlas"] .empty-state,
-:root[data-theme="dark"][data-design-preview="atlas"] .reading-timeline-entry {
+:root[data-theme="dark"] .journey-pick,
+:root[data-theme="dark"] .book-card,
+:root[data-theme="dark"] .list-table-wrap,
+:root[data-theme="dark"] .empty-state,
+:root[data-theme="dark"] .reading-timeline-entry {
   background: #141916;
   border-color: var(--atlas-rule);
 }
 
-:root[data-theme="dark"][data-design-preview="atlas"] .journey-pick:hover {
+:root[data-theme="dark"] .journey-pick:hover {
   background: #1b241e;
   border-color: var(--atlas-evergreen);
 }
 
-:root[data-theme="dark"][data-design-preview="atlas"] .journey-progress-track {
+:root[data-theme="dark"] .journey-progress-track {
   stroke: #3a443d;
 }
 
-:root[data-theme="dark"][data-design-preview="atlas"] .journey-stat {
+:root[data-theme="dark"] .journey-stat {
   background: transparent;
   border-left-color: var(--atlas-rule);
 }
 
-:root[data-theme="dark"][data-design-preview="atlas"] .tab-btn.active {
+:root[data-theme="dark"] .tab-btn.active {
   color: #c4dec8;
   border-bottom-color: #9abb9f;
 }
 
-:root[data-theme="dark"][data-design-preview="atlas"] .lore-box,
-:root[data-theme="dark"][data-design-preview="atlas"] .work-relationships,
-:root[data-theme="dark"][data-design-preview="atlas"] .table-prerequisite-group {
+:root[data-theme="dark"] .lore-box,
+:root[data-theme="dark"] .work-relationships,
+:root[data-theme="dark"] .table-prerequisite-group {
   background: #202721;
   border-color: #48564a;
 }
 
-:root[data-theme="dark"][data-design-preview="atlas"] .relationship-group[data-relationship-type="required_prerequisite"] > strong,
-:root[data-theme="dark"][data-design-preview="atlas"] .table-prerequisite-group > strong {
+:root[data-theme="dark"] .relationship-group[data-relationship-type="required_prerequisite"] > strong,
+:root[data-theme="dark"] .table-prerequisite-group > strong {
   color: #e0b08e;
 }
 
-:root[data-theme="dark"][data-design-preview="atlas"] .relationship-group[data-relationship-type="recommended_context"] > strong {
+:root[data-theme="dark"] .relationship-group[data-relationship-type="recommended_context"] > strong {
   color: #a9cbb0;
 }
 
-:root[data-theme="dark"][data-design-preview="atlas"] .relationship-group + .relationship-group {
+:root[data-theme="dark"] .relationship-group + .relationship-group {
   border-top-color: #48564a;
 }
 
-:root[data-theme="dark"][data-design-preview="atlas"] .prereq-pill {
+:root[data-theme="dark"] .prereq-pill {
   background: #171e19;
   border-color: #536356;
   color: var(--text);
 }
 
-:root[data-theme="dark"][data-design-preview="atlas"] th {
+:root[data-theme="dark"] th {
   background: #202721;
   color: #c4d0c4;
 }
 
-:root[data-theme="dark"][data-design-preview="atlas"] .atlas-preview-notice {
-  background: #202721;
-  border-color: #48564a;
-  color: #d8e0d5;
-}
 
-:root[data-theme="dark"][data-design-preview="atlas"] .atlas-preview-notice a {
-  color: #b9d1bd;
-}
 
-:root[data-design-preview="atlas"] :focus-visible {
+:root :focus-visible {
   outline-color: var(--atlas-copper);
 }
 
 @media (max-width: 760px) {
-  :root[data-design-preview="atlas"] .app-header {
+  :root .app-header {
     padding: 18px;
   }
-  :root[data-design-preview="atlas"] .app-header.is-scrolled {
+  :root .app-header.is-scrolled {
     padding: 8px 15px;
   }
-  :root[data-design-preview="atlas"] .app-header.is-scrolled .title-block h1 {
+  :root .app-header.is-scrolled .title-block h1 {
     font-size: 1.32rem;
   }
-  :root[data-design-preview="atlas"] .app-header.is-scrolled .account-avatar {
+  :root .app-header.is-scrolled .account-avatar {
     width: 44px;
     height: 44px;
     flex-basis: 44px;
   }
-  :root[data-design-preview="atlas"] .journey-panel,
-  :root[data-design-preview="atlas"] .library-panel {
+  :root .journey-panel,
+  :root .library-panel {
     padding: 17px 2px;
   }
-  :root[data-design-preview="atlas"] .journey-heading {
+  :root .journey-heading {
     align-items: flex-start;
-  }
-  :root[data-design-preview="atlas"] .atlas-preview-notice {
-    align-items: flex-start;
-    flex-direction: column;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root[data-design-preview="atlas"] *,
-  :root[data-design-preview="atlas"] *::before,
-  :root[data-design-preview="atlas"] *::after {
+  :root *,
+  :root *::before,
+  :root *::after {
     transition: none !important;
     animation: none !important;
   }
