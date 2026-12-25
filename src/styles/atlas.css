@@ -501,3 +501,47 @@
     animation: none !important;
   }
 }
+
+/* Atlas radius rule: compact containers use crisp 4px corners; modal shells stay softly rounded. */
+/* Keep this rule scoped to content surfaces and compact controls, not modal shells. */
+:root .quick-shelf,
+:root .controls-panel,
+:root .account-dropdown,
+:root .journey-overview .journey-stats,
+:root .journey-overview .journey-progress,
+:root .journey-overview .achievements-trigger,
+:root .journey-pick,
+:root .search-field,
+:root .library-panel select,
+:root .more-filters,
+:root .view-toggle,
+:root .list-table-wrap,
+:root .book-card,
+:root .empty-state,
+:root .reading-timeline-entry,
+:root .extras-library,
+:root .lore-box,
+:root .work-relationships,
+:root .table-prerequisite-group,
+:root .prereq-pill,
+:root .achievements-panel,
+:root .achievement-card,
+:root .achievements-complete,
+:root .achievements-locked-summary,
+:root .achievement-unlocked-item,
+:root .achievement-unlock-toast,
+:root .progress-breakdown-item,
+:root .share-progress-preview-frame,
+:root .share-progress-name-input,
+:root .share-progress-trigger,
+:root .share-progress-download,
+:root .share-progress-share,
+:root .journey-pick-link,
+:root .journey-add-upnext,
+:root .journey-add-reading,
+:root .timeline-move-btn {
+  border-radius: 4px;
+}
+
+/* Modal shells intentionally retain their softer 12–16px treatment. */
+
