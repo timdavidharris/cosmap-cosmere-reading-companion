@@ -99,8 +99,8 @@
   padding: 14px 0;
 }
 
-:root .progress-bar-bg {
-  border-radius: 3px;
+:root .progress-box {
+  border-radius: 4px;
 }
 
 :root .journey-progress {
