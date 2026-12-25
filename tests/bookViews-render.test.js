@@ -41,6 +41,15 @@ describe("book view rendering", () => {
     });
   }
 
+  it("renders a labeled groundwork container in table rows", () => {
+    stubDocument();
+    const lockedBook = BOOKS.find((book) => getStatus(book, []) === "locked");
+
+    renderContent(createState("list"), [lockedBook]);
+    expect(contentArea.innerHTML).toContain('class="table-prerequisite-group"');
+    expect(contentArea.innerHTML).toContain("Requires groundwork from:");
+  });
+
   it("renders Timeline in completion-history order with controls and completed works only", () => {
     stubDocument();
     const first = { id: "synthetic-first", title: "Synthetic First", relationships: [], measurements: {}, browseCategories: [] };

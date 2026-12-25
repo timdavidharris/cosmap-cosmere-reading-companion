@@ -1,0 +1,560 @@
+/* Cartographer's Atlas visual system. */
+:root {
+  --atlas-ink: #243b34;
+  --atlas-evergreen: #29483c;
+  --atlas-header: #29483c;
+  --atlas-copper: #a86d48;
+  --atlas-linen: #f4efe5;
+  --atlas-rule: #d8d0c1;
+  --radius: 9px;
+  --shadow-soft: 0 5px 18px rgba(47, 57, 46, .045);
+}
+
+:root body {
+  background: radial-gradient(ellipse at 10% 0%, rgba(169, 109, 72, .06), transparent 36rem), var(--bg);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Keep the header height change from triggering scroll-anchoring feedback at the collapse threshold. */
+:root body {
+  overflow-anchor: none;
+}
+
+:root .container {
+  max-width: 1240px;
+}
+
+:root .app-header {
+  background: var(--atlas-header);
+  border: 0;
+  border-radius: 4px;
+  box-shadow: none;
+  min-height: 112px;
+  padding: 25px 30px;
+}
+
+:root .app-header::after {
+  width: 210px;
+  height: 210px;
+  right: -55px;
+  top: -125px;
+  border: 1px solid rgba(237, 226, 205, .2);
+  box-shadow: 0 0 0 12px rgba(237, 226, 205, .045), 0 0 0 28px rgba(237, 226, 205, .025);
+}
+
+:root .title-block h1 {
+  color: #fbf7ed;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 5vw, 2.65rem);
+  font-weight: 500;
+  letter-spacing: -.055em;
+}
+
+
+:root .title-block p {
+  color: #d7ded4;
+  letter-spacing: .025em;
+}
+
+:root .account-avatar {
+  background: rgba(255,255,255,.08);
+  border-color: rgba(255,255,255,.25);
+  color: #f7f1e6;
+}
+
+/* The light hover/open surface is pale, so switch the sliders to dark ink for contrast. */
+:root:not([data-theme="dark"]) .account-avatar:hover,
+:root:not([data-theme="dark"]) .account-menu[open] .account-avatar {
+  color: var(--atlas-ink);
+}
+
+:root .journey-panel,
+:root .library-panel {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 22px 4px;
+}
+
+:root .journey-panel {
+  border-bottom: 1px solid var(--atlas-rule);
+}
+
+:root .section-kicker {
+  color: var(--atlas-copper);
+  letter-spacing: .16em;
+}
+
+:root .section-heading h2,
+:root .results-heading h2,
+:root .empty-state strong {
+  color: var(--atlas-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+
+:root .journey-heading {
+  align-items: flex-end;
+}
+
+:root .journey-overview {
+  border-top: 1px solid var(--atlas-rule);
+  border-bottom: 1px solid var(--atlas-rule);
+  padding: 14px 0;
+}
+
+:root .journey-overview .journey-stats {
+  border-radius: 4px;
+}
+
+:root .progress-box {
+  border-radius: 4px;
+}
+
+:root .journey-overview .journey-progress {
+  border-radius: 0;
+}
+
+:root .journey-progress {
+  color: var(--atlas-evergreen);
+}
+
+:root .journey-progress-fill {
+  stroke: var(--atlas-evergreen);
+}
+
+:root .journey-progress-track {
+  stroke: #d8d0c1;
+}
+
+:root .journey-progress-value,
+:root .journey-stat strong {
+  color: var(--atlas-evergreen);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+:root .journey-stat {
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--atlas-rule);
+  border-radius: 0;
+}
+
+:root .achievements-trigger {
+  border-left: 1px solid var(--atlas-rule);
+  border-radius: 0;
+}
+
+:root .journey-overview .journey-progress,
+:root .journey-overview .achievements-trigger {
+  border-radius: 4px;
+}
+
+:root .quick-shelf-header h3 {
+  color: var(--atlas-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+:root .journey-pick {
+  background: rgba(255, 253, 248, .58);
+  border: 1px solid var(--atlas-rule);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+:root .journey-pick:hover {
+  border-color: var(--atlas-evergreen);
+  background: var(--surface);
+  transform: none;
+}
+
+:root .journey-pick strong,
+:root .book-title {
+  color: var(--atlas-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -.018em;
+}
+
+:root .library-panel {
+  border-bottom: 1px solid var(--atlas-rule);
+}
+
+:root .search-field,
+:root .library-panel select,
+:root .more-filters,
+:root .tabs-row {
+  border-radius: 3px;
+}
+
+:root .search-field {
+  background: var(--surface);
+  border-color: var(--atlas-rule);
+}
+
+:root .tabs-row {
+  border-bottom-color: var(--atlas-rule);
+  gap: 4px;
+}
+
+:root .tab-btn {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--text-muted);
+  padding: 9px 12px;
+}
+
+:root .tab-btn.active {
+  background: transparent;
+  border-bottom-color: var(--atlas-evergreen);
+  color: var(--atlas-evergreen);
+}
+
+:root .tab-count {
+  background: var(--surface-2);
+  border-radius: 3px;
+  color: var(--text-muted);
+}
+
+:root .more-filters {
+  border-top-color: var(--atlas-rule);
+}
+
+:root .view-toggle {
+  border: 1px solid var(--atlas-rule);
+  border-radius: 3px;
+}
+
+:root .view-btn.active {
+  background: var(--atlas-evergreen);
+  color: #fff;
+}
+
+:root .results-heading {
+  border-bottom: 1px solid var(--atlas-rule);
+  padding-bottom: 9px;
+}
+
+:root .cards-grid {
+  gap: 18px;
+}
+
+:root .book-card {
+  background: var(--surface);
+  border: 1px solid var(--atlas-rule);
+  border-radius: 4px;
+  box-shadow: none;
+  padding: 18px;
+}
+
+:root .book-card:hover {
+  border-color: #aeb6a6;
+  box-shadow: 0 5px 16px rgba(47, 57, 46, .055);
+  transform: none;
+}
+
+:root .book-card.status-locked {
+  background: var(--surface-2);
+}
+
+:root .book-card .badges {
+  gap: 5px;
+}
+
+:root .book-card .badge {
+  border-radius: 2px;
+  letter-spacing: .035em;
+}
+
+:root .book-title {
+  font-size: 1.52rem;
+  line-height: 1.2;
+}
+
+:root .book-details {
+  border-top: 1px solid var(--atlas-rule);
+}
+
+:root .book-details summary {
+  color: var(--atlas-evergreen);
+  letter-spacing: .035em;
+}
+
+:root .lore-box,
+:root .work-relationships {
+  background: #f1ede3;
+  border: 1px solid #d8d0c1;
+  border-left: 3px solid var(--atlas-copper);
+  border-radius: 2px;
+  padding: 11px 13px;
+}
+
+:root .relationship-group {
+  padding: 2px 0;
+}
+
+:root .relationship-group + .relationship-group {
+  border-top: 1px solid #d8d0c1;
+  margin-top: 7px;
+  padding-top: 9px;
+}
+
+:root .relationship-group[data-relationship-type="required_prerequisite"] > strong,
+:root .table-prerequisite-group > strong {
+  color: #80502f;
+}
+
+:root .relationship-group[data-relationship-type="recommended_context"] > strong {
+  color: #426b55;
+}
+
+:root .prereq-pill {
+  background: rgba(255,255,255,.58);
+  border: 1px solid #cfc6b6;
+  border-radius: 3px;
+  color: var(--text);
+}
+
+:root .list-table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--atlas-rule);
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+:root .list-table-wrap table {
+  min-width: 920px;
+}
+
+:root th {
+  background: #e9e3d7;
+  color: #46564a;
+  font-size: .68rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+:root th,
+:root td {
+  border-color: var(--atlas-rule);
+}
+
+:root td {
+  vertical-align: top;
+}
+
+:root .table-prerequisite-group {
+  background: #f1ede3;
+  border: 1px solid #d8d0c1;
+  border-left: 3px solid var(--atlas-copper);
+  padding: 8px;
+}
+
+:root .table-prerequisite-group > strong {
+  display: block;
+  font-size: .68rem;
+  margin-bottom: 5px;
+}
+
+:root .empty-state,
+:root .reading-timeline-entry {
+  background: var(--surface);
+  border: 1px solid var(--atlas-rule);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+:root .reading-timeline-position {
+  background: var(--atlas-evergreen);
+}
+
+:root .extras-library {
+  border-top: 1px solid var(--atlas-rule);
+  border-radius: 0;
+}
+
+:root .app-header.is-scrolled {
+  min-height: 0;
+  padding: 9px 23px;
+  /* Keep the collapsed header on the same theme-aware color as the expanded header. */
+  background: var(--atlas-header);
+}
+
+:root .app-header.is-scrolled .title-block h1 {
+  font-size: clamp(1.58rem, 3.8vw, 1.96rem);
+}
+
+:root .app-header.is-scrolled .account-avatar {
+  width: 46px;
+  height: 46px;
+  flex-basis: 46px;
+}
+
+
+
+:root[data-theme="dark"] {
+  --atlas-ink: #e4e9df;
+  --atlas-evergreen: #9abb9f;
+  --atlas-header: #17251d;
+  --atlas-copper: #d6a17d;
+  --atlas-linen: #202521;
+  --atlas-rule: #3a443d;
+}
+
+:root[data-theme="dark"] body {
+  background: #090c0a;
+}
+
+/* Keep the Atlas header visibly evergreen in both expanded and collapsed dark-mode states. */
+:root[data-theme="dark"] .app-header,
+:root[data-theme="dark"] .app-header.is-scrolled {
+  background: var(--atlas-header);
+}
+
+:root[data-theme="dark"] .journey-pick,
+:root[data-theme="dark"] .book-card,
+:root[data-theme="dark"] .list-table-wrap,
+:root[data-theme="dark"] .empty-state,
+:root[data-theme="dark"] .reading-timeline-entry {
+  background: #141916;
+  border-color: var(--atlas-rule);
+}
+
+:root[data-theme="dark"] .journey-pick:hover {
+  background: #1b241e;
+  border-color: var(--atlas-evergreen);
+}
+
+:root[data-theme="dark"] .journey-progress-track {
+  stroke: #3a443d;
+}
+
+:root[data-theme="dark"] .journey-stat {
+  background: transparent;
+  border-left-color: var(--atlas-rule);
+}
+
+:root[data-theme="dark"] .tab-btn.active {
+  color: #c4dec8;
+  border-bottom-color: #9abb9f;
+}
+
+:root[data-theme="dark"] .lore-box,
+:root[data-theme="dark"] .work-relationships,
+:root[data-theme="dark"] .table-prerequisite-group {
+  background: #202721;
+  border-color: #48564a;
+}
+
+:root[data-theme="dark"] .relationship-group[data-relationship-type="required_prerequisite"] > strong,
+:root[data-theme="dark"] .table-prerequisite-group > strong {
+  color: #e0b08e;
+}
+
+:root[data-theme="dark"] .relationship-group[data-relationship-type="recommended_context"] > strong {
+  color: #a9cbb0;
+}
+
+:root[data-theme="dark"] .relationship-group + .relationship-group {
+  border-top-color: #48564a;
+}
+
+:root[data-theme="dark"] .prereq-pill {
+  background: #171e19;
+  border-color: #536356;
+  color: var(--text);
+}
+
+:root[data-theme="dark"] th {
+  background: #202721;
+  color: #c4d0c4;
+}
+
+
+
+:root :focus-visible {
+  outline-color: var(--atlas-copper);
+}
+
+@media (max-width: 760px) {
+  :root .app-header {
+    padding: 18px;
+  }
+  :root .app-header.is-scrolled {
+    padding: 8px 15px;
+  }
+  :root .app-header.is-scrolled .title-block h1 {
+    font-size: 1.32rem;
+  }
+  :root .app-header.is-scrolled .account-avatar {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
+  }
+  :root .journey-panel,
+  :root .library-panel {
+    padding: 17px 2px;
+  }
+  :root .journey-heading {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root *,
+  :root *::before,
+  :root *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Atlas radius rule: compact containers use crisp 4px corners; modal shells stay softly rounded. */
+/* Keep this rule scoped to content surfaces and compact controls, not modal shells. */
+:root .quick-shelf,
+:root .controls-panel,
+:root .account-dropdown,
+:root .journey-overview .journey-stats,
+:root .journey-overview .journey-progress,
+:root .journey-overview .achievements-trigger,
+:root .journey-pick,
+:root .search-field,
+:root .library-panel select,
+:root .more-filters,
+:root .view-toggle,
+:root .list-table-wrap,
+:root .book-card,
+:root .empty-state,
+:root .reading-timeline-entry,
+:root .extras-library,
+:root .lore-box,
+:root .work-relationships,
+:root .table-prerequisite-group,
+:root .prereq-pill,
+:root .achievements-panel,
+:root .achievement-card,
+:root .achievements-complete,
+:root .achievements-locked-summary,
+:root .achievement-unlocked-item,
+:root .achievement-unlock-toast,
+:root .progress-breakdown-item,
+:root .share-progress-preview-frame,
+:root .share-progress-name-input,
+:root .share-progress-trigger,
+:root .share-progress-download,
+:root .share-progress-share,
+:root .journey-pick-link,
+:root .journey-add-upnext,
+:root .journey-add-reading,
+:root .timeline-move-btn {
+  border-radius: 4px;
+}
+
+/* Modal shells intentionally retain their softer 12–16px treatment. */
+
