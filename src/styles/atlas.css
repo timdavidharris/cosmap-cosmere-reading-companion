@@ -137,6 +137,11 @@
   border-radius: 0;
 }
 
+:root .journey-overview .journey-progress,
+:root .journey-overview .achievements-trigger {
+  border-radius: 4px;
+}
+
 :root .quick-shelf-header h3 {
   color: var(--atlas-ink);
   font-family: Georgia, "Times New Roman", serif;
