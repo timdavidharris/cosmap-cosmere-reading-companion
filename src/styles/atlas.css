@@ -99,6 +99,10 @@
   padding: 14px 0;
 }
 
+:root .progress-bar-bg {
+  border-radius: 3px;
+}
+
 :root .journey-progress {
   color: var(--atlas-evergreen);
 }
