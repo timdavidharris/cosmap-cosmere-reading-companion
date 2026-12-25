@@ -99,6 +99,10 @@
   padding: 14px 0;
 }
 
+:root .journey-overview .journey-stats {
+  border-radius: 4px;
+}
+
 :root .progress-box {
   border-radius: 4px;
 }
@@ -178,7 +182,7 @@
 :root .library-panel select,
 :root .more-filters,
 :root .tabs-row {
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 :root .search-field {
