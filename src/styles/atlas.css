@@ -178,7 +178,7 @@
 :root .library-panel select,
 :root .more-filters,
 :root .tabs-row {
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 :root .search-field {
