@@ -62,6 +62,12 @@
   color: #f7f1e6;
 }
 
+/* The light hover/open surface is pale, so switch the sliders to dark ink for contrast. */
+:root:not([data-theme="dark"]) .account-avatar:hover,
+:root:not([data-theme="dark"]) .account-menu[open] .account-avatar {
+  color: var(--atlas-ink);
+}
+
 :root .journey-panel,
 :root .library-panel {
   background: transparent;
