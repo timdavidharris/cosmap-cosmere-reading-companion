@@ -103,6 +103,10 @@
   border-radius: 4px;
 }
 
+:root .journey-overview .journey-progress {
+  border-radius: 0;
+}
+
 :root .journey-progress {
   color: var(--atlas-evergreen);
 }
