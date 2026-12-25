@@ -376,7 +376,8 @@
 :root .app-header.is-scrolled {
   min-height: 0;
   padding: 9px 23px;
-  background: rgba(23, 37, 29, .97);
+  /* Keep the collapsed header on the same theme-aware color as the expanded header. */
+  background: var(--atlas-header);
 }
 
 :root .app-header.is-scrolled .title-block h1 {
