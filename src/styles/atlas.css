@@ -395,7 +395,7 @@
 :root[data-theme="dark"] {
   --atlas-ink: #e4e9df;
   --atlas-evergreen: #9abb9f;
-  --atlas-header: #17251d;
+  --atlas-header: #29483c;
   --atlas-copper: #d6a17d;
   --atlas-linen: #202521;
   --atlas-rule: #3a443d;
@@ -403,6 +403,12 @@
 
 :root[data-theme="dark"] body {
   background: #090c0a;
+}
+
+/* Keep the Atlas header visibly evergreen in both expanded and collapsed dark-mode states. */
+:root[data-theme="dark"] .app-header,
+:root[data-theme="dark"] .app-header.is-scrolled {
+  background: var(--atlas-header);
 }
 
 :root[data-theme="dark"] .journey-pick,
