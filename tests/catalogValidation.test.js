@@ -334,6 +334,22 @@ describe("target catalog validation", () => {
     ]));
   });
 
+  it("accepts collection membership-label overrides and rejects empty labels", () => {
+    expect(validateWorksCatalog(
+      [validWork("work-a")],
+      [{ id: "incorporated-work", title: "Synthetic Included Work", workIds: ["work-a"], membershipLabel: "Incorporates" }],
+    )).toEqual([]);
+
+    expect(validateWorksCatalog(
+      [validWork("work-a")],
+      [{ id: "incorporated-work", title: "Synthetic Included Work", workIds: ["work-a"], membershipLabel: " " }],
+    )).toContainEqual({
+      code: "invalid-collection-membership-label",
+      recordId: "incorporated-work",
+      path: "membershipLabel",
+    });
+  });
+
   it("fails closed on invalid or unresolved visibility policies", () => {
     const findings = validateWorksCatalog([
       validWork("work-a", {
