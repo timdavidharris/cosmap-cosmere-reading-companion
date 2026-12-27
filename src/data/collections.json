@@ -24,5 +24,13 @@
     "workIds": [
       "white-sand"
     ]
+  },
+  {
+    "id": "sixth-of-the-dusk-incorporated",
+    "title": "Sixth of the Dusk",
+    "workIds": [
+      "isles-of-emberdark"
+    ],
+    "membershipLabel": "Incorporates"
   }
 ]
