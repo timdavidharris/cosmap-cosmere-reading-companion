@@ -65,9 +65,9 @@ const RELATIONSHIP_GROUPS = [
 ];
 
 /**
- * Relationship names and jump targets come only from the catalog's shared
- * completion-gated visibility boundary. Keep optional relationships distinct
- * from required prerequisites in every view.
+ * Existing relationship names and jump targets use the shared visibility
+ * boundary. Reverse unlocks use the catalog's narrowly scoped public read path.
+ * Keep optional relationships distinct from required prerequisites in every view.
  */
 export function renderWorkRelationships(book, completedWorkIds = [], works = BOOKS) {
   const relationships = getVisibleWorkRelationships(book, completedWorkIds);
