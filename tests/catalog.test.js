@@ -13,6 +13,8 @@ import {
   getRequiredPrerequisiteIds,
   getStatus,
   getVisibleWorkRelationships,
+  getWorkUnlocks,
+  getVisibleWorkUnlocks,
   getVisibleMetadataValue,
   isMetadataVisible,
   hasMainCharacterRoster,
@@ -147,6 +149,50 @@ describe("unified catalog access", () => {
     expect(getVisibleWorkRelationships(item, [])).toEqual(recommended);
     expect(getVisibleWorkRelationships(item, ["work-a"])).toEqual(recommended);
     expect(getVisibleWorkRelationships(item, ["work-c"])).toEqual(item.relationships);
+  });
+
+  it("reverse-resolves only required-prerequisite relationships, including partial contributions", () => {
+    const source = work("synthetic-source");
+    const readyDependent = work("synthetic-ready", [
+      { targetId: source.id, type: "required_prerequisite" },
+    ]);
+    const blockedDependent = work("synthetic-blocked", [
+      { targetId: source.id, type: "required_prerequisite" },
+      { targetId: "synthetic-other-prerequisite", type: "required_prerequisite" },
+    ]);
+    const optionalOnly = work("synthetic-optional", [
+      { targetId: source.id, type: "recommended_context" },
+      { targetId: source.id, type: "related_work" },
+    ]);
+    const works = [source, readyDependent, blockedDependent, optionalOnly];
+
+    expect(getWorkUnlocks(source, works)).toEqual([readyDependent, blockedDependent]);
+    expect(getVisibleWorkUnlocks(source, [], works).map(({ work: dependent, status, missingPrerequisites }) => ({
+      id: dependent.id,
+      status,
+      missing: missingPrerequisites.map(({ id }) => id),
+    }))).toEqual([
+      { id: "synthetic-ready", status: "unlocked", missing: [] },
+      { id: "synthetic-blocked", status: "locked", missing: ["synthetic-source", "synthetic-other-prerequisite"] },
+    ]);
+    expect(getVisibleWorkUnlocks(source, ["synthetic-source"], works).map(({ status }) => status))
+      .toEqual(["unlocked", "locked"]);
+    expect(getVisibleWorkUnlocks(source, ["synthetic-source", "synthetic-ready"], works)[0].status)
+      .toBe("completed");
+    expect(getWorkUnlocks(work("synthetic-no-dependents"), works)).toEqual([]);
+  });
+
+  it("keeps unlock relationship visibility independent of the source work's progress state", () => {
+    const source = work("synthetic-source");
+    const dependent = work("synthetic-dependent", [
+      { targetId: source.id, type: "required_prerequisite" },
+    ]);
+    const works = [source, dependent];
+
+    for (const completed of [[], ["synthetic-in-progress-marker"], [source.id]]) {
+      expect(getVisibleWorkUnlocks(source, completed, works).map(({ work: item }) => item.id))
+        .toEqual([dependent.id]);
+    }
   });
 
   it("requires Secret History before The Lost Metal", () => {
