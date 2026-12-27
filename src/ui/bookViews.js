@@ -43,7 +43,17 @@ export function renderSeriesMetadata(book, className = "book-series") {
 export function renderCollectionMetadata(book, collections = COLLECTIONS, className = "book-collections") {
   const memberships = getCollectionsForWork(book?.id, collections);
   if (memberships.length === 0) return "";
-  return `<div class="${className}" aria-label="Collections: ${escapeHtml(memberships.map(({ title }) => title).join(", "))}"><strong>Collections:</strong> ${memberships.map(({ title }) => escapeHtml(title)).join(", ")}</div>`;
+  const groups = new Map();
+  for (const { title, membershipLabel } of memberships) {
+    const label = typeof membershipLabel === "string" && membershipLabel.trim()
+      ? membershipLabel
+      : "Collections";
+    if (!groups.has(label)) groups.set(label, []);
+    groups.get(label).push(title);
+  }
+  return [...groups.entries()].map(([label, titles]) => (
+    `<div class="${className}" aria-label="${escapeHtml(label)}: ${escapeHtml(titles.join(", "))}"><strong>${escapeHtml(label)}:</strong> ${titles.map(escapeHtml).join(", ")}</div>`
+  )).join("");
 }
 
 export function renderWorkType(book, completedWorkIds = []) {
