@@ -461,6 +461,9 @@ export function validateWorksCatalog(works, collections = []) {
       const id = nonEmptyString(collection.id) ? collection.id : null;
       if (!id) add("missing-id", null, "collections.id");
       if (!nonEmptyString(collection.title)) add("missing-title", id, "title");
+      if (Object.hasOwn(collection, "membershipLabel") && !nonEmptyString(collection.membershipLabel)) {
+        add("invalid-collection-membership-label", id, "membershipLabel");
+      }
       if (id && (workIds.has(id) || collectionIds.has(id))) add("duplicate-or-colliding-id", id, "id");
       if (id) collectionIds.add(id);
       if (!Array.isArray(collection.workIds)) {

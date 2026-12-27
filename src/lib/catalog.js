@@ -26,7 +26,8 @@ export const WORK_MAP = Object.freeze(
   Object.fromEntries(WORKS.map((work) => [work.id, work])),
 );
 
-// Collections describe publication containment only; they never become progress items.
+// Collections describe publication or narrative containment; they never become progress items.
+// Optional membershipLabel overrides the default "Collections" heading on member works.
 export const COLLECTIONS = Object.freeze(RAW_COLLECTIONS.map((collection) => Object.freeze({
   ...collection,
   workIds: Object.freeze([...collection.workIds]),

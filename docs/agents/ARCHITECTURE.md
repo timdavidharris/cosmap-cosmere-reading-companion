@@ -36,6 +36,8 @@ CosMap is a browser application built with vanilla JavaScript ES modules and Vit
 
 Catalog records explicitly declare `progressCategory` as `main` or `extra`. Literary form remains in `workType`. Main progress summaries, browse results, and recommendations exclude Extras; a separate Extras summary and library section retain completion tracking. Completion IDs remain in the same persisted collection for compatibility, and prerequisite relationships continue to determine readiness independent of progress category.
 
+Collection records in `collections.json` describe publication or narrative containment without creating progress items. Their `workIds` point to the catalog works that display the collection metadata. An optional `membershipLabel` overrides the default “Collections” heading for those member works, allowing one-way labels such as “Incorporates” without adding a separate catalog work or reading relationship.
+
 ## Reading relationship contract
 
 Work relationships are typed catalog edges. Keep their semantics distinct:

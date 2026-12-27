@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { renderCollectionMetadata } from "../src/ui/bookViews.js";
 import {
   BOOKS,
   BOOK_MAP,
@@ -321,13 +322,29 @@ describe("collection catalog metadata", () => {
 
   it("resolves verified collection memberships without changing work identity", () => {
     const collectionWorkIds = COLLECTIONS.flatMap(({ workIds }) => workIds);
-    expect(COLLECTIONS).toHaveLength(2);
+    expect(COLLECTIONS).toHaveLength(3);
     expect(getCollectionsForWork("secret-history").map(({ id }) => id)).toEqual(["arcanum-unbounded"]);
     expect(getCollectionsForWork("drominad-essay").map(({ id }) => id)).toEqual(["arcanum-unbounded"]);
     expect(getCollectionsForWork("warbreaker")).toEqual([]);
     expect(getCollectionsForWork("white-sand").map(({ id }) => id)).toEqual(["white-sand-omnibus"]);
-    expect(collectionWorkIds).toHaveLength(14);
-    expect(new Set(collectionWorkIds).size).toBe(14);
+    expect(collectionWorkIds).toHaveLength(15);
+    expect(new Set(collectionWorkIds).size).toBe(15);
+    expect(WORKS).toHaveLength(35);
+    expect(getProgressSummary([]).total).toBe(25);
+  });
+
+  it("shows incorporated material only on the work that incorporates it", () => {
+    const isles = WORK_MAP["isles-of-emberdark"];
+    const incorporation = getCollectionsForWork(isles.id);
+
+    expect(incorporation).toEqual([expect.objectContaining({
+      title: "Sixth of the Dusk",
+      membershipLabel: "Incorporates",
+    })]);
+    expect(renderCollectionMetadata(isles)).toContain("<strong>Incorporates:</strong> Sixth of the Dusk");
+    expect(renderCollectionMetadata(isles)).not.toContain("<strong>Collections:</strong>");
+    expect(getCollectionsForWork("sixth-of-the-dusk")).toEqual([]);
+    expect(WORK_MAP["sixth-of-the-dusk"]).toBeUndefined();
     expect(WORKS).toHaveLength(35);
     expect(getProgressSummary([]).total).toBe(25);
   });
