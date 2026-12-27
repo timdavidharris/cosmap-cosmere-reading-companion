@@ -88,9 +88,9 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).not.toContain("Key characters");
   });
 
-  it("always renders reverse unlocks with canonical readiness status in cards and table view", () => {
+  it("always renders required-for relationships in cards and table view", () => {
     const source = {
-      id: "synthetic-unlock-source",
+      id: "synthetic-required-for-source",
       title: "Synthetic Source",
       progressCategory: "main",
       relationships: [],
@@ -106,50 +106,54 @@ describe("book view rendering", () => {
       title: "Synthetic Other Prerequisite",
       browseOrder: 2,
     };
-    const readyDependent = {
+    const firstDependent = {
       ...source,
-      id: "synthetic-ready-dependent",
-      title: "Synthetic Ready Dependent",
+      id: "synthetic-first-dependent",
+      title: "Synthetic First Dependent",
       relationships: [{ targetId: source.id, type: "required_prerequisite" }],
       browseOrder: 3,
     };
-    const blockedDependent = {
+    const multiPrerequisiteDependent = {
       ...source,
-      id: "synthetic-blocked-dependent",
-      title: "Synthetic Blocked Dependent",
+      id: "synthetic-multi-prerequisite-dependent",
+      title: "Synthetic Multi-Prerequisite Dependent",
       relationships: [
         { targetId: source.id, type: "required_prerequisite" },
         { targetId: secondPrerequisite.id, type: "required_prerequisite" },
       ],
       browseOrder: 4,
     };
-    const works = [source, secondPrerequisite, readyDependent, blockedDependent];
+    const works = [source, secondPrerequisite, firstDependent, multiPrerequisiteDependent];
 
     const connections = renderWorkRelationships(source, [], works);
-    expect(connections).toContain("<strong>Unlocks:</strong>");
-    expect(connections).toContain('aria-label="Synthetic Ready Dependent, Still needs groundwork"');
-    expect(connections).toContain('aria-label="Synthetic Blocked Dependent, Still needs groundwork"');
+    expect(connections).toContain("<strong>Required for:</strong>");
+    expect(connections).toContain("Synthetic First Dependent");
+    expect(connections).toContain("Synthetic Multi-Prerequisite Dependent");
+    expect(connections).not.toContain("Ready now");
+    expect(connections).not.toContain("Still needs groundwork");
+    expect(connections).not.toContain("Already read");
     expect(connections).not.toContain("Recommended context");
     expect(connections).not.toContain("Related works");
 
-    const readyConnections = renderWorkRelationships(source, [source.id], works);
-    expect(readyConnections).toContain('aria-label="Synthetic Ready Dependent, Ready now"');
-    expect(readyConnections).toContain('aria-label="Synthetic Blocked Dependent, Still needs groundwork"');
+    for (const completed of [[], [source.id], [source.id, firstDependent.id]]) {
+      const visible = renderWorkRelationships(source, completed, works);
+      expect(visible).toContain("<strong>Required for:</strong>");
+      expect(visible).toContain("Synthetic First Dependent");
+      expect(visible).toContain("Synthetic Multi-Prerequisite Dependent");
+    }
 
     stubDocument();
-    renderContent(createState("cards", [source.id]), works);
-    expect(contentArea.innerHTML).toContain("<strong>Unlocks:</strong>");
-    expect(contentArea.innerHTML).toContain("Ready now");
-    expect(contentArea.innerHTML).toContain("Still needs groundwork");
+    renderContent(createState("cards"), works);
+    expect(contentArea.innerHTML).toContain("<strong>Required for:</strong>");
+    expect(contentArea.innerHTML).not.toContain("Still needs groundwork");
 
-    renderContent(createState("list", [source.id]), works);
+    renderContent(createState("list"), works);
     expect(contentArea.innerHTML).toContain("<th>Reading connections</th>");
     const sourceRow = contentArea.innerHTML
-      .split('<tr id="book-synthetic-unlock-source"')[1]?.split("</tr>")[0] ?? "";
-    expect(sourceRow).toContain("Synthetic Ready Dependent");
-    expect(sourceRow).toContain("Ready now");
-    expect(sourceRow).toContain("Synthetic Blocked Dependent");
-    expect(sourceRow).toContain("Still needs groundwork");
+      .split('<tr id="book-synthetic-required-for-source"')[1]?.split("</tr>")[0] ?? "";
+    expect(sourceRow).toContain("Synthetic First Dependent");
+    expect(sourceRow).toContain("Synthetic Multi-Prerequisite Dependent");
+    expect(sourceRow).not.toContain("Ready now");
   });
 
   it("always shows recommended context and gates other relationship types until completion", () => {
