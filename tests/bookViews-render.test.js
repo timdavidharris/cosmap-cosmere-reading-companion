@@ -153,7 +153,11 @@ describe("book view rendering", () => {
       .split('<tr id="book-synthetic-required-for-source"')[1]?.split("</tr>")[0] ?? "";
     expect(sourceRow).toContain("Synthetic First Dependent");
     expect(sourceRow).toContain("Synthetic Multi-Prerequisite Dependent");
-    expect(sourceRow).not.toContain("Ready now");
+    const requiredForSection = sourceRow.split('<div class="relationship-group required-for-group">')[1]
+      ?.split("</div>")[0] ?? "";
+    expect(requiredForSection).not.toContain("Ready now");
+    expect(requiredForSection).not.toContain("Already read");
+    expect(requiredForSection).not.toContain("Still needs groundwork");
   });
 
   it("always shows recommended context and gates other relationship types until completion", () => {
