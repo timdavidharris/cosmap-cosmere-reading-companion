@@ -3761,6 +3761,16 @@ button,select,input {
   padding: 0;
   list-style: none;
 }
+.unlock-work {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.unlock-status {
+  color: var(--muted);
+  font-size: .72rem;
+}
 
 /* Keep the locked Extras prerequisite label as bright as relationship headings. */
 .extra-work-card.status-locked .extra-work-prerequisites > strong {
