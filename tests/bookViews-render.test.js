@@ -127,18 +127,22 @@ describe("book view rendering", () => {
 
     const connections = renderWorkRelationships(source, [], works);
     expect(connections).toContain("<strong>Unlocks:</strong>");
-    expect(connections).toContain('aria-label="Synthetic Ready Dependent, Ready now"');
+    expect(connections).toContain('aria-label="Synthetic Ready Dependent, Still needs groundwork"');
     expect(connections).toContain('aria-label="Synthetic Blocked Dependent, Still needs groundwork"');
     expect(connections).not.toContain("Recommended context");
     expect(connections).not.toContain("Related works");
 
+    const readyConnections = renderWorkRelationships(source, [source.id], works);
+    expect(readyConnections).toContain('aria-label="Synthetic Ready Dependent, Ready now"');
+    expect(readyConnections).toContain('aria-label="Synthetic Blocked Dependent, Still needs groundwork"');
+
     stubDocument();
-    renderContent(createState("cards"), works);
+    renderContent(createState("cards", [source.id]), works);
     expect(contentArea.innerHTML).toContain("<strong>Unlocks:</strong>");
     expect(contentArea.innerHTML).toContain("Ready now");
     expect(contentArea.innerHTML).toContain("Still needs groundwork");
 
-    renderContent(createState("list"), works);
+    renderContent(createState("list", [source.id]), works);
     expect(contentArea.innerHTML).toContain("<th>Reading connections</th>");
     const sourceRow = contentArea.innerHTML
       .split('<tr id="book-synthetic-unlock-source"')[1]?.split("</tr>")[0] ?? "";
