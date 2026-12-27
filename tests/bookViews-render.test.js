@@ -88,6 +88,66 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).not.toContain("Key characters");
   });
 
+  it("always renders reverse unlocks with canonical readiness status in cards and table view", () => {
+    const source = {
+      id: "synthetic-unlock-source",
+      title: "Synthetic Source",
+      progressCategory: "main",
+      relationships: [],
+      measurements: {},
+      browseCategories: [],
+      publicationDate: "2000-01-01",
+      publicationDatePrecision: "day",
+      browseOrder: 1,
+    };
+    const secondPrerequisite = {
+      ...source,
+      id: "synthetic-other-prerequisite",
+      title: "Synthetic Other Prerequisite",
+      browseOrder: 2,
+    };
+    const readyDependent = {
+      ...source,
+      id: "synthetic-ready-dependent",
+      title: "Synthetic Ready Dependent",
+      relationships: [{ targetId: source.id, type: "required_prerequisite" }],
+      browseOrder: 3,
+    };
+    const blockedDependent = {
+      ...source,
+      id: "synthetic-blocked-dependent",
+      title: "Synthetic Blocked Dependent",
+      relationships: [
+        { targetId: source.id, type: "required_prerequisite" },
+        { targetId: secondPrerequisite.id, type: "required_prerequisite" },
+      ],
+      browseOrder: 4,
+    };
+    const works = [source, secondPrerequisite, readyDependent, blockedDependent];
+
+    const connections = renderWorkRelationships(source, [], works);
+    expect(connections).toContain("<strong>Unlocks:</strong>");
+    expect(connections).toContain('aria-label="Synthetic Ready Dependent, Ready now"');
+    expect(connections).toContain('aria-label="Synthetic Blocked Dependent, Still needs groundwork"');
+    expect(connections).not.toContain("Recommended context");
+    expect(connections).not.toContain("Related works");
+
+    stubDocument();
+    renderContent(createState("cards"), works);
+    expect(contentArea.innerHTML).toContain("<strong>Unlocks:</strong>");
+    expect(contentArea.innerHTML).toContain("Ready now");
+    expect(contentArea.innerHTML).toContain("Still needs groundwork");
+
+    renderContent(createState("list"), works);
+    expect(contentArea.innerHTML).toContain("<th>Reading connections</th>");
+    const sourceRow = contentArea.innerHTML
+      .split('<tr id="book-synthetic-unlock-source"')[1]?.split("</tr>")[0] ?? "";
+    expect(sourceRow).toContain("Synthetic Ready Dependent");
+    expect(sourceRow).toContain("Ready now");
+    expect(sourceRow).toContain("Synthetic Blocked Dependent");
+    expect(sourceRow).toContain("Still needs groundwork");
+  });
+
   it("always shows recommended context and gates other relationship types until completion", () => {
     const work = {
       id: "synthetic-relationships",
