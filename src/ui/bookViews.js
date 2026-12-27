@@ -376,7 +376,7 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
     const isUpNext = status !== "completed" && state.upNextIds.includes(book.id);
     const cardClass = isReading ? "status-reading" : isUpNext ? "status-upnext" : `status-${status}`;
     const prerequisiteSection = renderCardPrerequisiteSection(book, status, missing, state.completed);
-    const relationshipsSection = renderWorkRelationships(book, state.completed);
+    const relationshipsSection = renderWorkRelationships(book, state.completed, books);
     const mainCharacters = renderMainCharacters(book, state.completed);
     const detailsSection = prerequisiteSection || relationshipsSection || mainCharacters
       ? `<details class="book-details">
