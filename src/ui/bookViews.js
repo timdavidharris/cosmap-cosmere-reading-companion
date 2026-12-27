@@ -1,4 +1,4 @@
-import { COLLECTIONS, getCollectionsForWork, getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getWhyWaitOptions, getApprovedTeaser, hasMainCharacterRoster, getExtrasProgressSummary, isExtraWork, isMainProgressWork, getVisibleWorkRelationships, getVisibleWorkUnlocks, getWorkById, BOOKS } from "../lib/catalog.js";
+import { COLLECTIONS, getCollectionsForWork, getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getWhyWaitOptions, getApprovedTeaser, hasMainCharacterRoster, getExtrasProgressSummary, isExtraWork, isMainProgressWork, getVisibleWorkRelationships, getWorksRequiringPrerequisite, getWorkById, BOOKS } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 import { getBookLengthDisplay } from "../lib/bookMeasurements.js";
@@ -66,13 +66,13 @@ const RELATIONSHIP_GROUPS = [
 
 /**
  * Existing relationship names and jump targets use the shared visibility
- * boundary. Reverse unlocks use the catalog's narrowly scoped public read path.
- * Keep optional relationships distinct from required prerequisites in every view.
+ * boundary. Reverse required-for links use the catalog's narrowly scoped public
+ * read path. Keep optional relationships distinct from required prerequisites.
  */
 export function renderWorkRelationships(book, completedWorkIds = [], works = BOOKS) {
   const relationships = getVisibleWorkRelationships(book, completedWorkIds);
-  const unlocks = getVisibleWorkUnlocks(book, completedWorkIds, works);
-  if (relationships.length === 0 && unlocks.length === 0) return "";
+  const requiredFor = getWorksRequiringPrerequisite(book, works);
+  if (relationships.length === 0 && requiredFor.length === 0) return "";
 
   const groups = RELATIONSHIP_GROUPS.map(({ type, label }) => {
     const targets = relationships
@@ -90,25 +90,17 @@ export function renderWorkRelationships(book, completedWorkIds = [], works = BOO
     </div>`;
   }).join("");
 
-  const unlocksGroup = unlocks.length === 0 ? "" : `
-    <div class="relationship-group unlocks-group">
-      <strong>Unlocks:</strong>
-      <ul>${unlocks.map(({ work: dependent, status }) => {
-        const statusText = status === "completed"
-          ? "Already read"
-          : status === "unlocked"
-            ? "Ready now"
-            : "Still needs groundwork";
-        return `<li class="unlock-work">
-          <button type="button" class="prereq-pill" data-jump="${escapeHtml(dependent.id)}" aria-label="${escapeHtml(`${dependent.title}, ${statusText}`)}">${escapeHtml(dependent.title)}</button>
-          <span class="unlock-status">${statusText}</span>
-        </li>`;
-      }).join("")}</ul>
+  const requiredForGroup = requiredFor.length === 0 ? "" : `
+    <div class="relationship-group required-for-group">
+      <strong>Required for:</strong>
+      <ul>${requiredFor.map((dependent) => (
+        `<li><button type="button" class="prereq-pill" data-jump="${escapeHtml(dependent.id)}">${escapeHtml(dependent.title)}</button></li>`
+      )).join("")}</ul>
     </div>`;
 
   return `<section class="work-relationships lore-box" aria-label="Reading connections">
     ${groups}
-    ${unlocksGroup}
+    ${requiredForGroup}
   </section>`;
 }
 
