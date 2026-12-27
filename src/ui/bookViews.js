@@ -51,9 +51,10 @@ export function renderCollectionMetadata(book, collections = COLLECTIONS, classN
     if (!groups.has(label)) groups.set(label, []);
     groups.get(label).push(title);
   }
-  return [...groups.entries()].map(([label, titles]) => (
-    `<div class="${className}" aria-label="${escapeHtml(label)}: ${escapeHtml(titles.join(", "))}"><strong>${escapeHtml(label)}:</strong> ${titles.map(escapeHtml).join(", ")}</div>`
-  )).join("");
+  return [...groups.entries()].map(([label, titles]) => {
+    const titleList = titles.map(escapeHtml).join(", ");
+    return `<div class="${className}" aria-label="${escapeHtml(label)}: ${escapeHtml(titleList)}"><strong>${escapeHtml(label)}:</strong> ${titleList}</div>`;
+  }).join("");
 }
 
 export function renderWorkType(book, completedWorkIds = []) {
