@@ -276,7 +276,7 @@ export function getVisibleWorkPrerequisites(work) {
  * approved reading-path context and do not inherit the completion gate used
  * for other relationship types.
  */
-export function getWorkUnlocks(work, works = WORKS) {
+export function getWorksRequiringPrerequisite(work, works = WORKS) {
   if (!work || typeof work.id !== "string" || !Array.isArray(works)) return [];
   return works.filter((dependent) => (
     getWorkRelationships(dependent, "required_prerequisite")
@@ -290,7 +290,7 @@ export function getWorkUnlocks(work, works = WORKS) {
  * remains; its status communicates whether it is ready, completed, or locked.
  */
 export function getVisibleWorkUnlocks(work, completedWorkIds = [], works = WORKS) {
-  return getWorkUnlocks(work, works).map((dependent) => ({
+  return getWorksRequiringPrerequisite(work, works).map((dependent) => ({
     work: dependent,
     status: getStatus(dependent, completedWorkIds),
   }));
