@@ -13,8 +13,7 @@ import {
   getRequiredPrerequisiteIds,
   getStatus,
   getVisibleWorkRelationships,
-  getWorkUnlocks,
-  getVisibleWorkUnlocks,
+  getWorksRequiringPrerequisite,
   getVisibleMetadataValue,
   isMetadataVisible,
   hasMainCharacterRoster,
@@ -151,12 +150,12 @@ describe("unified catalog access", () => {
     expect(getVisibleWorkRelationships(item, ["work-c"])).toEqual(item.relationships);
   });
 
-  it("reverse-resolves only required-prerequisite relationships, including partial contributions", () => {
+  it("reverse-resolves only required-prerequisite relationships, including partial requirements", () => {
     const source = work("synthetic-source");
-    const readyDependent = work("synthetic-ready", [
+    const firstDependent = work("synthetic-first-dependent", [
       { targetId: source.id, type: "required_prerequisite" },
     ]);
-    const blockedDependent = work("synthetic-blocked", [
+    const multiPrerequisiteDependent = work("synthetic-multi-prerequisite-dependent", [
       { targetId: source.id, type: "required_prerequisite" },
       { targetId: "synthetic-other-prerequisite", type: "required_prerequisite" },
     ]);
@@ -164,24 +163,13 @@ describe("unified catalog access", () => {
       { targetId: source.id, type: "recommended_context" },
       { targetId: source.id, type: "related_work" },
     ]);
-    const works = [source, readyDependent, blockedDependent, optionalOnly];
+    const works = [source, firstDependent, multiPrerequisiteDependent, optionalOnly];
 
-    expect(getWorkUnlocks(source, works)).toEqual([readyDependent, blockedDependent]);
-    expect(getVisibleWorkUnlocks(source, [], works).map(({ work: dependent, status }) => ({
-      id: dependent.id,
-      status,
-    }))).toEqual([
-      { id: "synthetic-ready", status: "locked" },
-      { id: "synthetic-blocked", status: "locked" },
-    ]);
-    expect(getVisibleWorkUnlocks(source, ["synthetic-source"], works).map(({ status }) => status))
-      .toEqual(["unlocked", "locked"]);
-    expect(getVisibleWorkUnlocks(source, ["synthetic-source", "synthetic-ready"], works)[0].status)
-      .toBe("completed");
-    expect(getWorkUnlocks(work("synthetic-no-dependents"), works)).toEqual([]);
+    expect(getWorksRequiringPrerequisite(source, works)).toEqual([firstDependent, multiPrerequisiteDependent]);
+    expect(getWorksRequiringPrerequisite(work("synthetic-no-dependents"), works)).toEqual([]);
   });
 
-  it("keeps unlock relationship visibility independent of the source work's progress state", () => {
+  it("keeps required-for relationships visible regardless of source-work progress state", () => {
     const source = work("synthetic-source");
     const dependent = work("synthetic-dependent", [
       { targetId: source.id, type: "required_prerequisite" },
@@ -189,8 +177,7 @@ describe("unified catalog access", () => {
     const works = [source, dependent];
 
     for (const completed of [[], ["synthetic-in-progress-marker"], [source.id]]) {
-      expect(getVisibleWorkUnlocks(source, completed, works).map(({ work: item }) => item.id))
-        .toEqual([dependent.id]);
+      expect(getWorksRequiringPrerequisite(source, works).map(({ id }) => id)).toEqual([dependent.id]);
     }
   });
 
