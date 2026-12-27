@@ -273,7 +273,7 @@ export function getVisibleWorkPrerequisites(work) {
 /**
  * Reverse-lookup works that declare this work as a required prerequisite.
  * This is a narrowly scoped public relationship read path: unlock titles are
- * approved reading-path context and do not inherit the completion gate used
+ * approved prerequisite context and do not inherit the completion gate used
  * for other relationship types.
  */
 export function getWorksRequiringPrerequisite(work, works = WORKS) {
@@ -282,18 +282,6 @@ export function getWorksRequiringPrerequisite(work, works = WORKS) {
     getWorkRelationships(dependent, "required_prerequisite")
       .some((relationship) => relationship.targetId === work.id)
   ));
-}
-
-/**
- * Return public unlock relationships with readiness derived from the canonical
- * prerequisite helpers. A dependent can be listed even while other groundwork
- * remains; its status communicates whether it is ready, completed, or locked.
- */
-export function getVisibleWorkUnlocks(work, completedWorkIds = [], works = WORKS) {
-  return getWorksRequiringPrerequisite(work, works).map((dependent) => ({
-    work: dependent,
-    status: getStatus(dependent, completedWorkIds),
-  }));
 }
 
 /**
