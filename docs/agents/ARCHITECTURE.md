@@ -47,7 +47,7 @@ Work relationships are typed catalog edges. Keep their semantics distinct:
 
 The catalog validator recognizes relationship types and checks graph integrity, but prerequisite graph checks must include only `required_prerequisite` edges. Relationship disclosure is separately controlled by `getVisibleWorkRelationships`, which hides all relationship types until the owning work is completed. Do not bypass this shared visibility boundary when exposing relationship labels or targets.
 
-The reverse `Unlocks` read model is a deliberately narrow exception: it reverse-looks up only `required_prerequisite` edges and exposes the dependent work titles regardless of the source work's completion state. It must use canonical readiness helpers for each dependent and must not make other relationship types or protected metadata visible. Keep this exception separate from `getVisibleWorkRelationships`.
+The reverse `Required for` read model is a deliberately narrow exception: it reverse-looks up only `required_prerequisite` edges and exposes dependent work titles regardless of the source work's completion state. It does not calculate or display dependent readiness; the relationship communicates that the source work is one required prerequisite, even when other prerequisites also apply. It must not make other relationship types or protected metadata visible. Keep this exception separate from `getVisibleWorkRelationships`.
 
 ## Spoiler-protection boundary
 
