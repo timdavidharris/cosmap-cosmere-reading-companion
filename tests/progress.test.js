@@ -226,3 +226,31 @@ describe("shared prerequisite rendering", () => {
     expect(html).not.toContain("data-jump");
   });
 });
+
+
+describe("work jump navigation", () => {
+  it("opens collapsed details ancestors before scrolling to a target Extra", async () => {
+    const { jumpToBook } = await import("../src/ui/jump.js");
+    const outerDetails = { tagName: "DETAILS", open: false, parentElement: null };
+    const innerContainer = { tagName: "DIV", parentElement: outerDetails };
+    const target = {
+      parentElement: innerContainer,
+      classList: { remove: () => {}, add: () => {} },
+      scrollIntoView: () => {
+        expect(outerDetails.open).toBe(true);
+      },
+    };
+    const previousDocument = globalThis.document;
+    globalThis.document = {
+      getElementById: (id) => id === "book-test-extra" ? target : null,
+    };
+
+    try {
+      jumpToBook("test-extra");
+      expect(outerDetails.open).toBe(true);
+    } finally {
+      if (previousDocument === undefined) delete globalThis.document;
+      else globalThis.document = previousDocument;
+    }
+  });
+});
