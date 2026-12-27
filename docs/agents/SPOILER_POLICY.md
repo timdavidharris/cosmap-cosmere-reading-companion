@@ -27,6 +27,7 @@ Do not reveal, repeat, summarize, hint at, or unnecessarily inspect plot-sensiti
 - Locked content must not disclose protected connections, character details, or other gated information.
 - Show only safe prerequisite titles and approved high-level hints before a reader has completed the relevant groundwork.
 - Verify that card, table, search, empty-state, accessibility, metadata, and quick-navigation paths obey the same gating rules.
+- Approved reading-path unlock relationships are a narrow exception: show dependent work titles for `required_prerequisite` relationships regardless of source-work completion, while keeping other relationship types and protected metadata gated as before.
 - Do not infer that a title or relationship is safe merely because it appears in existing data.
 
 ## GitHub and communication
