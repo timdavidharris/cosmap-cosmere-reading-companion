@@ -258,7 +258,7 @@ function renderExtrasLibrary(state, books = BOOKS, collections = COLLECTIONS) {
               ${publicationYear ? `<span>Published ${escapeHtml(publicationYear)}</span>` : ""}
             </div>
             ${renderExtraPrerequisites(work, status, state.completed)}
-            ${renderWorkRelationships(work, state.completed)}
+            ${renderWorkRelationships(work, state.completed, books)}
           </div>
         </article>
       </li>
@@ -338,7 +338,7 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
       const whyWaitHtml = status === "locked"
         ? renderWhyWait(book, state.completed, { includeHeading: false })
         : "";
-      const relationshipsHtml = renderWorkRelationships(book, state.completed);
+      const relationshipsHtml = renderWorkRelationships(book, state.completed, books);
 
       return `
         <tr id="book-${book.id}" class="${status === "completed" ? "row-completed" : ""}">
