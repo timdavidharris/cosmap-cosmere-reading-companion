@@ -13,6 +13,7 @@ import {
   getRequiredPrerequisiteIds,
   getStatus,
   getVisibleWorkRelationships,
+  getWorksRequiringPrerequisite,
   getVisibleMetadataValue,
   isMetadataVisible,
   hasMainCharacterRoster,
@@ -147,6 +148,37 @@ describe("unified catalog access", () => {
     expect(getVisibleWorkRelationships(item, [])).toEqual(recommended);
     expect(getVisibleWorkRelationships(item, ["work-a"])).toEqual(recommended);
     expect(getVisibleWorkRelationships(item, ["work-c"])).toEqual(item.relationships);
+  });
+
+  it("reverse-resolves only required-prerequisite relationships, including partial requirements", () => {
+    const source = work("synthetic-source");
+    const firstDependent = work("synthetic-first-dependent", [
+      { targetId: source.id, type: "required_prerequisite" },
+    ]);
+    const multiPrerequisiteDependent = work("synthetic-multi-prerequisite-dependent", [
+      { targetId: source.id, type: "required_prerequisite" },
+      { targetId: "synthetic-other-prerequisite", type: "required_prerequisite" },
+    ]);
+    const optionalOnly = work("synthetic-optional", [
+      { targetId: source.id, type: "recommended_context" },
+      { targetId: source.id, type: "related_work" },
+    ]);
+    const works = [source, firstDependent, multiPrerequisiteDependent, optionalOnly];
+
+    expect(getWorksRequiringPrerequisite(source, works)).toEqual([firstDependent, multiPrerequisiteDependent]);
+    expect(getWorksRequiringPrerequisite(work("synthetic-no-dependents"), works)).toEqual([]);
+  });
+
+  it("keeps required-for relationships visible regardless of source-work progress state", () => {
+    const source = work("synthetic-source");
+    const dependent = work("synthetic-dependent", [
+      { targetId: source.id, type: "required_prerequisite" },
+    ]);
+    const works = [source, dependent];
+
+    for (const completed of [[], ["synthetic-in-progress-marker"], [source.id]]) {
+      expect(getWorksRequiringPrerequisite(source, works).map(({ id }) => id)).toEqual([dependent.id]);
+    }
   });
 
   it("requires Secret History before The Lost Metal", () => {

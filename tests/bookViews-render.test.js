@@ -88,6 +88,78 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).not.toContain("Key characters");
   });
 
+  it("always renders required-for relationships in cards and table view", () => {
+    const source = {
+      id: "synthetic-required-for-source",
+      title: "Synthetic Source",
+      progressCategory: "main",
+      relationships: [],
+      measurements: {},
+      browseCategories: [],
+      publicationDate: "2000-01-01",
+      publicationDatePrecision: "day",
+      browseOrder: 1,
+    };
+    const secondPrerequisite = {
+      ...source,
+      id: "synthetic-other-prerequisite",
+      title: "Synthetic Other Prerequisite",
+      browseOrder: 2,
+    };
+    const firstDependent = {
+      ...source,
+      id: "synthetic-first-dependent",
+      title: "Synthetic First Dependent",
+      relationships: [{ targetId: source.id, type: "required_prerequisite" }],
+      browseOrder: 3,
+    };
+    const multiPrerequisiteDependent = {
+      ...source,
+      id: "synthetic-multi-prerequisite-dependent",
+      title: "Synthetic Multi-Prerequisite Dependent",
+      relationships: [
+        { targetId: source.id, type: "required_prerequisite" },
+        { targetId: secondPrerequisite.id, type: "required_prerequisite" },
+      ],
+      browseOrder: 4,
+    };
+    const works = [source, secondPrerequisite, firstDependent, multiPrerequisiteDependent];
+
+    const connections = renderWorkRelationships(source, [], works);
+    expect(connections).toContain("<strong>Required for:</strong>");
+    expect(connections).toContain("Synthetic First Dependent");
+    expect(connections).toContain("Synthetic Multi-Prerequisite Dependent");
+    expect(connections).not.toContain("Ready now");
+    expect(connections).not.toContain("Still needs groundwork");
+    expect(connections).not.toContain("Already read");
+    expect(connections).not.toContain("Recommended context");
+    expect(connections).not.toContain("Related works");
+
+    for (const completed of [[], [source.id], [source.id, firstDependent.id]]) {
+      const visible = renderWorkRelationships(source, completed, works);
+      expect(visible).toContain("<strong>Required for:</strong>");
+      expect(visible).toContain("Synthetic First Dependent");
+      expect(visible).toContain("Synthetic Multi-Prerequisite Dependent");
+    }
+
+    stubDocument();
+    renderContent(createState("cards"), works);
+    expect(contentArea.innerHTML).toContain("<strong>Required for:</strong>");
+    expect(contentArea.innerHTML).not.toContain("Still needs groundwork");
+
+    renderContent(createState("list"), works);
+    expect(contentArea.innerHTML).toContain("<th>Reading connections</th>");
+    const sourceRow = contentArea.innerHTML
+      .split('<tr id="book-synthetic-required-for-source"')[1]?.split("</tr>")[0] ?? "";
+    expect(sourceRow).toContain("Synthetic First Dependent");
+    expect(sourceRow).toContain("Synthetic Multi-Prerequisite Dependent");
+    const requiredForSection = sourceRow.split('<div class="relationship-group required-for-group">')[1]
+      ?.split("</div>")[0] ?? "";
+    expect(requiredForSection).not.toContain("Ready now");
+    expect(requiredForSection).not.toContain("Already read");
+    expect(requiredForSection).not.toContain("Still needs groundwork");
+  });
+
   it("always shows recommended context and gates other relationship types until completion", () => {
     const work = {
       id: "synthetic-relationships",

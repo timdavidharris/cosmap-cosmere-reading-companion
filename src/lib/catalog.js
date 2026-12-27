@@ -271,6 +271,20 @@ export function getVisibleWorkPrerequisites(work) {
 }
 
 /**
+ * Reverse-lookup works that declare this work as a required prerequisite.
+ * This is a narrowly scoped public relationship read path: unlock titles are
+ * approved prerequisite context and do not inherit the completion gate used
+ * for other relationship types.
+ */
+export function getWorksRequiringPrerequisite(work, works = WORKS) {
+  if (!work || typeof work.id !== "string" || !Array.isArray(works)) return [];
+  return works.filter((dependent) => (
+    getWorkRelationships(dependent, "required_prerequisite")
+      .some((relationship) => relationship.targetId === work.id)
+  ));
+}
+
+/**
  * Return reader-facing teaser copy only when every review dimension is approved.
  * This field is intentionally independent of reading progress: approved
  * high-level teasers are safe at every stage, including locked works.

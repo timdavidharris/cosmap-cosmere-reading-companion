@@ -101,7 +101,11 @@ describe("Extras library presentation", () => {
       expect(nodes["extras-area"].innerHTML).toContain("The Scadrian System Essay");
       expect(nodes["extras-area"].innerHTML).toContain("The Eleventh Metal");
       expect(nodes["extras-area"].innerHTML).toContain("0 of 10 complete");
-      expect(nodes["content-area"].innerHTML).not.toContain("The Scadrian System Essay");
+      // Extra works stay out of the main card grid, but their safe titles may
+      // appear as reverse prerequisite relationships on main works.
+      expect(nodes["content-area"].innerHTML).toContain('data-jump="scadrial-essay"');
+      expect(nodes["content-area"].innerHTML).toContain("The Scadrian System Essay");
+      expect(nodes["content-area"].innerHTML).not.toContain('id="book-scadrial-essay"');
       expect(nodes["content-area"].innerHTML).toContain("Fires of December");
       expect(nodes["results-summary"].textContent).toBe("25 of 25 books");
     } finally {
@@ -220,5 +224,33 @@ describe("shared prerequisite rendering", () => {
     expect(html).toContain("Prerequisite details appear after this work is read.");
     expect(html).not.toContain("Ready now");
     expect(html).not.toContain("data-jump");
+  });
+});
+
+
+describe("work jump navigation", () => {
+  it("opens collapsed details ancestors before scrolling to a target Extra", async () => {
+    const { jumpToBook } = await import("../src/ui/jump.js");
+    const outerDetails = { tagName: "DETAILS", open: false, parentElement: null };
+    const innerContainer = { tagName: "DIV", parentElement: outerDetails };
+    const target = {
+      parentElement: innerContainer,
+      classList: { remove: () => {}, add: () => {} },
+      scrollIntoView: () => {
+        expect(outerDetails.open).toBe(true);
+      },
+    };
+    const previousDocument = globalThis.document;
+    globalThis.document = {
+      getElementById: (id) => id === "book-test-extra" ? target : null,
+    };
+
+    try {
+      jumpToBook("test-extra");
+      expect(outerDetails.open).toBe(true);
+    } finally {
+      if (previousDocument === undefined) delete globalThis.document;
+      else globalThis.document = previousDocument;
+    }
   });
 });
