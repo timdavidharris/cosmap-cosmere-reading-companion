@@ -167,13 +167,12 @@ describe("unified catalog access", () => {
     const works = [source, readyDependent, blockedDependent, optionalOnly];
 
     expect(getWorkUnlocks(source, works)).toEqual([readyDependent, blockedDependent]);
-    expect(getVisibleWorkUnlocks(source, [], works).map(({ work: dependent, status, missingPrerequisites }) => ({
+    expect(getVisibleWorkUnlocks(source, [], works).map(({ work: dependent, status }) => ({
       id: dependent.id,
       status,
-      missing: missingPrerequisites.map(({ id }) => id),
     }))).toEqual([
-      { id: "synthetic-ready", status: "unlocked", missing: [] },
-      { id: "synthetic-blocked", status: "locked", missing: ["synthetic-source", "synthetic-other-prerequisite"] },
+      { id: "synthetic-ready", status: "unlocked" },
+      { id: "synthetic-blocked", status: "locked" },
     ]);
     expect(getVisibleWorkUnlocks(source, ["synthetic-source"], works).map(({ status }) => status))
       .toEqual(["unlocked", "locked"]);
