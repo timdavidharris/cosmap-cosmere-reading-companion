@@ -21,6 +21,12 @@ export function jumpToBook(bookId) {
     el = document.getElementById(`book-${bookId}`);
   }
   if (el) {
+    // Extras live inside a collapsed <details> section; reveal every collapsed
+    // disclosure ancestor before trying to scroll to the target.
+    for (let ancestor = el.parentElement; ancestor; ancestor = ancestor.parentElement) {
+      if (ancestor.tagName === "DETAILS") ancestor.open = true;
+    }
+
     el.scrollIntoView({ behavior: "smooth", block: "center" });
     el.classList.remove("highlight-pulse");
     void el.offsetWidth; // restart the CSS animation
