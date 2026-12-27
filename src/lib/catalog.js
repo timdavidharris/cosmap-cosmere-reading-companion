@@ -293,7 +293,6 @@ export function getVisibleWorkUnlocks(work, completedWorkIds = [], works = WORKS
   return getWorkUnlocks(work, works).map((dependent) => ({
     work: dependent,
     status: getStatus(dependent, completedWorkIds),
-    missingPrerequisites: getMissingPrereqs(dependent, completedWorkIds),
   }));
 }
 
