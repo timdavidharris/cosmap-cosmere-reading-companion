@@ -3735,7 +3735,7 @@ button,select,input {
 }
 
 
-/* Typed reading relationships, including the narrow public unlock group. */
+/* Typed reading relationships, including the narrow public Required for group. */
 .work-relationships {
   display: grid;
   gap: 10px;
