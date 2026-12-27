@@ -101,7 +101,10 @@ describe("Extras library presentation", () => {
       expect(nodes["extras-area"].innerHTML).toContain("The Scadrian System Essay");
       expect(nodes["extras-area"].innerHTML).toContain("The Eleventh Metal");
       expect(nodes["extras-area"].innerHTML).toContain("0 of 10 complete");
-      expect(nodes["content-area"].innerHTML).not.toContain("The Scadrian System Essay");
+      // Extra works stay out of the main card grid, but their safe titles may
+      // appear as reverse prerequisite relationships on main works.
+      expect(nodes["content-area"].innerHTML).toContain('data-jump="scadrial-essay">The Scadrian System Essay</button>');
+      expect(nodes["content-area"].innerHTML).not.toContain('id="book-scadrial-essay"');
       expect(nodes["content-area"].innerHTML).toContain("Fires of December");
       expect(nodes["results-summary"].textContent).toBe("25 of 25 books");
     } finally {
