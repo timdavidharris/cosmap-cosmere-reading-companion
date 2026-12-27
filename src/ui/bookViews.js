@@ -1,4 +1,4 @@
-import { COLLECTIONS, getCollectionsForWork, getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getWhyWaitOptions, getApprovedTeaser, hasMainCharacterRoster, getExtrasProgressSummary, isExtraWork, isMainProgressWork, getVisibleWorkRelationships, getWorkById, BOOKS } from "../lib/catalog.js";
+import { COLLECTIONS, getCollectionsForWork, getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getWhyWaitOptions, getApprovedTeaser, hasMainCharacterRoster, getExtrasProgressSummary, isExtraWork, isMainProgressWork, getVisibleWorkRelationships, getVisibleWorkUnlocks, getWorkById, BOOKS } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
 import { getBookLengthDisplay } from "../lib/bookMeasurements.js";
@@ -69,9 +69,10 @@ const RELATIONSHIP_GROUPS = [
  * completion-gated visibility boundary. Keep optional relationships distinct
  * from required prerequisites in every view.
  */
-export function renderWorkRelationships(book, completedWorkIds = []) {
+export function renderWorkRelationships(book, completedWorkIds = [], works = BOOKS) {
   const relationships = getVisibleWorkRelationships(book, completedWorkIds);
-  if (relationships.length === 0) return "";
+  const unlocks = getVisibleWorkUnlocks(book, completedWorkIds, works);
+  if (relationships.length === 0 && unlocks.length === 0) return "";
 
   const groups = RELATIONSHIP_GROUPS.map(({ type, label }) => {
     const targets = relationships
@@ -89,11 +90,26 @@ export function renderWorkRelationships(book, completedWorkIds = []) {
     </div>`;
   }).join("");
 
-  return groups
-    ? `<section class="work-relationships lore-box" aria-label="Reading connections">
-        ${groups}
-      </section>`
-    : "";
+  const unlocksGroup = unlocks.length === 0 ? "" : `
+    <div class="relationship-group unlocks-group">
+      <strong>Unlocks:</strong>
+      <ul>${unlocks.map(({ work: dependent, status }) => {
+        const statusText = status === "completed"
+          ? "Already read"
+          : status === "unlocked"
+            ? "Ready now"
+            : "Still needs groundwork";
+        return `<li class="unlock-work">
+          <button type="button" class="prereq-pill" data-jump="${escapeHtml(dependent.id)}" aria-label="${escapeHtml(`${dependent.title}, ${statusText}`)}">${escapeHtml(dependent.title)}</button>
+          <span class="unlock-status">${statusText}</span>
+        </li>`;
+      }).join("")}</ul>
+    </div>`;
+
+  return `<section class="work-relationships lore-box" aria-label="Reading connections">
+    ${groups}
+    ${unlocksGroup}
+  </section>`;
 }
 
 /** Main-character disclosure is owned by the catalog access boundary. */
