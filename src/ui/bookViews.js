@@ -53,7 +53,8 @@ export function renderCollectionMetadata(book, collections = COLLECTIONS, classN
   }
   return [...groups.entries()].map(([label, titles]) => {
     const titleList = titles.map(escapeHtml).join(", ");
-    return `<div class="${className}" aria-label="${escapeHtml(label)}: ${escapeHtml(titleList)}"><strong>${escapeHtml(label)}:</strong> ${titleList}</div>`;
+    const accessibleTitleList = escapeHtml(titles.join(", "));
+    return `<div class="${className}" aria-label="${escapeHtml(label)}: ${accessibleTitleList}"><strong>${escapeHtml(label)}:</strong> ${titleList}</div>`;
   }).join("");
 }
 
