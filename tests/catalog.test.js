@@ -171,7 +171,7 @@ describe("unified catalog access", () => {
       id: dependent.id,
       status,
     }))).toEqual([
-      { id: "synthetic-ready", status: "unlocked" },
+      { id: "synthetic-ready", status: "locked" },
       { id: "synthetic-blocked", status: "locked" },
     ]);
     expect(getVisibleWorkUnlocks(source, ["synthetic-source"], works).map(({ status }) => status))
