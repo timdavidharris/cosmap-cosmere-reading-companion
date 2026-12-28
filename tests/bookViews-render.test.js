@@ -89,6 +89,21 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).not.toContain("Key characters");
   });
 
+  it("renders a status bookmark and always-visible details insert on every cover", () => {
+    stubDocument();
+    renderContent(createState("cards"));
+    expect(contentArea.innerHTML.match(/class="book-status-bookmark/g)).toHaveLength(25);
+    expect(contentArea.innerHTML.match(/class="book-details-insert"/g)).toHaveLength(25);
+    expect(contentArea.innerHTML).toContain('data-book-status="');
+    expect(contentArea.innerHTML).toContain('<option value="read"');
+    expect(contentArea.innerHTML).toContain('<option value="reading"');
+    expect(contentArea.innerHTML).toContain('<option value="upnext"');
+    expect(contentArea.innerHTML).not.toContain('<details class="book-details">');
+
+    expect(extrasArea.innerHTML.match(/class="book-status-bookmark/g)).toHaveLength(10);
+    expect(extrasArea.innerHTML.match(/class="book-details-insert"/g)).toHaveLength(10);
+  });
+
   it("always renders required-for relationships in cards and table view", () => {
     const source = {
       id: "synthetic-required-for-source",
@@ -379,12 +394,12 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).toContain("audiobook");
   });
 
-  it("retains prerequisite guidance and renders details only for cards with meaningful content", () => {
+  it("retains prerequisite guidance in the always-visible details insert", () => {
     stubDocument();
     renderContent(createState("cards"));
     const mainWorks = BOOKS.filter((book) => book.progressCategory === "main");
     const lockedCount = mainWorks.filter((book) => getStatus(book, []) === "locked").length;
-    const detailsCount = mainWorks.filter((book) => getStatus(book, []) === "locked" || hasMainCharacterRoster(book)).length;
+    
     expect(contentArea.innerHTML.match(/class="lore-box"/g) ?? []).toHaveLength(lockedCount);
     expect(contentArea.innerHTML.match(/class="book-details-insert"/g) ?? []).toHaveLength(mainWorks.length);
     expect(contentArea.innerHTML).toContain("Why wait?");
