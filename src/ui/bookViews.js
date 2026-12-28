@@ -388,14 +388,14 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
         <li class="reading-timeline-item">
           <div class="reading-timeline-position" aria-label="Reading position ${index + 1}">${index + 1}</div>
           <div class="reading-timeline-entry">
-            <div class="journey-side-book">
-              <div class="journey-side-book-spine"><strong>${title}</strong></div>
-              <div class="journey-side-book-content">
-                <span class="pick-status">Read · position ${index + 1}</span>
-                <div class="reading-timeline-actions" aria-label="Reorder ${title}">
-                  <button type="button" class="timeline-move-btn" data-history-move="${id}" data-direction="earlier" aria-label="Move ${title} up from position ${index + 1}" ${index === 0 ? "disabled" : ""}>Move up</button>
-                  <button type="button" class="timeline-move-btn" data-history-move="${id}" data-direction="later" aria-label="Move ${title} down from position ${index + 1}" ${index === history.length - 1 ? "disabled" : ""}>Move down</button>
-                </div>
+            <button type="button" class="journey-side-book" data-jump="${id}" aria-label="View ${title}">
+              <span class="journey-side-book-spine"><strong>${title}</strong></span>
+            </button>
+            <div class="reading-timeline-meta">
+              <span class="pick-status">Read · position ${index + 1}</span>
+              <div class="reading-timeline-actions" aria-label="Reorder ${title}">
+                <button type="button" class="timeline-move-btn" data-history-move="${id}" data-direction="earlier" aria-label="Move ${title} up from position ${index + 1}" ${index === 0 ? "disabled" : ""}>Move up</button>
+                <button type="button" class="timeline-move-btn" data-history-move="${id}" data-direction="later" aria-label="Move ${title} down from position ${index + 1}" ${index === history.length - 1 ? "disabled" : ""}>Move down</button>
               </div>
             </div>
           </div>
