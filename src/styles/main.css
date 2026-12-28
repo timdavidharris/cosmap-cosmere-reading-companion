@@ -3884,70 +3884,83 @@ button,select,input {
   z-index: 2;
   top: -1px;
   right: 20px;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: min(44%, 154px);
   min-width: 116px;
   height: 54px;
   padding: 7px 7px 13px;
+  color: var(--text);
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-top: 0;
   border-radius: 0 0 5px 5px;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  cursor: pointer;
 }
-.book-status-bookmark.is-read {
-  background: var(--green-soft);
-  border-color: var(--green);
-}
-.book-status-bookmark.is-reading {
-  background: var(--blue-soft);
-  border-color: var(--blue);
-}
-.book-status-bookmark.is-upnext {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-}
-.book-status-bookmark.is-locked {
-  background: var(--locked-soft);
-  border-color: var(--locked);
-}
+.book-status-bookmark:hover { filter: brightness(.97); }
+.book-status-bookmark.is-read { background: var(--green-soft); border-color: var(--green); }
+.book-status-bookmark.is-reading { background: var(--blue-soft); border-color: var(--blue); }
+.book-status-bookmark.is-upnext { background: var(--accent-soft); border-color: var(--accent); }
+.book-status-bookmark.is-locked { background: var(--locked-soft); border-color: var(--locked); }
 .book-status-label {
   display: flex;
   min-height: 31px;
   align-items: center;
   justify-content: center;
   padding: 3px 5px;
-  color: var(--text);
   font-size: .72rem;
   font-weight: 800;
   line-height: 1.15;
   text-align: center;
   text-wrap: balance;
 }
-.book-status-select {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  border-radius: inherit;
-  outline-offset: 2px;
-  opacity: 0;
+.book-status-bookmark:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; clip-path: none; }
+.book-status-option {
+  position: relative;
+  display: flex;
+  min-height: 142px;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 12px 30px;
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+  font-weight: 800;
   cursor: pointer;
+  transition: transform .16s ease, filter .16s ease;
 }
-.book-status-bookmark:focus-within {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-.book-status-select option {
+.book-status-option:hover:not(:disabled) { transform: translateY(3px); filter: brightness(.97); }
+.book-status-option.is-read { background: var(--green-soft); border-color: var(--green); }
+.book-status-option.is-reading { background: var(--blue-soft); border-color: var(--blue); }
+.book-status-option.is-upnext { background: var(--accent-soft); border-color: var(--accent); }
+.book-status-option.is-selected { outline: 3px solid var(--accent); outline-offset: 3px; }
+.book-status-option:disabled { opacity: .38; cursor: not-allowed; }
+.book-status-option[hidden] { display: none; }
+.reading-status-dialog {
+  width: min(560px, calc(100% - 32px));
+  max-width: 560px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
   background: var(--surface);
   color: var(--text);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .28);
 }
-.book-status-select:focus-visible {
-  outline: 2px solid var(--accent);
+.reading-status-dialog::backdrop { background: rgba(12, 16, 24, .58); }
+.reading-status-content { padding: 24px; }
+.reading-status-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+.reading-status-header h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; }
+.reading-status-book-title { margin: 0 0 22px; color: var(--text-muted); }
+.reading-status-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px; padding: 8px 4px 16px; }
+@media (max-width: 480px) {
+  .reading-status-content { padding: 20px 16px; }
+  .reading-status-options { gap: 7px; }
+  .book-status-option { min-height: 120px; padding: 14px 5px 25px; font-size: .8rem; }
 }
 .book-lock-indicator {
   position: absolute;
