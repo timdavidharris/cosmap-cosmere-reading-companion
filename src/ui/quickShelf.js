@@ -47,11 +47,13 @@ function renderShelfCategory(title, books, state) {
 function renderJourneyActions(book, state) {
   const reading = state.readingIds.includes(book.id);
   const upNext = state.upNextIds.includes(book.id);
+  const readingAttributes = reading ? 'disabled aria-pressed="true"' : 'aria-pressed="false"';
+  const upNextAttributes = upNext ? 'disabled aria-pressed="true"' : 'aria-pressed="false"';
   return `
     <div class="journey-recommendation-actions">
       ${renderViewBookButton(book)}
-      <button type="button" class="journey-add-reading" data-reading="${escapeHtml(book.id)}" ${reading ? "disabled aria-pressed=\\"true\\"" : "aria-pressed=\\"false\\""}>${reading ? "Currently Reading ✓" : "Add to Reading"}</button>
-      <button type="button" class="journey-add-upnext" data-upnext="${escapeHtml(book.id)}" ${upNext ? "disabled aria-pressed=\\"true\\"" : "aria-pressed=\\"false\\""}>${upNext ? "In Up Next ✓" : "Add to Up Next"}</button>
+      <button type="button" class="journey-add-reading" data-reading="${escapeHtml(book.id)}" ${readingAttributes}>${reading ? "Currently Reading ✓" : "Add to Reading"}</button>
+      <button type="button" class="journey-add-upnext" data-upnext="${escapeHtml(book.id)}" ${upNextAttributes}>${upNext ? "In Up Next ✓" : "Add to Up Next"}</button>
     </div>
   `;
 }
