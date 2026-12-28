@@ -148,12 +148,13 @@ export function bindControls() {
     const statusOption = event.target.closest("[data-status-choice]");
     if (statusOption && pendingReadingStatus) {
       if (statusOption.disabled) return;
-      const { book, trigger, locked } = pendingReadingStatus;
+      const { book, trigger, locked, currentValue } = pendingReadingStatus;
       const id = book.id;
       const selectedStatus = statusOption.dataset.statusChoice;
       const previousCompleted = [...state.completed];
       readingStatusModal.close("selected");
       pendingReadingStatus = null;
+      if (selectedStatus === currentValue) return;
 
       if (selectedStatus === "read") {
         if (state.completed.includes(id)) return;
