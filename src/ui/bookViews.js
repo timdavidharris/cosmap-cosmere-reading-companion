@@ -71,7 +71,7 @@ export function renderTeaser(book) {
 }
 
 const RELATIONSHIP_GROUPS = [
-  { type: "required_prerequisite", label: "Requires groundwork from:" },
+  { type: "required_prerequisite", label: "Required prerequisites" },
   { type: "recommended_context", label: "Recommended context" },
   { type: "related_work", label: "Related works" },
 ];
@@ -196,6 +196,94 @@ function statusLabel(book, status, state) {
   return '<span class="badge badge-unlocked">Ready to read</span>';
 }
 
+function getReadingStatusValue(book, status, state) {
+  if (status === "completed") return "read";
+  if (state.readingIds.includes(book.id)) return "reading";
+  if (state.upNextIds.includes(book.id)) return "upnext";
+  return "";
+}
+
+/** A single accessible status control, presented as a bookmark at the top of the cover. */
+function renderStatusBookmark(book, status, state) {
+  const value = getReadingStatusValue(book, status, state);
+  const title = getWorkMetadataValue(book, "title", state.completed) ?? "this work";
+  const isMainWork = isMainProgressWork(book);
+  const locked = status === "locked";
+  const options = [
+    `<option value="" ${value === "" ? "selected" : ""}>${locked ? "Locked · Choose status" : "Choose status"}</option>`,
+    `<option value="read" ${value === "read" ? "selected" : ""}>Read</option>`,
+    ...(isMainWork ? [
+      `<option value="reading" ${value === "reading" ? "selected" : ""} ${locked ? "disabled" : ""}>Currently reading</option>`,
+      `<option value="upnext" ${value === "upnext" ? "selected" : ""} ${locked ? "disabled" : ""}>Up next</option>`,
+    ] : []),
+  ].join("");
+
+  return `<label class="book-status-bookmark ${value ? `is-${value}` : locked ? "is-locked" : ""}">
+    <span class="visually-hidden">Reading status</span>
+    <select class="book-status-select" data-book-status="${escapeHtml(book.id)}" aria-label="Reading status for ${escapeHtml(title)}">
+      ${options}
+    </select>
+  </label>`;
+}
+
+function renderDetailsInsert(book, state, works, collections, status, {
+  publicationLabel = "",
+  includePrerequisites = true,
+  includeCharacters = true,
+} = {}) {
+  const metadata = [
+    `<span class="book-detail-world">${escapeHtml(book.world)}</span>`,
+    renderSeriesMetadata(book, "book-detail-series"),
+    renderCollectionMetadata(book, collections, "book-detail-collections"),
+    renderWorkType(book, state.completed),
+    `<span class="book-detail-publication">${publicationLabel}</span>`,
+    renderBookLength(book, state),
+  ].filter(Boolean).join("");
+  const missing = getMissingPrereqs(book, state.completed);
+  const prerequisiteSection = includePrerequisites
+    ? (isExtraWork(book)
+      ? renderExtraPrerequisites(book, status, state.completed)
+      : renderCardPrerequisiteSection(book, status, missing, state.completed))
+    : "";
+  const relationships = renderWorkRelationships(book, state.completed, works);
+  const characters = includeCharacters ? renderMainCharacters(book, state.completed) : "";
+  const browseCategories = renderBrowseCategories(book, state.completed);
+
+  return `<section class="book-details-insert" aria-label="Book details">
+    <h4 class="book-details-heading">Book details</h4>
+    <div class="book-detail-metadata">${metadata}</div>
+    ${browseCategories}
+    ${prerequisiteSection}
+    ${relationships}
+    ${characters}
+  </section>`;
+}
+
+function renderBookCover(book, state, {
+  status,
+  title = book.title,
+  coverClass = "",
+  details = "",
+  teaser = "",
+  startHere = "",
+} = {}) {
+  const world = getWorkMetadataValue(book, "world", state.completed) ?? book.world ?? "";
+  const lockIndicator = status === "locked"
+    ? '<span class="book-lock-indicator" aria-label="Locked">Locked</span>'
+    : "";
+
+  return `<div class="book-cover ${coverClass}">
+    <div class="book-cover-content">
+      <div class="book-cover-kicker">${escapeHtml(world)}${startHere}</div>
+      <h3 class="book-title">${escapeHtml(title)}</h3>
+      ${teaser}
+    </div>
+    ${renderStatusBookmark(book, status, state)}
+    ${lockIndicator}
+  </div>
+  ${details}`;
+}
+
 function renderBookLength(book, state) {
   const measurements = getWorkMeasurements(book, state.completed);
   const display = getBookLengthDisplay({ measurements }, state.bookLengthDisplay);
@@ -237,33 +325,19 @@ function renderExtrasLibrary(state, books = BOOKS, collections = COLLECTIONS) {
       : "";
     const cardClass = status === "completed" ? "status-completed" : `status-${status}`;
 
+    const details = renderDetailsInsert(work, state, books, collections, status, {
+      publicationLabel: publicationYear ? `Published ${escapeHtml(publicationYear)}` : "",
+      includeCharacters: false,
+    });
     return `
       <li class="extra-work-row">
         <article class="book-card extra-work-card ${cardClass}" id="book-${escapeHtml(work.id)}">
-          <div class="book-card-main">
-            <div class="card-top">
-              <div class="book-heading">
-                <div class="badges">
-                  ${statusLabel(work, status, state)}
-                  <span class="badge badge-world">${escapeHtml(work.world)}</span>
-                </div>
-                <h3 class="book-title extra-work-title">${escapeHtml(work.title)}</h3>
-                ${renderSeriesMetadata(work)}
-                ${renderCollectionMetadata(work, collections)}
-                ${renderWorkType(work, state.completed)}
-              </div>
-              <label class="check-label">
-                <input type="checkbox" data-toggle="${escapeHtml(work.id)}" ${status === "completed" ? "checked" : ""} aria-label="${escapeHtml(getBookAccessibleLabel(work, state.completed))}" />
-                <span>Read</span>
-              </label>
-            </div>
-            <div class="meta-line">
-              ${renderBookLength(work, state)}
-              ${publicationYear ? `<span>Published ${escapeHtml(publicationYear)}</span>` : ""}
-            </div>
-            ${renderExtraPrerequisites(work, status, state.completed)}
-            ${renderWorkRelationships(work, state.completed, books)}
-          </div>
+          ${renderBookCover(work, state, {
+            status,
+            title: work.title,
+            coverClass: "extra-work-cover",
+            details,
+          })}
         </article>
       </li>
     `;
@@ -375,46 +449,22 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
 
   const cardsHtml = list.map((book) => {
     const status = getStatus(book, state.completed);
-    const missing = getMissingPrereqs(book, state.completed);
     const isReading = status !== "completed" && state.readingIds.includes(book.id);
     const isUpNext = status !== "completed" && state.upNextIds.includes(book.id);
     const cardClass = isReading ? "status-reading" : isUpNext ? "status-upnext" : `status-${status}`;
-    const prerequisiteSection = renderCardPrerequisiteSection(book, status, missing, state.completed);
-    const relationshipsSection = renderWorkRelationships(book, state.completed, books);
-    const mainCharacters = renderMainCharacters(book, state.completed);
-    const detailsSection = prerequisiteSection || relationshipsSection || mainCharacters
-      ? `<details class="book-details">
-          <summary>Book details <span aria-hidden="true">＋</span></summary>
-          <div class="book-details-content">
-            ${prerequisiteSection}
-            ${relationshipsSection}
-            ${mainCharacters}
-          </div>
-        </details>`
-      : "";
+    const details = renderDetailsInsert(book, state, books, collections, status, {
+      publicationLabel: `Published ${formatPublicationDate(book)}`,
+    });
 
     return `
-      <article class="book-card ${cardClass}" id="book-${book.id}">
-        <div class="book-card-main">
-          <div class="card-top">
-            <div class="book-heading">
-              <div class="badges">${statusLabel(book, status, state)}${renderStartHereBadge(book)}<span class="badge badge-world">${escapeHtml(book.world)}</span></div>
-              <h3 class="book-title">${escapeHtml(book.title)}</h3>
-              ${renderSeriesMetadata(book)}
-              ${renderCollectionMetadata(book, collections)}
-              ${renderWorkType(book, state.completed)}
-            </div>
-            <label class="check-label">
-              <input type="checkbox" data-toggle="${book.id}" ${status === "completed" ? "checked" : ""} aria-label="${escapeHtml(getBookAccessibleLabel(book, state.completed))}" />
-              <span>Read</span>
-            </label>
-          </div>
-          <div class="meta-line">${renderBookLength(book, state)}<span>Published ${formatPublicationDate(book)}</span></div>
-          ${renderBrowseCategories(book, state.completed)}
-          ${renderTeaser(book)}
-          ${shelfActions(book, status, state)}
-        </div>
-        ${detailsSection}
+      <article class="book-card ${cardClass}" id="book-${escapeHtml(book.id)}">
+        ${renderBookCover(book, state, {
+          status,
+          title: book.title,
+          startHere: renderStartHereBadge(book),
+          teaser: renderTeaser(book),
+          details,
+        })}
       </article>
     `;
   }).join("");
