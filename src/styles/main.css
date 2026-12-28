@@ -1,14 +1,26 @@
 :root {
   color-scheme: light;
-  --bg: #f3eee4;
-  --surface: #fffdf8;
-  --surface-2: #eee7da;
-  --surface-hover: #e7dece;
-  --border: #d9cfbf;
-  --text: #292d29;
-  --text-muted: #6e756d;
-  --accent: #a9653f;
-  --accent-soft: rgba(169,101,63,.12);
+  /* Shared library palette: leather, brass foil, and archival page stock. */
+  --leather: #76501f;
+  --leather-deep: #4c3218;
+  --leather-light: #986b2c;
+  --gold: #b38a49;
+  --gold-foil: #e7cf91;
+  --page: #f4ecdf;
+  --page-shadow: #e9deca;
+  --ink: #30271e;
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --bg: #eee5d5;
+  --surface: #fbf7ed;
+  --surface-2: #f1e8d8;
+  --surface-hover: #e8dcc7;
+  --border: #cbb99b;
+  --border-strong: #aa936f;
+  --text: #30271e;
+  --text-muted: #665a49;
+  --accent: #98703b;
+  --accent-soft: rgba(152,112,59,.14);
   --green: #426b55;
   --green-soft: rgba(66,107,85,.12);
   --blue: #426b83;
@@ -17,8 +29,8 @@
   --purple-soft: rgba(117,99,138,.12);
   --locked: #777d78;
   --locked-soft: rgba(119,125,120,.12);
-  --radius: 14px;
-  --shadow-soft: 0 8px 24px rgba(65,53,37,.06);
+  --radius: 5px;
+  --shadow-soft: 0 8px 24px rgba(65,45,22,.10);
 }
 * {
   box-sizing: border-box;
@@ -26,7 +38,7 @@
   padding: 0;
 }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-body);
   background: var(--bg);
   color: var(--text);
   line-height: 1.5;
@@ -128,7 +140,7 @@ header {
 .quick-shelf-header h2 {
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--green);
+  color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -1019,8 +1031,8 @@ button,select,input {
   gap:18px;
 }
 .section-heading h2,.results-heading h2 {
-  color:#263d3b;
-  font-family:Georgia,"Times New Roman",serif;
+  color:var(--text);
+  font-family:var(--font-heading);
   font-size:clamp(1.45rem,4vw,1.9rem);
   letter-spacing:-.035em;
   line-height:1.15;
@@ -1902,24 +1914,33 @@ button,select,input {
 }
 /* Dark theme: true black canvas with layered charcoal surfaces. */ :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg:#000000;
-  --surface:#111312;
-  --surface-2:#1b1f1d;
-  --surface-hover:#272d29;
-  --border:#303833;
-  --text:#e9ece7;
-  --text-muted:#a1aaa3;
-  --accent:#e0a27a;
-  --accent-soft:rgba(224,162,122,.16);
-  --green:#9abb9f;
-  --green-soft:rgba(154,187,159,.16);
-  --blue:#91bad2;
-  --blue-soft:rgba(145,186,210,.16);
-  --purple:#b9a5d0;
-  --purple-soft:rgba(185,165,208,.16);
-  --locked:#9ba49d;
-  --locked-soft:rgba(155,164,157,.16);
-  --shadow-soft:0 8px 24px rgba(0,0,0,.45);
+  --leather: #76501f;
+  --leather-deep: #3b2818;
+  --leather-light: #986b2c;
+  --gold: #c49a56;
+  --gold-foil: #e7cf91;
+  --page: #3a2b1e;
+  --page-shadow: #493522;
+  --ink: #f0e3cb;
+  --bg: #21180f;
+  --surface: #302216;
+  --surface-2: #3c2b1c;
+  --surface-hover: #4a3522;
+  --border: #665039;
+  --border-strong: #987344;
+  --text: #f0e3cb;
+  --text-muted: #c2ad8d;
+  --accent: #d0a45d;
+  --accent-soft: rgba(208,164,93,.18);
+  --green: #9abb9f;
+  --green-soft: rgba(154,187,159,.16);
+  --blue: #91bad2;
+  --blue-soft: rgba(145,186,210,.16);
+  --purple: #b9a5d0;
+  --purple-soft: rgba(185,165,208,.16);
+  --locked: #b6a58e;
+  --locked-soft: rgba(182,165,142,.16);
+  --shadow-soft: 0 8px 24px rgba(0,0,0,.32);
 }
 :root[data-theme="dark"] body {
   background:#000;
@@ -5354,4 +5375,38 @@ button,select,input {
 :root[data-theme="dark"] #shelf-pills .journey-add-upnext {
   color: #f0d4ad;
   background: #60452f;
+}
+
+
+/* PR #193 Phase 1 — shared library tokens and one paper-panel prototype. */
+:root[data-theme="dark"] body {
+  background: var(--bg);
+  color: var(--text);
+}
+:root[data-theme="dark"] .app-header {
+  background: rgba(48, 34, 22, .97);
+  border-color: var(--border);
+}
+.section-heading h2,
+.results-heading h2,
+.quick-shelf-header h2 {
+  color: var(--text);
+}
+
+/* Only the controls panel is the Phase 1 paper-sheet prototype. */
+.controls-panel {
+  position: relative;
+  background: var(--surface);
+  border: 3px double var(--border-strong);
+  border-radius: 5px;
+  box-shadow:
+    0 2px 3px rgba(66, 47, 25, .05),
+    0 9px 22px rgba(66, 47, 25, .09);
+}
+:root[data-theme="dark"] .controls-panel {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  box-shadow:
+    0 2px 3px rgba(0, 0, 0, .18),
+    0 10px 24px rgba(0, 0, 0, .24);
 }
