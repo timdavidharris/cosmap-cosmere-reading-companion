@@ -207,28 +207,17 @@ function getReadingStatusValue(book, status, state) {
 function renderStatusBookmark(book, status, state) {
   const value = getReadingStatusValue(book, status, state);
   const title = getWorkMetadataValue(book, "title", state.completed) ?? "this work";
-  const isMainWork = isMainProgressWork(book);
-  const locked = status === "locked";
   const statusLabel = value === "read" ? "Read"
     : value === "reading" ? "Currently Reading"
-      : value === "upnext" ? "Up Next"
-        : locked ? "Locked" : "Choose Status";
-  const options = [
-    `<option value="" ${value === "" ? "selected" : ""}>${locked ? "Locked · Choose status" : "Choose status"}</option>`,
-    `<option value="read" ${value === "read" ? "selected" : ""}>Read</option>`,
-    ...(isMainWork ? [
-      `<option value="reading" ${value === "reading" ? "selected" : ""} ${locked ? "disabled" : ""}>Currently reading</option>`,
-      `<option value="upnext" ${value === "upnext" ? "selected" : ""} ${locked ? "disabled" : ""}>Up next</option>`,
-    ] : []),
-  ].join("");
+      : value === "upnext" ? "Up Next" : "Choose Status";
+  const statusClass = value ? `is-${value}` : status === "locked" ? "is-locked" : "";
 
-  return `<label class="book-status-bookmark ${value ? `is-${value}` : locked ? "is-locked" : ""}">
-    <span class="book-status-label" aria-hidden="true">${statusLabel}</span>
-    <span class="visually-hidden">Reading status</span>
-    <select class="book-status-select" data-book-status="${escapeHtml(book.id)}" aria-label="Reading status for ${escapeHtml(title)}">
-      ${options}
-    </select>
-  </label>`;
+  return `<button type="button" class="book-status-bookmark ${statusClass}"
+    data-book-status="${escapeHtml(book.id)}"
+    aria-label="Change reading status for ${escapeHtml(title)}"
+    aria-haspopup="dialog" aria-controls="reading-status-modal">
+    <span class="book-status-label">${statusLabel}</span>
+  </button>`;
 }
 
 function renderDetailsInsert(book, state, works, collections, status, {
