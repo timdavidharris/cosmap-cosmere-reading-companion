@@ -5870,3 +5870,99 @@ input::placeholder {
 .extra-work-card {
   height: auto;
 }
+
+
+/* Compact book spines for prerequisite and reading-connection links. */
+.journey-mini-book {
+  --mini-cover: #76501f;
+  --mini-cover-deep: #4c3218;
+  --mini-cover-light: #986b2c;
+  --mini-foil: #e7cf91;
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  appearance: none;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.journey-mini-book-spine {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  max-width: 100%;
+  padding: 7px 13px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--mini-cover-deep) 80%, black);
+  border-radius: 3px;
+  color: var(--mini-foil);
+  background:
+    repeating-linear-gradient(0deg,
+      rgba(255,255,255,.018) 0 1px,
+      rgba(0,0,0,.025) 1px 2px),
+    repeating-linear-gradient(90deg,
+      rgba(255,255,255,.018) 0 1px,
+      rgba(0,0,0,.02) 1px 3px),
+    linear-gradient(135deg, var(--mini-cover-light), var(--mini-cover) 42%, var(--mini-cover-deep));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -1px 0 rgba(0,0,0,.22),
+    0 3px 5px rgba(35,24,12,.16);
+}
+.journey-mini-book-spine::before {
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  bottom: 5px;
+  left: 8px;
+  border-right: 1px solid rgba(231,207,145,.58);
+  border-left: 1px solid rgba(231,207,145,.58);
+  content: "";
+  pointer-events: none;
+}
+.journey-mini-book-spine strong {
+  position: relative;
+  z-index: 1;
+  display: block;
+  max-width: 100%;
+  color: var(--mini-foil);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: .76rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 1px rgba(20,12,5,.45);
+}
+.journey-mini-book:hover .journey-mini-book-spine {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+.journey-mini-book:focus-visible {
+  outline: 2px solid var(--mini-foil);
+  outline-offset: 3px;
+}
+.prereq-pills,
+.relationship-group ul {
+  align-items: flex-start;
+}
+.prereq-pills > .journey-mini-book {
+  flex: 0 1 auto;
+}
+@media (max-width: 420px) {
+  .journey-mini-book-spine {
+    min-height: 38px;
+    padding: 6px 10px;
+  }
+  .journey-mini-book-spine::before {
+    right: 7px;
+    left: 7px;
+  }
+}
