@@ -48,7 +48,7 @@ describe("retired connection metadata", () => {
     expect(renderWhyWait(work)).toContain(WHY_WAIT_OPTIONS["setting-magic"]);
     expect(renderWhyWait(work)).not.toContain(SENTINEL);
     const html = renderCardPrerequisiteSection(work, "locked", [{ id: "prereq", title: "Prerequisite" }]);
-    expect(html).toContain("Requires Groundwork From:");
+    expect(html).toContain("Required prerequisites");
     expect(html).toContain(WHY_WAIT_OPTIONS["setting-magic"]);
     expect(html).not.toContain(SENTINEL);
   });
