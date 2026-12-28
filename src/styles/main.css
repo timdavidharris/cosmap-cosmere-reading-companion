@@ -3942,8 +3942,13 @@ button,select,input {
 .book-status-option:disabled { opacity: .38; cursor: not-allowed; }
 .book-status-option[hidden] { display: none; }
 .reading-status-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
   width: min(560px, calc(100% - 32px));
   max-width: 560px;
+  max-height: calc(100% - 32px);
+  overflow: auto;
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 16px;
