@@ -14,10 +14,14 @@ function renderJourneyCard(book, state, statusLabel) {
   if (typeof title !== "string" || title.trim() === "") return "";
   return `
     <article class="journey-pick journey-pick-shelf">
-      <span class="pick-status">${statusLabel}</span>
-      <strong>${escapeHtml(title)}</strong>
-      ${renderJourneySeries(book, state.completed)}
-      <button type="button" class="journey-pick-link" data-jump="${escapeHtml(book.id)}">View book</button>
+      <div class="journey-side-book">
+        <div class="journey-side-book-spine"><strong>${escapeHtml(title)}</strong></div>
+        <div class="journey-side-book-content">
+          <span class="pick-status">${statusLabel}</span>
+          ${renderJourneySeries(book, state.completed)}
+          <button type="button" class="journey-pick-link" data-jump="${escapeHtml(book.id)}">View book</button>
+        </div>
+      </div>
     </article>
   `;
 }
@@ -61,11 +65,15 @@ function renderRecommendationCard(recommendation, label, work, state) {
   if (typeof title !== "string" || title.trim() === "") return "";
   return `
     <article class="journey-pick journey-pick-recommendation">
-      <span class="pick-status">${label}</span>
-      <strong>${escapeHtml(title)}</strong>
-      ${renderJourneySeries(work, state.completed)}
-      <p>${recommendationExplanation(recommendation)}</p>
-      ${renderJourneyActions(work, state)}
+      <div class="journey-side-book">
+        <div class="journey-side-book-spine"><strong>${escapeHtml(title)}</strong></div>
+        <div class="journey-side-book-content">
+          <span class="pick-status">${label}</span>
+          ${renderJourneySeries(work, state.completed)}
+          <p>${recommendationExplanation(recommendation)}</p>
+          ${renderJourneyActions(work, state)}
+        </div>
+      </div>
     </article>
   `;
 }
@@ -80,14 +88,18 @@ function renderStarterEntryCard(book, state) {
   const upNext = state.upNextIds.includes(book.id);
   return `
     <article class="journey-pick journey-pick-starter">
-      <span class="pick-status">${escapeHtml(START_HERE_BOOK_LABELS[book.id] ?? "Starter")}</span>
-      <strong>${escapeHtml(title)}</strong>
-      ${renderJourneySeries(book, state.completed)}
-      ${teaser ? `<p>${escapeHtml(teaser)}</p>` : ""}
-      <div class="journey-recommendation-actions">
-        <button type="button" class="journey-pick-link" data-jump="${escapeHtml(book.id)}">View book</button>
-        <button type="button" class="journey-add-reading" data-reading="${escapeHtml(book.id)}" ${!canAdd || reading ? "disabled" : ""}>${reading ? "Currently Reading ✓" : "Add to Reading"}</button>
-        <button type="button" class="journey-add-upnext" data-upnext="${escapeHtml(book.id)}" ${!canAdd || upNext ? "disabled" : ""}>${upNext ? "In Up Next ✓" : "Add to Up Next"}</button>
+      <div class="journey-side-book">
+        <div class="journey-side-book-spine"><strong>${escapeHtml(title)}</strong></div>
+        <div class="journey-side-book-content">
+          <span class="pick-status">${escapeHtml(START_HERE_BOOK_LABELS[book.id] ?? "Starter")}</span>
+          ${renderJourneySeries(book, state.completed)}
+          ${teaser ? `<p>${escapeHtml(teaser)}</p>` : ""}
+          <div class="journey-recommendation-actions">
+            <button type="button" class="journey-pick-link" data-jump="${escapeHtml(book.id)}">View book</button>
+            <button type="button" class="journey-add-reading" data-reading="${escapeHtml(book.id)}" ${!canAdd || reading ? "disabled" : ""}>${reading ? "Currently Reading ✓" : "Add to Reading"}</button>
+            <button type="button" class="journey-add-upnext" data-upnext="${escapeHtml(book.id)}" ${!canAdd || upNext ? "disabled" : ""}>${upNext ? "In Up Next ✓" : "Add to Up Next"}</button>
+          </div>
+        </div>
       </div>
     </article>
   `;
