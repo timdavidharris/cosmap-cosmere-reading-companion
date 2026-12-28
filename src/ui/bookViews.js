@@ -171,7 +171,7 @@ export function renderCardPrerequisiteSection(book, status, missing, completedWo
 
   return `
     <div class="lore-box">
-      <strong>Requires Groundwork From:</strong>
+      <strong>Required prerequisites</strong>
       ${renderPrerequisitePills(missing)}
       ${renderWhyWait(book, completedWorkIds)}
     </div>
@@ -297,7 +297,7 @@ function renderExtraPrerequisites(work, status, completedWorkIds = []) {
   if (missing.length === 0) return "";
   return `
     <div class="lore-box extra-work-prerequisites">
-      <strong>Requires groundwork from:</strong>
+      <strong>Required prerequisites</strong>
       ${renderPrerequisitePills(missing)}
     </div>
   `;
