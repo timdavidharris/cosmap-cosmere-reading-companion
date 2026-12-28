@@ -4952,7 +4952,7 @@ button,select,input {
   text-shadow: 0 1px rgba(0,0,0,.35);
 }
 #content-area .cards-grid > .book-card:first-child .book-details-disclosure {
-  margin: 8px 8px 0 0;
+  margin: 18px 8px 0 0;
 }
 @media (max-width: 420px) {
   #content-area .cards-grid > .book-card:first-child {
