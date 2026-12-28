@@ -5047,8 +5047,8 @@ button,select,input {
 #content-area .cards-grid > .book-card:first-child .book-cover-back {
   z-index: 0;
   top: 12px;
-  right: -13px;
-  bottom: -12px;
+  right: -20px;
+  bottom: -20px;
   left: 0;
   border: 1px solid rgba(34, 22, 10, .78);
   border-radius: 3px;
