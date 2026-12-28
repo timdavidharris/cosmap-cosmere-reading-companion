@@ -3989,20 +3989,7 @@ button,select,input {
   .reading-status-options { gap: 7px; }
   .book-status-option { min-height: 120px; padding: 14px 5px 25px; font-size: .8rem; }
 }
-/* Locked covers reuse the simple outlined padlock from the achievements modal. */
-.book-lock-indicator {
-  position: absolute;
-  z-index: 6;
-  top: 50%;
-  right: -20px;
-  bottom: auto;
-  display: block;
-  width: calc(100% + 20px);
-  height: 72px;
-  color: var(--gold);
-  transform: translateY(-50%);
-  pointer-events: none;
-}
+/* Locked covers use a simple outlined padlock. */
 .book-lock-padlock {
   position: absolute;
   z-index: 7;
