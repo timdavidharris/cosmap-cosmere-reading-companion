@@ -3993,13 +3993,14 @@ button,select,input {
 .book-lock-indicator {
   position: absolute;
   z-index: 5;
-  top: 50%;
-  right: -13px;
+  top: auto;
+  right: 16px;
+  bottom: 15px;
   display: block;
-  width: 48px;
-  height: 48px;
+  width: 110px;
+  height: 72px;
   color: var(--gold);
-  transform: translateY(-50%);
+  transform: none;
   pointer-events: none;
 }
 .book-details-disclosure {
