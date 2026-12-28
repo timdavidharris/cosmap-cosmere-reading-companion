@@ -94,9 +94,13 @@ describe("book view rendering", () => {
     renderContent(createState("cards"));
     expect(contentArea.innerHTML.match(/class="book-status-bookmark/g)).toHaveLength(25);
     expect(contentArea.innerHTML.match(/class="book-cover-stack"/g)).toHaveLength(25);
-    expect(contentArea.innerHTML).toMatch(
-      /class="book-cover-stack">\\s*<div class="book-cover-back" aria-hidden="true"><\\/div>\\s*<div class="book-cover-paper" aria-hidden="true"><\\/div>\\s*<div class="book-cover/
-    );
+    const stackStart = contentArea.innerHTML.indexOf('class="book-cover-stack">');
+    const backCover = contentArea.innerHTML.indexOf('class="book-cover-back" aria-hidden="true"></div>', stackStart);
+    const paper = contentArea.innerHTML.indexOf('class="book-cover-paper" aria-hidden="true"></div>', backCover);
+    const frontCover = contentArea.innerHTML.indexOf('class="book-cover ', paper);
+    expect(backCover).toBeGreaterThan(stackStart);
+    expect(paper).toBeGreaterThan(backCover);
+    expect(frontCover).toBeGreaterThan(paper);
     expect(contentArea.innerHTML.match(/class="book-details-insert"/g)).toHaveLength(25);
     expect(contentArea.innerHTML).toMatch(/<\/div>\s*<details class="book-details book-details-disclosure">/);
     const firstCoverEnd = contentArea.innerHTML.indexOf("</div>\n  <details class=\"book-details");
