@@ -5714,3 +5714,107 @@ input::placeholder {
 :root[data-theme="dark"] .book-cover-content .work-type-label {
   color: #f7ead4;
 }
+
+
+/* Final theme overrides: supersede legacy charcoal/green theme declarations. */
+:root[data-theme="dark"] {
+  --bg: #21180f;
+  --surface: #302216;
+  --surface-2: #3c2b1c;
+  --surface-hover: #4a3522;
+  --border: #665039;
+  --border-strong: #987344;
+  --text: #f0e3cb;
+  --text-muted: #c2ad8d;
+  --accent: #d0a45d;
+  --accent-soft: rgba(208,164,93,.18);
+  --gold: #c49a56;
+  --gold-foil: #e7cf91;
+}
+:root[data-theme="dark"] body {
+  background: var(--bg);
+  color: var(--text);
+}
+:root[data-theme="dark"] .app-header {
+  background: rgba(48, 34, 22, .97);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .28);
+}
+:root[data-theme="dark"] .title-block h1,
+:root[data-theme="dark"] .section-heading h2,
+:root[data-theme="dark"] .results-heading h2,
+:root[data-theme="dark"] .quick-shelf-header h2,
+:root[data-theme="dark"] .quick-shelf-header h3,
+:root[data-theme="dark"] .journey-pick strong,
+:root[data-theme="dark"] .account-menu-title,
+:root[data-theme="dark"] .empty-state strong,
+:root[data-theme="dark"] .journey-stat strong,
+:root[data-theme="dark"] .journey-progress-value {
+  color: var(--text);
+}
+:root[data-theme="dark"] .journey-stat,
+:root[data-theme="dark"] .journey-progress,
+:root[data-theme="dark"] .journey-pick,
+:root[data-theme="dark"] .progress-box,
+:root[data-theme="dark"] .search-field,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] input[type="text"],
+:root[data-theme="dark"] .check-label,
+:root[data-theme="dark"] .shelf-pill,
+:root[data-theme="dark"] .tab-btn,
+:root[data-theme="dark"] .view-toggle,
+:root[data-theme="dark"] .prereq-pill,
+:root[data-theme="dark"] .mini-btn,
+:root[data-theme="dark"] .browse-category-tag,
+:root[data-theme="dark"] .lore-box {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+:root[data-theme="dark"] .tab-btn.active,
+:root[data-theme="dark"] .view-btn.active,
+:root[data-theme="dark"] .account-avatar:hover,
+:root[data-theme="dark"] .account-menu[open] .account-avatar {
+  background: var(--accent-soft);
+  border-color: var(--gold);
+  color: var(--text);
+}
+:root[data-theme="dark"] .tab-count {
+  background: #493522;
+  color: var(--text);
+}
+:root[data-theme="dark"] .journey-progress-track {
+  stroke: #6b5338;
+}
+:root[data-theme="dark"] .journey-progress-fill {
+  stroke: var(--gold-foil);
+}
+:root[data-theme="dark"] .progress-bar-bg {
+  background: #493522;
+}
+:root[data-theme="dark"] .progress-bar-fill {
+  background: linear-gradient(90deg, var(--gold), var(--gold-foil));
+}
+:root[data-theme="dark"] th {
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+:root[data-theme="dark"] .journey-pick:hover {
+  background: var(--surface-hover);
+}
+:root[data-theme="dark"] .book-card.status-locked {
+  background: #291d13;
+}
+:root[data-theme="dark"] .journey-add-reading,
+:root[data-theme="dark"] .journey-add-upnext {
+  color: var(--text);
+  border-color: var(--gold);
+  background: var(--accent-soft);
+}
+
+/* Replace remaining green display-heading treatments in the light theme. */
+.title-block h1,
+.quick-shelf-header h3,
+.journey-progress-value,
+.journey-stat strong {
+  color: var(--text);
+}
