@@ -1,5 +1,5 @@
 import { state } from "../state.js";
-import { BOOKS, getStatus } from "../lib/catalog.js";
+import { BOOKS, getStatus, isMainProgressWork } from "../lib/catalog.js";
 import { BROWSE_CATEGORIES } from "../lib/browseCategories.js";
 import { setCompleted, toggleReading, toggleUpNext, moveCompleted, clearProgress } from "../lib/actions.js";
 import { saveProgress } from "../lib/storage.js";
@@ -81,11 +81,7 @@ export function bindControls() {
 
   lockedCompletionModal.addEventListener("close", () => {
     if (lockedCompletionModal.returnValue !== "confirm" && pendingLockedCompletion) {
-      if (pendingLockedCompletion.control) {
-        pendingLockedCompletion.control.value = pendingLockedCompletion.previousValue;
-      } else {
-        pendingLockedCompletion.checkbox.checked = false;
-      }
+      if (pendingLockedCompletion.checkbox) pendingLockedCompletion.checkbox.checked = false;
     }
     pendingLockedCompletion = null;
   });
@@ -96,54 +92,103 @@ export function bindControls() {
       return;
     }
 
-    const { toggleId, checkbox, control } = pendingLockedCompletion;
+    const { toggleId, checkbox, trigger } = pendingLockedCompletion;
     const previousCompleted = [...state.completed];
     setCompleted(state, toggleId, true, { allowLocked: true });
     notifyNewAchievements(previousCompleted, state.completed);
-    if (control) control.value = "read";
+    if (trigger) trigger.classList.add("is-read");
     else checkbox.checked = true;
     saveProgress(state);
     refreshAll({ highlightRecommendations: !previousCompleted.includes(toggleId) });
     lockedCompletionModal.close("confirm");
   });
 
-  // The cover bookmark is the primary reading-status control for book cards.
-  document.body.addEventListener("change", (event) => {
-    const control = event.target.closest("[data-book-status]");
-    if (!control) return;
-    const id = control.dataset.bookStatus;
-    const book = BOOKS.find((item) => item.id === id);
-    if (!book) return;
+  // The cover bookmark opens a shared modal with bookmark-shaped status choices.
+  const readingStatusModal = document.getElementById("reading-status-modal");
+  const readingStatusTitle = document.getElementById("reading-status-book-title");
+  const readingStatusOptions = readingStatusModal.querySelectorAll("[data-status-choice]");
+  let pendingReadingStatus = null;
 
-    const selectedStatus = control.value;
-    const previousCompleted = [...state.completed];
-    if (selectedStatus === "read") {
-      if (state.completed.includes(id)) return;
-      if (getStatus(book, state.completed) === "locked") {
-        pendingLockedCompletion = {
-          toggleId: id,
-          control,
-          previousValue: "",
-        };
-        lockedCompletionModal.showModal();
-        return;
-      }
-      setCompleted(state, id, true);
-      notifyNewAchievements(previousCompleted, state.completed);
-    } else if (selectedStatus === "reading") {
-      if (state.completed.includes(id)) setCompleted(state, id, false);
-      toggleReading(state, id);
-    } else if (selectedStatus === "upnext") {
-      if (state.completed.includes(id)) setCompleted(state, id, false);
-      toggleUpNext(state, id);
-    } else {
-      if (state.completed.includes(id)) setCompleted(state, id, false);
-      if (state.readingIds.includes(id)) toggleReading(state, id);
-      if (state.upNextIds.includes(id)) toggleUpNext(state, id);
+  function syncReadingStatusOptions() {
+    if (!pendingReadingStatus) return;
+    const { book, currentValue, locked } = pendingReadingStatus;
+    readingStatusTitle.textContent = book.title;
+    readingStatusOptions.forEach((option) => {
+      const choice = option.dataset.statusChoice;
+      const isMainWork = isMainProgressWork(book);
+      option.hidden = choice !== "read" && !isMainWork;
+      option.disabled = choice !== "read" && (!isMainWork || locked);
+      option.classList.toggle("is-selected", choice === currentValue);
+      option.setAttribute("aria-pressed", String(choice === currentValue));
+      option.classList.toggle("is-read", choice === "read");
+      option.classList.toggle("is-reading", choice === "reading");
+      option.classList.toggle("is-upnext", choice === "upnext");
+    });
+  }
+
+  document.body.addEventListener("click", (event) => {
+    const statusTrigger = event.target.closest("[data-book-status]");
+    if (statusTrigger) {
+      const book = BOOKS.find((item) => item.id === statusTrigger.dataset.bookStatus);
+      if (!book) return;
+      const status = getStatus(book, state.completed);
+      pendingReadingStatus = {
+        book,
+        trigger: statusTrigger,
+        currentValue: state.completed.includes(book.id) ? "read"
+          : state.readingIds.includes(book.id) ? "reading"
+            : state.upNextIds.includes(book.id) ? "upnext" : "",
+        locked: status === "locked",
+      };
+      syncReadingStatusOptions();
+      readingStatusModal.showModal();
+      return;
     }
 
-    saveProgress(state);
-    refreshAll({ highlightRecommendations: selectedStatus === "read" && !previousCompleted.includes(id) });
+    const statusOption = event.target.closest("[data-status-choice]");
+    if (statusOption && pendingReadingStatus) {
+      if (statusOption.disabled) return;
+      const { book, trigger, locked } = pendingReadingStatus;
+      const id = book.id;
+      const selectedStatus = statusOption.dataset.statusChoice;
+      const previousCompleted = [...state.completed];
+      readingStatusModal.close("selected");
+      pendingReadingStatus = null;
+
+      if (selectedStatus === "read") {
+        if (state.completed.includes(id)) return;
+        if (locked) {
+          pendingLockedCompletion = { toggleId: id, trigger };
+          lockedCompletionModal.showModal();
+          return;
+        }
+        setCompleted(state, id, true);
+        notifyNewAchievements(previousCompleted, state.completed);
+      } else if (selectedStatus === "reading") {
+        if (state.completed.includes(id)) setCompleted(state, id, false);
+        toggleReading(state, id);
+      } else if (selectedStatus === "upnext") {
+        if (state.completed.includes(id)) setCompleted(state, id, false);
+        toggleUpNext(state, id);
+      } else {
+        if (state.completed.includes(id)) setCompleted(state, id, false);
+        if (state.readingIds.includes(id)) toggleReading(state, id);
+        if (state.upNextIds.includes(id)) toggleUpNext(state, id);
+      }
+
+      saveProgress(state);
+      refreshAll({ highlightRecommendations: selectedStatus === "read" && !previousCompleted.includes(id) });
+      return;
+    }
+
+    if (event.target.closest("[data-close-reading-status]")) {
+      readingStatusModal.close("cancel");
+      pendingReadingStatus = null;
+    }
+  });
+
+  readingStatusModal.addEventListener("close", () => {
+    pendingReadingStatus = null;
   });
 
   document.body.addEventListener("change", (event) => {
