@@ -5131,3 +5131,83 @@ button,select,input {
   border-bottom-left-radius: 2px;
 }
 
+
+
+/* Reading Journey shelves show only the book spine; actions sit beneath it. */
+#shelf-pills .journey-pick {
+  gap: 7px;
+  padding: 0 5px 7px 0;
+}
+#shelf-pills .journey-side-book {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#shelf-pills .journey-side-book-spine {
+  display: flex;
+  min-height: 58px;
+  width: 100%;
+  padding: 12px 18px 12px 22px;
+  border: 1px solid color-mix(in srgb, var(--border) 80%, var(--text) 20%);
+  border-radius: 4px 7px 7px 4px;
+  background:
+    linear-gradient(90deg,
+      color-mix(in srgb, var(--border) 76%, var(--surface-2)),
+      transparent 25px),
+    var(--surface-2);
+  box-shadow:
+    inset 1px 0 0 rgba(255,255,255,.48),
+    inset 0 3px 0 color-mix(in srgb, var(--border) 70%, var(--surface-2)),
+    2px 3px 0 color-mix(in srgb, var(--surface-2) 70%, var(--border) 30%),
+    4px 5px 0 var(--border);
+}
+#shelf-pills .journey-side-book-spine strong {
+  display: block;
+  max-width: 100%;
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: .96rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#shelf-pills .journey-pick-link {
+  align-self: stretch;
+  min-height: 32px;
+  margin: 0 4px 0 0;
+  text-align: center;
+}
+#shelf-pills .journey-recommendation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  width: 100%;
+  margin: 0;
+}
+#shelf-pills .journey-recommendation-actions .journey-pick-link {
+  flex: 1 0 100%;
+}
+#shelf-pills .journey-recommendation-label {
+  color: var(--text-muted);
+  font-size: .76rem;
+  font-weight: 650;
+}
+#shelf-pills .journey-add-reading,
+#shelf-pills .journey-add-upnext {
+  min-height: 32px;
+  padding: 5px 8px;
+  font-size: .72rem;
+}
+@media (max-width: 420px) {
+  #shelf-pills .journey-side-book-spine {
+    padding-right: 12px;
+    padding-left: 16px;
+  }
+}
