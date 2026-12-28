@@ -5842,3 +5842,22 @@ input::placeholder {
   background: var(--surface);
   box-shadow: 0 2px 3px rgba(0, 0, 0, .16), 0 9px 22px rgba(0, 0, 0, .22);
 }
+
+/* Extras cards use the same full-size portrait cover system as the main library. */
+.extras-library-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr));
+  align-items: start;
+  gap: 26px 22px;
+}
+.extra-work-card {
+  height: auto;
+  padding: 0 9px 11px 0;
+  isolation: isolate;
+}
+.extra-work-card .book-cover {
+  min-height: 0;
+  aspect-ratio: 3 / 4;
+}
+.extra-work-card .book-cover .book-title {
+  font-size: clamp(1.28rem, 1.8vw, 1.62rem);
+}
