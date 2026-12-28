@@ -101,7 +101,7 @@ describe("book view rendering", () => {
 
     const readState = { ...createState("cards", ["final-empire"]) };
     renderContent(readState);
-    expect(contentArea.innerHTML).toContain('class="book-status-label" aria-hidden="true">Read</span>');
+    expect(contentArea.innerHTML).toContain('class="book-status-label">Read</span>');
 
     const readingState = { ...createState("cards"), readingIds: ["final-empire"] };
     renderContent(readingState);
