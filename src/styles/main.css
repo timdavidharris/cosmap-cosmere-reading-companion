@@ -5243,7 +5243,7 @@ button,select,input {
 }
 
 
-/* Reading Journey uses the actual book spine only: one long, narrow cover surface. */
+/* Reading Journey and Timeline share the same long, narrow book-spine surface. */
 :is(#shelf-pills, .reading-timeline-entry) .journey-side-book {
   --prototype-cover: #76501f;
   --prototype-cover-deep: #4c3218;
