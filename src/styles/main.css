@@ -4579,3 +4579,20 @@ button,select,input {
     transition: none;
   }
 }
+
+
+/* A small book mark gives each cover an immediately recognizable book cue. */
+.book-cover-icon {
+  display: block;
+  flex: 0 0 auto;
+  margin: 0 0 2px;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: clamp(2rem, 3.2vw, 2.6rem);
+  line-height: 1;
+  filter: drop-shadow(1px 2px 1px rgba(30, 26, 20, .14));
+}
+@media (max-width: 600px) {
+  .book-cover-icon {
+    font-size: 2.35rem;
+  }
+}
