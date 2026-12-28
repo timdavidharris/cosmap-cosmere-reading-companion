@@ -4581,3 +4581,117 @@ button,select,input {
 }
 
 
+
+
+/* Book-cover refinement: stronger hardcover construction and a distinct details shelf. */
+.book-cover {
+  border-radius: 5px 3px 3px 5px;
+  background:
+    linear-gradient(90deg,
+      color-mix(in srgb, var(--surface-2) 86%, var(--text) 14%) 0 20px,
+      transparent 20px),
+    linear-gradient(145deg,
+      color-mix(in srgb, var(--surface) 96%, var(--accent) 4%),
+      var(--surface) 58%);
+}
+.book-cover::before {
+  width: 20px;
+  border-right: 0;
+  border-radius: 5px 0 0 5px;
+  background:
+    linear-gradient(90deg,
+      color-mix(in srgb, var(--surface-2) 78%, var(--text) 22%),
+      color-mix(in srgb, var(--surface-2) 92%, var(--text) 8%) 70%,
+      var(--surface-2));
+  box-shadow:
+    inset -1px 0 0 color-mix(in srgb, var(--text) 42%, transparent),
+    inset -2px 0 0 color-mix(in srgb, var(--surface) 42%, transparent),
+    inset -5px 0 7px rgba(0,0,0,.13);
+}
+.book-cover::after {
+  top: 5px;
+  right: -7px;
+  bottom: -6px;
+  width: 11px;
+  border: 1px solid color-mix(in srgb, var(--border) 70%, var(--accent) 30%);
+  border-left: 0;
+  border-radius: 0 3px 3px 0;
+  background:
+    repeating-linear-gradient(to right,
+      color-mix(in srgb, var(--surface) 88%, var(--accent) 12%) 0 2px,
+      color-mix(in srgb, var(--border) 48%, var(--surface)) 2px 3px);
+  box-shadow: 2px 2px 3px rgba(0,0,0,.10);
+}
+.book-cover-content {
+  align-items: center;
+  gap: 11px;
+  padding-top: 48px;
+  text-align: center;
+}
+.book-cover-world,
+.book-cover-series,
+.book-cover-collections,
+.book-cover-content .work-type-label {
+  text-align: center;
+}
+.book-cover-world {
+  max-width: calc(100% - 78px);
+  min-height: 0;
+  letter-spacing: .16em;
+}
+.book-cover .book-title {
+  max-width: 16ch;
+  margin: 34px 0 3px;
+  font-size: clamp(1.28rem, 1.8vw, 1.58rem);
+  line-height: 1.16;
+  text-align: center;
+  letter-spacing: .005em;
+}
+.book-cover .book-title::after {
+  display: block;
+  width: min(64px, 42%);
+  height: 1px;
+  margin: 16px auto 0;
+  background: color-mix(in srgb, var(--text-muted) 52%, transparent);
+  content: "";
+}
+.book-cover .book-teaser {
+  max-width: 32ch;
+  margin-top: 0;
+  text-align: center;
+}
+.book-status-bookmark {
+  top: -6px;
+  right: 24px;
+  border-left: 1px solid color-mix(in srgb, var(--surface) 48%, var(--border));
+  border-right: 1px solid color-mix(in srgb, var(--text) 16%, var(--border));
+  box-shadow:
+    inset 1px 0 0 rgba(255,255,255,.18),
+    inset -1px 0 0 rgba(0,0,0,.08),
+    0 4px 7px rgba(0,0,0,.16);
+}
+.book-details-disclosure {
+  margin: 15px 4px 0 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  box-shadow: 0 4px 10px rgba(35,30,22,.06);
+}
+.book-details-disclosure > summary {
+  border-radius: 7px;
+}
+.book-details-disclosure[open] > summary {
+  border-radius: 7px 7px 0 0;
+}
+@media (max-width: 420px) {
+  .book-cover::before { width: 16px; }
+  .book-cover {
+    padding-left: 34px;
+    border-radius: 5px 3px 3px 5px;
+  }
+  .book-cover-content { padding-top: 43px; }
+  .book-cover .book-title { margin-top: 27px; }
+  .book-status-bookmark { top: -6px; }
+}
+@media (max-width: 600px) {
+  .book-cover .book-title { margin-top: 28px; }
+}
