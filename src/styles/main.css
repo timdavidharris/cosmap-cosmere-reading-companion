@@ -4220,17 +4220,26 @@ button,select,input {
 
 
 .reading-timeline-entry {
-  display: block;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  min-width: 0;
+  padding: 10px;
 }
 .reading-timeline-entry .journey-side-book {
   width: 100%;
 }
-.reading-timeline-entry .journey-side-book-content {
-  align-items: flex-start;
+.reading-timeline-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-width: 0;
+}
+.reading-timeline-meta .pick-status {
+  margin: 0;
 }
 .reading-timeline-entry .reading-timeline-actions {
   display: flex;
@@ -5159,7 +5168,7 @@ button,select,input {
   gap: 7px;
   padding: 0 5px 7px 0;
 }
-#shelf-pills .journey-side-book {
+:is(#shelf-pills, .reading-timeline-entry) .journey-side-book {
   display: block;
   width: 100%;
   min-height: 0;
@@ -5170,7 +5179,7 @@ button,select,input {
   background: transparent;
   box-shadow: none;
 }
-#shelf-pills .journey-side-book-spine {
+:is(#shelf-pills, .reading-timeline-entry) .journey-side-book-spine {
   display: flex;
   min-height: 58px;
   width: 100%;
@@ -5188,7 +5197,7 @@ button,select,input {
     2px 3px 0 color-mix(in srgb, var(--surface-2) 70%, var(--border) 30%),
     4px 5px 0 var(--border);
 }
-#shelf-pills .journey-side-book-spine strong {
+:is(#shelf-pills, .reading-timeline-entry) .journey-side-book-spine strong {
   display: block;
   max-width: 100%;
   color: var(--text);
@@ -5227,7 +5236,7 @@ button,select,input {
   font-size: .72rem;
 }
 @media (max-width: 420px) {
-  #shelf-pills .journey-side-book-spine {
+  :is(#shelf-pills, .reading-timeline-entry) .journey-side-book-spine {
     padding-right: 12px;
     padding-left: 16px;
   }
@@ -5235,7 +5244,7 @@ button,select,input {
 
 
 /* Reading Journey uses the actual book spine only: one long, narrow cover surface. */
-#shelf-pills .journey-side-book {
+:is(#shelf-pills, .reading-timeline-entry) .journey-side-book {
   --prototype-cover: #76501f;
   --prototype-cover-deep: #4c3218;
   --prototype-cover-light: #986b2c;
@@ -5257,16 +5266,16 @@ button,select,input {
   background: transparent;
   box-shadow: none;
 }
-#shelf-pills .journey-side-book:focus-visible {
+:is(#shelf-pills, .reading-timeline-entry) .journey-side-book:focus-visible {
   outline: 2px solid var(--prototype-foil, #e7cf91);
   outline-offset: 4px;
 }
-#shelf-pills .journey-side-book::before,
-#shelf-pills .journey-side-book::after {
+:is(#shelf-pills, .reading-timeline-entry) .journey-side-book::before,
+:is(#shelf-pills, .reading-timeline-entry) .journey-side-book::after {
   content: none;
   display: none;
 }
-#shelf-pills .journey-side-book-spine {
+:is(#shelf-pills, .reading-timeline-entry) .journey-side-book-spine {
   position: relative;
   display: flex;
   align-items: center;
@@ -5291,7 +5300,7 @@ button,select,input {
     inset 0 -1px 0 rgba(0,0,0,.22),
     0 3px 5px rgba(35,24,12,.18);
 }
-#shelf-pills .journey-side-book-spine::before {
+:is(#shelf-pills, .reading-timeline-entry) .journey-side-book-spine::before {
   position: absolute;
   top: 7px;
   right: 12px;
@@ -5302,7 +5311,7 @@ button,select,input {
   content: "";
   pointer-events: none;
 }
-#shelf-pills .journey-side-book-spine strong {
+:is(#shelf-pills, .reading-timeline-entry) .journey-side-book-spine strong {
   position: relative;
   z-index: 1;
   display: block;
@@ -5317,11 +5326,11 @@ button,select,input {
   text-shadow: 0 1px 1px rgba(20,12,5,.45);
 }
 @media (max-width: 420px) {
-  #shelf-pills .journey-side-book-spine {
+  :is(#shelf-pills, .reading-timeline-entry) .journey-side-book-spine {
     min-height: 46px;
     padding: 10px 12px;
   }
-  #shelf-pills .journey-side-book-spine::before {
+  :is(#shelf-pills, .reading-timeline-entry) .journey-side-book-spine::before {
     right: 10px;
     left: 10px;
   }
