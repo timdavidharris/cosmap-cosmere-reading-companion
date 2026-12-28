@@ -94,6 +94,9 @@ describe("book view rendering", () => {
     renderContent(createState("cards"));
     expect(contentArea.innerHTML.match(/class="book-status-bookmark/g)).toHaveLength(25);
     expect(contentArea.innerHTML.match(/class="book-details-insert"/g)).toHaveLength(25);
+    expect(contentArea.innerHTML).toMatch(/<\/div>\s*<details class="book-details book-details-disclosure">/);
+    const firstCoverEnd = contentArea.innerHTML.indexOf("</div>\n  <details class=\"book-details");
+    expect(firstCoverEnd).toBeGreaterThan(-1);
     expect(contentArea.innerHTML).toContain('data-book-status="');
     expect(contentArea.innerHTML).not.toContain('class="book-status-select"');
     expect(contentArea.innerHTML).toContain('aria-haspopup="dialog" aria-controls="reading-status-modal"');
