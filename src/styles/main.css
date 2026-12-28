@@ -5009,15 +5009,11 @@ button,select,input {
   border-radius: 0 1px 1px 0;
   /* A substantial cream page block; only quiet horizontal page-layer hints. */
   clip-path: polygon(calc(100% - 14px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 14px), calc(100% - 14px) calc(100% - 14px));
-  background:
-    repeating-linear-gradient(to bottom,
-      transparent 0 5px,
-      rgba(150, 132, 102, .12) 5px 6px),
-    linear-gradient(90deg,
-      #e9dfca 0,
-      #f4eddf 3px,
-      #f8f2e6 calc(100% - 2px),
-      #d8cbb4 100%);
+  background: linear-gradient(90deg,
+    #e9dfca 0,
+    #f4eddf 3px,
+    #f8f2e6 calc(100% - 2px),
+    #d8cbb4 100%);
   box-shadow:
     inset 2px 0 3px rgba(70, 55, 33, .12),
     1px 2px 3px rgba(35, 24, 12, .14);
