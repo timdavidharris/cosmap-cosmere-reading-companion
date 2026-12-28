@@ -5064,22 +5064,11 @@ button,select,input {
   right: -8px;
   bottom: -8px;
   left: 8px;
-  border: 1px solid rgba(112, 96, 70, .42);
-  border-left: 0;
+  border: 0;
   border-radius: 0 1px 1px 0;
   clip-path: polygon(calc(100% - 14px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 14px), calc(100% - 14px) calc(100% - 14px));
-  background:
-    repeating-linear-gradient(to bottom,
-      transparent 0 5px,
-      rgba(150, 132, 102, .12) 5px 6px),
-    linear-gradient(90deg,
-      #e9dfca 0,
-      #f4eddf 3px,
-      #f8f2e6 calc(100% - 2px),
-      #d8cbb4 100%);
-  box-shadow:
-    inset 2px 0 3px rgba(70, 55, 33, .12),
-    1px 2px 3px rgba(35, 24, 12, .14);
+  background: #f1e8d8;
+  box-shadow: none;
 }
 #content-area .cards-grid > .book-card:first-child .book-cover {
   z-index: 2;
