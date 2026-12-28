@@ -398,21 +398,22 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).toContain("audiobook");
   });
 
-  it("retains prerequisite guidance in the always-visible details insert", () => {
+  it("retains prerequisite guidance inside expandable book details", () => {
     stubDocument();
     renderContent(createState("cards"));
     const mainWorks = BOOKS.filter((book) => book.progressCategory === "main");
     const lockedCount = mainWorks.filter((book) => getStatus(book, []) === "locked").length;
     
     expect(contentArea.innerHTML.match(/class="lore-box"/g) ?? []).toHaveLength(lockedCount);
-    expect(contentArea.innerHTML.match(/class="book-details-insert"/g) ?? []).toHaveLength(mainWorks.length);
+    expect(contentArea.innerHTML.match(/class="book-details book-details-disclosure"/g) ?? []).toHaveLength(mainWorks.length);
+    expect(contentArea.innerHTML).toContain('<summary>Book details <span aria-hidden="true">＋</span></summary>');
     expect(contentArea.innerHTML).toContain("Why wait?");
     expect(contentArea.innerHTML).toContain("Required prerequisites");
     const unlockedBook = BOOKS.find((book) => getStatus(book, []) === "unlocked");
     expect(getWorkMetadataValue(unlockedBook, "browseCategories", [])).toEqual(unlockedBook.browseCategories);
   });
 
-  it("keeps the details insert visible when a card has no prerequisite guidance or approved roster", () => {
+  it("keeps the expandable details affordance when a card has no prerequisite guidance or approved roster", () => {
     stubDocument();
     const bookWithoutDetails = {
       id: "synthetic-no-details",
@@ -428,9 +429,9 @@ describe("book view rendering", () => {
 
     renderContent(createState("cards"), [bookWithoutDetails]);
     expect(contentArea.innerHTML).toContain('id="book-synthetic-no-details"');
-    expect(contentArea.innerHTML).toContain('class="book-details-insert"');
+    expect(contentArea.innerHTML).toContain('class="book-details book-details-disclosure"');
     expect(contentArea.innerHTML).toContain("Book details");
-    expect(contentArea.innerHTML).not.toContain('<details class="book-details">');
+    expect(contentArea.innerHTML).toContain('<section class="book-details-insert" aria-label="Book details">');
   });
 
   it("renders browse categories visibly on locked cards and in table rows", () => {
@@ -489,7 +490,7 @@ describe("book view rendering", () => {
 
     stubDocument();
     renderContent(createState("cards"), [book]);
-    expect(contentArea.innerHTML).toContain('class="book-details-insert"');
+    expect(contentArea.innerHTML).toContain('class="book-details book-details-disclosure"');
     expect(contentArea.innerHTML).toContain("<strong>Characters hidden</strong>");
     expect(characters.every((name) => !contentArea.innerHTML.includes(name))).toBe(true);
 
