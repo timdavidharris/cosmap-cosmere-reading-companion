@@ -274,6 +274,7 @@ function renderBookCover(book, state, {
   return `<div class="book-cover-stack">
     <div class="book-cover-back" aria-hidden="true"></div>
     <div class="book-cover-paper" aria-hidden="true"></div>
+    <div class="book-cover-paper book-cover-paper-second" aria-hidden="true"></div>
     <div class="book-cover ${coverClass}">
       <div class="book-cover-content">
         <h3 class="book-title">${escapeHtml(title)}</h3>
