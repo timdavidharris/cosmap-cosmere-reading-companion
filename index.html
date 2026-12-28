@@ -265,6 +265,23 @@
     </div>
   </form>
 </dialog>
+<dialog class="reading-status-dialog" id="reading-status-modal" aria-labelledby="reading-status-title">
+  <div class="reading-status-content">
+    <div class="reading-status-header">
+      <div>
+        <p class="section-kicker">Your reading journey</p>
+        <h2 id="reading-status-title">Choose a status</h2>
+      </div>
+      <button type="button" class="feedback-close-btn" data-close-reading-status aria-label="Close reading status picker">×</button>
+    </div>
+    <p class="reading-status-book-title" id="reading-status-book-title"></p>
+    <div class="reading-status-options" aria-label="Reading status">
+      <button type="button" class="book-status-option" data-status-choice="read">Read</button>
+      <button type="button" class="book-status-option" data-status-choice="reading">Currently Reading</button>
+      <button type="button" class="book-status-option" data-status-choice="upnext">Up Next</button>
+    </div>
+  </div>
+</dialog>
 <dialog class="confirm-modal" id="locked-completion-modal" aria-labelledby="locked-completion-title" aria-describedby="locked-completion-description">
   <form method="dialog" class="confirm-modal-content">
     <div class="confirm-modal-icon" aria-hidden="true">!</div>
