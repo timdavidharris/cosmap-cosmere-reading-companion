@@ -232,11 +232,11 @@ function renderDetailsInsert(book, state, works, collections, status, {
   includeCharacters = true,
 } = {}) {
   const metadata = [
-    `<span class="book-detail-world">${escapeHtml(book.world)}</span>`,
+    `<span class="book-detail-world">${escapeHtml(book.world ?? "")}</span>`,
     renderSeriesMetadata(book, "book-detail-series"),
     renderCollectionMetadata(book, collections, "book-detail-collections"),
     renderWorkType(book, state.completed),
-    `<span class="book-detail-publication">${publicationLabel}</span>`,
+    publicationLabel ? `<span class="book-detail-publication">${publicationLabel}</span>` : "",
     renderBookLength(book, state),
   ].filter(Boolean).join("");
   const missing = getMissingPrereqs(book, state.completed);
