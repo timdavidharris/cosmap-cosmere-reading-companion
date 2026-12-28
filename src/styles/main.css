@@ -4283,13 +4283,6 @@ button,select,input {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .12));
 }
-.book-status-select {
-  min-height: 43px;
-  padding: 4px 4px 7px;
-  font-size: .69rem;
-  line-height: 1.15;
-  white-space: normal;
-}
 .book-lock-indicator {
   right: 20px;
   bottom: 18px;
