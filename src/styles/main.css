@@ -3904,7 +3904,8 @@ button,select,input {
   position: absolute;
   z-index: 2;
   top: -1px;
-  right: 20px;
+  right: auto;
+  left: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4198,7 +4199,8 @@ button,select,input {
     padding-right: 16px;
   }
   .book-status-bookmark {
-    right: 12px;
+    right: auto;
+    left: 12px;
     min-width: 108px;
     width: 43%;
   }
@@ -4307,9 +4309,10 @@ button,select,input {
 .book-cover-content {
   padding-top: 28px;
 }
-.book-status-bookmark {
+ .book-status-bookmark {
   top: -3px;
-  right: 28px;
+  right: auto;
+  left: 28px;
   width: 104px;
   min-width: 104px;
   height: 76px;
@@ -4404,7 +4407,8 @@ button,select,input {
     width: 16px;
   }
   .book-status-bookmark {
-    right: 16px;
+    right: auto;
+    left: 16px;
     width: 96px;
     min-width: 96px;
     height: 70px;
@@ -4515,10 +4519,11 @@ button,select,input {
   font-size: .78rem;
   line-height: 1.45;
 }
-.book-status-bookmark {
+ .book-status-bookmark {
   z-index: 3;
   top: -2px;
-  right: 24px;
+  right: auto;
+  left: 24px;
   width: 88px;
   min-width: 88px;
   height: 78px;
@@ -4690,9 +4695,10 @@ button,select,input {
   margin-top: 0;
   text-align: center;
 }
-.book-status-bookmark {
+ .book-status-bookmark {
   top: -6px;
-  right: 24px;
+  right: auto;
+  left: 24px;
   border-left: 1px solid color-mix(in srgb, var(--surface) 48%, var(--border));
   border-right: 1px solid color-mix(in srgb, var(--text) 16%, var(--border));
   box-shadow:
@@ -4955,10 +4961,11 @@ button,select,input {
   font-size: .82rem;
   line-height: 1.45;
 }
-:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-status-bookmark {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card ) .book-status-bookmark {
   z-index: 4;
   top: -8px;
-  right: 28px;
+  right: auto;
+  left: 28px;
   width: 94px;
   min-width: 94px;
   height: 88px;
@@ -5005,8 +5012,9 @@ button,select,input {
   :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover .book-title {
     margin-top: 12px;
   }
-  :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-status-bookmark {
-    right: 22px;
+  :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card ) .book-status-bookmark {
+    right: auto;
+    left: 22px;
   }
 }
 
