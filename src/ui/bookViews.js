@@ -275,7 +275,7 @@ function renderBookCover(book, state, {
     renderWorkType(book, state.completed),
   ].filter(Boolean).join("");
   const lockIndicator = status === "locked"
-    ? '<span class="book-lock-indicator" aria-label="Locked">Locked</span>'
+    ? '<span class="book-lock-indicator" role="img" aria-label="Locked"></span>'
     : "";
 
   return `<div class="book-cover-stack">
