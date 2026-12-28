@@ -249,14 +249,16 @@ function renderDetailsInsert(book, state, works, collections, status, {
   const characters = includeCharacters ? renderMainCharacters(book, state.completed) : "";
   const browseCategories = renderBrowseCategories(book, state.completed);
 
-  return `<section class="book-details-insert" aria-label="Book details">
-    <h4 class="book-details-heading">Book details</h4>
-    <div class="book-detail-metadata">${metadata}</div>
-    ${browseCategories}
-    ${prerequisiteSection}
-    ${relationships}
-    ${characters}
-  </section>`;
+  return `<details class="book-details book-details-disclosure">
+    <summary>Book details <span aria-hidden="true">＋</span></summary>
+    <section class="book-details-insert" aria-label="Book details">
+      <div class="book-detail-metadata">${metadata}</div>
+      ${browseCategories}
+      ${prerequisiteSection}
+      ${relationships}
+      ${characters}
+    </section>
+  </details>`;
 }
 
 function renderBookCover(book, state, {
