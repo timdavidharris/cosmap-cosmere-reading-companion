@@ -232,10 +232,6 @@ function renderDetailsInsert(book, state, works, collections, status, {
   includeCharacters = true,
 } = {}) {
   const metadata = [
-    `<span class="book-detail-world">${escapeHtml(book.world ?? "")}</span>`,
-    renderSeriesMetadata(book, "book-detail-series"),
-    renderCollectionMetadata(book, collections, "book-detail-collections"),
-    renderWorkType(book, state.completed),
     publicationLabel ? `<span class="book-detail-publication">${publicationLabel}</span>` : "",
     renderBookLength(book, state),
   ].filter(Boolean).join("");
@@ -268,16 +264,23 @@ function renderBookCover(book, state, {
   details = "",
   teaser = "",
   startHere = "",
+  collections = COLLECTIONS,
 } = {}) {
   const world = getWorkMetadataValue(book, "world", state.completed) ?? book.world ?? "";
+  const coverMetadata = [
+    world ? `<div class="book-cover-world" aria-label="System / Planet: ${escapeHtml(world)}">${escapeHtml(world)}${startHere}</div>` : startHere,
+    renderSeriesMetadata(book, "book-cover-series"),
+    renderCollectionMetadata(book, collections, "book-cover-collections"),
+    renderWorkType(book, state.completed),
+  ].filter(Boolean).join("");
   const lockIndicator = status === "locked"
     ? '<span class="book-lock-indicator" aria-label="Locked">Locked</span>'
     : "";
 
   return `<div class="book-cover ${coverClass}">
     <div class="book-cover-content">
-      <div class="book-cover-kicker">${escapeHtml(world)}${startHere}</div>
       <h3 class="book-title">${escapeHtml(title)}</h3>
+      ${coverMetadata}
       ${teaser}
     </div>
     ${renderStatusBookmark(book, status, state)}
