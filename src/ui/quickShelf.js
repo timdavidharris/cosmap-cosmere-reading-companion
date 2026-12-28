@@ -59,8 +59,8 @@ function renderRecommendationCard(recommendation, label, work, state) {
   return `
     <article class="journey-pick journey-pick-recommendation">
       <span class="journey-recommendation-label">${label}</span>
-      ${renderJourneySpine(work, title)}
       ${renderJourneyActions(work, state)}
+      ${renderJourneySpine(work, title)}
     </article>
   `;
 }
@@ -74,11 +74,11 @@ function renderStarterEntryCard(book, state) {
   const upNext = state.upNextIds.includes(book.id);
   return `
     <article class="journey-pick journey-pick-starter">
-      ${renderJourneySpine(book, title)}
       <div class="journey-recommendation-actions">
           <button type="button" class="journey-add-reading" data-reading="${escapeHtml(book.id)}" ${!canAdd || reading ? "disabled" : ""}>${reading ? "Currently Reading ✓" : "Add to Reading"}</button>
         <button type="button" class="journey-add-upnext" data-upnext="${escapeHtml(book.id)}" ${!canAdd || upNext ? "disabled" : ""}>${upNext ? "In Up Next ✓" : "Add to Up Next"}</button>
       </div>
+      ${renderJourneySpine(book, title)}
     </article>
   `;
 }
