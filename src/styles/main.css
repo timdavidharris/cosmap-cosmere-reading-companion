@@ -5126,7 +5126,7 @@ button,select,input {
   z-index: 1;
   width: 25%;
   bottom: -20px;
-  clip-path: polygon(0 0, 27px 0, 27px calc(100% - 21px), 19px calc(100% - 21px), 19px calc(100% - 5px), 27px calc(100% - 5px), 27px 100%, 0 100%);
+  clip-path: none;
   border-bottom: 1px solid rgba(20, 12, 5, .62);
   border-bottom-left-radius: 2px;
 }
