@@ -1973,6 +1973,9 @@ button,select,input {
 :root[data-theme="dark"] .book-details summary {
   color:#edf0eb;
 }
+:root[data-theme="dark"] .book-details-disclosure > summary {
+  color:var(--text-muted);
+}
 :root[data-theme="dark"] .book-details summary:hover {
   color:#fff;
 }
@@ -3928,13 +3931,11 @@ button,select,input {
   letter-spacing: .04em;
   text-transform: uppercase;
 }
-.book-details-insert {
+.book-details-disclosure {
   position: relative;
   z-index: 1;
-  display: grid;
-  gap: 10px;
   margin: -1px 10px 0 16px;
-  padding: 13px 14px 14px;
+  padding: 0;
   color: var(--text);
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -3942,13 +3943,35 @@ button,select,input {
   border-radius: 0 0 10px 10px;
   box-shadow: 0 5px 12px rgba(45, 39, 29, .045);
 }
-.book-details-heading {
+.book-details-disclosure > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 14px;
   color: var(--text-muted);
+  cursor: pointer;
   font-size: .68rem;
   font-weight: 800;
   letter-spacing: .09em;
+  list-style: none;
   text-transform: uppercase;
 }
+.book-details-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.book-details-disclosure[open] > summary {
+  border-bottom: 1px solid var(--border);
+}
+.book-details-disclosure[open] > summary span {
+  transform: rotate(45deg);
+}
+.book-details-disclosure .book-details-insert {
+  display: grid;
+  gap: 10px;
+  padding: 13px 14px 14px;
+  color: var(--text);
+}
+
 .book-detail-metadata {
   display: flex;
   flex-wrap: wrap;
