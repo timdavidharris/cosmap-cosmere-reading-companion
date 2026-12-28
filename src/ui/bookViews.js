@@ -342,6 +342,7 @@ function renderExtrasLibrary(state, books = BOOKS, collections = COLLECTIONS) {
             title: work.title,
             coverClass: "extra-work-cover",
             details,
+            collections,
           })}
         </article>
       </li>
@@ -474,6 +475,7 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
           startHere: renderStartHereBadge(book),
           teaser: renderTeaser(book),
           details,
+          collections,
         })}
       </article>
     `;
