@@ -5027,3 +5027,73 @@ button,select,input {
     right: -14px;
   }
 }
+
+/* Prototype book construction: front cover, paper block, then the back cover. */
+.book-cover-stack {
+  display: contents;
+}
+.book-cover-back,
+.book-cover-paper {
+  display: none;
+}
+#content-area .cards-grid > .book-card:first-child .book-cover-stack {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  margin: 0 8px 8px 0;
+}
+#content-area .cards-grid > .book-card:first-child .book-cover-back,
+#content-area .cards-grid > .book-card:first-child .book-cover-paper {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+#content-area .cards-grid > .book-card:first-child .book-cover-back {
+  z-index: 0;
+  top: 12px;
+  right: -13px;
+  bottom: -12px;
+  left: 12px;
+  border: 1px solid rgba(34, 22, 10, .78);
+  border-radius: 0 3px 3px 0;
+  background:
+    linear-gradient(90deg, #3e2814 0, #68451f 5px, #4c3218 100%);
+  box-shadow:
+    2px 5px 8px rgba(20, 12, 5, .24),
+    0 3px 0 rgba(25, 15, 6, .36);
+}
+#content-area .cards-grid > .book-card:first-child .book-cover-paper {
+  z-index: 1;
+  top: 8px;
+  right: -8px;
+  bottom: -8px;
+  left: 8px;
+  border: 1px solid rgba(112, 96, 70, .42);
+  border-left: 0;
+  border-radius: 0 1px 1px 0;
+  clip-path: polygon(calc(100% - 14px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 14px), calc(100% - 14px) calc(100% - 14px));
+  background:
+    repeating-linear-gradient(to bottom,
+      transparent 0 5px,
+      rgba(150, 132, 102, .12) 5px 6px),
+    linear-gradient(90deg,
+      #e9dfca 0,
+      #f4eddf 3px,
+      #f8f2e6 calc(100% - 2px),
+      #d8cbb4 100%);
+  box-shadow:
+    inset 2px 0 3px rgba(70, 55, 33, .12),
+    1px 2px 3px rgba(35, 24, 12, .14);
+}
+#content-area .cards-grid > .book-card:first-child .book-cover {
+  z-index: 2;
+  width: 100%;
+  margin: 0;
+  box-shadow:
+    0 14px 24px rgba(35, 24, 12, .20),
+    1px 2px 3px rgba(20, 12, 5, .20);
+}
+#content-area .cards-grid > .book-card:first-child .book-cover::after {
+  content: none;
+  display: none;
+}
