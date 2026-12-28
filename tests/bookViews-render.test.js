@@ -97,6 +97,8 @@ describe("book view rendering", () => {
     renderContent(createState("cards"));
     expect(contentArea.innerHTML.match(/class="book-status-bookmark/g)).toHaveLength(25);
     expect(contentArea.innerHTML.match(/class="book-cover-stack"/g)).toHaveLength(25);
+    expect(contentArea.innerHTML).toContain('<span class="book-lock-indicator" role="img" aria-label="Locked"></span>');
+    expect(contentArea.innerHTML).not.toContain('class="book-lock-indicator" aria-label="Locked">Locked</span>');
     const stackStart = contentArea.innerHTML.indexOf('class="book-cover-stack">');
     const backCover = contentArea.innerHTML.indexOf('class="book-cover-back" aria-hidden="true"></div>', stackStart);
     const paper = contentArea.innerHTML.indexOf('class="book-cover-paper" aria-hidden="true"></div>', backCover);
