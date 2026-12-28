@@ -60,6 +60,7 @@ describe("book view rendering", () => {
     expect(html).toMatch(/data-history-move="synthetic-second" data-direction="earlier" aria-label="Move Synthetic Second up from position 1" disabled/);
     expect(html).toMatch(/data-history-move="synthetic-first" data-direction="later" aria-label="Move Synthetic First down from position 2" disabled/);
     expect(html).toContain("not publication order or in-world chronology");
+    expect(html).toContain("journey-side-book-spine");
     expect(resultsSummary.textContent).toBe("2 completed works");
   });
 
@@ -79,9 +80,9 @@ describe("book view rendering", () => {
     expect(resultsSummary.textContent).toBe("25 of 25 books");
     expect(extrasArea.innerHTML).toContain("Extras &amp; System Essays");
     expect(extrasArea.innerHTML).toContain('class="book-card extra-work-card status-');
-    expect(extrasArea.innerHTML).toContain('class="book-title extra-work-title"');
-    expect(extrasArea.innerHTML).toContain('class="check-label"');
-    expect(extrasArea.innerHTML).toContain('class="meta-line"');
+    expect(extrasArea.innerHTML).toContain('class="book-title"');
+    expect(extrasArea.innerHTML).toContain('class="book-status-select"');
+    expect(extrasArea.innerHTML).toContain('class="book-details-insert"');
     expect(extrasArea.innerHTML.match(/class="extra-work-row[^"]*"/g)).toHaveLength(10);
     expect(contentArea.innerHTML).not.toContain("<strong>Cosmere connections</strong>");
     expect(contentArea.innerHTML).not.toContain("<strong>Key entities:</strong>");
@@ -178,10 +179,10 @@ describe("book view rendering", () => {
     expect(beforeCompletion).toContain('class="prereq-pill"');
     expect(beforeCompletion).not.toContain('class="relationship-link"');
     expect(beforeCompletion).toContain('data-jump="warbreaker"');
-    expect(beforeCompletion).not.toContain("Requires groundwork from:");
+    expect(beforeCompletion).not.toContain("Required prerequisites");
     expect(beforeCompletion).not.toContain("Related works");
     const visible = renderWorkRelationships(work, [work.id]);
-    expect(visible).toContain("Requires groundwork from:");
+    expect(visible).toContain("Required prerequisites");
     expect(visible).toContain("<strong>Recommended context:</strong>");
     expect(visible).toContain("Related works");
     expect(visible).toContain('data-jump="way-of-kings"');
@@ -200,7 +201,7 @@ describe("book view rendering", () => {
     renderContent(createState("cards"), [visibleWork]);
     expect(contentArea.innerHTML).not.toContain("<strong>Reading connections</strong>");
     expect(contentArea.innerHTML).toContain("<strong>Recommended context:</strong>");
-    expect(contentArea.innerHTML).not.toContain("Requires groundwork from:");
+    expect(contentArea.innerHTML).not.toContain("Required prerequisites");
     expect(contentArea.innerHTML).not.toContain("Related works");
 
     renderContent(createState("cards", [work.id]), [visibleWork]);
@@ -229,7 +230,7 @@ describe("book view rendering", () => {
   it("sorts all Essays after short stories in the Extras library", () => {
     stubDocument();
     renderContent(createState("cards"));
-    const titles = extrasArea.innerHTML.split('<h3 class="book-title extra-work-title">').slice(1)
+    const titles = extrasArea.innerHTML.split('<h3 class="book-title">').slice(1)
       .map((part) => part.split("</h3>")[0]);
     const firstEssayIndex = titles.findIndex((title) => title.includes("System Essay"));
     expect(firstEssayIndex).toBeGreaterThan(0);
@@ -245,7 +246,7 @@ describe("book view rendering", () => {
     expect(extras).toContain("Mistborn Era 1");
     expect(extras).toContain("Published 2011");
     expect(extras).toContain("22 pages");
-    expect(extras).toContain("Requires groundwork from:");
+    expect(extras).toContain("Required prerequisites");
     expect(extras).toContain('data-jump="elantris">Elantris</button>');
     expect(extras).toContain('data-jump="final-empire"');
     expect(extras).not.toContain("book-teaser");
@@ -289,9 +290,9 @@ describe("book view rendering", () => {
       return extrasArea.innerHTML.slice(start, end);
     };
     const unlockedExtra = getExtraRow("The Eleventh Metal");
-    expect(unlockedExtra).not.toContain("Requires groundwork from:");
+    expect(unlockedExtra).not.toContain("Required prerequisites");
     const lockedExtra = getExtraRow("The Scadrian System Essay");
-    expect(lockedExtra).toContain("Requires groundwork from:");
+    expect(lockedExtra).toContain("Required prerequisites");
     expect(lockedExtra).toContain("The Hero of Ages");
   });
 
@@ -385,14 +386,14 @@ describe("book view rendering", () => {
     const lockedCount = mainWorks.filter((book) => getStatus(book, []) === "locked").length;
     const detailsCount = mainWorks.filter((book) => getStatus(book, []) === "locked" || hasMainCharacterRoster(book)).length;
     expect(contentArea.innerHTML.match(/class="lore-box"/g) ?? []).toHaveLength(lockedCount);
-    expect(contentArea.innerHTML.match(/<details class="book-details">/g) ?? []).toHaveLength(detailsCount);
+    expect(contentArea.innerHTML.match(/class="book-details-insert"/g) ?? []).toHaveLength(mainWorks.length);
     expect(contentArea.innerHTML).toContain("Why wait?");
-    expect(contentArea.innerHTML).toContain("Requires Groundwork From:");
+    expect(contentArea.innerHTML).toContain("Required prerequisites");
     const unlockedBook = BOOKS.find((book) => getStatus(book, []) === "unlocked");
     expect(getWorkMetadataValue(unlockedBook, "browseCategories", [])).toEqual(unlockedBook.browseCategories);
   });
 
-  it("omits the expandable details section when a card has no prerequisite guidance or approved roster", () => {
+  it("keeps the details insert visible when a card has no prerequisite guidance or approved roster", () => {
     stubDocument();
     const bookWithoutDetails = {
       id: "synthetic-no-details",
@@ -408,8 +409,9 @@ describe("book view rendering", () => {
 
     renderContent(createState("cards"), [bookWithoutDetails]);
     expect(contentArea.innerHTML).toContain('id="book-synthetic-no-details"');
+    expect(contentArea.innerHTML).toContain('class="book-details-insert"');
+    expect(contentArea.innerHTML).toContain("Book details");
     expect(contentArea.innerHTML).not.toContain('<details class="book-details">');
-    expect(contentArea.innerHTML).not.toContain("Book details");
   });
 
   it("renders browse categories visibly on locked cards and in table rows", () => {
@@ -422,7 +424,7 @@ describe("book view rendering", () => {
     const card = contentArea.innerHTML;
     expect(card).toContain('aria-label="Browse categories"');
     for (const category of categories) expect(card).toContain(category.replaceAll("&", "&amp;"));
-    expect(card.indexOf("Browse categories")).toBeLessThan(card.indexOf('<details class="book-details">'));
+    expect(card.indexOf("Book details")).toBeLessThan(card.indexOf("Browse categories"));
 
     renderContent(createState("list"), [lockedBook]);
     expect(contentArea.innerHTML).toContain("<th>Browse categories</th>");
