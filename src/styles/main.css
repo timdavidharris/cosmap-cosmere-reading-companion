@@ -4503,7 +4503,7 @@ button,select,input {
   text-wrap: pretty;
 }
 .book-cover-world {
-  order: -1;
+  order: 0;
   max-width: calc(100% - 84px);
   min-height: 2.5em;
   font-size: .66rem;
