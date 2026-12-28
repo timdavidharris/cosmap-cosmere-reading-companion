@@ -29,7 +29,7 @@
   --purple-soft: rgba(117,99,138,.12);
   --locked: #777d78;
   --locked-soft: rgba(119,125,120,.12);
-  --radius: 5px;
+  --radius: 14px;
   --shadow-soft: 0 8px 24px rgba(65,45,22,.10);
 }
 * {
