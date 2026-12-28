@@ -4003,6 +4003,18 @@ button,select,input {
   transform: translateY(-50%);
   pointer-events: none;
 }
+.book-lock-padlock {
+  position: absolute;
+  z-index: 7;
+  top: 50%;
+  left: calc(50% + 10px);
+  display: block;
+  width: 48px;
+  height: 48px;
+  color: var(--gold);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
 .book-details-disclosure {
   position: relative;
   z-index: 1;
