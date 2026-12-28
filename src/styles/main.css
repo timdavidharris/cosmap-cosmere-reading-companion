@@ -5992,3 +5992,20 @@ input::placeholder {
     left: 7px;
   }
 }
+
+
+/* Reuse the book-cover padlock in the achievements modal's locked summary. */
+.achievements-locked-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.achievements-locked-summary .book-lock-indicator {
+  position: relative;
+  top: auto;
+  right: auto;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 34px;
+  transform: none;
+}
