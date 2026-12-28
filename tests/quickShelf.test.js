@@ -71,6 +71,19 @@ describe("reading journey shelves and recommendations", () => {
     expect(html).toContain("Currently Reading");
     expect(html).not.toContain("Start your Cosmere journey");
   });
+  it("renders curated shelf books as title-only spines with a separate View book button", () => {
+    const html = renderJourneyContent(
+      makeState({ readingIds: ["reading-work"] }),
+      { books: works, recommendations: { continueJourney: null, changeOfPace: null } },
+    );
+    const spineIndex = html.indexOf('<div class="journey-side-book-spine"><strong>Current title</strong></div>');
+    const viewIndex = html.indexOf('class="journey-pick-link" data-jump="reading-work">View book</button>');
+    expect(spineIndex).toBeGreaterThanOrEqual(0);
+    expect(viewIndex).toBeGreaterThan(spineIndex);
+    expect(html).not.toContain("journey-side-book-content");
+    expect(html).not.toContain("pick-status");
+    expect(html).not.toContain("pick-series");
+  });
   it("shows only reader-curated shelves, not arbitrary unlocked works", () => {
     const html=renderJourneyContent(makeState({readingIds:["reading-work"],upNextIds:["up-next-work"]}),{books:works,recommendations:{continueJourney:null,changeOfPace:null}});
     expect(html).toContain("Currently Reading");
