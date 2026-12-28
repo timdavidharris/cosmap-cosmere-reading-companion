@@ -97,7 +97,7 @@ describe("book view rendering", () => {
     renderContent(createState("cards"));
     expect(contentArea.innerHTML.match(/class="book-status-bookmark/g)).toHaveLength(25);
     expect(contentArea.innerHTML.match(/class="book-cover-stack"/g)).toHaveLength(25);
-    expect(contentArea.innerHTML).toContain('<svg class="book-lock-indicator" viewBox="0 0 110 72" role="img" aria-label="Locked" focusable="false"><path d="M0 12H56Q68 12 68 24V48Q68 60 56 60H0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(62 12) scale(2)"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g></svg>');
+    expect(contentArea.innerHTML).toContain('<svg class="book-lock-indicator" viewBox="0 0 110 72" role="img" aria-label="Locked" focusable="false"><path d="M110 12H54Q42 12 42 24V48Q42 60 54 60H110" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(26 12) scale(2)"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g></svg>');
     expect(contentArea.innerHTML).not.toContain('class="book-lock-indicator" aria-label="Locked">Locked</span>');
     const stackStart = contentArea.innerHTML.indexOf('class="book-cover-stack">');
     const backCover = contentArea.innerHTML.indexOf('class="book-cover-back" aria-hidden="true"></div>', stackStart);
