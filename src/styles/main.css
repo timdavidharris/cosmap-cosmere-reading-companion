@@ -5818,3 +5818,27 @@ input::placeholder {
 .journey-stat strong {
   color: var(--text);
 }
+
+
+/* Complete the paper-sheet treatment for the remaining application panels/dialogs. */
+.library-panel,
+.share-progress-dialog,
+.confirm-modal,
+.reading-status-dialog,
+.feedback-modal,
+.journey-panel > .journey-stats {
+  border: 3px double var(--border-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  box-shadow: 0 2px 3px rgba(66, 47, 25, .04), 0 8px 20px rgba(66, 47, 25, .075);
+}
+:root[data-theme="dark"] .library-panel,
+:root[data-theme="dark"] .share-progress-dialog,
+:root[data-theme="dark"] .confirm-modal,
+:root[data-theme="dark"] .reading-status-dialog,
+:root[data-theme="dark"] .feedback-modal,
+:root[data-theme="dark"] .journey-panel > .journey-stats {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .16), 0 9px 22px rgba(0, 0, 0, .22);
+}
