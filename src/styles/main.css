@@ -5305,3 +5305,53 @@ button,select,input {
     left: 10px;
   }
 }
+
+/* Reading Journey actions use notched bookmark-ribbon shapes. */
+#shelf-pills .journey-add-reading,
+#shelf-pills .journey-add-upnext {
+  position: relative;
+  min-height: 36px;
+  padding: 6px 17px 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%);
+  font: inherit;
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter .15s ease, transform .15s ease;
+}
+#shelf-pills .journey-add-reading {
+  color: #315b43;
+  background: #dce9dc;
+}
+#shelf-pills .journey-add-upnext {
+  color: #89502f;
+  background: #f0dfc8;
+}
+#shelf-pills .journey-add-reading:hover,
+#shelf-pills .journey-add-upnext:hover {
+  filter: brightness(.94);
+  transform: translateY(-1px);
+}
+#shelf-pills .journey-add-reading:focus-visible,
+#shelf-pills .journey-add-upnext:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+#shelf-pills .journey-add-reading:disabled,
+#shelf-pills .journey-add-upnext:disabled {
+  opacity: .72;
+  cursor: default;
+  transform: none;
+}
+:root[data-theme="dark"] #shelf-pills .journey-add-reading {
+  color: #d4e7d5;
+  background: #31513d;
+}
+:root[data-theme="dark"] #shelf-pills .journey-add-upnext {
+  color: #f0d4ad;
+  background: #60452f;
+}
