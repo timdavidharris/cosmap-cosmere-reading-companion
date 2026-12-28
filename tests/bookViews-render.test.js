@@ -216,7 +216,11 @@ describe("book view rendering", () => {
     renderContent(createState("cards"), [visibleWork]);
     expect(contentArea.innerHTML).not.toContain("<strong>Reading connections</strong>");
     expect(contentArea.innerHTML).toContain("<strong>Recommended context:</strong>");
-    expect(contentArea.innerHTML).not.toContain("Required prerequisites");
+    const visibleRelationshipSection = contentArea.innerHTML
+      .split('<section class="work-relationships lore-box"')[1]?.split("</section>")[0] ?? "";
+    expect(visibleRelationshipSection).toContain("<strong>Recommended context:</strong>");
+    expect(visibleRelationshipSection).not.toContain("Required prerequisites");
+    expect(visibleRelationshipSection).not.toContain('data-jump="way-of-kings"');
     expect(contentArea.innerHTML).not.toContain("Related works");
 
     renderContent(createState("cards", [work.id]), [visibleWork]);
@@ -485,7 +489,7 @@ describe("book view rendering", () => {
 
     stubDocument();
     renderContent(createState("cards"), [book]);
-    expect(contentArea.innerHTML).toContain('<details class="book-details">');
+    expect(contentArea.innerHTML).toContain('class="book-details-insert"');
     expect(contentArea.innerHTML).toContain("<strong>Characters hidden</strong>");
     expect(characters.every((name) => !contentArea.innerHTML.includes(name))).toBe(true);
 
