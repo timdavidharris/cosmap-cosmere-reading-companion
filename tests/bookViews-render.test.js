@@ -98,7 +98,20 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).toContain('<option value="read"');
     expect(contentArea.innerHTML).toContain('<option value="reading"');
     expect(contentArea.innerHTML).toContain('<option value="upnext"');
+    expect(contentArea.innerHTML).toContain('class="book-status-label" aria-hidden="true">Choose Status</span>');
     expect(contentArea.innerHTML).not.toContain('<details class="book-details">');
+
+    const readState = { ...createState("cards", ["final-empire"]) };
+    renderContent(readState);
+    expect(contentArea.innerHTML).toContain('class="book-status-label" aria-hidden="true">Read</span>');
+
+    const readingState = { ...createState("cards"), readingIds: ["final-empire"] };
+    renderContent(readingState);
+    expect(contentArea.innerHTML).toContain('class="book-status-label" aria-hidden="true">Currently Reading</span>');
+
+    const upNextState = { ...createState("cards"), upNextIds: ["final-empire"] };
+    renderContent(upNextState);
+    expect(contentArea.innerHTML).toContain('class="book-status-label" aria-hidden="true">Up Next</span>');
 
     expect(extrasArea.innerHTML.match(/class="book-status-bookmark/g)).toHaveLength(10);
     expect(extrasArea.innerHTML.match(/class="book-details-insert"/g)).toHaveLength(10);
