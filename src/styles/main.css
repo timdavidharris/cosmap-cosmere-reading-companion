@@ -4819,7 +4819,7 @@ button,select,input {
 
 
 /* PR #193 prototype: first library card only (390px mobile review). */
-#content-area .cards-grid > .book-card {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) {
   --prototype-cover: #76501f;
   --prototype-cover-deep: #4c3218;
   --prototype-cover-light: #986b2c;
@@ -4830,7 +4830,7 @@ button,select,input {
   background: transparent;
   box-shadow: none;
 }
-#content-area .cards-grid > .book-card .book-cover {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover {
   position: relative;
   z-index: 0;
   aspect-ratio: 2 / 3;
@@ -4860,7 +4860,7 @@ button,select,input {
     0 14px 24px rgba(35, 24, 12, .22),
     3px 4px 0 var(--prototype-cover-deep);
 }
-#content-area .cards-grid > .book-card .book-cover::before {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover::before {
   left: 0;
   top: 0;
   bottom: 0;
@@ -4880,7 +4880,7 @@ button,select,input {
     inset 1px 0 0 rgba(255,255,255,.18),
     inset -2px 0 3px rgba(0,0,0,.24);
 }
-#content-area .cards-grid > .book-card .book-cover::after {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover::after {
   z-index: -1;
   top: 8px;
   left: 8px;
@@ -4898,11 +4898,11 @@ button,select,input {
       #d9cfbb 5px 6px);
   box-shadow: 0 3px 0 var(--prototype-cover-deep), inset 2px 0 3px rgba(70, 55, 33, .22);
 }
-#content-area .cards-grid > .book-card .book-cover-world[aria-label^="System / Planet: Taldain"] {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-world[aria-label^="System / Planet: Taldain"] {
   color: var(--prototype-foil);
   font-weight: 700;
 }
-#content-area .cards-grid > .book-card .book-cover-content {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-content {
   position: relative;
   z-index: 1;
   min-height: 0;
@@ -4912,15 +4912,15 @@ button,select,input {
   color: var(--prototype-foil);
   text-align: center;
 }
-#content-area .cards-grid > .book-card .book-cover-world,
-#content-area .cards-grid > .book-card .book-cover-series,
-#content-area .cards-grid > .book-card .book-cover-collections,
-#content-area .cards-grid > .book-card .work-type-label,
-#content-area .cards-grid > .book-card .book-teaser {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-world,
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-series,
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-collections,
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .work-type-label,
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-teaser {
   color: rgba(255, 239, 202, .88);
   text-align: center;
 }
-#content-area .cards-grid > .book-card .book-cover .book-title {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover .book-title {
   max-width: 17ch;
   margin: 14px 0 2px;
   color: #fff0c9;
@@ -4930,23 +4930,23 @@ button,select,input {
   letter-spacing: .015em;
   text-shadow: 0 1px 1px rgba(20, 12, 5, .45);
 }
-#content-area .cards-grid > .book-card .book-cover .book-title::after {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover .book-title::after {
   margin-top: 11px;
   background: rgba(231, 207, 145, .72);
 }
-#content-area .cards-grid > .book-card .book-cover-series,
-#content-area .cards-grid > .book-card .book-cover-collections,
-#content-area .cards-grid > .book-card .work-type-label {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-series,
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-collections,
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .work-type-label {
   font-size: .76rem;
 }
-#content-area .cards-grid > .book-card .book-teaser {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-teaser {
   max-width: 31ch;
   margin-top: 3px;
   color: rgba(255, 239, 202, .86);
   font-size: .82rem;
   line-height: 1.45;
 }
-#content-area .cards-grid > .book-card .book-status-bookmark {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-status-bookmark {
   z-index: 4;
   top: -8px;
   right: 28px;
@@ -4965,38 +4965,38 @@ button,select,input {
   box-shadow: inset 1px 0 rgba(255,255,255,.18), inset -1px 0 rgba(0,0,0,.24);
   filter: drop-shadow(1px 3px 3px rgba(0,0,0,.28));
 }
-#content-area .cards-grid > .book-card .book-status-label {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-status-label {
   color: #fff0c9;
   font-size: .7rem;
   font-weight: 700;
   line-height: 1.2;
   text-shadow: 0 1px rgba(0,0,0,.35);
 }
-#content-area .cards-grid > .book-card .book-details-disclosure {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-details-disclosure {
   margin: 18px 8px 0 0;
 }
 @media (max-width: 420px) {
-  #content-area .cards-grid > .book-card {
+  :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) {
     padding-right: 10px;
   }
-  #content-area .cards-grid > .book-card .book-cover {
+  :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover {
     aspect-ratio: 2 / 3;
     min-height: 0;
     padding: 30px 18px 22px 43px;
     margin-right: 8px;
     border-radius: 2px 6px 6px 2px;
   }
-  #content-area .cards-grid > .book-card .book-cover::before {
+  :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover::before {
     width: 27px;
   }
-  #content-area .cards-grid > .book-card .book-cover-content {
+  :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-content {
     padding-top: 54px;
     gap: 8px;
   }
-  #content-area .cards-grid > .book-card .book-cover .book-title {
+  :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover .book-title {
     margin-top: 12px;
   }
-  #content-area .cards-grid > .book-card .book-status-bookmark {
+  :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-status-bookmark {
     right: 22px;
   }
 }
@@ -5006,10 +5006,10 @@ button,select,input {
 #content-area .cards-grid {
   overflow: visible;
 }
-#content-area .cards-grid > .book-card {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) {
   overflow: visible;
 }
-#content-area .cards-grid > .book-card .book-cover {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover {
   overflow: visible;
   /* Keep the cover board clearly above the paper with one soft contact shadow. */
   box-shadow:
@@ -5018,7 +5018,7 @@ button,select,input {
     0 14px 24px rgba(35, 24, 12, .20),
     3px 4px 0 var(--prototype-cover-deep);
 }
-#content-area .cards-grid > .book-card .book-cover::after {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover::after {
   z-index: -1;
   top: 8px;
   left: 8px;
@@ -5040,7 +5040,7 @@ button,select,input {
     1px 2px 3px rgba(35, 24, 12, .14);
 }
 @media (max-width: 420px) {
-  #content-area .cards-grid > .book-card .book-cover::after {
+  :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover::after {
     right: -14px;
   }
 }
@@ -5053,19 +5053,19 @@ button,select,input {
 .book-cover-paper {
   display: none;
 }
-#content-area .cards-grid > .book-card .book-cover-stack {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-stack {
   position: relative;
   display: block;
   isolation: isolate;
   margin: 0 8px 8px 0;
 }
-#content-area .cards-grid > .book-card .book-cover-back,
-#content-area .cards-grid > .book-card .book-cover-paper {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-back,
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-paper {
   position: absolute;
   display: block;
   pointer-events: none;
 }
-#content-area .cards-grid > .book-card .book-cover-back {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-back {
   z-index: 0;
   top: 12px;
   right: -20px;
@@ -5079,7 +5079,7 @@ button,select,input {
     2px 5px 8px rgba(20, 12, 5, .24),
     0 3px 0 rgba(25, 15, 6, .36);
 }
-#content-area .cards-grid > .book-card .book-cover-paper {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-paper {
   position: absolute;
   display: block;
   pointer-events: none;
@@ -5094,7 +5094,7 @@ button,select,input {
   background: #f4ecdf;
   box-shadow: none;
 }
-#content-area .cards-grid > .book-card .book-cover-paper-second {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-paper-second {
   z-index: 3;
   top: 8px;
   right: -8px;
@@ -5103,7 +5103,7 @@ button,select,input {
   border: 1px solid rgba(139, 119, 88, .72);
   background: #e9deca;
 }
-#content-area .cards-grid > .book-card .book-cover-paper-third {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-paper-third {
   z-index: 2;
   top: 10px;
   right: -11px;
@@ -5112,7 +5112,7 @@ button,select,input {
   border: 1px solid rgba(139, 119, 88, .72);
   background: #ded1ba;
 }
-#content-area .cards-grid > .book-card .book-cover-paper-fourth {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-paper-fourth {
   z-index: 1;
   top: 12px;
   right: -14px;
@@ -5121,7 +5121,7 @@ button,select,input {
   border: 1px solid rgba(139, 119, 88, .72);
   background: #d3c4aa;
 }
-#content-area .cards-grid > .book-card .book-cover {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover {
   z-index: 5;
   width: 100%;
   margin: 0;
@@ -5129,21 +5129,21 @@ button,select,input {
     0 14px 24px rgba(35, 24, 12, .20),
     1px 2px 3px rgba(20, 12, 5, .20);
 }
-#content-area .cards-grid > .book-card .book-cover::after {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover::after {
   content: none;
   display: none;
 }
 
 
 /* Close the prototype spine cleanly into the bottom cover edge. */
-#content-area .cards-grid > .book-card .book-cover::before {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover::before {
   border-bottom: 1px solid rgba(20, 12, 5, .62);
   border-bottom-left-radius: 2px;
 }
 
 
 /* Extend the lower spine corner to meet the back board. */
-#content-area .cards-grid > .book-card .book-cover::before {
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover::before {
   z-index: 1;
   width: 25%;
   bottom: -20px;
@@ -5843,7 +5843,8 @@ input::placeholder {
   box-shadow: 0 2px 3px rgba(0, 0, 0, .16), 0 9px 22px rgba(0, 0, 0, .22);
 }
 
-/* Extras cards use the same full-size portrait cover system as the main library. */
+/* Extras use the same portrait grid rhythm as the main library. Their
+   cover construction is shared above rather than approximated with overrides. */
 .extras-library-list {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr));
   align-items: start;
@@ -5851,13 +5852,4 @@ input::placeholder {
 }
 .extra-work-card {
   height: auto;
-  padding: 0 9px 11px 0;
-  isolation: isolate;
-}
-.extra-work-card .book-cover {
-  min-height: 0;
-  aspect-ratio: 3 / 4;
-}
-.extra-work-card .book-cover .book-title {
-  font-size: clamp(1.28rem, 1.8vw, 1.62rem);
 }
