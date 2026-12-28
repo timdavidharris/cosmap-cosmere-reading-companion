@@ -106,11 +106,11 @@ describe("book view rendering", () => {
 
     const readingState = { ...createState("cards"), readingIds: ["final-empire"] };
     renderContent(readingState);
-    expect(contentArea.innerHTML).toContain('class="book-status-label" aria-hidden="true">Currently Reading</span>');
+    expect(contentArea.innerHTML).toContain('class="book-status-label">Currently Reading</span>');
 
     const upNextState = { ...createState("cards"), upNextIds: ["final-empire"] };
     renderContent(upNextState);
-    expect(contentArea.innerHTML).toContain('class="book-status-label" aria-hidden="true">Up Next</span>');
+    expect(contentArea.innerHTML).toContain('class="book-status-label">Up Next</span>');
 
     expect(extrasArea.innerHTML.match(/class="book-status-bookmark/g)).toHaveLength(10);
     expect(extrasArea.innerHTML.match(/class="book-details-insert"/g)).toHaveLength(10);
