@@ -271,14 +271,18 @@ function renderBookCover(book, state, {
     ? '<span class="book-lock-indicator" aria-label="Locked">Locked</span>'
     : "";
 
-  return `<div class="book-cover ${coverClass}">
-    <div class="book-cover-content">
-      <h3 class="book-title">${escapeHtml(title)}</h3>
-      ${coverMetadata}
-      ${teaser}
+  return `<div class="book-cover-stack">
+    <div class="book-cover-back" aria-hidden="true"></div>
+    <div class="book-cover-paper" aria-hidden="true"></div>
+    <div class="book-cover ${coverClass}">
+      <div class="book-cover-content">
+        <h3 class="book-title">${escapeHtml(title)}</h3>
+        ${coverMetadata}
+        ${teaser}
+      </div>
+      ${renderStatusBookmark(book, status, state)}
+      ${lockIndicator}
     </div>
-    ${renderStatusBookmark(book, status, state)}
-    ${lockIndicator}
   </div>
   ${details}`;
 }
