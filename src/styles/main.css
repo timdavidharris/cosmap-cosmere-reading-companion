@@ -5062,7 +5062,7 @@ button,select,input {
   position: absolute;
   display: block;
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
   top: 6px;
   right: -5px;
   bottom: -5px;
@@ -5074,7 +5074,7 @@ button,select,input {
   box-shadow: none;
 }
 #content-area .cards-grid > .book-card:first-child .book-cover-paper-second {
-  z-index: 1;
+  z-index: 2;
   top: 8px;
   right: -8px;
   bottom: -8px;
@@ -5082,8 +5082,17 @@ button,select,input {
   border: 1px solid rgba(139, 119, 88, .72);
   background: #e9deca;
 }
+#content-area .cards-grid > .book-card:first-child .book-cover-paper-third {
+  z-index: 1;
+  top: 10px;
+  right: -11px;
+  bottom: -11px;
+  left: 8px;
+  border: 1px solid rgba(139, 119, 88, .72);
+  background: #ded1ba;
+}
 #content-area .cards-grid > .book-card:first-child .book-cover {
-  z-index: 3;
+  z-index: 4;
   width: 100%;
   margin: 0;
   box-shadow:
