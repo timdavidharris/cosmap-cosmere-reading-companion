@@ -5075,9 +5075,9 @@ button,select,input {
 }
 #content-area .cards-grid > .book-card:first-child .book-cover-paper-second {
   z-index: 1;
-  top: 11px;
-  right: -14px;
-  bottom: -14px;
+  top: 8px;
+  right: -8px;
+  bottom: -8px;
   left: 8px;
   border: 1px solid rgba(139, 119, 88, .72);
   background: #e9deca;
