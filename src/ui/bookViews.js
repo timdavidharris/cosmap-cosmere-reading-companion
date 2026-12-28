@@ -273,7 +273,6 @@ function renderBookCover(book, state, {
 
   return `<div class="book-cover ${coverClass}">
     <div class="book-cover-content">
-      <span class="book-cover-icon" aria-hidden="true">📙</span>
       <h3 class="book-title">${escapeHtml(title)}</h3>
       ${coverMetadata}
       ${teaser}
