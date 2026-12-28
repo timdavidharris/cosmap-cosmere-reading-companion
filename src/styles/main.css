@@ -5130,3 +5130,27 @@ button,select,input {
   border-bottom: 1px solid rgba(20, 12, 5, .62);
   border-bottom-left-radius: 2px;
 }
+
+
+/* Give the back board its own visible spine edge behind the front cover. */
+#content-area .cards-grid > .book-card:first-child .book-cover-back::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -8px;
+  width: 27px;
+  border: 1px solid rgba(34, 22, 10, .78);
+  border-right-color: rgba(20, 12, 5, .62);
+  border-radius: 2px 0 0 2px;
+  background:
+    linear-gradient(90deg,
+      rgba(255, 225, 165, .28),
+      rgba(22, 13, 5, .2) 28%,
+      rgba(20, 12, 5, .58) 78%,
+      rgba(244, 207, 137, .18)),
+    linear-gradient(90deg, #68451f, #3e2814);
+  box-shadow:
+    inset 1px 0 0 rgba(255,255,255,.14),
+    inset -2px 0 3px rgba(0,0,0,.24);
+}
