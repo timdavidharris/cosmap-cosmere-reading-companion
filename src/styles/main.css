@@ -4981,17 +4981,19 @@ button,select,input {
 }
 
 
-/* Rebuild the prototype page block as a full slab behind the front board.
-   The cover masks the slab's top and left; only its right and bottom faces show. */
-#content-area .cards-grid,
-#content-area .cards-grid > .book-card:first-child,
-#content-area .cards-grid > .book-card:first-child .book-cover {
+/* Refine the prototype fore-edge: a broad, quiet paper face, not pinched stripes. */
+#content-area .cards-grid {
+  overflow: visible;
+}
+#content-area .cards-grid > .book-card:first-child {
   overflow: visible;
 }
 #content-area .cards-grid > .book-card:first-child .book-cover {
+  overflow: visible;
+  /* Keep the cover board clearly above the paper with one soft contact shadow. */
   box-shadow:
-    5px 0 7px -5px rgba(22, 15, 8, .52),
-    0 7px 9px -6px rgba(22, 15, 8, .48),
+    5px 0 7px -5px rgba(22, 15, 8, .58),
+    0 7px 9px -6px rgba(22, 15, 8, .52),
     0 14px 24px rgba(35, 24, 12, .20),
     3px 4px 0 var(--prototype-cover-deep);
 }
@@ -5002,25 +5004,23 @@ button,select,input {
   right: -14px;
   bottom: -8px;
   width: auto;
-  border: 0;
+  border: 1px solid rgba(112, 96, 70, .42);
+  border-left: 0;
   border-radius: 0 1px 1px 0;
-  /* One solid page slab; its hidden top/left sit beneath the cover board. */
-  clip-path: none;
+  /* A substantial cream page block; only quiet horizontal page-layer hints. */
+  clip-path: polygon(calc(100% - 14px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 14px), calc(100% - 14px) calc(100% - 14px));
   background:
-    /* Fine page leaves run vertically down the exposed fore-edge. */
-    repeating-linear-gradient(to right,
-      rgba(255,255,255,.42) 0 1px,
-      rgba(155,139,112,.18) 1px 2px,
-      transparent 2px 4px),
+    repeating-linear-gradient(to bottom,
+      transparent 0 5px,
+      rgba(150, 132, 102, .12) 5px 6px),
     linear-gradient(90deg,
-      #e8ddc8 0,
-      #f5eedf 24%,
-      #eee5d4 82%,
-      #d6c8b0 100%);
+      #e9dfca 0,
+      #f4eddf 3px,
+      #f8f2e6 calc(100% - 2px),
+      #d8cbb4 100%);
   box-shadow:
-    0 0 0 2px var(--prototype-cover-deep),
-    inset 2px 0 3px rgba(70,55,33,.12),
-    1px 2px 3px rgba(35,24,12,.16);
+    inset 2px 0 3px rgba(70, 55, 33, .12),
+    1px 2px 3px rgba(35, 24, 12, .14);
 }
 @media (max-width: 420px) {
   #content-area .cards-grid > .book-card:first-child .book-cover::after {
