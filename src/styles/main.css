@@ -3996,8 +3996,8 @@ button,select,input {
   top: 50%;
   right: -13px;
   display: block;
-  width: 24px;
-  height: 24px;
+  width: 48px;
+  height: 48px;
   color: var(--gold);
   transform: translateY(-50%);
   pointer-events: none;
