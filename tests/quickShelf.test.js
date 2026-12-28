@@ -47,6 +47,8 @@ describe("reading journey shelves and recommendations", () => {
     const html=renderJourneyContent(makeState(),{books:works,recommendations:{continueJourney:null,changeOfPace:null}});
     expect(html).toContain("Start your Cosmere journey");
     expect(html).toContain("Starter standalone");
+    expect(html).toContain('<div class="journey-side-book-spine"><strong>Starter standalone</strong></div>');
+    expect(html.match(/class="journey-side-book-spine"/g)).toHaveLength(3);
     expect(html).toContain("Starter trilogy");
     expect(html).toContain("Starter epic");
     expect(html.match(/data-reading=/g)).toHaveLength(3);
