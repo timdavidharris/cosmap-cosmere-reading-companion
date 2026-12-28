@@ -70,6 +70,13 @@ export function renderTeaser(book) {
   return teaser ? `<p class="book-teaser">${escapeHtml(teaser)}</p>` : "";
 }
 
+function renderJourneyMiniBook(book) {
+  const title = book.title;
+  return `<button type="button" class="journey-mini-book" data-jump="${escapeHtml(book.id)}" aria-label="Open ${escapeHtml(title)}">
+    <span class="journey-mini-book-spine"><strong>${escapeHtml(title)}</strong></span>
+  </button>`;
+}
+
 const RELATIONSHIP_GROUPS = [
   { type: "required_prerequisite", label: "Required prerequisites" },
   { type: "recommended_context", label: "Recommended context" },
@@ -97,7 +104,7 @@ export function renderWorkRelationships(book, completedWorkIds = [], works = BOO
     return `<div class="relationship-group">
       <strong>${heading}</strong>
       <ul>${targets.map((target) => (
-        `<li><button type="button" class="prereq-pill" data-jump="${escapeHtml(target.id)}">${escapeHtml(target.title)}</button></li>`
+        `<li>${renderJourneyMiniBook(target)}</li>`
       )).join("")}</ul>
     </div>`;
   }).join("");
@@ -106,7 +113,7 @@ export function renderWorkRelationships(book, completedWorkIds = [], works = BOO
     <div class="relationship-group required-for-group">
       <strong>Required for:</strong>
       <ul>${requiredFor.map((dependent) => (
-        `<li><button type="button" class="prereq-pill" data-jump="${escapeHtml(dependent.id)}">${escapeHtml(dependent.title)}</button></li>`
+        `<li>${renderJourneyMiniBook(dependent)}</li>`
       )).join("")}</ul>
     </div>`;
 
@@ -155,7 +162,7 @@ export function renderPrerequisitePills(missing, visible = true) {
   }
 
   const pills = missing.map((book) =>
-    `<button type="button" class="prereq-pill" data-jump="${escapeHtml(book.id)}">${escapeHtml(book.title)}</button>`
+    `${renderJourneyMiniBook(book)}`
   ).join("");
 
   return `<div class="prereq-pills">${pills}</div>`;
