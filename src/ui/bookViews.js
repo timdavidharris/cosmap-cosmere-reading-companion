@@ -209,6 +209,10 @@ function renderStatusBookmark(book, status, state) {
   const title = getWorkMetadataValue(book, "title", state.completed) ?? "this work";
   const isMainWork = isMainProgressWork(book);
   const locked = status === "locked";
+  const statusLabel = value === "read" ? "Read"
+    : value === "reading" ? "Currently Reading"
+      : value === "upnext" ? "Up Next"
+        : locked ? "Locked" : "Choose Status";
   const options = [
     `<option value="" ${value === "" ? "selected" : ""}>${locked ? "Locked · Choose status" : "Choose status"}</option>`,
     `<option value="read" ${value === "read" ? "selected" : ""}>Read</option>`,
@@ -219,6 +223,7 @@ function renderStatusBookmark(book, status, state) {
   ].join("");
 
   return `<label class="book-status-bookmark ${value ? `is-${value}` : locked ? "is-locked" : ""}">
+    <span class="book-status-label" aria-hidden="true">${statusLabel}</span>
     <span class="visually-hidden">Reading status</span>
     <select class="book-status-select" data-book-status="${escapeHtml(book.id)}" aria-label="Reading status for ${escapeHtml(title)}">
       ${options}
