@@ -81,7 +81,7 @@ describe("book view rendering", () => {
     expect(extrasArea.innerHTML).toContain("Extras &amp; System Essays");
     expect(extrasArea.innerHTML).toContain('class="book-card extra-work-card status-');
     expect(extrasArea.innerHTML).toContain('class="book-title"');
-    expect(extrasArea.innerHTML).toContain('class="book-status-select"');
+    expect(extrasArea.innerHTML).toContain('data-book-status="');
     expect(extrasArea.innerHTML).toContain('class="book-details-insert"');
     expect(extrasArea.innerHTML.match(/class="extra-work-row[^"]*"/g)).toHaveLength(10);
     expect(contentArea.innerHTML).not.toContain("<strong>Cosmere connections</strong>");
@@ -95,10 +95,8 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML.match(/class="book-status-bookmark/g)).toHaveLength(25);
     expect(contentArea.innerHTML.match(/class="book-details-insert"/g)).toHaveLength(25);
     expect(contentArea.innerHTML).toContain('data-book-status="');
-    expect(contentArea.innerHTML).toContain('<option value="read"');
-    expect(contentArea.innerHTML).toContain('<option value="reading"');
-    expect(contentArea.innerHTML).toContain('<option value="upnext"');
-    expect(contentArea.innerHTML).toContain('class="book-status-label" aria-hidden="true">Choose Status</span>');
+    expect(contentArea.innerHTML).toContain('aria-haspopup="dialog" aria-controls="reading-status-modal"');
+    expect(contentArea.innerHTML).toContain('class="book-status-label">Choose Status</span>');
     expect(contentArea.innerHTML).not.toContain('<details class="book-details">');
 
     const readState = { ...createState("cards", ["final-empire"]) };
