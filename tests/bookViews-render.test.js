@@ -606,8 +606,8 @@ describe("series and collection metadata presentation", () => {
     const teaserIndex = cover.indexOf("A concise approved teaser.");
     expect([titleIndex, worldIndex, seriesIndex, collectionIndex, workTypeIndex, teaserIndex]
       .every((index) => index >= 0)).toBe(true);
-    expect([titleIndex, worldIndex, seriesIndex, collectionIndex, workTypeIndex, teaserIndex])
-      .toEqual([...([titleIndex, worldIndex, seriesIndex, collectionIndex, workTypeIndex, teaserIndex])].sort((a, b) => a - b));
+    expect([titleIndex, seriesIndex, workTypeIndex, worldIndex, collectionIndex, teaserIndex])
+      .toEqual([...([titleIndex, seriesIndex, workTypeIndex, worldIndex, collectionIndex, teaserIndex])].sort((a, b) => a - b));
     expect(cover).not.toContain("book-detail-world");
     expect(cover).not.toContain("book-detail-series");
 
