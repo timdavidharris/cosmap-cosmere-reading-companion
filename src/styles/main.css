@@ -4740,3 +4740,58 @@ button,select,input {
     width: 14px;
   }
 }
+
+
+/* Chunky, low-noise page stack inspired by the book emoji silhouette. */
+:root {
+  --page-base: #eee8da;
+  --page-line: #d8d0c1;
+  --page-shadow: rgba(45, 38, 27, .24);
+  --page-edge-highlight: rgba(255, 255, 255, .58);
+}
+:root[data-theme="dark"] {
+  --page-base: #303a35;
+  --page-line: #3b4640;
+  --page-shadow: rgba(0, 0, 0, .48);
+  --page-edge-highlight: rgba(210, 222, 211, .10);
+}
+.book-cover {
+  /* Offset slabs create one continuous, chunky L along the fore-edge and foot. */
+  box-shadow:
+    3px 4px 0 var(--page-base),
+    5px 6px 0 var(--page-line),
+    8px 10px 0 color-mix(in srgb, var(--page-base) 78%, var(--page-line) 22%),
+    0 13px 22px var(--page-shadow),
+    inset 1px 0 0 rgba(255,255,255,.48);
+}
+.book-cover::after {
+  /* A calm paper face with one outer crease—no high-frequency striping. */
+  top: 4px;
+  right: -11px;
+  bottom: -4px;
+  width: 15px;
+  border: 0;
+  border-radius: 0 2px 2px 0;
+  background:
+    linear-gradient(90deg,
+      var(--page-shadow) 0,
+      transparent 5px,
+      transparent calc(100% - 3px),
+      var(--page-line) calc(100% - 3px),
+      var(--page-edge-highlight) 100%),
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--page-base) 78%, var(--page-line) 22%),
+      var(--page-base) 24%,
+      var(--page-base) 76%,
+      color-mix(in srgb, var(--page-base) 76%, var(--page-line) 24%));
+  box-shadow:
+    inset 3px 0 5px -3px var(--page-shadow),
+    1px 2px 2px var(--page-shadow);
+  z-index: 0;
+}
+@media (max-width: 420px) {
+  .book-cover::after {
+    right: -10px;
+    width: 14px;
+  }
+}
