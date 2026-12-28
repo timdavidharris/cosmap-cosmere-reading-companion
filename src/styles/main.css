@@ -4695,3 +4695,48 @@ button,select,input {
 @media (max-width: 600px) {
   .book-cover .book-title { margin-top: 28px; }
 }
+
+
+/* Recessed page block: paper sits behind the hardcover boards, not in a frame. */
+.book-cover {
+  /* The board overhang is visible at the fore-edge and along the bottom lip. */
+  box-shadow:
+    inset 1px 0 0 rgba(255,255,255,.58),
+    2px 3px 0 color-mix(in srgb, var(--surface-2) 70%, var(--border) 30%),
+    4px 6px 0 var(--border),
+    7px 10px 0 color-mix(in srgb, var(--surface-2) 76%, var(--border) 24%),
+    0 13px 22px rgba(30, 26, 20, .12);
+}
+.book-cover::after {
+  /* Narrow, square-cornered page edges, inset from the cover's top and bottom. */
+  top: 4px;
+  right: -11px;
+  bottom: -4px;
+  width: 15px;
+  border: 0;
+  border-radius: 0 2px 2px 0;
+  background:
+    linear-gradient(90deg,
+      rgba(12, 16, 24, .38) 0,
+      rgba(12, 16, 24, .14) 4px,
+      transparent 9px),
+    linear-gradient(180deg,
+      rgba(18, 22, 30, .18) 0,
+      rgba(245, 238, 220, .10) 22%,
+      rgba(245, 238, 220, .18) 52%,
+      rgba(18, 22, 30, .16) 100%),
+    repeating-linear-gradient(to bottom,
+      color-mix(in srgb, var(--surface) 84%, #e8ddc5 16%) 0 2px,
+      color-mix(in srgb, var(--border) 54%, var(--surface) 46%) 2px 3px);
+  box-shadow:
+    inset 4px 0 6px -3px rgba(0,0,0,.42),
+    1px 2px 2px rgba(0,0,0,.12),
+    0 3px 0 -1px color-mix(in srgb, var(--border) 78%, var(--surface) 22%);
+  z-index: 0;
+}
+@media (max-width: 420px) {
+  .book-cover::after {
+    right: -10px;
+    width: 14px;
+  }
+}
