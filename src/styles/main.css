@@ -3989,45 +3989,18 @@ button,select,input {
   .reading-status-options { gap: 7px; }
   .book-status-option { min-height: 120px; padding: 14px 5px 25px; font-size: .8rem; }
 }
-/* Locked covers get a small brass diary-style padlock on the fore-edge. */
+/* Locked covers reuse the simple outlined padlock from the achievements modal. */
 .book-lock-indicator {
   position: absolute;
   z-index: 5;
   top: 50%;
   right: -13px;
   display: block;
-  width: 30px;
-  height: 34px;
+  width: 24px;
+  height: 24px;
+  color: var(--gold);
   transform: translateY(-50%);
   pointer-events: none;
-}
-.book-lock-indicator::before {
-  position: absolute;
-  top: 0;
-  left: 8px;
-  width: 12px;
-  height: 16px;
-  border: 3px solid var(--gold);
-  border-bottom: 0;
-  border-radius: 9px 9px 0 0;
-  content: "";
-}
-.book-lock-indicator::after {
-  position: absolute;
-  right: 1px;
-  bottom: 0;
-  left: 1px;
-  height: 21px;
-  border: 0;
-  border-radius: 6px;
-  background:
-    radial-gradient(ellipse at 50% 42%, var(--leather-deep) 0 2px, transparent 2.5px),
-    linear-gradient(90deg, rgba(255,255,255,.42), transparent 38%, rgba(76,50,24,.14)),
-    linear-gradient(145deg, var(--gold-foil), var(--gold) 72%, var(--leather-light));
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.62),
-    0 2px 4px rgba(48,32,16,.24);
-  content: "";
 }
 .book-details-disclosure {
   position: relative;
@@ -4565,7 +4538,6 @@ button,select,input {
   z-index: 2;
   right: 16px;
   bottom: 15px;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
 }
 .book-details-disclosure {
   margin: -1px 13px 0 17px;
