@@ -3,6 +3,12 @@ import { getReadingRecommendations } from "../lib/recommendations.js";
 import { START_HERE_BOOK_IDS } from "../lib/starterBooks.js";
 import { escapeHtml } from "../lib/html.js";
 
+export function renderJourneySeries(book, completedWorkIds = []) {
+  const series = getWorkMetadataValue(book, "series", completedWorkIds);
+  if (typeof series !== "string" || series.trim() === "") return "";
+  return `<span class="pick-series">${escapeHtml(series)}</span>`;
+}
+
 function renderJourneySpine(title) {
   return `
     <div class="journey-side-book" aria-label="Book: ${escapeHtml(title)}">
@@ -15,7 +21,18 @@ function renderViewBookButton(book) {
   return `<button type="button" class="journey-pick-link" data-jump="${escapeHtml(book.id)}">View book</button>`;
 }
 
-function renderShelfCategory(title, books, state, statusLabel) {
+function renderJourneyCard(book, state) {
+  const title = getWorkMetadataValue(book, "title", state.completed);
+  if (typeof title !== "string" || title.trim() === "") return "";
+  return `
+    <article class="journey-pick journey-pick-shelf">
+      ${renderJourneySpine(title)}
+      ${renderViewBookButton(book)}
+    </article>
+  `;
+}
+
+function renderShelfCategory(title, books, state) {
   if (books.length === 0) return "";
   return `
     <section class="journey-shelf-category" aria-label="${title}">
@@ -116,8 +133,8 @@ export function renderJourneyContent(state, {
   ].filter(Boolean);
 
   return [
-    renderShelfCategory("Currently Reading", currentlyReading, state, "Currently reading"),
-    renderShelfCategory("Up Next", upNext, state, "Up next"),
+    renderShelfCategory("Currently Reading", currentlyReading, state),
+    renderShelfCategory("Up Next", upNext, state),
     showStarterEntries ? renderStarterEntryState(state, available) : "",
     recommendationCards.length
       ? `<section class="journey-shelf-category journey-recommendations" aria-label="Recommendations">
