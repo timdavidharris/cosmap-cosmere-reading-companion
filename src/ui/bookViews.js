@@ -269,10 +269,10 @@ function renderBookCover(book, state, {
 } = {}) {
   const world = getWorkMetadataValue(book, "world", state.completed) ?? book.world ?? "";
   const coverMetadata = [
-    world ? `<div class="book-cover-world" aria-label="System / Planet: ${escapeHtml(world)}">${escapeHtml(world)}${startHere}</div>` : startHere,
     renderSeriesMetadata(book, "book-cover-series"),
-    renderCollectionMetadata(book, collections, "book-cover-collections"),
     renderWorkType(book, state.completed),
+    world ? `<div class="book-cover-world" aria-label="System / Planet: ${escapeHtml(world)}">${escapeHtml(world)}${startHere}</div>` : startHere,
+    renderCollectionMetadata(book, collections, "book-cover-collections"),
   ].filter(Boolean).join("");
   const lockIndicator = status === "locked"
     ? '<svg class="book-lock-padlock" viewBox="0 0 24 24" role="img" aria-label="Locked" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
