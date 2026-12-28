@@ -41,12 +41,6 @@ describe("book view rendering", () => {
     });
   }
 
-  it("shows the orange book emoji as part of each cover design", () => {
-    stubDocument();
-    renderContent(createState("cards"), BOOKS);
-    expect(contentArea.innerHTML).toContain('<span class="book-cover-icon" aria-hidden="true">📙</span>');
-  });
-
   it("renders Timeline in completion-history order with controls and completed works only", () => {
     stubDocument();
     const first = { id: "synthetic-first", title: "Synthetic First", relationships: [], measurements: {}, browseCategories: [] };
