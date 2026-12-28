@@ -4871,7 +4871,8 @@ button,select,input {
   /* A connected L-shaped page edge: fore-edge and foot, with fine page rules. */
   clip-path: polygon(calc(100% - 14px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 14px), calc(100% - 14px) calc(100% - 14px));
   background:
-    repeating-linear-gradient(to bottom,
+    /* Page edges run vertically, from the top of the fore-edge down to the foot. */
+    repeating-linear-gradient(to right,
       #f7f0df 0 5px,
       #d9cfbb 5px 6px);
   box-shadow: 0 3px 0 var(--prototype-cover-deep), inset 2px 0 3px rgba(70, 55, 33, .22);
