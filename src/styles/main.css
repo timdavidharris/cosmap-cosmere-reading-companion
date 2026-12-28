@@ -4940,7 +4940,7 @@ button,select,input {
   margin: 14px 0 2px;
   color: #fff0c9;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.45rem, 6vw, 1.8rem);
+  font-size: clamp(1.65rem, 6.5vw, 2.05rem);
   line-height: 1.15;
   letter-spacing: .015em;
   text-shadow: 0 1px 1px rgba(20, 12, 5, .45);
