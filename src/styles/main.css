@@ -5053,9 +5053,9 @@ button,select,input {
   top: 12px;
   right: -13px;
   bottom: -12px;
-  left: 12px;
+  left: 0;
   border: 1px solid rgba(34, 22, 10, .78);
-  border-radius: 0 3px 3px 0;
+  border-radius: 3px;
   background:
     linear-gradient(90deg, #3e2814 0, #68451f 5px, #4c3218 100%);
   box-shadow:
