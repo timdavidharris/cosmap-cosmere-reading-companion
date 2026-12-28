@@ -4795,3 +4795,184 @@ button,select,input {
     width: 14px;
   }
 }
+
+
+/* PR #193 prototype: first library card only (390px mobile review). */
+#content-area .cards-grid > .book-card:first-child {
+  --prototype-cover: #76501f;
+  --prototype-cover-deep: #4c3218;
+  --prototype-cover-light: #986b2c;
+  --prototype-foil: #e7cf91;
+  padding: 0 10px 10px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#content-area .cards-grid > .book-card:first-child .book-cover {
+  position: relative;
+  z-index: 0;
+  aspect-ratio: 2 / 3;
+  min-height: 0;
+  margin: 0 8px 8px 0;
+  padding: 34px 22px 24px 48px;
+  overflow: visible;
+  border: 1px solid color-mix(in srgb, var(--prototype-cover-deep) 80%, black);
+  border-radius: 2px 6px 6px 2px;
+  color: var(--prototype-foil);
+  background:
+    /* pressed hinge groove, just inside the spine */
+    linear-gradient(90deg,
+      transparent 0 27px,
+      rgba(20, 12, 5, .76) 27px 29px,
+      rgba(236, 204, 133, .28) 29px 30px,
+      transparent 30px),
+    /* quiet woven cloth grain */
+    repeating-linear-gradient(0deg,
+      rgba(255,255,255,.018) 0 1px,
+      rgba(0,0,0,.025) 1px 2px),
+    repeating-linear-gradient(90deg,
+      rgba(255,255,255,.018) 0 1px,
+      rgba(0,0,0,.02) 1px 3px),
+    linear-gradient(135deg, var(--prototype-cover-light), var(--prototype-cover) 42%, var(--prototype-cover-deep));
+  box-shadow:
+    0 14px 24px rgba(35, 24, 12, .22),
+    3px 4px 0 var(--prototype-cover-deep);
+}
+#content-area .cards-grid > .book-card:first-child .book-cover::before {
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 27px;
+  border: 0;
+  border-right: 1px solid rgba(20, 12, 5, .62);
+  border-radius: 2px 0 0 2px;
+  background:
+    linear-gradient(90deg,
+      rgba(255, 225, 165, .34),
+      rgba(22, 13, 5, .18) 28%,
+      rgba(20, 12, 5, .56) 78%,
+      rgba(244, 207, 137, .22)),
+    linear-gradient(180deg, var(--prototype-cover-light), var(--prototype-cover-deep));
+  box-shadow:
+    inset 1px 0 0 rgba(255,255,255,.18),
+    inset -2px 0 3px rgba(0,0,0,.24);
+}
+#content-area .cards-grid > .book-card:first-child .book-cover::after {
+  z-index: -1;
+  top: 8px;
+  right: -8px;
+  bottom: -8px;
+  width: 16px;
+  border: 0;
+  border-radius: 0 2px 2px 0;
+  /* A connected L-shaped page edge: fore-edge and foot, with fine page rules. */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 14px), calc(100% - 14px) calc(100% - 14px));
+  background:
+    repeating-linear-gradient(to bottom,
+      #f7f0df 0 5px,
+      #d9cfbb 5px 6px);
+  box-shadow: inset 2px 0 3px rgba(70, 55, 33, .22);
+}
+#content-area .cards-grid > .book-card:first-child .book-cover-world[aria-label^="System / Planet: Taldain"] {
+  color: var(--prototype-foil);
+  font-weight: 700;
+}
+#content-area .cards-grid > .book-card:first-child .book-cover-content {
+  position: relative;
+  z-index: 1;
+  min-height: 0;
+  justify-content: flex-start;
+  gap: 9px;
+  padding: 58px 0 0;
+  color: var(--prototype-foil);
+  text-align: center;
+}
+#content-area .cards-grid > .book-card:first-child .book-cover-world,
+#content-area .cards-grid > .book-card:first-child .book-cover-series,
+#content-area .cards-grid > .book-card:first-child .book-cover-collections,
+#content-area .cards-grid > .book-card:first-child .work-type-label,
+#content-area .cards-grid > .book-card:first-child .book-teaser {
+  color: rgba(255, 239, 202, .88);
+  text-align: center;
+}
+#content-area .cards-grid > .book-card:first-child .book-cover .book-title {
+  max-width: 17ch;
+  margin: 14px 0 2px;
+  color: #fff0c9;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.45rem, 6vw, 1.8rem);
+  line-height: 1.15;
+  letter-spacing: .015em;
+  text-shadow: 0 1px 1px rgba(20, 12, 5, .45);
+}
+#content-area .cards-grid > .book-card:first-child .book-cover .book-title::after {
+  margin-top: 11px;
+  background: rgba(231, 207, 145, .72);
+}
+#content-area .cards-grid > .book-card:first-child .book-cover-series,
+#content-area .cards-grid > .book-card:first-child .book-cover-collections,
+#content-area .cards-grid > .book-card:first-child .work-type-label {
+  font-size: .76rem;
+}
+#content-area .cards-grid > .book-card:first-child .book-teaser {
+  max-width: 31ch;
+  margin-top: 3px;
+  color: rgba(255, 239, 202, .86);
+  font-size: .82rem;
+  line-height: 1.45;
+}
+#content-area .cards-grid > .book-card:first-child .book-status-bookmark {
+  z-index: 4;
+  top: -8px;
+  right: 28px;
+  width: 94px;
+  min-width: 94px;
+  height: 88px;
+  padding: 17px 8px 24px;
+  border: 1px solid rgba(231, 207, 145, .64);
+  border-top: 0;
+  border-radius: 0 0 2px 2px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 72% 88%, 50% 100%, 28% 88%, 0 100%);
+  color: #f8e6bd;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #4c3218, #8a6028 48%, #4c3218);
+  box-shadow: inset 1px 0 rgba(255,255,255,.18), inset -1px 0 rgba(0,0,0,.24);
+  filter: drop-shadow(1px 3px 3px rgba(0,0,0,.28));
+}
+#content-area .cards-grid > .book-card:first-child .book-status-label {
+  color: #fff0c9;
+  font-size: .7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: 0 1px rgba(0,0,0,.35);
+}
+#content-area .cards-grid > .book-card:first-child .book-details-disclosure {
+  margin: 8px 8px 0 0;
+}
+@media (max-width: 420px) {
+  #content-area .cards-grid > .book-card:first-child {
+    padding-right: 10px;
+  }
+  #content-area .cards-grid > .book-card:first-child .book-cover {
+    aspect-ratio: 2 / 3;
+    min-height: 0;
+    padding: 30px 18px 22px 43px;
+    margin-right: 8px;
+    border-radius: 2px 6px 6px 2px;
+  }
+  #content-area .cards-grid > .book-card:first-child .book-cover::before {
+    width: 27px;
+  }
+  #content-area .cards-grid > .book-card:first-child .book-cover-content {
+    padding-top: 54px;
+    gap: 8px;
+  }
+  #content-area .cards-grid > .book-card:first-child .book-cover .book-title {
+    margin-top: 12px;
+  }
+  #content-area .cards-grid > .book-card:first-child .book-status-bookmark {
+    right: 22px;
+  }
+}
