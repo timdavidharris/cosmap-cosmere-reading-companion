@@ -443,6 +443,7 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).toContain('<summary>Book details <span aria-hidden="true">＋</span></summary>');
     expect(contentArea.innerHTML).toContain("Why wait?");
     expect(contentArea.innerHTML).toContain("Required prerequisites");
+    expect(contentArea.innerHTML).toContain('class="journey-mini-book"');
     const unlockedBook = BOOKS.find((book) => getStatus(book, []) === "unlocked");
     expect(getWorkMetadataValue(unlockedBook, "browseCategories", [])).toEqual(unlockedBook.browseCategories);
   });
