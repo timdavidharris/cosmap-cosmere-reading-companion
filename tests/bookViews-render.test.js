@@ -177,6 +177,7 @@ describe("book view rendering", () => {
     const connections = renderWorkRelationships(source, [], works);
     expect(connections).toContain("<strong>Required for:</strong>");
     expect(connections).toContain("Synthetic First Dependent");
+    expect(connections).toContain('class="journey-mini-book"');
     expect(connections).toContain("Synthetic Multi-Prerequisite Dependent");
     expect(connections).not.toContain("Ready now");
     expect(connections).not.toContain("Still needs groundwork");
@@ -224,7 +225,7 @@ describe("book view rendering", () => {
     const beforeCompletion = renderWorkRelationships(work, []);
     expect(beforeCompletion).toContain("<strong>Recommended context:</strong>");
     expect(beforeCompletion).toContain('class="work-relationships lore-box"');
-    expect(beforeCompletion).toContain('class="prereq-pill"');
+    expect(beforeCompletion).toContain('class="journey-mini-book"');
     expect(beforeCompletion).not.toContain('class="relationship-link"');
     expect(beforeCompletion).toContain('data-jump="warbreaker"');
     expect(beforeCompletion).not.toContain("Required prerequisites");
