@@ -544,7 +544,7 @@ describe("series and collection metadata presentation", () => {
   const syntheticWorks = [
     { id: "series-only", title: "Series Only", series: "Synthetic Series", world: "Synthetic", publicationDate: "2000-01-01", relationships: [], measurements: {}, browseCategories: [], browseOrder: 1 },
     { id: "collection-only", title: "Collection Only", world: "Synthetic", publicationDate: "2000-01-01", relationships: [], measurements: {}, browseCategories: [], browseOrder: 2 },
-    { id: "both", title: "Both Metadata Types", series: "Synthetic Series", world: "Synthetic", publicationDate: "2000-01-01", relationships: [], measurements: {}, browseCategories: [], browseOrder: 3 },
+    { id: "both", title: "Both Metadata Types", series: "Synthetic Series", world: "Synthetic", workType: "Novella", publicationDate: "2000-01-01", teaser: { text: "A concise approved teaser.", review: { factualVerification: "approved", spoilerReview: "approved", approval: "approved" } }, relationships: [], measurements: {}, browseCategories: [], browseOrder: 3 },
     { id: "neither", title: "Neither Metadata Type", world: "Synthetic", publicationDate: "2000-01-01", relationships: [], measurements: {}, browseCategories: [], browseOrder: 4 },
   ];
   const syntheticCollections = [
@@ -558,6 +558,20 @@ describe("series and collection metadata presentation", () => {
     expect(contentArea.innerHTML).toContain('aria-label="Series: Synthetic Series"');
     expect(contentArea.innerHTML).toContain('aria-label="Collections: Synthetic Collection A, Synthetic Collection B"');
     expect(contentArea.innerHTML).toContain('aria-label="Collections: Synthetic Collection A"');
+
+    const cover = contentArea.innerHTML.split('id="book-both"')[1].split("</article>")[0];
+    const titleIndex = cover.indexOf('<h3 class="book-title">Both Metadata Types</h3>');
+    const worldIndex = cover.indexOf('aria-label="System / Planet: Synthetic"');
+    const seriesIndex = cover.indexOf('aria-label="Series: Synthetic Series"');
+    const collectionIndex = cover.indexOf('aria-label="Collections: Synthetic Collection A, Synthetic Collection B"');
+    const workTypeIndex = cover.indexOf('aria-label="Work type: Novella"');
+    const teaserIndex = cover.indexOf("A concise approved teaser.");
+    expect([titleIndex, worldIndex, seriesIndex, collectionIndex, workTypeIndex, teaserIndex]
+      .every((index) => index >= 0)).toBe(true);
+    expect([titleIndex, worldIndex, seriesIndex, collectionIndex, workTypeIndex, teaserIndex])
+      .toEqual([...([titleIndex, worldIndex, seriesIndex, collectionIndex, workTypeIndex, teaserIndex])].sort((a, b) => a - b));
+    expect(cover).not.toContain("book-detail-world");
+    expect(cover).not.toContain("book-detail-series");
 
     renderContent(createState("list"), syntheticWorks, syntheticCollections);
     expect(contentArea.innerHTML).toContain("<strong>Series:</strong> Synthetic Series");
