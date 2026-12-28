@@ -4123,3 +4123,28 @@ button,select,input {
     padding: 10px;
   }
 }
+
+
+.reading-timeline-entry {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.reading-timeline-entry .journey-side-book {
+  width: 100%;
+}
+.reading-timeline-entry .journey-side-book-content {
+  align-items: flex-start;
+}
+.reading-timeline-entry .reading-timeline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.reading-timeline-entry .timeline-move-btn {
+  min-height: 32px;
+  padding: 5px 9px;
+  font-size: .72rem;
+}
