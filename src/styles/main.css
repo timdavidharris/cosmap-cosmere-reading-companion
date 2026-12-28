@@ -5097,3 +5097,10 @@ button,select,input {
   content: none;
   display: none;
 }
+
+
+/* Close the prototype spine cleanly into the bottom cover edge. */
+#content-area .cards-grid > .book-card:first-child .book-cover::before {
+  border-bottom: 1px solid rgba(20, 12, 5, .62);
+  border-bottom-left-radius: 2px;
+}
