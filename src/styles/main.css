@@ -4956,7 +4956,7 @@ button,select,input {
 }
 :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-teaser {
   max-width: 31ch;
-  margin-top: 3px;
+  margin-top: auto;
   color: rgba(255, 239, 202, .86);
   font-size: .82rem;
   line-height: 1.45;
