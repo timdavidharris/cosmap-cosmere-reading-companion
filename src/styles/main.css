@@ -5213,65 +5213,41 @@ button,select,input {
 }
 
 
-/* Match Reading Journey spines to the current hardcover card prototype. */
+/* Reading Journey uses the actual book spine only: one long, narrow cover surface. */
 #shelf-pills .journey-side-book {
   --prototype-cover: #76501f;
   --prototype-cover-deep: #4c3218;
   --prototype-cover-light: #986b2c;
   --prototype-foil: #e7cf91;
   position: relative;
-  isolation: isolate;
-  margin: 0 7px 7px 0;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
   overflow: visible;
   border: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
 }
-#shelf-pills .journey-side-book::before {
-  position: absolute;
-  z-index: 0;
-  top: 4px;
-  right: -5px;
-  bottom: -5px;
-  left: 3px;
-  border: 1px solid rgba(34, 22, 10, .78);
-  border-radius: 2px;
-  background: linear-gradient(90deg, #3e2814 0, #68451f 5px, #4c3218 100%);
-  box-shadow: 2px 5px 8px rgba(20, 12, 5, .24), 0 3px 0 rgba(25, 15, 6, .36);
-  content: "";
-}
+#shelf-pills .journey-side-book::before,
 #shelf-pills .journey-side-book::after {
-  position: absolute;
-  z-index: 0;
-  top: 3px;
-  right: -2px;
-  bottom: -2px;
-  left: 6px;
-  border: 1px solid rgba(139, 119, 88, .72);
-  background: linear-gradient(180deg, #f4ecdf, #e9deca);
-  box-shadow: 1px 2px 3px rgba(35, 24, 12, .14);
-  content: "";
+  content: none;
+  display: none;
 }
 #shelf-pills .journey-side-book-spine {
   position: relative;
-  z-index: 1;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   width: 100%;
-  min-height: 58px;
-  padding: 12px 18px 12px 42px;
+  min-height: 48px;
+  padding: 11px 16px;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--prototype-cover-deep) 80%, black);
-  border-radius: 2px 6px 6px 2px;
+  border-radius: 3px;
   color: var(--prototype-foil);
   background:
-    linear-gradient(90deg,
-      transparent 0 27px,
-      rgba(20, 12, 5, .76) 27px 29px,
-      rgba(236, 204, 133, .28) 29px 30px,
-      transparent 30px),
     repeating-linear-gradient(0deg,
       rgba(255,255,255,.018) 0 1px,
       rgba(0,0,0,.025) 1px 2px),
@@ -5280,26 +5256,18 @@ button,select,input {
       rgba(0,0,0,.02) 1px 3px),
     linear-gradient(135deg, var(--prototype-cover-light), var(--prototype-cover) 42%, var(--prototype-cover-deep));
   box-shadow:
-    0 8px 14px rgba(35, 24, 12, .18),
-    3px 4px 0 var(--prototype-cover-deep);
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -1px 0 rgba(0,0,0,.22),
+    0 3px 5px rgba(35,24,12,.18);
 }
 #shelf-pills .journey-side-book-spine::before {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: 7px;
+  right: 0;
   left: 0;
-  width: 27px;
-  border-right: 1px solid rgba(20, 12, 5, .62);
-  border-radius: 2px 0 0 2px;
-  background:
-    linear-gradient(90deg,
-      rgba(255, 225, 165, .34),
-      rgba(22, 13, 5, .18) 28%,
-      rgba(20, 12, 5, .56) 78%,
-      rgba(244, 207, 137, .22)),
-    linear-gradient(180deg, transparent 0 9%, rgba(231,207,145,.8) 9% 9.8%, transparent 9.8% 90%, rgba(231,207,145,.8) 90% 90.8%, transparent 90.8%),
-    linear-gradient(90deg, var(--prototype-cover-light), var(--prototype-cover-deep));
-  box-shadow: inset 1px 0 0 rgba(255,255,255,.18), inset -2px 0 3px rgba(0,0,0,.24);
+  height: 1px;
+  background: rgba(231,207,145,.62);
+  box-shadow: 0 32px 0 rgba(231,207,145,.42);
   content: "";
 }
 #shelf-pills .journey-side-book-spine strong {
@@ -5312,13 +5280,16 @@ button,select,input {
   font-size: .96rem;
   font-weight: 700;
   line-height: 1.25;
-  text-align: left;
+  text-align: center;
   overflow-wrap: anywhere;
-  text-shadow: 0 1px 1px rgba(20, 12, 5, .45);
+  text-shadow: 0 1px 1px rgba(20,12,5,.45);
 }
 @media (max-width: 420px) {
   #shelf-pills .journey-side-book-spine {
-    padding-right: 12px;
-    padding-left: 40px;
+    min-height: 46px;
+    padding: 10px 12px;
+  }
+  #shelf-pills .journey-side-book-spine::before {
+    box-shadow: 0 30px 0 rgba(231,207,145,.42);
   }
 }
