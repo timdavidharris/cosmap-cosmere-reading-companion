@@ -4965,7 +4965,7 @@ button,select,input {
   z-index: 4;
   top: -8px;
   right: auto;
-  left: 36px;
+  left: 44px;
   width: 94px;
   min-width: 94px;
   height: 88px;
@@ -5014,7 +5014,7 @@ button,select,input {
   }
   :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card ) .book-status-bookmark {
     right: auto;
-    left: 30px;
+    left: 38px;
   }
 }
 
