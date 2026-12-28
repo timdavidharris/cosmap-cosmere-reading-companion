@@ -5125,7 +5125,7 @@ button,select,input {
 #content-area .cards-grid > .book-card:first-child .book-cover::before {
   z-index: 1;
   width: 25%;
-  bottom: -20px;
+  bottom: -9px;
   clip-path: polygon(0 0, 27px 0, 27px 100%, 0 100%);
   border-bottom: 1px solid rgba(20, 12, 5, .62);
   border-bottom-left-radius: 2px;
