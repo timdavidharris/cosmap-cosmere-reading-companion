@@ -3992,12 +3992,12 @@ button,select,input {
 /* Locked covers reuse the simple outlined padlock from the achievements modal. */
 .book-lock-indicator {
   position: absolute;
-  z-index: 5;
+  z-index: 6;
   top: 50%;
-  right: 0;
+  right: -20px;
   bottom: auto;
   display: block;
-  width: 110px;
+  width: calc(100% + 20px);
   height: 72px;
   color: var(--gold);
   transform: translateY(-50%);
@@ -4322,7 +4322,7 @@ button,select,input {
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .12));
 }
 .book-lock-indicator {
-  right: 0;
+  right: -20px;
   top: 50%;
   bottom: auto;
 }
