@@ -48,6 +48,7 @@ describe("reading journey shelves and recommendations", () => {
     expect(html).toContain("Start your Cosmere journey");
     expect(html).toContain("Starter standalone");
     expect(html).toContain('<div class="journey-side-book-spine"><strong>Starter standalone</strong></div>');
+    expect(html).toContain('class="journey-pick-link" data-jump="warbreaker">View book</button>');
     expect(html.match(/class="journey-side-book-spine"/g)).toHaveLength(3);
     expect(html).toContain("Starter trilogy");
     expect(html).toContain("Starter epic");
@@ -55,6 +56,8 @@ describe("reading journey shelves and recommendations", () => {
     expect(html.match(/data-upnext=/g)).toHaveLength(3);
     expect(html).toContain("Add to Reading");
     expect(html).toContain("Add to Up Next");
+    expect(html).not.toContain("pick-status");
+    expect(html).not.toContain("pick-series");
   });
   it("keeps starter entry points visible when the reader has only added a work to Up Next", () => {
     const html=renderJourneyContent(makeState({upNextIds:["warbreaker"]}),{books:works,recommendations:{continueJourney:null,changeOfPace:null}});
