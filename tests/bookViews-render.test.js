@@ -95,6 +95,7 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML.match(/class="book-status-bookmark/g)).toHaveLength(25);
     expect(contentArea.innerHTML.match(/class="book-details-insert"/g)).toHaveLength(25);
     expect(contentArea.innerHTML).toContain('data-book-status="');
+    expect(contentArea.innerHTML).not.toContain('class="book-status-select"');
     expect(contentArea.innerHTML).toContain('aria-haspopup="dialog" aria-controls="reading-status-modal"');
     expect(contentArea.innerHTML).toContain('class="book-status-label">Choose Status</span>');
     expect(contentArea.innerHTML).not.toContain('<details class="book-details">');
