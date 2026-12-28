@@ -60,7 +60,10 @@ describe("book view rendering", () => {
     expect(html).toMatch(/data-history-move="synthetic-second" data-direction="earlier" aria-label="Move Synthetic Second up from position 1" disabled/);
     expect(html).toMatch(/data-history-move="synthetic-first" data-direction="later" aria-label="Move Synthetic First down from position 2" disabled/);
     expect(html).toContain("not publication order or in-world chronology");
-    expect(html).toContain("journey-side-book-spine");
+    expect(html).toContain('class="journey-side-book" data-jump="synthetic-second" aria-label="View Synthetic Second"');
+    expect(html).toContain('class="journey-side-book-spine"><strong>Synthetic Second</strong>');
+    expect(html).toContain('<span class="pick-status">Read · position 1</span>');
+    expect(html).toContain('class="reading-timeline-meta"');
     expect(resultsSummary.textContent).toBe("2 completed works");
   });
 
