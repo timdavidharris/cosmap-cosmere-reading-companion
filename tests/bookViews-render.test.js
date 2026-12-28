@@ -99,13 +99,15 @@ describe("book view rendering", () => {
     const paper = contentArea.innerHTML.indexOf('class="book-cover-paper" aria-hidden="true"></div>', backCover);
     const secondPaper = contentArea.innerHTML.indexOf('class="book-cover-paper book-cover-paper-second" aria-hidden="true"></div>', paper);
     const thirdPaper = contentArea.innerHTML.indexOf('class="book-cover-paper book-cover-paper-third" aria-hidden="true"></div>', secondPaper);
-    const frontCover = contentArea.innerHTML.indexOf('class="book-cover ', thirdPaper);
+    const fourthPaper = contentArea.innerHTML.indexOf('class="book-cover-paper book-cover-paper-fourth" aria-hidden="true"></div>', thirdPaper);
+    const frontCover = contentArea.innerHTML.indexOf('class="book-cover ', fourthPaper);
     expect(backCover).toBeGreaterThan(stackStart);
     expect(paper).toBeGreaterThan(backCover);
     expect(secondPaper).toBeGreaterThan(paper);
     expect(thirdPaper).toBeGreaterThan(secondPaper);
-    expect(frontCover).toBeGreaterThan(thirdPaper);
-    expect(contentArea.innerHTML.match(/class="book-cover-paper(?: book-cover-paper-(?:second|third))?"/g)).toHaveLength(75);
+    expect(fourthPaper).toBeGreaterThan(thirdPaper);
+    expect(frontCover).toBeGreaterThan(fourthPaper);
+    expect(contentArea.innerHTML.match(/class="book-cover-paper(?: book-cover-paper-(?:second|third|fourth))?"/g)).toHaveLength(100);
     expect(contentArea.innerHTML.match(/class="book-details-insert"/g)).toHaveLength(25);
     expect(contentArea.innerHTML).toMatch(/<\/div>\s*<details class="book-details book-details-disclosure">/);
     const firstCoverEnd = contentArea.innerHTML.indexOf("</div>\n  <details class=\"book-details");
