@@ -59,7 +59,7 @@ function renderRecommendationCard(recommendation, label, work, state) {
   return `
     <article class="journey-pick journey-pick-recommendation">
       <span class="journey-recommendation-label">${label}</span>
-      ${renderJourneySpine(book, title)}
+      ${renderJourneySpine(work, title)}
       ${renderJourneyActions(work, state)}
     </article>
   `;
