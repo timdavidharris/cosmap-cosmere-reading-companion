@@ -9,16 +9,12 @@ export function renderJourneySeries(book, completedWorkIds = []) {
   return `<span class="pick-series">${escapeHtml(series)}</span>`;
 }
 
-function renderJourneySpine(title) {
+function renderJourneySpine(book, title) {
   return `
-    <div class="journey-side-book" aria-label="Book: ${escapeHtml(title)}">
-      <div class="journey-side-book-spine"><strong>${escapeHtml(title)}</strong></div>
-    </div>
+    <button type="button" class="journey-side-book" data-jump="${escapeHtml(book.id)}" aria-label="View ${escapeHtml(title)}">
+      <span class="journey-side-book-spine"><strong>${escapeHtml(title)}</strong></span>
+    </button>
   `;
-}
-
-function renderViewBookButton(book) {
-  return `<button type="button" class="journey-pick-link" data-jump="${escapeHtml(book.id)}">View book</button>`;
 }
 
 function renderJourneyCard(book, state) {
@@ -26,8 +22,7 @@ function renderJourneyCard(book, state) {
   if (typeof title !== "string" || title.trim() === "") return "";
   return `
     <article class="journey-pick journey-pick-shelf">
-      ${renderJourneySpine(title)}
-      ${renderViewBookButton(book)}
+      ${renderJourneySpine(book, title)}
     </article>
   `;
 }
@@ -51,7 +46,6 @@ function renderJourneyActions(book, state) {
   const upNextAttributes = upNext ? 'disabled aria-pressed="true"' : 'aria-pressed="false"';
   return `
     <div class="journey-recommendation-actions">
-      ${renderViewBookButton(book)}
       <button type="button" class="journey-add-reading" data-reading="${escapeHtml(book.id)}" ${readingAttributes}>${reading ? "Currently Reading ✓" : "Add to Reading"}</button>
       <button type="button" class="journey-add-upnext" data-upnext="${escapeHtml(book.id)}" ${upNextAttributes}>${upNext ? "In Up Next ✓" : "Add to Up Next"}</button>
     </div>
@@ -65,7 +59,7 @@ function renderRecommendationCard(recommendation, label, work, state) {
   return `
     <article class="journey-pick journey-pick-recommendation">
       <span class="journey-recommendation-label">${label}</span>
-      ${renderJourneySpine(title)}
+      ${renderJourneySpine(book, title)}
       ${renderJourneyActions(work, state)}
     </article>
   `;
@@ -80,10 +74,9 @@ function renderStarterEntryCard(book, state) {
   const upNext = state.upNextIds.includes(book.id);
   return `
     <article class="journey-pick journey-pick-starter">
-      ${renderJourneySpine(title)}
+      ${renderJourneySpine(book, title)}
       <div class="journey-recommendation-actions">
-        ${renderViewBookButton(book)}
-        <button type="button" class="journey-add-reading" data-reading="${escapeHtml(book.id)}" ${!canAdd || reading ? "disabled" : ""}>${reading ? "Currently Reading ✓" : "Add to Reading"}</button>
+          <button type="button" class="journey-add-reading" data-reading="${escapeHtml(book.id)}" ${!canAdd || reading ? "disabled" : ""}>${reading ? "Currently Reading ✓" : "Add to Reading"}</button>
         <button type="button" class="journey-add-upnext" data-upnext="${escapeHtml(book.id)}" ${!canAdd || upNext ? "disabled" : ""}>${upNext ? "In Up Next ✓" : "Add to Up Next"}</button>
       </div>
     </article>
