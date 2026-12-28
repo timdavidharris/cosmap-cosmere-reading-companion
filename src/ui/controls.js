@@ -81,7 +81,11 @@ export function bindControls() {
 
   lockedCompletionModal.addEventListener("close", () => {
     if (lockedCompletionModal.returnValue !== "confirm" && pendingLockedCompletion) {
-      pendingLockedCompletion.checkbox.checked = false;
+      if (pendingLockedCompletion.control) {
+        pendingLockedCompletion.control.value = pendingLockedCompletion.previousValue;
+      } else {
+        pendingLockedCompletion.checkbox.checked = false;
+      }
     }
     pendingLockedCompletion = null;
   });
@@ -92,14 +96,54 @@ export function bindControls() {
       return;
     }
 
-    const { toggleId, checkbox } = pendingLockedCompletion;
+    const { toggleId, checkbox, control } = pendingLockedCompletion;
     const previousCompleted = [...state.completed];
     setCompleted(state, toggleId, true, { allowLocked: true });
     notifyNewAchievements(previousCompleted, state.completed);
-    checkbox.checked = true;
+    if (control) control.value = "read";
+    else checkbox.checked = true;
     saveProgress(state);
     refreshAll({ highlightRecommendations: !previousCompleted.includes(toggleId) });
     lockedCompletionModal.close("confirm");
+  });
+
+  // The cover bookmark is the primary reading-status control for book cards.
+  document.body.addEventListener("change", (event) => {
+    const control = event.target.closest("[data-book-status]");
+    if (!control) return;
+    const id = control.dataset.bookStatus;
+    const book = BOOKS.find((item) => item.id === id);
+    if (!book) return;
+
+    const selectedStatus = control.value;
+    const previousCompleted = [...state.completed];
+    if (selectedStatus === "read") {
+      if (state.completed.includes(id)) return;
+      if (getStatus(book, state.completed) === "locked") {
+        pendingLockedCompletion = {
+          toggleId: id,
+          control,
+          previousValue: "",
+        };
+        lockedCompletionModal.showModal();
+        return;
+      }
+      setCompleted(state, id, true);
+      notifyNewAchievements(previousCompleted, state.completed);
+    } else if (selectedStatus === "reading") {
+      if (state.completed.includes(id)) setCompleted(state, id, false);
+      toggleReading(state, id);
+    } else if (selectedStatus === "upnext") {
+      if (state.completed.includes(id)) setCompleted(state, id, false);
+      toggleUpNext(state, id);
+    } else {
+      if (state.completed.includes(id)) setCompleted(state, id, false);
+      if (state.readingIds.includes(id)) toggleReading(state, id);
+      if (state.upNextIds.includes(id)) toggleUpNext(state, id);
+    }
+
+    saveProgress(state);
+    refreshAll({ highlightRecommendations: selectedStatus === "read" && !previousCompleted.includes(id) });
   });
 
   document.body.addEventListener("change", (event) => {
