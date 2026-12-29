@@ -39,6 +39,11 @@ describe("starter entry-point tags", () => {
     for (const [id,label] of Object.entries(START_HERE_BOOK_LABELS)) {
       const card=contentArea.innerHTML.match(new RegExp(`<article class="book-card[^"]*" id="book-${id}"[\\s\\S]*?<\\/article>`))?.[0];
       expect(card).toContain(label);
+      const titleIndex = card.indexOf('<h3 class="book-title">');
+      const starterIndex = card.indexOf('class="book-cover-start-here"');
+      const metadataIndex = card.indexOf('class="book-cover-world"');
+      expect(starterIndex).toBeGreaterThan(titleIndex);
+      expect(metadataIndex).toBeGreaterThan(starterIndex);
     }
   });
   it("shows the same starter tags in table rows", () => {
