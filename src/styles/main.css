@@ -3181,6 +3181,24 @@ button,select,input {
 
 
 /* Starter and recommendation actions in Your Reading Journey */
+.journey-starter-stamp {
+  align-self: flex-end;
+  display: inline-block;
+  margin: 3px 2px 5px 0;
+  padding: 6px 10px;
+  color: #000;
+  background: transparent;
+  border: 3px double currentColor;
+  border-radius: 1px;
+  font-family: var(--font-heading);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  line-height: 1;
+  text-transform: uppercase;
+  transform: rotate(4deg);
+  box-shadow: 0 1px 0 rgba(48, 31, 16, .12);
+}
 .journey-pick-starter p {
   margin: 0;
   color: var(--text-muted);
