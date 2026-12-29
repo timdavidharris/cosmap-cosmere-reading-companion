@@ -3196,7 +3196,7 @@ button,select,input {
   letter-spacing: .14em;
   line-height: 1;
   text-transform: uppercase;
-  transform: rotate(4deg);
+  transform: none;
   box-shadow: 0 1px 0 rgba(48, 31, 16, .12);
 }
 .journey-pick-starter p {
