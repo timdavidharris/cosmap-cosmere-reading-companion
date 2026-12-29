@@ -6563,3 +6563,18 @@ input::placeholder {
   .book-opening .book-cover-back { transition: none; }
   .book-cover-dogear.has-intro-lift { animation: none; }
 }
+
+/* The opening hinge must not create a stacking context above the title page. */
+.book-opening .book-cover-stack {
+  z-index: auto;
+  isolation: auto;
+}
+.book-title-page {
+  overflow-y: auto;
+  padding-bottom: 70px;
+}
+.book-title-page-inner {
+  height: auto;
+  min-height: 100%;
+  padding-bottom: 8px;
+}
