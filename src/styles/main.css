@@ -6212,6 +6212,12 @@ input::placeholder {
   }
 }
 
+/* Keep the starter stamp aligned consistently on main and Extras book covers. */
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-start-here .badge-start-here {
+  top: -16px;
+  right: -6px;
+}
+
 /* PR #193 follow-up: restore a compact desktop cover proportion and give the
    starter stamp its own lane beside the status bookmark. */
 @media (min-width: 821px) {
@@ -6249,12 +6255,6 @@ input::placeholder {
     white-space: normal;
     transform: none;
   }
-}
-
-/* Keep the starter stamp aligned consistently on main and Extras book covers. */
-:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-start-here .badge-start-here {
-  top: -16px;
-  right: -6px;
 }
 
 /* PR #193: prioritize readable book covers over fitting more columns.
