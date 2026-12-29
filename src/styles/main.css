@@ -6299,3 +6299,13 @@ input::placeholder {
   color: #fff1d8;
   font-weight: 700;
 }
+
+
+/* Give the black starter stamp ink a fine white keyline for contrast. */
+.book-cover-start-here .badge-start-here {
+  -webkit-text-stroke: .65px #fff;
+  paint-order: stroke fill;
+  border-color: #000;
+  outline: 1px solid #fff;
+  outline-offset: 1px;
+}
