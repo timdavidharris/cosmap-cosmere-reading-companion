@@ -378,14 +378,14 @@ select:focus, input[type="text"]:focus {
   right: -10px;
   z-index: 2;
   display: inline-block;
-  padding: 6px 10px;
+  padding: 7px 12px;
   color: #3d2a16;
   background: linear-gradient(180deg, #f7eedc, #eadbc0);
   border: 3px double #8a6838;
   border-radius: 2px;
   box-shadow: 0 2px 5px rgba(20, 12, 5, .36);
   font-family: var(--font-heading);
-  font-size: .74rem;
+  font-size: .8rem;
   font-weight: 800;
   letter-spacing: .14em;
   line-height: 1;
@@ -6247,8 +6247,8 @@ input::placeholder {
     left: auto;
     box-sizing: border-box;
     max-width: calc(100% - 76px);
-    padding: 5px 6px;
-    font-size: .6rem;
+    padding: 6px 8px;
+    font-size: .66rem;
     letter-spacing: .07em;
     line-height: 1.1;
     text-align: center;
