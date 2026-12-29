@@ -6564,10 +6564,13 @@ input::placeholder {
   .book-cover-dogear.has-intro-lift { animation: none; }
 }
 
-/* The opening hinge must not create a stacking context above the title page. */
+/* Keep the closed cover above the page; opening rotates the cover away to reveal it. */
 .book-opening .book-cover-stack {
-  z-index: auto;
-  isolation: auto;
+  position: relative;
+  z-index: 2;
+}
+.book-opening .book-title-page {
+  z-index: 1;
 }
 .book-title-page {
   overflow-y: auto;
