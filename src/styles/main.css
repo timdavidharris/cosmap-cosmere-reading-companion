@@ -379,12 +379,11 @@ select:focus, input[type="text"]:focus {
   z-index: 2;
   display: inline-block;
   padding: 6px 10px;
-  color: #000;
-  background: transparent;
-  border: 2px solid currentColor;
+  color: #3d2a16;
+  background: linear-gradient(180deg, #f7eedc, #eadbc0);
+  border: 3px double #8a6838;
   border-radius: 2px;
-  background: rgba(49, 91, 67, .07);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .72), 0 1px 2px rgba(48, 31, 16, .14);
+  box-shadow: 0 2px 5px rgba(20, 12, 5, .36);
   font-family: var(--font-heading);
   font-size: .74rem;
   font-weight: 800;
@@ -3187,10 +3186,10 @@ button,select,input {
   display: inline-block;
   margin: 3px 2px 5px 0;
   padding: 6px 10px;
-  color: #000;
-  background: transparent;
-  border: 3px double currentColor;
-  border-radius: 1px;
+  color: #3d2a16;
+  background: #efe3cb;
+  border: 3px double #8a6838;
+  border-radius: 2px;
   font-family: var(--font-heading);
   font-size: .74rem;
   font-weight: 800;
@@ -6308,23 +6307,3 @@ input::placeholder {
 }
 
 
-/* Give the black starter stamp ink a fine white keyline for contrast. */
-.book-cover-start-here .badge-start-here {
-  -webkit-text-stroke: .65px #fff;
-  paint-order: stroke fill;
-  border-color: #000;
-  outline: 1px solid #fff;
-  outline-offset: 1px;
-}
-
-
-/* Match the starter stamp ink and rules to the Reading Journey Add to Reading bookmark. */
-.book-cover-start-here .badge-start-here {
-  color: #315b43;
-  border-color: currentColor;
-}
-
-:root[data-theme="dark"] .book-cover-start-here .badge-start-here {
-  color: #d4e7d5;
-  border-color: currentColor;
-}
