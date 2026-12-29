@@ -97,7 +97,11 @@ describe("book view rendering", () => {
     renderContent(createState("cards"));
     expect(contentArea.innerHTML.match(/class="book-status-bookmark/g)).toHaveLength(25);
     expect(contentArea.innerHTML.match(/class="book-cover-stack"/g)).toHaveLength(25);
-    expect(contentArea.innerHTML).toContain('<svg class="book-lock-padlock" viewBox="0 0 24 24" role="img" aria-label="Locked" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>');
+    expect(contentArea.innerHTML).toContain('<span class="book-lock-clasp" role="img" aria-label="Locked" title="Locked">');
+    expect(contentArea.innerHTML).toContain('<span class="book-lock-clasp-strap" aria-hidden="true"></span>');
+    expect(contentArea.innerHTML).toContain('<svg class="book-lock-padlock" viewBox="0 0 24 24" aria-hidden="true" focusable="false">');
+    expect(contentArea.innerHTML).toContain('class="book-cover extra-work-cover has-lock-clasp"');
+    expect(contentArea.innerHTML).not.toContain('class="book-lock-clasp"');
     expect(contentArea.innerHTML).not.toContain('class="book-lock-indicator" aria-label="Locked">Locked</span>');
     const stackStart = contentArea.innerHTML.indexOf('class="book-cover-stack">');
     const backCover = contentArea.innerHTML.indexOf('class="book-cover-back" aria-hidden="true"></div>', stackStart);
