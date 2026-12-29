@@ -6616,3 +6616,11 @@ input::placeholder {
   outline-offset: -4px;
   box-shadow: inset 0 0 0 3px var(--accent);
 }
+
+/* Keep the page's closing dog-ear pinned while longer relationship lists scroll. */
+.book-title-page-close {
+  position: sticky;
+  bottom: 0;
+  align-self: flex-end;
+  margin: auto -20px -22px 0;
+}
