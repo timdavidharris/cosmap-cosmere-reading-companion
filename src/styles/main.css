@@ -6204,3 +6204,42 @@ input::placeholder {
     padding-top: 72px;
   }
 }
+
+/* PR #193 follow-up: restore a compact desktop cover proportion and give the
+   starter stamp its own lane beside the status bookmark. */
+@media (min-width: 821px) {
+  :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover {
+    aspect-ratio: 4 / 5;
+    min-height: 0;
+    height: auto;
+  }
+  :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-content {
+    padding-top: 60px;
+    padding-bottom: 12px;
+    gap: 7px;
+  }
+  :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover .book-title {
+    margin-top: 8px;
+    margin-bottom: 2px;
+  }
+  :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover .book-title::after {
+    margin-top: 8px;
+  }
+  :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover .book-teaser {
+    line-height: 1.35;
+  }
+  :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-start-here .badge-start-here {
+    top: 14px;
+    right: 10px;
+    left: 126px;
+    box-sizing: border-box;
+    max-width: calc(100% - 136px);
+    padding: 5px 6px;
+    font-size: .6rem;
+    letter-spacing: .07em;
+    line-height: 1.1;
+    text-align: center;
+    white-space: normal;
+    transform: none;
+  }
+}
