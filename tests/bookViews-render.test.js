@@ -442,6 +442,7 @@ describe("book view rendering", () => {
     const measurementPage = contentArea.innerHTML
       .split('<section class="book-title-page"')
       .slice(1)
+      .map((page) => page.split("</section>")[0])
       .find((page) => page.includes("pages") && page.includes("audiobook"));
     expect(measurementPage).toBeTruthy();
     const titleIndex = measurementPage.indexOf('class="book-title-page-title"');
