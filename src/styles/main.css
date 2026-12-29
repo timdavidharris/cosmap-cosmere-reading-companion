@@ -5000,23 +5000,37 @@ button,select,input {
   min-width: 72px;
   height: 88px;
   padding: 17px 6px 24px;
-  border: 1px solid rgba(231, 207, 145, .64);
+  border: 1px solid var(--border);
   border-top: 0;
-  border-radius: 0 0 2px 2px;
-  clip-path: polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%);
-  color: #f8e6bd;
-  background:
-    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 3px),
-    linear-gradient(90deg, #4c3218, #8a6028 48%, #4c3218);
-  box-shadow: inset 1px 0 rgba(255,255,255,.18), inset -1px 0 rgba(0,0,0,.24);
-  filter: drop-shadow(1px 3px 3px rgba(0,0,0,.28));
+  border-radius: 0 0 8px 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+  box-shadow: none;
+  filter: drop-shadow(1px 3px 3px rgba(0,0,0,.16));
 }
 :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-status-label {
-  color: #fff0c9;
+  color: var(--text);
   font-size: .7rem;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.2;
-  text-shadow: 0 1px rgba(0,0,0,.35);
+  text-shadow: none;
+}
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-status-bookmark.is-read {
+  background: var(--green-soft);
+  border-color: var(--green);
+}
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-status-bookmark.is-reading {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+}
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-status-bookmark.is-upnext {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-status-bookmark.is-locked {
+  background: var(--locked-soft);
+  border-color: var(--locked);
 }
 :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-details-disclosure {
   margin: 18px 8px 0 0;
