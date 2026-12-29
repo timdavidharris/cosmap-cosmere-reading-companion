@@ -6021,7 +6021,7 @@ input::placeholder {
 }
 .book-lock-clasp-strap {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   top: 0;
   right: -10px;
   bottom: 0;
