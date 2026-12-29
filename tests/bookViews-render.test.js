@@ -92,7 +92,7 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).not.toContain("Key characters");
   });
 
-  it("renders a status bookmarks and folded-corner title-page controls on every cover", () => {
+  it("renders status bookmarks and folded-corner title-page controls on every cover", () => {
     stubDocument();
     renderContent(createState("cards"));
     expect(contentArea.innerHTML.match(/class="book-status-bookmark/g)).toHaveLength(25);
@@ -266,7 +266,7 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).not.toContain("<h5>Related works</h5>");
     renderContent(createState("cards", [work.id]), [visibleWork]);
     expect(contentArea.innerHTML).not.toContain("<strong>Reading connections</strong>");
-    expect(contentArea.innerHTML).toContain("Recommended context");
+    expect(contentArea.innerHTML).toContain("Enriched by");
 
     renderContent(createState("list", [work.id]), [visibleWork]);
     expect(contentArea.innerHTML).toContain("<th>Reading connections</th>");
