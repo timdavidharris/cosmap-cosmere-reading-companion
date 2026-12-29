@@ -56,6 +56,12 @@ describe("reading journey shelves and recommendations", () => {
     expect(html.match(/data-upnext=/g)).toHaveLength(3);
     expect(html).toContain("Add to Reading");
     expect(html).toContain("Add to Up Next");
+    expect(html.match(/journey-starter-stamp/g)).toHaveLength(3);
+    for (const label of ["Starter - Standalone", "Starter - Trilogy", "Starter - 5-Book Epic"]) {
+      expect(html).toContain(`<span class="badge-start-here journey-starter-stamp">${label}</span>`);
+    }
+    expect(html.indexOf("journey-add-upnext")).toBeLessThan(html.indexOf("journey-starter-stamp"));
+    expect(html.indexOf("journey-starter-stamp")).toBeLessThan(html.indexOf("journey-side-book"));
     expect(html).not.toContain("pick-status");
     expect(html).not.toContain("pick-series");
   });
