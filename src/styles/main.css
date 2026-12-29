@@ -6570,6 +6570,8 @@ input::placeholder {
 }
 /* The title page is the top sheet of the fixed paper block, immediately behind the front cover. */
 .book-opening .book-cover-paper.book-title-page {
+  display: block;
+  position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
