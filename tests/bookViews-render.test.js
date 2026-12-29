@@ -100,7 +100,7 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).toContain('<span class="book-lock-clasp" role="img" aria-label="Locked" title="Locked">');
     expect(contentArea.innerHTML).toContain('<span class="book-lock-clasp-strap" aria-hidden="true"></span>');
     expect(contentArea.innerHTML).toContain('<svg class="book-lock-padlock" viewBox="0 0 24 24" aria-hidden="true" focusable="false">');
-    expect(contentArea.innerHTML).toContain('class="book-cover extra-work-cover has-lock-clasp"');
+    expect(extrasArea.innerHTML).toContain('class="book-cover extra-work-cover has-lock-clasp"');
     const unlockedCard = contentArea.innerHTML.split('<article class="book-card status-unlocked"')[1]?.split("</article>")[0] ?? "";
     expect(unlockedCard).not.toContain('class="book-lock-clasp"');
     expect(contentArea.innerHTML).not.toContain('class="book-lock-indicator" aria-label="Locked">Locked</span>');
