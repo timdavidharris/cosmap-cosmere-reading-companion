@@ -277,10 +277,15 @@ function renderDetailsInsert(book, state, works, _collections, status, {
     .filter((relationship) => relationship.type === "recommended_context")
     .map((relationship) => getWorkById(relationship.targetId))
     .filter(Boolean);
+  const relatedWorks = getVisibleWorkRelationships(book, state.completed)
+    .filter((relationship) => relationship.type === "related_work")
+    .map((relationship) => getWorkById(relationship.targetId))
+    .filter(Boolean);
   const requiredFor = getWorksRequiringPrerequisite(book, works);
   const relationships = [
     readFirst ? readFirst.replace("</section>", `${whyWait}</section>`) : "",
     renderTitlePageSpineGroup("Enriched by", enrichedBy, "is-recommended"),
+    renderTitlePageSpineGroup("Related works", relatedWorks, "is-related"),
     renderTitlePageSpineGroup("Opens the way to", requiredFor),
   ].filter(Boolean).join("");
   const characters = includeCharacters ? renderMainCharacters(book, state.completed) : "";
