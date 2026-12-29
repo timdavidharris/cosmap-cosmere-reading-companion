@@ -5989,7 +5989,7 @@ input::placeholder {
 .book-lock-clasp {
   position: absolute;
   z-index: 8;
-  top: 58%;
+  top: 50%;
   right: 66px;
   display: flex;
   align-items: center;
@@ -6095,4 +6095,24 @@ input::placeholder {
 .book-cover.has-lock-clasp .book-title,
 .book-cover.has-lock-clasp .book-teaser {
   max-width: 100%;
+}
+
+
+/* Keep locked-book metadata above the centered journal clasp. */
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover.has-lock-clasp .book-cover-content {
+  gap: 7px;
+  padding-top: 36px;
+  padding-right: 92px;
+}
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover.has-lock-clasp .book-title {
+  margin-top: 4px;
+}
+@media (max-width: 480px) {
+  :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover.has-lock-clasp .book-cover-content {
+    padding-top: 32px;
+    padding-right: 84px;
+  }
+  :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover.has-lock-clasp .book-title {
+    margin-top: 4px;
+  }
 }
