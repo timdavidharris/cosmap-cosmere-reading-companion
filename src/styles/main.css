@@ -6036,9 +6036,9 @@ input::placeholder {
   position: relative;
   z-index: 1;
   display: block;
-  flex: 0 0 20px;
-  width: 20px;
-  height: 20px;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
   color: #f2dfb6;
   filter: drop-shadow(0 1px 1px rgba(24,14,5,.72));
 }
@@ -6054,9 +6054,9 @@ input::placeholder {
     width: 17px;
   }
   .book-lock-padlock {
-    flex-basis: 18px;
-    width: 18px;
-    height: 18px;
+    flex-basis: 27px;
+    width: 27px;
+    height: 27px;
   }
   .book-cover.has-lock-clasp .book-cover-series,
   .book-cover.has-lock-clasp .book-cover-collections,
