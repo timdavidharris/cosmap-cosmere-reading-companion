@@ -6243,3 +6243,18 @@ input::placeholder {
     transform: none;
   }
 }
+
+/* PR #193: prioritize readable book covers over fitting more columns.
+   Two columns on narrower desktop/tablet widths; three on wide desktop. */
+@media (min-width: 821px) and (max-width: 1099px) {
+  #content-area .cards-grid,
+  .extras-library-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  #content-area .cards-grid,
+  .extras-library-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
