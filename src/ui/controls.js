@@ -108,6 +108,20 @@ export function bindControls() {
   const readingStatusTitle = document.getElementById("reading-status-book-title");
   const readingStatusOptions = readingStatusModal.querySelectorAll("[data-status-choice]");
   let pendingReadingStatus = null;
+  let activeBookOpening = null;
+
+  function closeBookOpening(opening = activeBookOpening?.opening) {
+    if (!opening) return;
+    const trigger = opening.querySelector("[data-open-book-details]");
+    const cover = opening.querySelector(".book-cover");
+    const page = opening.querySelector(".book-title-page");
+    if (page) page.inert = true;
+    if (cover) cover.inert = false;
+    opening.classList.remove("is-open");
+    trigger?.setAttribute("aria-expanded", "false");
+    activeBookOpening = null;
+    trigger?.focus();
+  }
 
   function syncReadingStatusOptions() {
     if (!pendingReadingStatus) return;
@@ -127,6 +141,27 @@ export function bindControls() {
   }
 
   document.body.addEventListener("click", (event) => {
+    const openBookTrigger = event.target.closest("[data-open-book-details]");
+    if (openBookTrigger) {
+      const opening = openBookTrigger.closest("[data-book-opening]");
+      const cover = opening?.querySelector(".book-cover");
+      const page = opening?.querySelector(".book-title-page");
+      if (!opening || !cover || !page) return;
+      activeBookOpening = { opening, trigger: openBookTrigger };
+      opening.classList.add("is-open");
+      openBookTrigger.setAttribute("aria-expanded", "true");
+      cover.inert = true;
+      page.inert = false;
+      page.querySelector(".book-title-page-title")?.focus();
+      return;
+    }
+
+    const closeBookTrigger = event.target.closest("[data-close-book-details]");
+    if (closeBookTrigger) {
+      closeBookOpening(closeBookTrigger.closest("[data-book-opening]"));
+      return;
+    }
+
     const statusTrigger = event.target.closest("[data-book-status]");
     if (statusTrigger) {
       const book = BOOKS.find((item) => item.id === statusTrigger.dataset.bookStatus);
@@ -192,6 +227,12 @@ export function bindControls() {
     pendingReadingStatus = null;
   });
 
+  document.body.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !activeBookOpening) return;
+    event.preventDefault();
+    closeBookOpening();
+  });
+
   document.body.addEventListener("change", (event) => {
     const toggleId = event.target.dataset.toggle;
     if (!toggleId) return;
@@ -252,8 +293,11 @@ export function bindControls() {
       refreshAll();
       return;
     }
-    const jumpId = event.target.closest("[data-jump]")?.dataset.jump;
-    if (jumpId) jumpToBook(jumpId);
+    const jumpButton = event.target.closest("[data-jump]");
+    if (jumpButton) {
+      if (activeBookOpening) closeBookOpening();
+      jumpToBook(jumpButton.dataset.jump);
+    }
   });
 
   const clearProgressModal = document.getElementById("clear-progress-modal");
