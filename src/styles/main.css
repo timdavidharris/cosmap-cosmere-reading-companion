@@ -6069,11 +6069,11 @@ input::placeholder {
 
 .book-cover.has-lock-clasp .book-title,
 .book-cover.has-lock-clasp .book-teaser {
-  max-width: calc(100% - 76px);
+  max-width: calc(100% - 88px);
 }
 @media (max-width: 480px) {
   .book-cover.has-lock-clasp .book-title,
   .book-cover.has-lock-clasp .book-teaser {
-    max-width: calc(100% - 68px);
+    max-width: calc(100% - 78px);
   }
 }
