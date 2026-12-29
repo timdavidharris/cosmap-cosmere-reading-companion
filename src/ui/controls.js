@@ -147,6 +147,7 @@ export function bindControls() {
       const cover = opening?.querySelector(".book-cover");
       const page = opening?.querySelector(".book-title-page");
       if (!opening || !cover || !page) return;
+      if (activeBookOpening && activeBookOpening.opening !== opening) closeBookOpening();
       activeBookOpening = { opening, trigger: openBookTrigger };
       opening.classList.add("is-open");
       openBookTrigger.setAttribute("aria-expanded", "true");
@@ -167,6 +168,7 @@ export function bindControls() {
       const book = BOOKS.find((item) => item.id === statusTrigger.dataset.bookStatus);
       if (!book) return;
       const status = getStatus(book, state.completed);
+      if (activeBookOpening) closeBookOpening();
       pendingReadingStatus = {
         book,
         trigger: statusTrigger,
