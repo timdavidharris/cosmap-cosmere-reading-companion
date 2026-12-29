@@ -6332,11 +6332,7 @@ input::placeholder {
   transform: rotateY(-154deg);
   pointer-events: none;
 }
-.book-opening.is-open .book-cover-paper,
-.book-opening.is-open .book-cover-back {
-  opacity: 0;
-  transition: opacity .28s ease;
-}
+/* The back cover and page block stay fixed as the front cover swings open. */
 .book-title-page {
   --title-page-edge: var(--leather);
   position: absolute;
@@ -6570,13 +6566,15 @@ input::placeholder {
   z-index: 2;
 }
 .book-opening .book-title-page {
-  z-index: 1;
+  z-index: 4;
 }
-/* Once open, move the cover's isolated stacking layer behind the page.
-   Otherwise its invisible rectangular box intercepts taps on the close dog-ear. */
-.book-opening.is-open .book-cover-stack {
-  z-index: 0;
-  pointer-events: none;
+/* The title page is the top sheet of the fixed paper block, immediately behind the front cover. */
+.book-opening .book-cover-paper.book-title-page {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
 }
 .book-title-page {
   overflow-y: auto;
