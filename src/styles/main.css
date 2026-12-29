@@ -378,13 +378,13 @@ select:focus, input[type="text"]:focus {
   right: 14px;
   z-index: 2;
   display: inline-block;
-  padding: 5px 8px;
+  padding: 6px 10px;
   color: #000;
   background: transparent;
   border: 3px double currentColor;
   border-radius: 1px;
   font-family: var(--font-heading);
-  font-size: .66rem;
+  font-size: .74rem;
   font-weight: 800;
   letter-spacing: .14em;
   line-height: 1;
