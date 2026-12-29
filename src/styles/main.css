@@ -6182,7 +6182,9 @@ input::placeholder {
   max-width: 100%;
   min-width: 0;
   flex: 0 0 auto;
-  margin-top: 8px;
+  margin-top: auto;
+  align-self: stretch;
+  text-align: center;
   overflow-wrap: break-word;
   word-break: normal;
   display: -webkit-box;
