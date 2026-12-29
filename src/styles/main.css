@@ -371,6 +371,11 @@ select:focus, input[type="text"]:focus {
   background: var(--green-soft);
   border: 1px solid var(--green);
 }
+.book-cover-start-here .badge-start-here {
+  display: inline-block;
+  font-size: 1.8rem;
+  color: #000;
+}
 .badge-world {
   background: var(--purple-soft);
   color: var(--purple);
