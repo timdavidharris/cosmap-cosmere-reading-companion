@@ -374,8 +374,8 @@ select:focus, input[type="text"]:focus {
 /* The starter label is stamped directly onto the book cover's top-right corner. */
 .book-cover-start-here .badge-start-here {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: -20px;
+  right: -10px;
   z-index: 2;
   display: inline-block;
   padding: 6px 10px;
@@ -6236,11 +6236,11 @@ input::placeholder {
     line-height: 1.35;
   }
   :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-start-here .badge-start-here {
-    top: 14px;
-    right: 10px;
-    left: 126px;
+    top: -20px;
+    right: -10px;
+    left: auto;
     box-sizing: border-box;
-    max-width: calc(100% - 136px);
+    max-width: calc(100% - 76px);
     padding: 5px 6px;
     font-size: .6rem;
     letter-spacing: .07em;
@@ -6249,6 +6249,12 @@ input::placeholder {
     white-space: normal;
     transform: none;
   }
+}
+
+/* Keep the starter stamp aligned consistently on main and Extras book covers. */
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-start-here .badge-start-here {
+  top: -16px;
+  right: -6px;
 }
 
 /* PR #193: prioritize readable book covers over fitting more columns.
