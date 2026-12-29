@@ -342,10 +342,9 @@ function renderBookCover(book, state, {
   </button>`;
   return `<div class="book-opening" data-book-opening="${escapeHtml(book.id)}">
     <div class="book-opening-stage">
-      ${details}
       <div class="book-cover-stack">
         <div class="book-cover-back" aria-hidden="true"></div>
-        <div class="book-cover-paper" aria-hidden="true"></div>
+        ${details}
         <div class="book-cover-paper book-cover-paper-second" aria-hidden="true"></div>
         <div class="book-cover-paper book-cover-paper-third" aria-hidden="true"></div>
         <div class="book-cover-paper book-cover-paper-fourth" aria-hidden="true"></div>
