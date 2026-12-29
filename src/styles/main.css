@@ -379,7 +379,7 @@ select:focus, input[type="text"]:focus {
   z-index: 2;
   display: inline-block;
   padding: 5px 8px;
-  color: var(--leather-deep);
+  color: #000;
   background: transparent;
   border: 3px double currentColor;
   border-radius: 1px;
