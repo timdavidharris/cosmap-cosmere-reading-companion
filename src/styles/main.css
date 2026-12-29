@@ -6286,3 +6286,16 @@ input::placeholder {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+
+/* Match the Planet metadata treatment to the Series label on book covers. */
+.book-cover-world {
+  font-size: .84rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.book-cover-world strong {
+  color: #fff1d8;
+  font-weight: 700;
+}
