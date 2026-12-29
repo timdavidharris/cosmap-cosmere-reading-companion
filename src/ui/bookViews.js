@@ -304,10 +304,11 @@ function renderTitlePage(book, state, works, _collections, status, {
       </header>
       ${relationships ? `<div class="title-page-relationships">${relationships}</div>` : ""}
       ${characters}
-      <button type="button" class="book-title-page-close" data-close-book-details aria-label="Close details for ${escapeHtml(title)}">
-        <span class="book-fold-label">Close book details</span>
-      </button>
     </div>
+    <button type="button" class="book-title-page-close" data-close-book-details aria-label="Close details for ${escapeHtml(title)}">
+      <span class="book-fold-label">Close book details</span>
+      <span class="book-fold-visible" aria-hidden="true">Close</span>
+    </button>
   </section>`;
 }
 
