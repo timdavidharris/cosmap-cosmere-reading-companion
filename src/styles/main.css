@@ -6134,3 +6134,73 @@ input::placeholder {
   max-width: 100%;
 }
 
+/* PR #193 desktop cover containment: let the content define cover height instead
+   of forcing synopsis and metadata into a fixed 2:3 box. */
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) {
+  min-width: 0;
+}
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover {
+  box-sizing: border-box;
+  aspect-ratio: auto;
+  min-width: 0;
+  min-height: 480px;
+  height: auto;
+  align-items: stretch;
+}
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-content {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  padding-top: 78px;
+  padding-bottom: 18px;
+  gap: 9px;
+}
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover .book-title {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: auto;
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+}
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-world,
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-series,
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-collections,
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-content .work-type-label {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover .book-teaser {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  flex: 0 0 auto;
+  margin-top: 8px;
+  overflow-wrap: break-word;
+  word-break: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-details-disclosure {
+  position: relative;
+  z-index: 6;
+  min-width: 0;
+  margin-top: 0;
+}
+@media (max-width: 600px) {
+  :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover {
+    min-height: 420px;
+  }
+  :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-content {
+    padding-top: 72px;
+  }
+}
