@@ -604,7 +604,7 @@ describe("series and collection metadata presentation", () => {
 
     const cover = contentArea.innerHTML.split('id="book-both"')[1].split("</article>")[0];
     const titleIndex = cover.indexOf('<h3 class="book-title">Both Metadata Types</h3>');
-    const worldIndex = cover.indexOf('aria-label="System / Planet: Synthetic"');
+    const worldIndex = cover.indexOf('aria-label="Planet: Synthetic"');
     const seriesIndex = cover.indexOf('aria-label="Series: Synthetic Series"');
     const collectionIndex = cover.indexOf('aria-label="Collections: Synthetic Collection A, Synthetic Collection B"');
     const workTypeIndex = cover.indexOf('aria-label="Work type: Novella"');
