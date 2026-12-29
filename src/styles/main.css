@@ -6044,12 +6044,13 @@ input::placeholder {
   pointer-events: none;
 }
 .book-lock-padlock {
-  position: relative;
-  z-index: 1;
+  position: static;
+  inset: 0;
   display: block;
-  flex: 0 0 20px;
-  width: 20px;
-  height: 20px;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin: auto;
   color: #d7c49d;
   opacity: .9;
   filter: drop-shadow(0 1px 1px rgba(24,14,5,.32));
@@ -6075,9 +6076,9 @@ input::placeholder {
     width: 66px;
   }
   .book-lock-padlock {
-    flex-basis: 18px;
-    width: 18px;
-    height: 18px;
+    flex-basis: 20px;
+    width: 20px;
+    height: 20px;
   }
   .book-cover.has-lock-clasp .book-cover-series,
   .book-cover.has-lock-clasp .book-cover-collections,
