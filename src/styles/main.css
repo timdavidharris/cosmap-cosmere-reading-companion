@@ -5974,48 +5974,48 @@ input::placeholder {
 
 
 
-/* Journal clasp: a single fore-edge strap that crosses the page block and
-   returns onto the front cover, with its engraved lock at the inner end. */
+/* Journal clasp: a padded, rounded collar anchors the lock while the strap
+   carries cleanly over the fore-edge and page stack. */
 .book-cover.has-lock-clasp .book-cover-series,
 .book-cover.has-lock-clasp .book-cover-collections,
 .book-cover.has-lock-clasp .book-cover-content .work-type-label {
-  width: calc(100% - 76px);
-  max-width: calc(100% - 76px);
+  width: calc(100% - 88px);
+  max-width: calc(100% - 88px);
 }
 .book-cover.has-lock-clasp .book-cover-world {
-  max-width: calc(100% - 84px);
+  max-width: calc(100% - 96px);
 }
 .book-lock-clasp {
   position: absolute;
   z-index: 8;
-  top: 47%;
-  right: -11px;
+  top: 45%;
+  right: -12px;
   display: flex;
-  width: 78px;
-  height: 36px;
+  width: 90px;
+  height: 40px;
   align-items: center;
-  justify-content: flex-start;
-  padding: 0 0 0 8px;
+  justify-content: center;
+  padding: 0;
   overflow: visible;
-  border: 1px solid #b9975e;
-  border-radius: 9px 2px 2px 9px;
-  color: #f0d9a5;
+  border: 1px solid #a98755;
+  border-radius: 13px 4px 4px 13px;
+  color: #cbb891;
   background:
-    linear-gradient(180deg, rgba(255,255,255,.22), transparent 30%, rgba(0,0,0,.16)),
-    linear-gradient(100deg, #75502b 0%, #9a713c 38%, #624323 100%);
+    linear-gradient(180deg, rgba(255,255,255,.16), transparent 34%, rgba(0,0,0,.13)),
+    linear-gradient(100deg, #71502f 0%, #8b6940 42%, #604426 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.32),
-    inset 0 -1px 0 rgba(35,20,8,.5),
-    0 2px 4px rgba(25,16,8,.28),
-    0 4px 7px rgba(25,16,8,.18);
+    inset 0 1px 0 rgba(255,255,255,.24),
+    inset 0 -1px 0 rgba(35,20,8,.38),
+    0 2px 4px rgba(25,16,8,.22),
+    0 4px 7px rgba(25,16,8,.14);
   transform: translateY(-50%);
   pointer-events: none;
 }
 .book-lock-clasp::before {
   position: absolute;
   inset: 3px 3px 3px 4px;
-  border: 1px solid rgba(238,211,158,.36);
-  border-radius: 6px 1px 1px 6px;
+  border: 1px solid rgba(238,211,158,.28);
+  border-radius: 10px 3px 3px 10px;
   content: "";
   pointer-events: none;
 }
@@ -6023,47 +6023,47 @@ input::placeholder {
   position: absolute;
   z-index: 0;
   top: 0;
-  right: -10px;
+  right: -12px;
   bottom: 0;
-  width: 21px;
-  border: 1px solid #8a6538;
+  width: 23px;
+  border: 1px solid #80603a;
   border-left: 0;
-  border-radius: 0 2px 2px 0;
-  background: linear-gradient(90deg, #6d4b29, #a17a45 65%, #76532f);
-  box-shadow: 2px 2px 4px rgba(20,12,5,.24);
+  border-radius: 0 5px 5px 0;
+  background: linear-gradient(90deg, #684a2d, #987449 65%, #735231);
+  box-shadow: 2px 2px 5px rgba(20,12,5,.2);
 }
 .book-lock-padlock {
   position: relative;
   z-index: 1;
   display: block;
-  flex: 0 0 45px;
-  width: 45px;
-  height: 45px;
-  color: #f2dfb6;
-  filter: drop-shadow(0 1px 1px rgba(24,14,5,.72));
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  color: #c9b58f;
+  opacity: .9;
+  filter: drop-shadow(0 1px 1px rgba(24,14,5,.3));
 }
 @media (max-width: 480px) {
   .book-lock-clasp {
-    right: -9px;
-    width: 68px;
-    height: 32px;
-    padding-left: 6px;
+    right: -10px;
+    width: 78px;
+    height: 36px;
   }
   .book-lock-clasp-strap {
-    right: -8px;
-    width: 17px;
+    right: -10px;
+    width: 19px;
   }
   .book-lock-padlock {
-    flex-basis: 40.5px;
-    width: 40.5px;
-    height: 40.5px;
+    flex-basis: 23px;
+    width: 23px;
+    height: 23px;
   }
   .book-cover.has-lock-clasp .book-cover-series,
   .book-cover.has-lock-clasp .book-cover-collections,
   .book-cover.has-lock-clasp .book-cover-content .work-type-label,
   .book-cover.has-lock-clasp .book-cover-world {
-    width: calc(100% - 68px);
-    max-width: calc(100% - 68px);
+    width: calc(100% - 78px);
+    max-width: calc(100% - 78px);
   }
 }
 
