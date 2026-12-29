@@ -85,7 +85,7 @@ describe("book view rendering", () => {
     expect(extrasArea.innerHTML).toContain('class="book-card extra-work-card status-');
     expect(extrasArea.innerHTML).toContain('class="book-title"');
     expect(extrasArea.innerHTML).toContain('data-book-status="');
-    expect(extrasArea.innerHTML).toContain('class="book-title-page"');
+    expect(extrasArea.innerHTML).toContain('class="book-cover-paper book-title-page"');
     expect(extrasArea.innerHTML.match(/class="extra-work-row[^"]*"/g)).toHaveLength(10);
     expect(contentArea.innerHTML).not.toContain("<strong>Cosmere connections</strong>");
     expect(contentArea.innerHTML).not.toContain("<strong>Key entities:</strong>");
@@ -106,7 +106,7 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).not.toContain('class="book-lock-indicator" aria-label="Locked">Locked</span>');
     const stackStart = contentArea.innerHTML.indexOf('class="book-cover-stack">');
     const backCover = contentArea.innerHTML.indexOf('class="book-cover-back" aria-hidden="true"></div>', stackStart);
-    const paper = contentArea.innerHTML.indexOf('class="book-cover-paper" aria-hidden="true"></div>', backCover);
+    const paper = contentArea.innerHTML.indexOf('class="book-cover-paper book-title-page"', backCover);
     const secondPaper = contentArea.innerHTML.indexOf('class="book-cover-paper book-cover-paper-second" aria-hidden="true"></div>', paper);
     const thirdPaper = contentArea.innerHTML.indexOf('class="book-cover-paper book-cover-paper-third" aria-hidden="true"></div>', secondPaper);
     const fourthPaper = contentArea.innerHTML.indexOf('class="book-cover-paper book-cover-paper-fourth" aria-hidden="true"></div>', thirdPaper);
@@ -117,14 +117,16 @@ describe("book view rendering", () => {
     expect(thirdPaper).toBeGreaterThan(secondPaper);
     expect(fourthPaper).toBeGreaterThan(thirdPaper);
     expect(frontCover).toBeGreaterThan(fourthPaper);
-    expect(contentArea.innerHTML.match(/class="book-cover-paper(?: book-cover-paper-(?:second|third|fourth))?"/g)).toHaveLength(100);
-    expect(contentArea.innerHTML.match(/class="book-title-page"/g)).toHaveLength(25);
+    expect(contentArea.innerHTML.match(/class="book-cover-paper(?: book-title-page| book-cover-paper-(?:second|third|fourth))?"/g)).toHaveLength(100);
+    expect(contentArea.innerHTML.match(/class="book-cover-paper book-title-page"/g)).toHaveLength(25);
     expect(contentArea.innerHTML.match(/class="book-cover-dogear/g)).toHaveLength(25);
     expect(contentArea.innerHTML.match(/class="book-title-page-close"/g)).toHaveLength(25);
     expect(contentArea.innerHTML).toContain('aria-expanded="false" aria-controls="book-title-page-');
-    expect(contentArea.innerHTML).toContain('class="book-title-page" id="book-title-page-');
+    expect(contentArea.innerHTML).toContain('class="book-cover-paper book-title-page" id="book-title-page-');
     expect(contentArea.innerHTML).toContain(" inert>");
-    expect(contentArea.innerHTML.indexOf('class="book-title-page"')).toBeLessThan(contentArea.innerHTML.indexOf('class="book-cover-stack"'));
+    expect(contentArea.innerHTML.indexOf('class="book-cover-stack"')).toBeLessThan(backCover);
+    expect(paper).toBeGreaterThan(backCover);
+    expect(paper).toBeLessThan(secondPaper);
     expect(contentArea.innerHTML).toContain('data-book-status="');
     expect(contentArea.innerHTML).not.toContain('class="book-status-select"');
     expect(contentArea.innerHTML).toContain('aria-haspopup="dialog" aria-controls="reading-status-modal"');
@@ -144,7 +146,7 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).toContain('class="book-status-label">Up Next</span>');
 
     expect(extrasArea.innerHTML.match(/class="book-status-bookmark/g)).toHaveLength(10);
-    expect(extrasArea.innerHTML.match(/class="book-title-page"/g)).toHaveLength(10);
+    expect(extrasArea.innerHTML.match(/class="book-cover-paper book-title-page"/g)).toHaveLength(10);
   });
 
   it("always renders required-for relationships in cards and table view", () => {
@@ -440,7 +442,7 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).toContain("pages");
     expect(contentArea.innerHTML).toContain("audiobook");
     const measurementPage = contentArea.innerHTML
-      .split('<section class="book-title-page"')
+      .split('<section class="book-cover-paper book-title-page"')
       .slice(1)
       .map((page) => page.split("</section>")[0])
       .find((page) => page.includes("pages") && page.includes("audiobook"));
@@ -462,7 +464,7 @@ describe("book view rendering", () => {
     stubDocument();
     renderContent(createState("cards"));
     const mainWorks = BOOKS.filter((book) => book.progressCategory === "main");
-    expect(contentArea.innerHTML.match(/class="book-title-page"/g) ?? []).toHaveLength(mainWorks.length);
+    expect(contentArea.innerHTML.match(/class="book-cover-paper book-title-page"/g) ?? []).toHaveLength(mainWorks.length);
     expect(contentArea.innerHTML).toContain("<h5>Read first</h5>");
     expect(contentArea.innerHTML).toContain("Why wait?");
     expect(contentArea.innerHTML).toContain('class="journey-mini-book"');
@@ -486,7 +488,7 @@ describe("book view rendering", () => {
 
     renderContent(createState("cards"), [bookWithoutDetails]);
     expect(contentArea.innerHTML).toContain('id="book-synthetic-no-details"');
-    expect(contentArea.innerHTML).toContain('class="book-title-page"');
+    expect(contentArea.innerHTML).toContain('class="book-cover-paper book-title-page"');
     expect(contentArea.innerHTML).toContain('aria-label="Open details for Synthetic title"');
     expect(contentArea.innerHTML).not.toContain('class="title-page-relationship"');
   });
@@ -547,7 +549,7 @@ describe("book view rendering", () => {
 
     stubDocument();
     renderContent(createState("cards"), [book]);
-    expect(contentArea.innerHTML).toContain('class="book-title-page"');
+    expect(contentArea.innerHTML).toContain('class="book-cover-paper book-title-page"');
     expect(contentArea.innerHTML).toContain("<strong>Characters hidden</strong>");
     expect(characters.every((name) => !contentArea.innerHTML.includes(name))).toBe(true);
 
