@@ -6576,6 +6576,9 @@ input::placeholder {
   left: 0;
   z-index: 4;
 }
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-cover-paper.book-title-page {
+  pointer-events: auto;
+}
 .book-title-page {
   overflow-y: auto;
   padding-bottom: 70px;
