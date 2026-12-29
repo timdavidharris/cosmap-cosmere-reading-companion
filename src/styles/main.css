@@ -6066,3 +6066,14 @@ input::placeholder {
     max-width: calc(100% - 68px);
   }
 }
+
+.book-cover.has-lock-clasp .book-title,
+.book-cover.has-lock-clasp .book-teaser {
+  max-width: calc(100% - 76px);
+}
+@media (max-width: 480px) {
+  .book-cover.has-lock-clasp .book-title,
+  .book-cover.has-lock-clasp .book-teaser {
+    max-width: calc(100% - 68px);
+  }
+}
