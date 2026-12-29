@@ -5003,34 +5003,23 @@ button,select,input {
   border: 1px solid var(--border);
   border-top: 0;
   border-radius: 0 0 8px 8px;
-  background: var(--surface-2);
-  color: var(--text);
+  background: #d8c5a2;
+  color: #49351f;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
   box-shadow: none;
   filter: drop-shadow(1px 3px 3px rgba(0,0,0,.16));
 }
 :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-status-label {
-  color: var(--text);
+  color: #49351f;
   font-size: .7rem;
   font-weight: 800;
   line-height: 1.2;
   text-shadow: none;
 }
-:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-status-bookmark.is-read {
-  background: var(--green-soft);
-  border-color: var(--green);
-}
-:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-status-bookmark.is-reading {
-  background: var(--blue-soft);
-  border-color: var(--blue);
-}
-:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-status-bookmark.is-upnext {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-}
-:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-status-bookmark.is-locked {
-  background: var(--locked-soft);
-  border-color: var(--locked);
+/* Keep the book-object bookmark parchment-colored across every reading status. */
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-status-bookmark:is(.is-read, .is-reading, .is-upnext, .is-locked) {
+  background: #d8c5a2;
+  border-color: #9a8059;
 }
 :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-details-disclosure {
   margin: 18px 8px 0 0;
