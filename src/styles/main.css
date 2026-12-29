@@ -3600,7 +3600,11 @@ button,select,input {
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow-soft);
-  overflow: hidden;
+  /* Let book hardware extend beyond the card; the summary keeps its own rounded edge. */
+  overflow: visible;
+}
+.extras-library > summary {
+  border-radius: inherit;
 }
 .extras-library > summary {
   display: flex;
@@ -6013,11 +6017,12 @@ input::placeholder {
   z-index: -1;
   top: 8px;
   bottom: 8px;
-  right: -90px;
+  right: -108px;
   left: auto;
-  width: 90px;
+  width: 108px;
   border: 1px solid #765331;
   border-left: 0;
+  border-right: 4px solid #3b2818;
   border-radius: 2px 5px 5px 2px;
   background:
     repeating-linear-gradient(0deg, transparent 0 3px, rgba(48,29,13,.1) 3px 4px),
@@ -6025,6 +6030,8 @@ input::placeholder {
   box-shadow:
     inset 0 1px 0 rgba(255,224,173,.34),
     inset 0 -1px 0 rgba(35,20,8,.42),
+    inset -4px 0 0 rgba(35,20,8,.34),
+    0 3px 4px rgba(20,12,5,.32),
     2px 2px 4px rgba(20,12,5,.28),
     4px 4px 7px rgba(20,12,5,.16);
   content: "";
@@ -6035,9 +6042,9 @@ input::placeholder {
   z-index: 0;
   top: 11px;
   bottom: 11px;
-  right: -89px;
+  right: -107px;
   left: auto;
-  width: 86px;
+  width: 104px;
   border-top: 1px dashed rgba(225,194,143,.58);
   border-bottom: 1px dashed rgba(225,194,143,.48);
   content: "";
@@ -6068,12 +6075,12 @@ input::placeholder {
     margin-right: 60px;
   }
   .book-lock-clasp::before {
-    right: -82px;
-    width: 82px;
+    right: -100px;
+    width: 100px;
   }
   .book-lock-clasp::after {
-    right: -81px;
-    width: 78px;
+    right: -99px;
+    width: 96px;
   }
   .book-lock-padlock {
     flex-basis: 20px;
