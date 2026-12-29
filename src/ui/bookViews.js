@@ -238,7 +238,7 @@ function renderTitlePageSpineGroup(label, targets, variant = "") {
   </section>`;
 }
 
-function renderDetailsInsert(book, state, works, _collections, status, {
+function renderTitlePage(book, state, works, _collections, status, {
   includeCharacters = true,
 } = {}) {
   const title = getWorkMetadataValue(book, "title", state.completed) ?? book.title;
@@ -400,7 +400,7 @@ function renderExtrasLibrary(state, books = BOOKS, collections = COLLECTIONS) {
     const status = getStatus(work, state.completed);
     const cardClass = status === "completed" ? "status-completed" : `status-${status}`;
 
-    const details = renderDetailsInsert(work, state, books, collections, status, {
+    const details = renderTitlePage(work, state, books, collections, status, {
       includeCharacters: false,
     });
     return `
@@ -532,7 +532,7 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
     const isReading = status !== "completed" && state.readingIds.includes(book.id);
     const isUpNext = status !== "completed" && state.upNextIds.includes(book.id);
     const cardClass = isReading ? "status-reading" : isUpNext ? "status-upnext" : `status-${status}`;
-    const details = renderDetailsInsert(book, state, books, collections, status);
+    const details = renderTitlePage(book, state, books, collections, status);
 
     return `
       <article class="book-card ${cardClass}" id="book-${escapeHtml(book.id)}">
