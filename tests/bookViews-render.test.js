@@ -434,8 +434,24 @@ describe("book view rendering", () => {
     expect(extrasArea.innerHTML).not.toContain("anthology");
   });
 
-  it("shows both available measurements in Both mode and in table view", () => {
+  it("shows both available measurements in Both mode and in table and title-page views", () => {
     stubDocument();
+    renderContent({ ...createState("cards"), bookLengthDisplay: "both" });
+    expect(contentArea.innerHTML).toContain("pages");
+    expect(contentArea.innerHTML).toContain("audiobook");
+    const measurementPage = contentArea.innerHTML
+      .split('<section class="book-title-page"')
+      .slice(1)
+      .find((page) => page.includes("pages") && page.includes("audiobook"));
+    expect(measurementPage).toBeTruthy();
+    const titleIndex = measurementPage.indexOf('class="book-title-page-title"');
+    const ornamentIndex = measurementPage.indexOf('class="title-page-ornament"');
+    const categoryIndex = measurementPage.indexOf('class="title-page-category"');
+    const publicationIndex = measurementPage.indexOf('class="title-page-publication"');
+    const lengthIndex = measurementPage.indexOf('class="title-page-length"');
+    expect([titleIndex, ornamentIndex, categoryIndex, publicationIndex, lengthIndex])
+      .toEqual([titleIndex, ornamentIndex, categoryIndex, publicationIndex, lengthIndex].sort((a, b) => a - b));
+
     renderContent({ ...createState("list"), bookLengthDisplay: "both" });
     expect(contentArea.innerHTML).toContain("pages");
     expect(contentArea.innerHTML).toContain("audiobook");
