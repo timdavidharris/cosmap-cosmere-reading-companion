@@ -85,14 +85,14 @@ describe("book view rendering", () => {
     expect(extrasArea.innerHTML).toContain('class="book-card extra-work-card status-');
     expect(extrasArea.innerHTML).toContain('class="book-title"');
     expect(extrasArea.innerHTML).toContain('data-book-status="');
-    expect(extrasArea.innerHTML).toContain('class="book-details-insert"');
+    expect(extrasArea.innerHTML).toContain('class="book-title-page"');
     expect(extrasArea.innerHTML.match(/class="extra-work-row[^"]*"/g)).toHaveLength(10);
     expect(contentArea.innerHTML).not.toContain("<strong>Cosmere connections</strong>");
     expect(contentArea.innerHTML).not.toContain("<strong>Key entities:</strong>");
     expect(contentArea.innerHTML).not.toContain("Key characters");
   });
 
-  it("renders a status bookmark and always-visible details insert on every cover", () => {
+  it("renders a status bookmarks and folded-corner title-page controls on every cover", () => {
     stubDocument();
     renderContent(createState("cards"));
     expect(contentArea.innerHTML.match(/class="book-status-bookmark/g)).toHaveLength(25);
@@ -118,10 +118,13 @@ describe("book view rendering", () => {
     expect(fourthPaper).toBeGreaterThan(thirdPaper);
     expect(frontCover).toBeGreaterThan(fourthPaper);
     expect(contentArea.innerHTML.match(/class="book-cover-paper(?: book-cover-paper-(?:second|third|fourth))?"/g)).toHaveLength(100);
-    expect(contentArea.innerHTML.match(/class="book-details-insert"/g)).toHaveLength(25);
-    expect(contentArea.innerHTML).toMatch(/<\/div>\s*<details class="book-details book-details-disclosure">/);
-    const firstCoverEnd = contentArea.innerHTML.indexOf("</div>\n  <details class=\"book-details");
-    expect(firstCoverEnd).toBeGreaterThan(-1);
+    expect(contentArea.innerHTML.match(/class="book-title-page"/g)).toHaveLength(25);
+    expect(contentArea.innerHTML.match(/class="book-cover-dogear/g)).toHaveLength(25);
+    expect(contentArea.innerHTML.match(/class="book-title-page-close"/g)).toHaveLength(25);
+    expect(contentArea.innerHTML).toContain('aria-expanded="false" aria-controls="book-title-page-');
+    expect(contentArea.innerHTML).toContain('class="book-title-page" id="book-title-page-');
+    expect(contentArea.innerHTML).toContain(" inert>");
+    expect(contentArea.innerHTML.indexOf('class="book-title-page"')).toBeLessThan(contentArea.innerHTML.indexOf('class="book-cover-stack"'));
     expect(contentArea.innerHTML).toContain('data-book-status="');
     expect(contentArea.innerHTML).not.toContain('class="book-status-select"');
     expect(contentArea.innerHTML).toContain('aria-haspopup="dialog" aria-controls="reading-status-modal"');
@@ -141,7 +144,7 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).toContain('class="book-status-label">Up Next</span>');
 
     expect(extrasArea.innerHTML.match(/class="book-status-bookmark/g)).toHaveLength(10);
-    expect(extrasArea.innerHTML.match(/class="book-details-insert"/g)).toHaveLength(10);
+    expect(extrasArea.innerHTML.match(/class="book-title-page"/g)).toHaveLength(10);
   });
 
   it("always renders required-for relationships in cards and table view", () => {
@@ -201,9 +204,9 @@ describe("book view rendering", () => {
 
     stubDocument();
     renderContent(createState("cards"), works);
-    expect(contentArea.innerHTML).toContain("<strong>Required for:</strong>");
+    expect(contentArea.innerHTML).toContain("<h5>Opens the way to</h5>");
+    expect(contentArea.innerHTML).toContain("Synthetic First Dependent");
     expect(contentArea.innerHTML).not.toContain("Still needs groundwork");
-
     renderContent(createState("list"), works);
     expect(contentArea.innerHTML).toContain("<th>Reading connections</th>");
     const sourceRow = contentArea.innerHTML
@@ -256,14 +259,11 @@ describe("book view rendering", () => {
     };
     renderContent(createState("cards"), [visibleWork]);
     expect(contentArea.innerHTML).not.toContain("<strong>Reading connections</strong>");
-    expect(contentArea.innerHTML).toContain("<strong>Recommended context:</strong>");
-    const visibleRelationshipSection = contentArea.innerHTML
-      .split('<section class="work-relationships lore-box"')[1]?.split("</section>")[0] ?? "";
-    expect(visibleRelationshipSection).toContain("<strong>Recommended context:</strong>");
-    expect(visibleRelationshipSection).not.toContain("Required prerequisites");
-    expect(visibleRelationshipSection).not.toContain('data-jump="way-of-kings"');
-    expect(contentArea.innerHTML).not.toContain("Related works");
-
+    expect(contentArea.innerHTML).toContain("<h5>Enriched by</h5>");
+    expect(contentArea.innerHTML).toContain('data-jump="warbreaker"');
+    expect(contentArea.innerHTML).toContain("<h5>Read first</h5>");
+    expect(contentArea.innerHTML).toContain('data-jump="way-of-kings"');
+    expect(contentArea.innerHTML).not.toContain("<h5>Related works</h5>");
     renderContent(createState("cards", [work.id]), [visibleWork]);
     expect(contentArea.innerHTML).not.toContain("<strong>Reading connections</strong>");
     expect(contentArea.innerHTML).toContain("Recommended context");
@@ -440,23 +440,19 @@ describe("book view rendering", () => {
     expect(contentArea.innerHTML).toContain("audiobook");
   });
 
-  it("retains prerequisite guidance inside expandable book details", () => {
+  it("retains prerequisite guidance inside the opening title page", () => {
     stubDocument();
     renderContent(createState("cards"));
     const mainWorks = BOOKS.filter((book) => book.progressCategory === "main");
-    const lockedCount = mainWorks.filter((book) => getStatus(book, []) === "locked").length;
-    
-    expect(contentArea.innerHTML.match(/class="lore-box"/g) ?? []).toHaveLength(lockedCount);
-    expect(contentArea.innerHTML.match(/class="book-details book-details-disclosure"/g) ?? []).toHaveLength(mainWorks.length);
-    expect(contentArea.innerHTML).toContain('<summary>Book details <span aria-hidden="true">＋</span></summary>');
+    expect(contentArea.innerHTML.match(/class="book-title-page"/g) ?? []).toHaveLength(mainWorks.length);
+    expect(contentArea.innerHTML).toContain("<h5>Read first</h5>");
     expect(contentArea.innerHTML).toContain("Why wait?");
-    expect(contentArea.innerHTML).toContain("Required prerequisites");
     expect(contentArea.innerHTML).toContain('class="journey-mini-book"');
     const unlockedBook = BOOKS.find((book) => getStatus(book, []) === "unlocked");
     expect(getWorkMetadataValue(unlockedBook, "browseCategories", [])).toEqual(unlockedBook.browseCategories);
   });
 
-  it("keeps the expandable details affordance when a card has no prerequisite guidance or approved roster", () => {
+  it("keeps the folded-corner affordance when a book has no optional detail sections", () => {
     stubDocument();
     const bookWithoutDetails = {
       id: "synthetic-no-details",
@@ -472,9 +468,9 @@ describe("book view rendering", () => {
 
     renderContent(createState("cards"), [bookWithoutDetails]);
     expect(contentArea.innerHTML).toContain('id="book-synthetic-no-details"');
-    expect(contentArea.innerHTML).toContain('class="book-details book-details-disclosure"');
-    expect(contentArea.innerHTML).toContain("Book details");
-    expect(contentArea.innerHTML).toContain('<section class="book-details-insert" aria-label="Book details">');
+    expect(contentArea.innerHTML).toContain('class="book-title-page"');
+    expect(contentArea.innerHTML).toContain('aria-label="Open details for Synthetic title"');
+    expect(contentArea.innerHTML).not.toContain('class="title-page-relationship"');
   });
 
   it("renders browse categories visibly on locked cards and in table rows", () => {
@@ -533,7 +529,7 @@ describe("book view rendering", () => {
 
     stubDocument();
     renderContent(createState("cards"), [book]);
-    expect(contentArea.innerHTML).toContain('class="book-details book-details-disclosure"');
+    expect(contentArea.innerHTML).toContain('class="book-title-page"');
     expect(contentArea.innerHTML).toContain("<strong>Characters hidden</strong>");
     expect(characters.every((name) => !contentArea.innerHTML.includes(name))).toBe(true);
 
