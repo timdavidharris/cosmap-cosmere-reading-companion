@@ -293,7 +293,7 @@ function renderTitlePage(book, state, works, _collections, status, {
   const characters = includeCharacters ? renderMainCharacters(book, state.completed) : "";
   const pageId = `book-title-page-${escapeHtml(book.id)}`;
 
-  return `<section class="book-title-page" id="${pageId}" aria-label="Book details for ${escapeHtml(title)}" aria-labelledby="${pageId}-title" inert>
+  return `<section class="book-cover-paper book-title-page" id="${pageId}" aria-label="Book details for ${escapeHtml(title)}" aria-labelledby="${pageId}-title" inert>
     <div class="book-title-page-inner">
       <header class="book-title-page-heading">
         <h4 class="book-title-page-title" id="${pageId}-title" tabindex="-1">${escapeHtml(title)}</h4>
