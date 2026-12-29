@@ -27,9 +27,9 @@ describe("starter entry-point tags", () => {
   it("retains distinct tags on the three designated works", () => {
     expect(START_HERE_BOOK_IDS).toEqual(["warbreaker", "final-empire", "way-of-kings"]);
     expect(START_HERE_BOOK_LABELS).toEqual({
-      warbreaker: "Starter · Standalone",
-      "final-empire": "Starter · Trilogy",
-      "way-of-kings": "Starter · 5-Book Epic",
+      warbreaker: "Starter - Standalone",
+      "final-empire": "Starter - Trilogy",
+      "way-of-kings": "Starter - 5-Book Epic",
     });
   });
   it("shows starter tags on cards while all main works remain present", () => {
