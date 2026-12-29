@@ -271,7 +271,7 @@ function renderBookCover(book, state, {
   const coverMetadata = [
     renderSeriesMetadata(book, "book-cover-series"),
     renderWorkType(book, state.completed),
-    world ? `<div class="book-cover-world" aria-label="System / Planet: ${escapeHtml(world)}">${escapeHtml(world)}</div>` : "",
+    world ? `<div class="book-cover-world" aria-label="Planet: ${escapeHtml(world)}"><strong>Planet:</strong> ${escapeHtml(world)}</div>` : "",
     renderCollectionMetadata(book, collections, "book-cover-collections"),
   ].filter(Boolean).join("");
   const lockIndicator = status === "locked"
