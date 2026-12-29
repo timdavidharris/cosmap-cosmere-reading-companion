@@ -371,10 +371,26 @@ select:focus, input[type="text"]:focus {
   background: var(--green-soft);
   border: 1px solid var(--green);
 }
+/* The starter label is stamped directly onto the book cover's top-right corner. */
 .book-cover-start-here .badge-start-here {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
   display: inline-block;
-  font-size: 1.8rem;
-  color: #000;
+  padding: 5px 8px;
+  color: var(--leather-deep);
+  background: transparent;
+  border: 3px double currentColor;
+  border-radius: 1px;
+  font-family: var(--font-heading);
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  line-height: 1;
+  text-transform: uppercase;
+  transform: rotate(4deg);
+  box-shadow: 0 1px 0 rgba(48, 31, 16, .12);
 }
 .badge-world {
   background: var(--purple-soft);
