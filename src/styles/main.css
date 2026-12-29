@@ -6578,3 +6578,14 @@ input::placeholder {
   min-height: 100%;
   padding-bottom: 8px;
 }
+
+.title-page-relationship .journey-mini-book.is-related .journey-mini-book-spine {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--page-shadow) 34%, var(--page));
+  border: 1px solid color-mix(in srgb, var(--title-page-edge) 56%, var(--ink));
+  box-shadow: none;
+}
+.title-page-relationship .journey-mini-book.is-related .journey-mini-book-spine strong {
+  color: var(--ink);
+  text-shadow: none;
+}
