@@ -1,10 +1,12 @@
-import { COLLECTIONS, getCollectionsForWork, getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getWhyWaitOptions, getApprovedTeaser, hasMainCharacterRoster, getExtrasProgressSummary, isExtraWork, isMainProgressWork, getVisibleWorkRelationships, getWorksRequiringPrerequisite, getWorkById, BOOKS } from "../lib/catalog.js";
+import { COLLECTIONS, getCollectionsForWork, getStatus, getMissingPrereqs, getWorkMetadataValue, getWorkMeasurements, getWhyWaitOptions, getApprovedTeaser, hasMainCharacterRoster, getExtrasProgressSummary, isExtraWork, isMainProgressWork, getVisibleWorkRelationships, getVisibleWorkPrerequisites, getWorksRequiringPrerequisite, getWorkById, BOOKS } from "../lib/catalog.js";
 import { escapeHtml } from "../lib/html.js";
 import { getFilteredAndSortedBooks } from "../lib/filters.js";
-import { getBookLengthDisplay } from "../lib/bookMeasurements.js";
+import { getBookLengthDisplay, getBookLengthMeasurements, formatAudiobookRuntime } from "../lib/bookMeasurements.js";
 import { START_HERE_BOOK_IDS, START_HERE_BOOK_LABELS } from "../lib/starterBooks.js";
 
 export { START_HERE_BOOK_IDS, START_HERE_BOOK_LABELS };
+
+const seenBookDogearIds = new Set();
 
 function renderStartHereBadge(book) {
   const label = START_HERE_BOOK_LABELS[book.id];
@@ -70,9 +72,10 @@ export function renderTeaser(book) {
   return teaser ? `<p class="book-teaser">${escapeHtml(teaser)}</p>` : "";
 }
 
-function renderJourneyMiniBook(book) {
+function renderJourneyMiniBook(book, variant = "") {
   const title = book.title;
-  return `<button type="button" class="journey-mini-book" data-jump="${escapeHtml(book.id)}" aria-label="Open ${escapeHtml(title)}">
+  const variantClass = variant ? ` ${variant}` : "";
+  return `<button type="button" class="journey-mini-book${variantClass}" data-jump="${escapeHtml(book.id)}" aria-label="Open ${escapeHtml(title)}">
     <span class="journey-mini-book-spine"><strong>${escapeHtml(title)}</strong></span>
   </button>`;
 }
@@ -227,35 +230,78 @@ function renderStatusBookmark(book, status, state) {
   </button>`;
 }
 
-function renderDetailsInsert(book, state, works, collections, status, {
-  publicationLabel = "",
-  includePrerequisites = true,
+function renderTitlePageSpineGroup(label, targets, variant = "") {
+  if (!Array.isArray(targets) || targets.length === 0) return "";
+  return `<section class="title-page-relationship">
+    <h5>${escapeHtml(label)}</h5>
+    <ul>${targets.map((target) => `<li>${renderJourneyMiniBook(target, variant)}</li>`).join("")}</ul>
+  </section>`;
+}
+
+function renderDetailsInsert(book, state, works, _collections, status, {
   includeCharacters = true,
 } = {}) {
-  const metadata = [
-    publicationLabel ? `<span class="book-detail-publication">${publicationLabel}</span>` : "",
-    renderBookLength(book, state),
-  ].filter(Boolean).join("");
-  const missing = getMissingPrereqs(book, state.completed);
-  const prerequisiteSection = includePrerequisites
-    ? (isExtraWork(book)
-      ? renderExtraPrerequisites(book, status, state.completed)
-      : renderCardPrerequisiteSection(book, status, missing, state.completed))
+  const title = getWorkMetadataValue(book, "title", state.completed) ?? book.title;
+  const category = getWorkMetadataValue(book, "workType", state.completed);
+  const publicationDate = typeof book.publicationDate === "string"
+    ? formatPublicationDate(book)
     : "";
-  const relationships = renderWorkRelationships(book, state.completed, works);
-  const characters = includeCharacters ? renderMainCharacters(book, state.completed) : "";
-  const browseCategories = renderBrowseCategories(book, state.completed);
+  const measurements = getBookLengthMeasurements(
+    { measurements: getWorkMeasurements(book, state.completed) },
+    state.bookLengthDisplay,
+  );
+  const lengthItems = [
+    measurements.pages
+      ? `<span class="title-page-length-item">${measurements.pages.value.toLocaleString("en-US")} pages</span>`
+      : "",
+    measurements.audio
+      ? `<span class="title-page-length-item">${escapeHtml(formatAudiobookRuntime(measurements.audio.hours, measurements.audio.approximate))} audiobook</span>`
+      : "",
+  ].filter(Boolean);
+  const lengthMarkup = lengthItems.length
+    ? `<p class="title-page-length">${lengthItems.join('<span class="title-page-separator" aria-hidden="true">·</span>')}</p>`
+    : "";
+  const categoryMarkup = [
+    category ? `<p class="title-page-category">${escapeHtml(category)}</p>` : "",
+    renderBrowseCategories(book, state.completed),
+  ].filter(Boolean).join("");
 
-  return `<details class="book-details book-details-disclosure">
-    <summary>Book details <span aria-hidden="true">＋</span></summary>
-    <section class="book-details-insert" aria-label="Book details">
-      <div class="book-detail-metadata">${metadata}</div>
-      ${browseCategories}
-      ${prerequisiteSection}
-      ${relationships}
+  const prerequisites = getVisibleWorkPrerequisites(book);
+  const whyWaitHints = status === "locked" ? getWhyWaitOptions(book, state.completed) : [];
+  const whyWait = whyWaitHints.length
+    ? `<div class="title-page-why-wait"><strong>Why wait?</strong><p>${whyWaitHints.map(escapeHtml).join(" · ")}</p></div>`
+    : "";
+  const readFirst = renderTitlePageSpineGroup("Read first", prerequisites)
+    || (whyWait ? `<section class="title-page-relationship"><h5>Read first</h5></section>` : "");
+  const enrichedBy = getVisibleWorkRelationships(book, state.completed)
+    .filter((relationship) => relationship.type === "recommended_context")
+    .map((relationship) => getWorkById(relationship.targetId))
+    .filter(Boolean);
+  const requiredFor = getWorksRequiringPrerequisite(book, works);
+  const relationships = [
+    readFirst ? readFirst.replace("</section>", `${whyWait}</section>`) : "",
+    renderTitlePageSpineGroup("Enriched by", enrichedBy, "is-recommended"),
+    renderTitlePageSpineGroup("Opens the way to", requiredFor),
+  ].filter(Boolean).join("");
+  const characters = includeCharacters ? renderMainCharacters(book, state.completed) : "";
+  const pageId = `book-title-page-${escapeHtml(book.id)}`;
+
+  return `<section class="book-title-page" id="${pageId}" aria-label="Book details for ${escapeHtml(title)}" aria-labelledby="${pageId}-title" inert>
+    <div class="book-title-page-inner">
+      <header class="book-title-page-heading">
+        <h4 class="book-title-page-title" id="${pageId}-title" tabindex="-1">${escapeHtml(title)}</h4>
+        <span class="title-page-ornament" aria-hidden="true">✦</span>
+        ${categoryMarkup}
+        ${publicationDate ? `<p class="title-page-publication">Published ${escapeHtml(publicationDate)}</p>` : ""}
+        ${lengthMarkup}
+      </header>
+      ${relationships ? `<div class="title-page-relationships">${relationships}</div>` : ""}
       ${characters}
-    </section>
-  </details>`;
+      <button type="button" class="book-title-page-close" data-close-book-details aria-label="Close details for ${escapeHtml(title)}">
+        <span class="book-fold-label">Close book details</span>
+      </button>
+    </div>
+  </section>`;
 }
 
 function renderBookCover(book, state, {
@@ -278,24 +324,37 @@ function renderBookCover(book, state, {
     ? '<button class="book-lock-clasp" type="button" aria-label="Locked" title="Locked"><svg class="book-lock-padlock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="10" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/><circle cx="12" cy="15" r=".85" fill="currentColor"/><path d="M12 16v2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button>'
     : "";
 
-  return `<div class="book-cover-stack">
-    <div class="book-cover-back" aria-hidden="true"></div>
-    <div class="book-cover-paper" aria-hidden="true"></div>
-    <div class="book-cover-paper book-cover-paper-second" aria-hidden="true"></div>
-    <div class="book-cover-paper book-cover-paper-third" aria-hidden="true"></div>
-    <div class="book-cover-paper book-cover-paper-fourth" aria-hidden="true"></div>
-    <div class="book-cover ${coverClass}${status === "locked" ? " has-lock-clasp" : ""}">
-      <div class="book-cover-content">
-        <h3 class="book-title">${escapeHtml(title)}</h3>
-        ${startHere ? `<div class="book-cover-start-here">${startHere}</div>` : ""}
-        ${coverMetadata}
-        ${teaser}
+  const pageId = `book-title-page-${escapeHtml(book.id)}`;
+  const showIntroLift = !seenBookDogearIds.has(book.id);
+  seenBookDogearIds.add(book.id);
+  const dogear = `<button type="button" class="book-cover-dogear${showIntroLift ? " has-intro-lift" : ""}"
+    data-open-book-details aria-label="Open details for ${escapeHtml(title)}"
+    aria-expanded="false" aria-controls="${pageId}">
+    <span class="book-fold-label">Open book details</span>
+  </button>`;
+  return `<div class="book-opening" data-book-opening="${escapeHtml(book.id)}">
+    <div class="book-opening-stage">
+      ${details}
+      <div class="book-cover-stack">
+        <div class="book-cover-back" aria-hidden="true"></div>
+        <div class="book-cover-paper" aria-hidden="true"></div>
+        <div class="book-cover-paper book-cover-paper-second" aria-hidden="true"></div>
+        <div class="book-cover-paper book-cover-paper-third" aria-hidden="true"></div>
+        <div class="book-cover-paper book-cover-paper-fourth" aria-hidden="true"></div>
+        <div class="book-cover ${coverClass}${status === "locked" ? " has-lock-clasp" : ""}">
+          <div class="book-cover-content">
+            <h3 class="book-title">${escapeHtml(title)}</h3>
+            ${startHere ? `<div class="book-cover-start-here">${startHere}</div>` : ""}
+            ${coverMetadata}
+            ${teaser}
+          </div>
+          ${renderStatusBookmark(book, status, state)}
+          ${lockIndicator}
+          ${dogear}
+        </div>
       </div>
-      ${renderStatusBookmark(book, status, state)}
-      ${lockIndicator}
     </div>
-  </div>
-  ${details}`;
+  </div>`;
 }
 
 function renderBookLength(book, state) {
@@ -334,13 +393,9 @@ function renderExtrasLibrary(state, books = BOOKS, collections = COLLECTIONS) {
   const progress = getExtrasProgressSummary(state.completed);
   const cards = extras.map((work) => {
     const status = getStatus(work, state.completed);
-    const publicationYear = typeof work.publicationDate === "string"
-      ? work.publicationDate.slice(0, 4)
-      : "";
     const cardClass = status === "completed" ? "status-completed" : `status-${status}`;
 
     const details = renderDetailsInsert(work, state, books, collections, status, {
-      publicationLabel: publicationYear ? `Published ${escapeHtml(publicationYear)}` : "",
       includeCharacters: false,
     });
     return `
@@ -472,9 +527,7 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
     const isReading = status !== "completed" && state.readingIds.includes(book.id);
     const isUpNext = status !== "completed" && state.upNextIds.includes(book.id);
     const cardClass = isReading ? "status-reading" : isUpNext ? "status-upnext" : `status-${status}`;
-    const details = renderDetailsInsert(book, state, books, collections, status, {
-      publicationLabel: `Published ${formatPublicationDate(book)}`,
-    });
+    const details = renderDetailsInsert(book, state, books, collections, status);
 
     return `
       <article class="book-card ${cardClass}" id="book-${escapeHtml(book.id)}">
