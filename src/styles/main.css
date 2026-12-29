@@ -3994,19 +3994,6 @@ button,select,input {
   .reading-status-options { gap: 7px; }
   .book-status-option { min-height: 120px; padding: 14px 5px 25px; font-size: .8rem; }
 }
-/* Locked covers use a simple outlined padlock. */
-.book-lock-padlock {
-  position: absolute;
-  z-index: 7;
-  top: 14px;
-  right: 16px;
-  left: auto;
-  display: block;
-  width: 40px;
-  height: 40px;
-  color: var(--gold);
-  pointer-events: none;
-}
 .book-details-disclosure {
   position: relative;
   z-index: 1;
@@ -6006,7 +5993,7 @@ input::placeholder {
   flex: 0 0 38px;
   width: 38px;
   height: 46px;
-  margin-right: -12px;
+  margin-right: 66px;
   padding: 0;
   border: 1px solid #b18b50;
   border-radius: 7px;
@@ -6026,8 +6013,9 @@ input::placeholder {
   z-index: -1;
   top: 8px;
   bottom: 8px;
-  left: calc(100% - 1px);
-  width: 66px;
+  right: -78px;
+  left: auto;
+  width: 78px;
   border: 1px solid #765331;
   border-left: 0;
   border-radius: 2px 5px 5px 2px;
@@ -6047,8 +6035,9 @@ input::placeholder {
   z-index: 0;
   top: 11px;
   bottom: 11px;
-  left: calc(100% + 1px);
-  width: 62px;
+  right: -77px;
+  left: auto;
+  width: 74px;
   border-top: 1px dashed rgba(225,194,143,.58);
   border-bottom: 1px dashed rgba(225,194,143,.48);
   content: "";
@@ -6075,13 +6064,15 @@ input::placeholder {
     flex-basis: 34px;
     width: 34px;
     height: 42px;
-    margin-right: -10px;
+    margin-right: 60px;
   }
   .book-lock-clasp::before {
-    width: 60px;
+    right: -70px;
+    width: 70px;
   }
   .book-lock-clasp::after {
-    width: 56px;
+    right: -69px;
+    width: 66px;
   }
   .book-lock-padlock {
     flex-basis: 18px;
