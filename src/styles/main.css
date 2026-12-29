@@ -6572,6 +6572,12 @@ input::placeholder {
 .book-opening .book-title-page {
   z-index: 1;
 }
+/* Once open, move the cover's isolated stacking layer behind the page.
+   Otherwise its invisible rectangular box intercepts taps on the close dog-ear. */
+.book-opening.is-open .book-cover-stack {
+  z-index: 0;
+  pointer-events: none;
+}
 .book-title-page {
   overflow-y: auto;
   padding-bottom: 70px;
