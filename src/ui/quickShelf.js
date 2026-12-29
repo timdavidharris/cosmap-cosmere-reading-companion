@@ -1,6 +1,6 @@
 import { BOOKS, getStatus, getProgressSummary, getExtrasProgressSummary, getWorkMetadataValue, isMainProgressWork } from "../lib/catalog.js";
 import { getReadingRecommendations } from "../lib/recommendations.js";
-import { START_HERE_BOOK_IDS } from "../lib/starterBooks.js";
+import { START_HERE_BOOK_IDS, START_HERE_BOOK_LABELS } from "../lib/starterBooks.js";
 import { escapeHtml } from "../lib/html.js";
 
 export function renderJourneySeries(book, completedWorkIds = []) {
@@ -78,6 +78,7 @@ function renderStarterEntryCard(book, state) {
           <button type="button" class="journey-add-reading" data-reading="${escapeHtml(book.id)}" ${!canAdd || reading ? "disabled" : ""}>${reading ? "Currently Reading ✓" : "Add to Reading"}</button>
         <button type="button" class="journey-add-upnext" data-upnext="${escapeHtml(book.id)}" ${!canAdd || upNext ? "disabled" : ""}>${upNext ? "In Up Next ✓" : "Add to Up Next"}</button>
       </div>
+      <span class="badge-start-here journey-starter-stamp">${escapeHtml(START_HERE_BOOK_LABELS[book.id] ?? "")}</span>
       ${renderJourneySpine(book, title)}
     </article>
   `;
