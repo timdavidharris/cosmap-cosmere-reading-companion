@@ -304,9 +304,10 @@ describe("book view rendering", () => {
     expect(extras).toContain("Scadrial");
     expect(extras).toContain("Short Story");
     expect(extras).toContain("Mistborn Era 1");
-    expect(extras).toContain("Published 2011");
+    expect(extras).toContain('class="title-page-publication">Published ');
+    expect(extras).toContain("2011");
     expect(extras).toContain("22 pages");
-    expect(extras).toContain("Required prerequisites");
+    expect(extras).toContain("<h5>Read first</h5>");
     expect(extras).toContain('data-jump="elantris"');
     expect(extras).toContain('<span class="journey-mini-book-spine"><strong>Elantris</strong></span>');
     expect(extras).toContain('data-jump="final-empire"');
@@ -353,7 +354,7 @@ describe("book view rendering", () => {
     const unlockedExtra = getExtraRow("The Eleventh Metal");
     expect(unlockedExtra).not.toContain("Required prerequisites");
     const lockedExtra = getExtraRow("The Scadrian System Essay");
-    expect(lockedExtra).toContain("Required prerequisites");
+    expect(lockedExtra).toContain("<h5>Read first</h5>");
     expect(lockedExtra).toContain("The Hero of Ages");
   });
 
