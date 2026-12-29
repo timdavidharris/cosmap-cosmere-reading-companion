@@ -6013,9 +6013,9 @@ input::placeholder {
   z-index: -1;
   top: 8px;
   bottom: 8px;
-  right: -78px;
+  right: -90px;
   left: auto;
-  width: 78px;
+  width: 90px;
   border: 1px solid #765331;
   border-left: 0;
   border-radius: 2px 5px 5px 2px;
@@ -6035,9 +6035,9 @@ input::placeholder {
   z-index: 0;
   top: 11px;
   bottom: 11px;
-  right: -77px;
+  right: -89px;
   left: auto;
-  width: 74px;
+  width: 86px;
   border-top: 1px dashed rgba(225,194,143,.58);
   border-bottom: 1px dashed rgba(225,194,143,.48);
   content: "";
@@ -6068,12 +6068,12 @@ input::placeholder {
     margin-right: 60px;
   }
   .book-lock-clasp::before {
-    right: -70px;
-    width: 70px;
+    right: -82px;
+    width: 82px;
   }
   .book-lock-clasp::after {
-    right: -69px;
-    width: 66px;
+    right: -81px;
+    width: 78px;
   }
   .book-lock-padlock {
     flex-basis: 20px;
