@@ -15,9 +15,13 @@ function renderStartHereBadge(book) {
     : "";
 }
 
-export function formatPublicationDate(book) {
-  const date = new Date(`${book.publicationDate}T00:00:00Z`);
-  const options = book.publicationDatePrecision === "month"
+export function formatPublicationDate(book, completedWorkIds = []) {
+  const publicationDate = getWorkMetadataValue(book, "publicationDate", completedWorkIds);
+  if (typeof publicationDate !== "string") return "";
+  const precision = getWorkMetadataValue(book, "publicationDatePrecision", completedWorkIds);
+  const date = new Date(`${publicationDate}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return "";
+  const options = precision === "month"
     ? { month: "long", year: "numeric", timeZone: "UTC" }
     : { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" };
   return new Intl.DateTimeFormat("en", options).format(date);
@@ -243,9 +247,7 @@ function renderTitlePage(book, state, works, _collections, status, {
 } = {}) {
   const title = getWorkMetadataValue(book, "title", state.completed) ?? book.title;
   const category = getWorkMetadataValue(book, "workType", state.completed);
-  const publicationDate = typeof book.publicationDate === "string"
-    ? formatPublicationDate(book)
-    : "";
+  const publicationDate = formatPublicationDate(book, state.completed);
   const measurements = getBookLengthMeasurements(
     { measurements: getWorkMeasurements(book, state.completed) },
     state.bookLengthDisplay,
