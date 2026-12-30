@@ -110,7 +110,7 @@ export function bindControls() {
   let pendingReadingStatus = null;
   let activeBookOpening = null;
 
-  function closeBookOpening(opening = activeBookOpening?.opening) {
+  function closeBookOpening(opening = activeBookOpening?.opening, restoreFocus = true) {
     if (!opening) return;
     const trigger = opening.querySelector("[data-open-book-details]");
     const cover = opening.querySelector(".book-cover");
@@ -120,7 +120,7 @@ export function bindControls() {
     opening.classList.remove("is-open");
     trigger?.setAttribute("aria-expanded", "false");
     activeBookOpening = null;
-    trigger?.focus();
+    if (restoreFocus) trigger?.focus();
   }
 
   function syncReadingStatusOptions() {
@@ -147,7 +147,7 @@ export function bindControls() {
       const cover = opening?.querySelector(".book-cover");
       const page = opening?.querySelector(".book-title-page");
       if (!opening || !cover || !page) return;
-      if (activeBookOpening && activeBookOpening.opening !== opening) closeBookOpening();
+      if (activeBookOpening && activeBookOpening.opening !== opening) closeBookOpening(undefined, false);
       activeBookOpening = { opening, trigger: openBookTrigger };
       opening.classList.add("is-open");
       openBookTrigger.setAttribute("aria-expanded", "true");
