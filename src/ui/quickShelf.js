@@ -1,4 +1,4 @@
-import { BOOKS, getStatus, getProgressSummary, getExtrasProgressSummary, getWorkMetadataValue, getApprovedTeaser, isMainProgressWork } from "../lib/catalog.js";
+import { BOOKS, getStatus, getProgressSummary, getExtrasProgressSummary, getWorkMetadataValue, isMainProgressWork } from "../lib/catalog.js";
 import { getReadingRecommendations } from "../lib/recommendations.js";
 import { START_HERE_BOOK_IDS, START_HERE_BOOK_LABELS } from "../lib/starterBooks.js";
 import { escapeHtml } from "../lib/html.js";
@@ -9,26 +9,31 @@ export function renderJourneySeries(book, completedWorkIds = []) {
   return `<span class="pick-series">${escapeHtml(series)}</span>`;
 }
 
-function renderJourneyCard(book, state, statusLabel) {
+function renderJourneySpine(book, title) {
+  return `
+    <button type="button" class="journey-side-book" data-jump="${escapeHtml(book.id)}" aria-label="View ${escapeHtml(title)}">
+      <span class="journey-side-book-spine"><strong>${escapeHtml(title)}</strong></span>
+    </button>
+  `;
+}
+
+function renderJourneyCard(book, state) {
   const title = getWorkMetadataValue(book, "title", state.completed);
   if (typeof title !== "string" || title.trim() === "") return "";
   return `
     <article class="journey-pick journey-pick-shelf">
-      <span class="pick-status">${statusLabel}</span>
-      <strong>${escapeHtml(title)}</strong>
-      ${renderJourneySeries(book, state.completed)}
-      <button type="button" class="journey-pick-link" data-jump="${escapeHtml(book.id)}">View book</button>
+      ${renderJourneySpine(book, title)}
     </article>
   `;
 }
 
-function renderShelfCategory(title, books, state, statusLabel) {
+function renderShelfCategory(title, books, state) {
   if (books.length === 0) return "";
   return `
     <section class="journey-shelf-category" aria-label="${title}">
       <h4>${title}</h4>
       <div class="journey-shelf-cards">
-        ${books.map((book) => renderJourneyCard(book, state, statusLabel)).join("")}
+        ${books.map((book) => renderJourneyCard(book, state)).join("")}
       </div>
     </section>
   `;
@@ -37,22 +42,14 @@ function renderShelfCategory(title, books, state, statusLabel) {
 function renderJourneyActions(book, state) {
   const reading = state.readingIds.includes(book.id);
   const upNext = state.upNextIds.includes(book.id);
+  const readingAttributes = reading ? 'disabled aria-pressed="true"' : 'aria-pressed="false"';
+  const upNextAttributes = upNext ? 'disabled aria-pressed="true"' : 'aria-pressed="false"';
   return `
     <div class="journey-recommendation-actions">
-      <button type="button" class="journey-pick-link" data-jump="${escapeHtml(book.id)}">View book</button>
-      <button type="button" class="journey-add-reading" data-reading="${escapeHtml(book.id)}" ${reading ? "disabled aria-pressed=\"true\"" : "aria-pressed=\"false\""}>${reading ? "Currently Reading ✓" : "Add to Reading"}</button>
-      <button type="button" class="journey-add-upnext" data-upnext="${escapeHtml(book.id)}" ${upNext ? "disabled aria-pressed=\"true\"" : "aria-pressed=\"false\""}>${upNext ? "In Up Next ✓" : "Add to Up Next"}</button>
+      <button type="button" class="journey-add-reading" data-reading="${escapeHtml(book.id)}" ${readingAttributes}>${reading ? "Currently Reading ✓" : "Add to Reading"}</button>
+      <button type="button" class="journey-add-upnext" data-upnext="${escapeHtml(book.id)}" ${upNextAttributes}>${upNext ? "In Up Next ✓" : "Add to Up Next"}</button>
     </div>
   `;
-}
-
-function recommendationExplanation(recommendation) {
-  if (recommendation.basis === "same-series") return "A ready-to-read next step in the same series.";
-  if (recommendation.basis === "same-world") return "Another ready-to-read work from the same world.";
-  if (recommendation.meaningfullyDifferentLength) {
-    return "Explore a different world with a contrasting reading length.";
-  }
-  return "Explore a different world for a change of setting.";
 }
 
 function renderRecommendationCard(recommendation, label, work, state) {
@@ -61,11 +58,9 @@ function renderRecommendationCard(recommendation, label, work, state) {
   if (typeof title !== "string" || title.trim() === "") return "";
   return `
     <article class="journey-pick journey-pick-recommendation">
-      <span class="pick-status">${label}</span>
-      <strong>${escapeHtml(title)}</strong>
-      ${renderJourneySeries(work, state.completed)}
-      <p>${recommendationExplanation(recommendation)}</p>
+      <span class="journey-recommendation-label">${label}</span>
       ${renderJourneyActions(work, state)}
+      ${renderJourneySpine(work, title)}
     </article>
   `;
 }
@@ -73,22 +68,18 @@ function renderRecommendationCard(recommendation, label, work, state) {
 function renderStarterEntryCard(book, state) {
   const title = getWorkMetadataValue(book, "title", state.completed);
   if (typeof title !== "string" || title.trim() === "") return "";
-  const teaser = getApprovedTeaser(book);
   const status = getStatus(book, state.completed);
   const canAdd = status === "unlocked";
   const reading = state.readingIds.includes(book.id);
   const upNext = state.upNextIds.includes(book.id);
   return `
     <article class="journey-pick journey-pick-starter">
-      <span class="pick-status">${escapeHtml(START_HERE_BOOK_LABELS[book.id] ?? "Starter")}</span>
-      <strong>${escapeHtml(title)}</strong>
-      ${renderJourneySeries(book, state.completed)}
-      ${teaser ? `<p>${escapeHtml(teaser)}</p>` : ""}
       <div class="journey-recommendation-actions">
-        <button type="button" class="journey-pick-link" data-jump="${escapeHtml(book.id)}">View book</button>
-        <button type="button" class="journey-add-reading" data-reading="${escapeHtml(book.id)}" ${!canAdd || reading ? "disabled" : ""}>${reading ? "Currently Reading ✓" : "Add to Reading"}</button>
+          <button type="button" class="journey-add-reading" data-reading="${escapeHtml(book.id)}" ${!canAdd || reading ? "disabled" : ""}>${reading ? "Currently Reading ✓" : "Add to Reading"}</button>
         <button type="button" class="journey-add-upnext" data-upnext="${escapeHtml(book.id)}" ${!canAdd || upNext ? "disabled" : ""}>${upNext ? "In Up Next ✓" : "Add to Up Next"}</button>
       </div>
+      <span class="badge-start-here journey-starter-stamp">${escapeHtml(START_HERE_BOOK_LABELS[book.id] ?? "")}</span>
+      ${renderJourneySpine(book, title)}
     </article>
   `;
 }
@@ -138,8 +129,8 @@ export function renderJourneyContent(state, {
   ].filter(Boolean);
 
   return [
-    renderShelfCategory("Currently Reading", currentlyReading, state, "Currently reading"),
-    renderShelfCategory("Up Next", upNext, state, "Up next"),
+    renderShelfCategory("Currently Reading", currentlyReading, state),
+    renderShelfCategory("Up Next", upNext, state),
     showStarterEntries ? renderStarterEntryState(state, available) : "",
     recommendationCards.length
       ? `<section class="journey-shelf-category journey-recommendations" aria-label="Recommendations">
@@ -148,6 +139,14 @@ export function renderJourneyContent(state, {
         </section>`
       : "",
   ].filter(Boolean).join("");
+}
+
+/** Restore focus to the book's new shelf entry after a shelf action re-renders it. */
+export function focusJourneyBook(bookId) {
+  const shelfPills = document.getElementById("shelf-pills");
+  const bookTrigger = Array.from(shelfPills?.querySelectorAll("[data-jump]") ?? [])
+    .find((button) => button.dataset.jump === bookId);
+  bookTrigger?.focus();
 }
 
 export function shouldShowPickUpHeader(state) {

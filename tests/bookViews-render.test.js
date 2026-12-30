@@ -60,6 +60,10 @@ describe("book view rendering", () => {
     expect(html).toMatch(/data-history-move="synthetic-second" data-direction="earlier" aria-label="Move Synthetic Second up from position 1" disabled/);
     expect(html).toMatch(/data-history-move="synthetic-first" data-direction="later" aria-label="Move Synthetic First down from position 2" disabled/);
     expect(html).toContain("not publication order or in-world chronology");
+    expect(html).toContain('class="journey-side-book" data-jump="synthetic-second" aria-label="View Synthetic Second"');
+    expect(html).toContain('class="journey-side-book-spine"><strong>Synthetic Second</strong>');
+    expect(html).toContain('<span class="pick-status">Read · position 1</span>');
+    expect(html).toContain('class="reading-timeline-meta"');
     expect(resultsSummary.textContent).toBe("2 completed works");
   });
 
@@ -79,13 +83,70 @@ describe("book view rendering", () => {
     expect(resultsSummary.textContent).toBe("25 of 25 books");
     expect(extrasArea.innerHTML).toContain("Extras &amp; System Essays");
     expect(extrasArea.innerHTML).toContain('class="book-card extra-work-card status-');
-    expect(extrasArea.innerHTML).toContain('class="book-title extra-work-title"');
-    expect(extrasArea.innerHTML).toContain('class="check-label"');
-    expect(extrasArea.innerHTML).toContain('class="meta-line"');
+    expect(extrasArea.innerHTML).toContain('class="book-title"');
+    expect(extrasArea.innerHTML).toContain('data-book-status="');
+    expect(extrasArea.innerHTML).toContain('class="book-cover-paper book-title-page"');
     expect(extrasArea.innerHTML.match(/class="extra-work-row[^"]*"/g)).toHaveLength(10);
     expect(contentArea.innerHTML).not.toContain("<strong>Cosmere connections</strong>");
     expect(contentArea.innerHTML).not.toContain("<strong>Key entities:</strong>");
     expect(contentArea.innerHTML).not.toContain("Key characters");
+  });
+
+  it("renders status bookmarks and folded-corner title-page controls on every cover", () => {
+    stubDocument();
+    renderContent(createState("cards"));
+    expect(contentArea.innerHTML.match(/class="book-status-bookmark/g)).toHaveLength(25);
+    expect(contentArea.innerHTML.match(/class="book-cover-stack"/g)).toHaveLength(25);
+    expect(contentArea.innerHTML).toContain('<span class="book-lock-clasp" role="img" aria-label="Locked" title="Locked">');
+    expect(contentArea.innerHTML).toContain('<svg class="book-lock-padlock" viewBox="0 0 24 24" aria-hidden="true" focusable="false">');
+    expect(contentArea.innerHTML).not.toContain('class="book-lock-clasp-strap"');
+    expect(extrasArea.innerHTML).toContain('class="book-cover extra-work-cover has-lock-clasp"');
+    const unlockedCard = contentArea.innerHTML.split('<article class="book-card status-unlocked"')[1]?.split("</article>")[0] ?? "";
+    expect(unlockedCard).not.toContain('class="book-lock-clasp"');
+    expect(contentArea.innerHTML).not.toContain('class="book-lock-indicator" aria-label="Locked">Locked</span>');
+    const stackStart = contentArea.innerHTML.indexOf('class="book-cover-stack">');
+    const backCover = contentArea.innerHTML.indexOf('class="book-cover-back" aria-hidden="true"></div>', stackStart);
+    const paper = contentArea.innerHTML.indexOf('class="book-cover-paper book-title-page"', backCover);
+    const secondPaper = contentArea.innerHTML.indexOf('class="book-cover-paper book-cover-paper-second" aria-hidden="true"></div>', paper);
+    const thirdPaper = contentArea.innerHTML.indexOf('class="book-cover-paper book-cover-paper-third" aria-hidden="true"></div>', secondPaper);
+    const fourthPaper = contentArea.innerHTML.indexOf('class="book-cover-paper book-cover-paper-fourth" aria-hidden="true"></div>', thirdPaper);
+    const frontCover = contentArea.innerHTML.indexOf('class="book-cover ', fourthPaper);
+    expect(backCover).toBeGreaterThan(stackStart);
+    expect(paper).toBeGreaterThan(backCover);
+    expect(secondPaper).toBeGreaterThan(paper);
+    expect(thirdPaper).toBeGreaterThan(secondPaper);
+    expect(fourthPaper).toBeGreaterThan(thirdPaper);
+    expect(frontCover).toBeGreaterThan(fourthPaper);
+    expect(contentArea.innerHTML.match(/class="book-cover-paper(?: book-title-page| book-cover-paper-(?:second|third|fourth))?"/g)).toHaveLength(100);
+    expect(contentArea.innerHTML.match(/class="book-cover-paper book-title-page"/g)).toHaveLength(25);
+    expect(contentArea.innerHTML.match(/class="book-cover-dogear/g)).toHaveLength(25);
+    expect(contentArea.innerHTML.match(/class="book-title-page-close"/g)).toHaveLength(25);
+    expect(contentArea.innerHTML).toContain('aria-expanded="false" aria-controls="book-title-page-');
+    expect(contentArea.innerHTML).toContain('class="book-cover-paper book-title-page" id="book-title-page-');
+    expect(contentArea.innerHTML).toContain(" inert>");
+    expect(contentArea.innerHTML.indexOf('class="book-cover-stack"')).toBeLessThan(backCover);
+    expect(paper).toBeGreaterThan(backCover);
+    expect(paper).toBeLessThan(secondPaper);
+    expect(contentArea.innerHTML).toContain('data-book-status="');
+    expect(contentArea.innerHTML).not.toContain('class="book-status-select"');
+    expect(contentArea.innerHTML).toContain('aria-haspopup="dialog" aria-controls="reading-status-modal"');
+    expect(contentArea.innerHTML).toContain('class="book-status-label">Choose Status</span>');
+    expect(contentArea.innerHTML).not.toContain('<details class="book-details">');
+
+    const readState = { ...createState("cards", ["final-empire"]) };
+    renderContent(readState);
+    expect(contentArea.innerHTML).toContain('class="book-status-label">Read</span>');
+
+    const readingState = { ...createState("cards"), readingIds: ["final-empire"] };
+    renderContent(readingState);
+    expect(contentArea.innerHTML).toContain('class="book-status-label">Currently Reading</span>');
+
+    const upNextState = { ...createState("cards"), upNextIds: ["final-empire"] };
+    renderContent(upNextState);
+    expect(contentArea.innerHTML).toContain('class="book-status-label">Up Next</span>');
+
+    expect(extrasArea.innerHTML.match(/class="book-status-bookmark/g)).toHaveLength(10);
+    expect(extrasArea.innerHTML.match(/class="book-cover-paper book-title-page"/g)).toHaveLength(10);
   });
 
   it("always renders required-for relationships in cards and table view", () => {
@@ -128,6 +189,7 @@ describe("book view rendering", () => {
     const connections = renderWorkRelationships(source, [], works);
     expect(connections).toContain("<strong>Required for:</strong>");
     expect(connections).toContain("Synthetic First Dependent");
+    expect(connections).toContain('class="journey-mini-book"');
     expect(connections).toContain("Synthetic Multi-Prerequisite Dependent");
     expect(connections).not.toContain("Ready now");
     expect(connections).not.toContain("Still needs groundwork");
@@ -144,9 +206,9 @@ describe("book view rendering", () => {
 
     stubDocument();
     renderContent(createState("cards"), works);
-    expect(contentArea.innerHTML).toContain("<strong>Required for:</strong>");
+    expect(contentArea.innerHTML).toContain("<h5>Opens the way to</h5>");
+    expect(contentArea.innerHTML).toContain("Synthetic First Dependent");
     expect(contentArea.innerHTML).not.toContain("Still needs groundwork");
-
     renderContent(createState("list"), works);
     expect(contentArea.innerHTML).toContain("<th>Reading connections</th>");
     const sourceRow = contentArea.innerHTML
@@ -175,13 +237,13 @@ describe("book view rendering", () => {
     const beforeCompletion = renderWorkRelationships(work, []);
     expect(beforeCompletion).toContain("<strong>Recommended context:</strong>");
     expect(beforeCompletion).toContain('class="work-relationships lore-box"');
-    expect(beforeCompletion).toContain('class="prereq-pill"');
+    expect(beforeCompletion).toContain('class="journey-mini-book"');
     expect(beforeCompletion).not.toContain('class="relationship-link"');
     expect(beforeCompletion).toContain('data-jump="warbreaker"');
-    expect(beforeCompletion).not.toContain("Requires groundwork from:");
+    expect(beforeCompletion).not.toContain("Required prerequisites");
     expect(beforeCompletion).not.toContain("Related works");
     const visible = renderWorkRelationships(work, [work.id]);
-    expect(visible).toContain("Requires groundwork from:");
+    expect(visible).toContain("Required prerequisites");
     expect(visible).toContain("<strong>Recommended context:</strong>");
     expect(visible).toContain("Related works");
     expect(visible).toContain('data-jump="way-of-kings"');
@@ -199,13 +261,14 @@ describe("book view rendering", () => {
     };
     renderContent(createState("cards"), [visibleWork]);
     expect(contentArea.innerHTML).not.toContain("<strong>Reading connections</strong>");
-    expect(contentArea.innerHTML).toContain("<strong>Recommended context:</strong>");
-    expect(contentArea.innerHTML).not.toContain("Requires groundwork from:");
-    expect(contentArea.innerHTML).not.toContain("Related works");
-
+    expect(contentArea.innerHTML).toContain("<h5>Enriched by</h5>");
+    expect(contentArea.innerHTML).toContain('data-jump="warbreaker"');
+    expect(contentArea.innerHTML).toContain("<h5>Read first</h5>");
+    expect(contentArea.innerHTML).toContain('data-jump="way-of-kings"');
+    expect(contentArea.innerHTML).not.toContain("<h5>Related works</h5>");
     renderContent(createState("cards", [work.id]), [visibleWork]);
     expect(contentArea.innerHTML).not.toContain("<strong>Reading connections</strong>");
-    expect(contentArea.innerHTML).toContain("Recommended context");
+    expect(contentArea.innerHTML).toContain("Enriched by");
 
     renderContent(createState("list", [work.id]), [visibleWork]);
     expect(contentArea.innerHTML).toContain("<th>Reading connections</th>");
@@ -229,7 +292,7 @@ describe("book view rendering", () => {
   it("sorts all Essays after short stories in the Extras library", () => {
     stubDocument();
     renderContent(createState("cards"));
-    const titles = extrasArea.innerHTML.split('<h3 class="book-title extra-work-title">').slice(1)
+    const titles = extrasArea.innerHTML.split('<h3 class="book-title">').slice(1)
       .map((part) => part.split("</h3>")[0]);
     const firstEssayIndex = titles.findIndex((title) => title.includes("System Essay"));
     expect(firstEssayIndex).toBeGreaterThan(0);
@@ -243,10 +306,12 @@ describe("book view rendering", () => {
     expect(extras).toContain("Scadrial");
     expect(extras).toContain("Short Story");
     expect(extras).toContain("Mistborn Era 1");
-    expect(extras).toContain("Published 2011");
+    expect(extras).toContain('class="title-page-publication">Published ');
+    expect(extras).toContain("2011");
     expect(extras).toContain("22 pages");
-    expect(extras).toContain("Requires groundwork from:");
-    expect(extras).toContain('data-jump="elantris">Elantris</button>');
+    expect(extras).toContain("<h5>Read first</h5>");
+    expect(extras).toContain('data-jump="elantris"');
+    expect(extras).toContain('<span class="journey-mini-book-spine"><strong>Elantris</strong></span>');
     expect(extras).toContain('data-jump="final-empire"');
     expect(extras).not.toContain("book-teaser");
     expect(extras).not.toContain("A wry, fable-like fantasy");
@@ -289,9 +354,9 @@ describe("book view rendering", () => {
       return extrasArea.innerHTML.slice(start, end);
     };
     const unlockedExtra = getExtraRow("The Eleventh Metal");
-    expect(unlockedExtra).not.toContain("Requires groundwork from:");
+    expect(unlockedExtra).not.toContain("Required prerequisites");
     const lockedExtra = getExtraRow("The Scadrian System Essay");
-    expect(lockedExtra).toContain("Requires groundwork from:");
+    expect(lockedExtra).toContain("<h5>Read first</h5>");
     expect(lockedExtra).toContain("The Hero of Ages");
   });
 
@@ -371,28 +436,43 @@ describe("book view rendering", () => {
     expect(extrasArea.innerHTML).not.toContain("anthology");
   });
 
-  it("shows both available measurements in Both mode and in table view", () => {
+  it("shows both available measurements in Both mode and in table and title-page views", () => {
     stubDocument();
+    renderContent({ ...createState("cards"), bookLengthDisplay: "both" });
+    expect(contentArea.innerHTML).toContain("pages");
+    expect(contentArea.innerHTML).toContain("audiobook");
+    const measurementPage = contentArea.innerHTML
+      .split('<section class="book-cover-paper book-title-page"')
+      .slice(1)
+      .map((page) => page.split("</section>")[0])
+      .find((page) => page.includes("pages") && page.includes("audiobook"));
+    expect(measurementPage).toBeTruthy();
+    const titleIndex = measurementPage.indexOf('class="book-title-page-title"');
+    const categoryIndex = measurementPage.indexOf('class="title-page-category"');
+    const publicationIndex = measurementPage.indexOf('class="title-page-publication"');
+    const lengthIndex = measurementPage.indexOf('class="title-page-length"');
+    expect(measurementPage).not.toContain("title-page-ornament");
+    expect([titleIndex, categoryIndex, publicationIndex, lengthIndex])
+      .toEqual([titleIndex, categoryIndex, publicationIndex, lengthIndex].sort((a, b) => a - b));
+
     renderContent({ ...createState("list"), bookLengthDisplay: "both" });
     expect(contentArea.innerHTML).toContain("pages");
     expect(contentArea.innerHTML).toContain("audiobook");
   });
 
-  it("retains prerequisite guidance and renders details only for cards with meaningful content", () => {
+  it("retains prerequisite guidance inside the opening title page", () => {
     stubDocument();
     renderContent(createState("cards"));
     const mainWorks = BOOKS.filter((book) => book.progressCategory === "main");
-    const lockedCount = mainWorks.filter((book) => getStatus(book, []) === "locked").length;
-    const detailsCount = mainWorks.filter((book) => getStatus(book, []) === "locked" || hasMainCharacterRoster(book)).length;
-    expect(contentArea.innerHTML.match(/class="lore-box"/g) ?? []).toHaveLength(lockedCount);
-    expect(contentArea.innerHTML.match(/<details class="book-details">/g) ?? []).toHaveLength(detailsCount);
+    expect(contentArea.innerHTML.match(/class="book-cover-paper book-title-page"/g) ?? []).toHaveLength(mainWorks.length);
+    expect(contentArea.innerHTML).toContain("<h5>Read first</h5>");
     expect(contentArea.innerHTML).toContain("Why wait?");
-    expect(contentArea.innerHTML).toContain("Requires Groundwork From:");
+    expect(contentArea.innerHTML).toContain('class="journey-mini-book"');
     const unlockedBook = BOOKS.find((book) => getStatus(book, []) === "unlocked");
     expect(getWorkMetadataValue(unlockedBook, "browseCategories", [])).toEqual(unlockedBook.browseCategories);
   });
 
-  it("omits the expandable details section when a card has no prerequisite guidance or approved roster", () => {
+  it("keeps the folded-corner affordance when a book has no optional detail sections", () => {
     stubDocument();
     const bookWithoutDetails = {
       id: "synthetic-no-details",
@@ -408,8 +488,9 @@ describe("book view rendering", () => {
 
     renderContent(createState("cards"), [bookWithoutDetails]);
     expect(contentArea.innerHTML).toContain('id="book-synthetic-no-details"');
-    expect(contentArea.innerHTML).not.toContain('<details class="book-details">');
-    expect(contentArea.innerHTML).not.toContain("Book details");
+    expect(contentArea.innerHTML).toContain('class="book-cover-paper book-title-page"');
+    expect(contentArea.innerHTML).toContain('aria-label="Open details for Synthetic title"');
+    expect(contentArea.innerHTML).not.toContain('class="title-page-relationship"');
   });
 
   it("renders browse categories visibly on locked cards and in table rows", () => {
@@ -422,7 +503,7 @@ describe("book view rendering", () => {
     const card = contentArea.innerHTML;
     expect(card).toContain('aria-label="Browse categories"');
     for (const category of categories) expect(card).toContain(category.replaceAll("&", "&amp;"));
-    expect(card.indexOf("Browse categories")).toBeLessThan(card.indexOf('<details class="book-details">'));
+    expect(card.indexOf("Book details")).toBeLessThan(card.indexOf("Browse categories"));
 
     renderContent(createState("list"), [lockedBook]);
     expect(contentArea.innerHTML).toContain("<th>Browse categories</th>");
@@ -468,7 +549,7 @@ describe("book view rendering", () => {
 
     stubDocument();
     renderContent(createState("cards"), [book]);
-    expect(contentArea.innerHTML).toContain('<details class="book-details">');
+    expect(contentArea.innerHTML).toContain('class="book-cover-paper book-title-page"');
     expect(contentArea.innerHTML).toContain("<strong>Characters hidden</strong>");
     expect(characters.every((name) => !contentArea.innerHTML.includes(name))).toBe(true);
 
@@ -522,7 +603,7 @@ describe("series and collection metadata presentation", () => {
   const syntheticWorks = [
     { id: "series-only", title: "Series Only", series: "Synthetic Series", world: "Synthetic", publicationDate: "2000-01-01", relationships: [], measurements: {}, browseCategories: [], browseOrder: 1 },
     { id: "collection-only", title: "Collection Only", world: "Synthetic", publicationDate: "2000-01-01", relationships: [], measurements: {}, browseCategories: [], browseOrder: 2 },
-    { id: "both", title: "Both Metadata Types", series: "Synthetic Series", world: "Synthetic", publicationDate: "2000-01-01", relationships: [], measurements: {}, browseCategories: [], browseOrder: 3 },
+    { id: "both", title: "Both Metadata Types", series: "Synthetic Series", world: "Synthetic", workType: "Novella", publicationDate: "2000-01-01", teaser: { text: "A concise approved teaser.", review: { factualVerification: "approved", spoilerReview: "approved", approval: "approved" } }, relationships: [], measurements: {}, browseCategories: [], browseOrder: 3 },
     { id: "neither", title: "Neither Metadata Type", world: "Synthetic", publicationDate: "2000-01-01", relationships: [], measurements: {}, browseCategories: [], browseOrder: 4 },
   ];
   const syntheticCollections = [
@@ -536,6 +617,20 @@ describe("series and collection metadata presentation", () => {
     expect(contentArea.innerHTML).toContain('aria-label="Series: Synthetic Series"');
     expect(contentArea.innerHTML).toContain('aria-label="Collections: Synthetic Collection A, Synthetic Collection B"');
     expect(contentArea.innerHTML).toContain('aria-label="Collections: Synthetic Collection A"');
+
+    const cover = contentArea.innerHTML.split('id="book-both"')[1].split("</article>")[0];
+    const titleIndex = cover.indexOf('<h3 class="book-title">Both Metadata Types</h3>');
+    const worldIndex = cover.indexOf('aria-label="Planet: Synthetic"');
+    const seriesIndex = cover.indexOf('aria-label="Series: Synthetic Series"');
+    const collectionIndex = cover.indexOf('aria-label="Collections: Synthetic Collection A, Synthetic Collection B"');
+    const workTypeIndex = cover.indexOf('aria-label="Work type: Novella"');
+    const teaserIndex = cover.indexOf("A concise approved teaser.");
+    expect([titleIndex, worldIndex, seriesIndex, collectionIndex, workTypeIndex, teaserIndex]
+      .every((index) => index >= 0)).toBe(true);
+    expect([titleIndex, seriesIndex, workTypeIndex, worldIndex, collectionIndex, teaserIndex])
+      .toEqual([...([titleIndex, seriesIndex, workTypeIndex, worldIndex, collectionIndex, teaserIndex])].sort((a, b) => a - b));
+    expect(cover).not.toContain("book-detail-world");
+    expect(cover).not.toContain("book-detail-series");
 
     renderContent(createState("list"), syntheticWorks, syntheticCollections);
     expect(contentArea.innerHTML).toContain("<strong>Series:</strong> Synthetic Series");

@@ -27,9 +27,9 @@ describe("starter entry-point tags", () => {
   it("retains distinct tags on the three designated works", () => {
     expect(START_HERE_BOOK_IDS).toEqual(["warbreaker", "final-empire", "way-of-kings"]);
     expect(START_HERE_BOOK_LABELS).toEqual({
-      warbreaker: "Starter · Standalone",
-      "final-empire": "Starter · Trilogy",
-      "way-of-kings": "Starter · 5-Book Epic",
+      warbreaker: "Starter - Standalone",
+      "final-empire": "Starter - Trilogy",
+      "way-of-kings": "Starter - 5-Book Epic",
     });
   });
   it("shows starter tags on cards while all main works remain present", () => {
@@ -39,6 +39,11 @@ describe("starter entry-point tags", () => {
     for (const [id,label] of Object.entries(START_HERE_BOOK_LABELS)) {
       const card=contentArea.innerHTML.match(new RegExp(`<article class="book-card[^"]*" id="book-${id}"[\\s\\S]*?<\\/article>`))?.[0];
       expect(card).toContain(label);
+      const titleIndex = card.indexOf('<h3 class="book-title">');
+      const starterIndex = card.indexOf('class="book-cover-start-here"');
+      const metadataIndex = card.indexOf('class="book-cover-world"');
+      expect(starterIndex).toBeGreaterThan(titleIndex);
+      expect(metadataIndex).toBeGreaterThan(starterIndex);
     }
   });
   it("shows the same starter tags in table rows", () => {
