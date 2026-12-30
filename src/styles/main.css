@@ -6684,3 +6684,34 @@ input::placeholder {
   left: 8px;
   background: #d3c4aa;
 }
+
+/* Keep the closed-book page layers on the same specificity footing as the
+   card-scoped prototype rules above. The card selector includes an ID, so a
+   simpler .book-opening override cannot replace its offsets or stacking. */
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-opening .book-cover-paper-second {
+  z-index: 3;
+  top: 8px;
+  right: -8px;
+  bottom: -8px;
+  left: 8px;
+  clip-path: none;
+  background: #e9deca;
+}
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-opening .book-cover-paper-third {
+  z-index: 2;
+  top: 10px;
+  right: -11px;
+  bottom: -11px;
+  left: 8px;
+  clip-path: none;
+  background: #ded1ba;
+}
+:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card) .book-opening .book-cover-paper-fourth {
+  z-index: 1;
+  top: 12px;
+  right: -14px;
+  bottom: -14px;
+  left: 8px;
+  clip-path: none;
+  background: #d3c4aa;
+}
