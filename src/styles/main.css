@@ -5739,13 +5739,13 @@ input::placeholder {
   display: flex;
   flex-direction: column;
   overflow-y: auto;
-  padding-bottom: 70px;
+  padding-bottom: 14px;
 }
 .book-title-page-inner {
   flex: 1 0 auto;
   height: auto;
   min-height: 100%;
-  padding-bottom: 8px;
+  padding-bottom: 78px;
 }
 .title-page-relationship .journey-mini-book.is-related .journey-mini-book-spine {
   color: var(--ink);
