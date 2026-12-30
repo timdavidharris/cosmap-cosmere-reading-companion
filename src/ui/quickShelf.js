@@ -141,6 +141,14 @@ export function renderJourneyContent(state, {
   ].filter(Boolean).join("");
 }
 
+/** Restore focus to the book's new shelf entry after a shelf action re-renders it. */
+export function focusJourneyBook(bookId) {
+  const shelfPills = document.getElementById("shelf-pills");
+  const bookTrigger = Array.from(shelfPills?.querySelectorAll("[data-jump]") ?? [])
+    .find((button) => button.dataset.jump === bookId);
+  bookTrigger?.focus();
+}
+
 export function shouldShowPickUpHeader(state) {
   const isMainOrUnknown = (id) => {
     const work = BOOKS.find((book) => book.id === id);
