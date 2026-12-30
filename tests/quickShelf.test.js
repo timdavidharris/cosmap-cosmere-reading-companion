@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { renderJourneyContent, renderJourneySeries, renderQuickShelf, shouldShowPickUpHeader } from "../src/ui/quickShelf.js";
+import { focusJourneyBook, renderJourneyContent, renderJourneySeries, renderQuickShelf, shouldShowPickUpHeader } from "../src/ui/quickShelf.js";
 
 const makeState = (overrides = {}) => ({ completed: [], readingIds: [], upNextIds: [], ...overrides });
 const approvedTeaser = {
@@ -156,6 +156,40 @@ describe("reading journey recommendation announcements", () => {
         .filter((index) => index !== -1);
       expect(messageIndexes).toHaveLength(2);
       for (const index of messageIndexes) expect(announcementWrites[index - 1]).toBe("");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
+
+describe("reading journey focus restoration", () => {
+  it("focuses the matching book spine after a shelf action re-renders the journey", () => {
+    const matchingBook = { dataset: { jump: "reading-work" }, focus: vi.fn() };
+    const otherBook = { dataset: { jump: "up-next-work" }, focus: vi.fn() };
+    const shelfPills = {
+      querySelectorAll: vi.fn(() => [otherBook, matchingBook]),
+    };
+    vi.stubGlobal("document", {
+      getElementById: vi.fn(() => shelfPills),
+    });
+
+    try {
+      focusJourneyBook("reading-work");
+      expect(matchingBook.focus).toHaveBeenCalledOnce();
+      expect(otherBook.focus).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("does nothing when the book no longer has a shelf entry", () => {
+    vi.stubGlobal("document", {
+      getElementById: vi.fn(() => ({ querySelectorAll: () => [] })),
+    });
+
+    try {
+      expect(() => focusJourneyBook("missing-work")).not.toThrow();
     } finally {
       vi.unstubAllGlobals();
     }
