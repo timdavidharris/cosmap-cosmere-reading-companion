@@ -5633,16 +5633,6 @@ input::placeholder {
   padding: 5px 9px;
 }
 .title-page-relationship .journey-mini-book-spine strong { font-size: .67rem; }
-.title-page-relationship .journey-mini-book.is-recommended .journey-mini-book-spine {
-  color: var(--ink);
-  background: transparent;
-  border: 1px dashed color-mix(in srgb, var(--title-page-edge) 78%, var(--ink));
-  box-shadow: none;
-}
-.title-page-relationship .journey-mini-book.is-recommended .journey-mini-book-spine strong {
-  color: var(--ink);
-  text-shadow: none;
-}
 .title-page-why-wait {
   display: grid;
   gap: 3px;
