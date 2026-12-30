@@ -448,12 +448,12 @@ describe("book view rendering", () => {
       .find((page) => page.includes("pages") && page.includes("audiobook"));
     expect(measurementPage).toBeTruthy();
     const titleIndex = measurementPage.indexOf('class="book-title-page-title"');
-    const ornamentIndex = measurementPage.indexOf('class="title-page-ornament"');
     const categoryIndex = measurementPage.indexOf('class="title-page-category"');
     const publicationIndex = measurementPage.indexOf('class="title-page-publication"');
     const lengthIndex = measurementPage.indexOf('class="title-page-length"');
-    expect([titleIndex, ornamentIndex, categoryIndex, publicationIndex, lengthIndex])
-      .toEqual([titleIndex, ornamentIndex, categoryIndex, publicationIndex, lengthIndex].sort((a, b) => a - b));
+    expect(measurementPage).not.toContain("title-page-ornament");
+    expect([titleIndex, categoryIndex, publicationIndex, lengthIndex])
+      .toEqual([titleIndex, categoryIndex, publicationIndex, lengthIndex].sort((a, b) => a - b));
 
     renderContent({ ...createState("list"), bookLengthDisplay: "both" });
     expect(contentArea.innerHTML).toContain("pages");
