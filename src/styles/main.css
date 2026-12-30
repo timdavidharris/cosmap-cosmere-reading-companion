@@ -995,7 +995,7 @@ button,select,input {
   text-transform:uppercase;
   margin-bottom:3px;
 }
-/* Journey + library redesign */ .app-.app-header {
+/* Journey + library redesign */ .app-header {
   display:block;
   padding:22px;
 }
@@ -1362,7 +1362,7 @@ button,select,input {
   body {
     padding:12px 10px 32px;
   }
-  .app-.app-header {
+  .app-header {
     padding:17px;
   }
   .header-main {
@@ -1444,7 +1444,7 @@ button,select,input {
     padding:13px;
   }
 }
-/* Sticky navigation and compact account menu */ .app-.app-header {
+/* Sticky navigation and compact account menu */ .app-header {
   position: sticky;
   top: 10px;
   z-index: 30;
@@ -1458,7 +1458,7 @@ button,select,input {
   box-shadow: 0 5px 18px rgba(65,53,37,.08);
   backdrop-filter: blur(12px);
 }
-.app-.app-header::after {
+.app-header::after {
   display: none;
 }
 .app-header .header-main {
@@ -1572,7 +1572,7 @@ button,select,input {
   margin: 0 0 20px;
 }
 @media (min-width: 600px) {
-  .app-.app-header {
+  .app-header {
     padding: 12px 20px;
   }
   .progress-box {
@@ -1581,7 +1581,7 @@ button,select,input {
   }
 }
 @media (max-width: 760px) {
-  .app-.app-header {
+  .app-header {
     padding: 10px 13px;
   }
   .app-header .header-main {
@@ -1599,7 +1599,7 @@ button,select,input {
     flex-direction: row;
   }
 }
-/* Compact sticky navigation; reading progress lives in the journey panel */ .app-.app-header {
+/* Compact sticky navigation; reading progress lives in the journey panel */ .app-header {
   padding: 12px 18px;
 }
 .app-header .header-main {
@@ -1717,7 +1717,7 @@ button,select,input {
   }
 }
 @media (max-width:420px) {
-  .app-.app-header {
+  .app-header {
     padding:10px 13px;
   }
   .app-header .header-main {
@@ -1816,7 +1816,7 @@ button,select,input {
     font-size: .57rem;
   }
 }
-/* Simple two-state brand header: avoid animating layout while scrolling. */ .app-.app-header {
+/* Simple two-state brand header: avoid animating layout while scrolling. */ .app-header {
   padding: 18px 22px;
   transition: none;
 }
@@ -1843,7 +1843,7 @@ button,select,input {
   display: none;
 }
 @media (max-width: 760px) {
-  .app-.app-header {
+  .app-header {
     padding: 15px 17px;
   }
   .app-header.is-scrolled {
@@ -1894,7 +1894,7 @@ button,select,input {
   background:#000;
   color:var(--text);
 }
-:root[data-theme="dark"] .app-.app-header {
+:root[data-theme="dark"] .app-header {
   background:rgba(17,19,18,.96);
   box-shadow:0 5px 18px rgba(0,0,0,.5);
 }
@@ -5198,7 +5198,7 @@ button,select,input {
   background: var(--bg);
   color: var(--text);
 }
-:root[data-theme="dark"] .app-.app-header {
+:root[data-theme="dark"] .app-header {
   background: rgba(48, 34, 22, .97);
   border-color: var(--border);
 }
@@ -5548,7 +5548,7 @@ input::placeholder {
   background: var(--bg);
   color: var(--text);
 }
-:root[data-theme="dark"] .app-.app-header {
+:root[data-theme="dark"] .app-header {
   background: rgba(48, 34, 22, .97);
   box-shadow: 0 5px 18px rgba(0, 0, 0, .28);
 }
