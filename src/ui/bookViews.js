@@ -329,7 +329,7 @@ function renderBookCover(book, state, {
     renderCollectionMetadata(book, collections, "book-cover-collections"),
   ].filter(Boolean).join("");
   const lockIndicator = status === "locked"
-    ? '<button class="book-lock-clasp" type="button" aria-label="Locked" title="Locked"><svg class="book-lock-padlock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="10" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/><circle cx="12" cy="15" r=".85" fill="currentColor"/><path d="M12 16v2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button>'
+    ? '<span class="book-lock-clasp" role="img" aria-label="Locked" title="Locked"><svg class="book-lock-padlock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="10" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/><circle cx="12" cy="15" r=".85" fill="currentColor"/><path d="M12 16v2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></span>'
     : "";
 
   const pageId = `book-title-page-${escapeHtml(book.id)}`;
