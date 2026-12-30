@@ -6654,3 +6654,37 @@ input::placeholder {
 .book-opening .book-cover-paper-fourth {
   display: block;
 }
+
+/* Restore the original offset paper layers inside the opening book as well. */
+.book-opening .book-cover-paper-second,
+.book-opening .book-cover-paper-third,
+.book-opening .book-cover-paper-fourth {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  border: 1px solid rgba(139, 119, 88, .72);
+}
+.book-opening .book-cover-paper-second {
+  z-index: 3;
+  top: 8px;
+  right: -8px;
+  bottom: -8px;
+  left: 8px;
+  background: #e9deca;
+}
+.book-opening .book-cover-paper-third {
+  z-index: 2;
+  top: 10px;
+  right: -11px;
+  bottom: -11px;
+  left: 8px;
+  background: #ded1ba;
+}
+.book-opening .book-cover-paper-fourth {
+  z-index: 1;
+  top: 12px;
+  right: -14px;
+  bottom: -14px;
+  left: 8px;
+  background: #d3c4aa;
+}
