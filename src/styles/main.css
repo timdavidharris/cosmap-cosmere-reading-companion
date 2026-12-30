@@ -6648,14 +6648,9 @@ input::placeholder {
   pointer-events: none;
 }
 
-/* Keep the original three-sheet page block visible beneath the opening title page. */
-.book-opening .book-cover-paper-second,
-.book-opening .book-cover-paper-third,
-.book-opening .book-cover-paper-fourth {
-  display: block;
-}
-
-/* Restore the original offset paper layers inside the opening book as well. */
+/* Show the three offset paper edges above the opaque title-page face.
+   The L-shaped clip keeps these sheets on the fore-edge and bottom edge only,
+   so the details remain on the first page without being covered. */
 .book-opening .book-cover-paper-second,
 .book-opening .book-cover-paper-third,
 .book-opening .book-cover-paper-fourth {
@@ -6663,9 +6658,17 @@ input::placeholder {
   display: block;
   pointer-events: none;
   border: 1px solid rgba(139, 119, 88, .72);
+  clip-path: polygon(
+    calc(100% - 14px) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 calc(100% - 14px),
+    calc(100% - 14px) calc(100% - 14px)
+  );
 }
 .book-opening .book-cover-paper-second {
-  z-index: 3;
+  z-index: 7;
   top: 8px;
   right: -8px;
   bottom: -8px;
@@ -6673,7 +6676,7 @@ input::placeholder {
   background: #e9deca;
 }
 .book-opening .book-cover-paper-third {
-  z-index: 2;
+  z-index: 6;
   top: 10px;
   right: -11px;
   bottom: -11px;
@@ -6681,7 +6684,7 @@ input::placeholder {
   background: #ded1ba;
 }
 .book-opening .book-cover-paper-fourth {
-  z-index: 1;
+  z-index: 5;
   top: 12px;
   right: -14px;
   bottom: -14px;
