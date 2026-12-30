@@ -872,16 +872,6 @@ select:focus,input[type="text"]:focus {
   background:var(--purple-soft);
   color:#65527b;
 }
-.check-label {
-  background:#f7f2e9;
-  border-color:var(--border);
-  color:var(--text);
-  border-radius:8px;
-  min-height:38px;
-}
-.check-label input {
-  accent-color:var(--green);
-}
 .browse-category-tag {
   background:#f7f3eb;
   border-color:#e2d9ca;
@@ -1301,9 +1291,6 @@ button,select,input {
 .book-heading {
   min-width:0;
 }
-.card-top {
-  gap:9px;
-}
 .book-title {
   font-size:1.12rem;
   overflow-wrap:anywhere;
@@ -1322,11 +1309,6 @@ button,select,input {
   font-size:.73rem;
   gap:8px;
 }
-.book-card .check-label {
-  padding:5px 8px;
-  min-height:34px;
-  font-size:.73rem;
-}
 .book-card .shelf-actions {
   margin-top:0;
 }
@@ -1334,46 +1316,6 @@ button,select,input {
   font-size:.7rem;
   padding:5px 8px;
   min-height:30px;
-}
-.book-details {
-  border-top:1px solid #eee7da;
-  padding-top:9px;
-}
-.book-details summary {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  color:#6e705f;
-  cursor:pointer;
-  font-size:.75rem;
-  font-weight:750;
-  list-style:none;
-}
-.book-details summary::-webkit-details-marker {
-  display:none;
-}
-.book-details[open] summary {
-  margin-bottom:10px;
-}
-.book-details[open] summary span {
-  transform:rotate(45deg);
-}
-.book-details-content {
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-.book-details .lore-box {
-  font-size:.77rem;
-}
-.book-details .lore-box strong {
-  font-size:.7rem;
-}
-.book-details .chars-line {
-  font-size:.73rem;
-}
-.book-details .prereq-pill {
-  font-size:.7rem;
 }
 .book-card.status-locked {
   background:#f8f6f1;
@@ -1500,12 +1442,6 @@ button,select,input {
   }
   .book-card {
     padding:13px;
-  }
-  .card-top {
-    flex-direction:column;
-  }
-  .book-card .check-label {
-    align-self:flex-start;
   }
 }
 /* Sticky navigation and compact account menu */ .app-.app-header {
@@ -4111,11 +4047,6 @@ button,select,input {
   .book-cover-content {
     padding-top: 22px;
   }
-  .book-details-insert {
-    margin-right: 6px;
-    margin-left: 10px;
-    padding: 12px;
-  }
   .journey-side-book {
     grid-template-columns: minmax(96px, .78fr) minmax(0, 1.22fr);
   }
@@ -4229,10 +4160,6 @@ button,select,input {
   right: -20px;
   top: 50%;
   bottom: auto;
-}
-.book-details-disclosure {
-  margin-right: 12px;
-  margin-left: 18px;
 }
 
 /* Compact books are shown lying flat: a long spine across the top, a page
@@ -4446,16 +4373,6 @@ button,select,input {
   top: 50%;
   bottom: auto;
 }
-.book-details-disclosure {
-  margin: -1px 13px 0 17px;
-  border-radius: 0 0 8px 8px;
-  box-shadow: 2px 4px 8px rgba(35,30,22,.07);
-}
-.book-details-disclosure > summary {
-  min-height: 39px;
-  padding: 9px 12px;
-  font-size: .64rem;
-}
 .extra-work-card .book-cover {
   aspect-ratio: 3 / 3.7;
 }
@@ -4611,18 +4528,6 @@ button,select,input {
     inset -1px 0 0 rgba(0,0,0,.08),
     0 4px 7px rgba(0,0,0,.16);
 }
-.book-details-disclosure {
-  margin: 15px 4px 0 0;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  box-shadow: 0 4px 10px rgba(35,30,22,.06);
-}
-.book-details-disclosure > summary {
-  border-radius: 7px;
-}
-.book-details-disclosure[open] > summary {
-  border-radius: 7px 7px 0 0;
-}
 @media (max-width: 420px) {
   .book-cover::before { width: 16px; }
   .book-cover {
@@ -4714,8 +4619,8 @@ button,select,input {
       var(--page-base) 76%,
       color-mix(in srgb, var(--page-base) 76%, var(--page-line) 24%));
   box-shadow:
-    inset 3px 0 5px -3px var(--page-shadow),
-    1px 2px 2px var(--page-shadow);
+    inset 3px 0 5px -3px var(--page-stack-shadow),
+    1px 2px 2px var(--page-stack-shadow);
   z-index: 0;
 }
 @media (max-width: 420px) {
@@ -4854,7 +4759,7 @@ button,select,input {
   font-size: .82rem;
   line-height: 1.45;
 }
-:is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card ) .book-status-bookmark {
+.book-card--library .book-status-bookmark {
   z-index: 4;
   top: -8px;
   right: auto;
@@ -4884,9 +4789,6 @@ button,select,input {
   background: #d8c5a2;
   border-color: #9a8059;
 }
-.book-card--library .book-details-disclosure {
-  margin: 18px 8px 0 0;
-}
 @media (max-width: 420px) {
   .book-card--library {
     padding-right: 10px;
@@ -4908,7 +4810,7 @@ button,select,input {
   .book-card--library .book-cover .book-title {
     margin-top: 12px;
   }
-  :is(#content-area .cards-grid > .book-card, .extras-library-list .extra-work-row > .extra-work-card ) .book-status-bookmark {
+  .book-card--library .book-status-bookmark {
     right: auto;
     left: 38px;
   }
@@ -5380,7 +5282,6 @@ body, button, input, select, textarea {
 .extras-library,
 .progress-breakdown-dialog,
 .lore-box,
-.book-details-insert,
 .journey-overview .journey-progress,
 .journey-overview .achievements-trigger {
   border: 3px double var(--border-strong);
@@ -5413,8 +5314,7 @@ body, button, input, select, textarea {
 :root[data-theme="dark"] .journey-panel,
 :root[data-theme="dark"] .extras-library,
 :root[data-theme="dark"] .progress-breakdown-dialog,
-:root[data-theme="dark"] .lore-box,
-:root[data-theme="dark"] .book-details-insert {
+:root[data-theme="dark"] .lore-box{
   background-color: var(--surface);
   border-color: var(--border-strong);
   box-shadow: 0 2px 3px rgba(0, 0, 0, .16), 0 9px 22px rgba(0, 0, 0, .22);
@@ -5671,7 +5571,6 @@ input::placeholder {
 :root[data-theme="dark"] .search-field,
 :root[data-theme="dark"] select,
 :root[data-theme="dark"] input[type="text"],
-:root[data-theme="dark"] .check-label,
 :root[data-theme="dark"] .shelf-pill,
 :root[data-theme="dark"] .tab-btn,
 :root[data-theme="dark"] .view-toggle,
@@ -6060,12 +5959,6 @@ input::placeholder {
   overflow: hidden;
   font-size: .9rem;
 }
-.book-card--library .book-details-disclosure {
-  position: relative;
-  z-index: 6;
-  min-width: 0;
-  margin-top: 18px;
-}
 @media (max-width: 600px) {
   .book-card--library .book-cover {
     min-height: 420px;
@@ -6418,6 +6311,7 @@ input::placeholder {
 .book-opening .book-cover-stack {
   position: relative;
   z-index: 2;
+  transform-style: preserve-3d;
 }
 /* The title page is the top sheet of the fixed paper block, immediately behind the front cover. */
 .book-opening .book-cover-paper.book-title-page {
