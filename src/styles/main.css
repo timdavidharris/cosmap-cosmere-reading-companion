@@ -5254,7 +5254,8 @@ input::placeholder {
 .book-cover.has-lock-clasp .book-cover-content {
   align-self: stretch;
   box-sizing: border-box;
-  padding-right: 62px;
+  /* Reserve equal space on both sides so the clasp doesn't shift cover text. */
+  padding-inline: 62px;
 }
 .book-cover.has-lock-clasp .book-cover-series,
 .book-cover.has-lock-clasp .book-cover-collections,
@@ -5347,7 +5348,7 @@ input::placeholder {
 }
 @media (max-width: 480px) {
   .book-cover.has-lock-clasp .book-cover-content {
-    padding-right: 54px;
+    padding-inline: 54px;
   }
 .book-lock-clasp {
     right: 16px;
