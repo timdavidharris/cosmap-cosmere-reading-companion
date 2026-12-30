@@ -5780,13 +5780,13 @@ input::placeholder {
   outline-offset: -4px;
   box-shadow: inset 0 0 0 3px var(--accent);
 }
-/* Keep the closing dog-ear visible while the title-page content scrolls. */
+/* Keep the closing dog-ear pinned to the title-page scrollport. */
 .book-title-page-close {
-  position: absolute;
-  right: 0;
+  position: sticky;
+  right: auto;
   bottom: 0;
   z-index: 4;
-  margin: 0;
+  margin: -54px 0 0 auto;
 }
 .book-fold-visible {
   position: absolute;
