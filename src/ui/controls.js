@@ -7,6 +7,7 @@ import { refreshAll, renderContent } from "./render.js";
 import { jumpToBook } from "./jump.js";
 import { bindFeedbackForm } from "./feedback.js";
 import { saveBookLengthPreference } from "../lib/bookMeasurements.js";
+import { focusJourneyBook } from "./quickShelf.js";
 import { notifyNewAchievements } from "./achievements.js";
 
 export function populateFilterOptions() {
@@ -294,6 +295,7 @@ export function bindControls() {
       toggleReading(state, readingButton.dataset.reading);
       saveProgress(state);
       refreshAll();
+      focusJourneyBook(readingButton.dataset.reading);
       return;
     }
     const upNextButton = event.target.closest("[data-upnext]");
@@ -301,6 +303,7 @@ export function bindControls() {
       toggleUpNext(state, upNextButton.dataset.upnext);
       saveProgress(state);
       refreshAll();
+      focusJourneyBook(upNextButton.dataset.upnext);
       return;
     }
     const jumpButton = event.target.closest("[data-jump]");
