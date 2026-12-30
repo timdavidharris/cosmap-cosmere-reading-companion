@@ -5789,7 +5789,7 @@ input::placeholder {
   right: 0;
   bottom: 0;
   z-index: 4;
-  margin: -54px -2px 0 auto;
+  margin: -54px -6px -14px auto;
 }
 .book-fold-visible {
   position: absolute;
