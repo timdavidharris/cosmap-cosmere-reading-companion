@@ -5780,11 +5780,11 @@ input::placeholder {
   outline-offset: -4px;
   box-shadow: inset 0 0 0 3px var(--accent);
 }
-/* Keep the closing dog-ear pinned to the title-page scrollport. */
+/* Keep the closing dog-ear pinned to the bottom-right corner of the title page. */
 .book-title-page-close {
   position: sticky;
-  right: auto;
-  bottom: 0;
+  right: 0;
+  bottom: -70px;
   z-index: 4;
   margin: -54px 0 0 auto;
 }
