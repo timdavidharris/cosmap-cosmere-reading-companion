@@ -5567,7 +5567,6 @@ input::placeholder {
   outline: 2px solid var(--book-focus-ring);
   outline-offset: 5px;
 }
-.title-page-ornament { color: var(--accent); font-size: 1.05rem; line-height: 1; }
 .title-page-category {
   color: var(--ink);
   font-family: var(--font-heading);
