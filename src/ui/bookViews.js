@@ -297,7 +297,6 @@ function renderTitlePage(book, state, works, _collections, status, {
     <div class="book-title-page-inner">
       <header class="book-title-page-heading">
         <h4 class="book-title-page-title" id="${pageId}-title" tabindex="-1">${escapeHtml(title)}</h4>
-        <span class="title-page-ornament" aria-hidden="true">✦</span>
         ${categoryMarkup}
         ${publicationDate ? `<p class="title-page-publication">Published ${escapeHtml(publicationDate)}</p>` : ""}
         ${lengthMarkup}
