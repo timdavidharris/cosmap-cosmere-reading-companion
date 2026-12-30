@@ -242,7 +242,7 @@ function renderTitlePageSpineGroup(label, targets, variant = "") {
   </section>`;
 }
 
-function renderTitlePage(book, state, works, _collections, status, {
+function renderTitlePage(book, state, works, status, {
   includeCharacters = true,
 } = {}) {
   const title = getWorkMetadataValue(book, "title", state.completed) ?? book.title;
@@ -275,11 +275,12 @@ function renderTitlePage(book, state, works, _collections, status, {
     : "";
   const readFirst = renderTitlePageSpineGroup("Read first", prerequisites)
     || (whyWait ? `<section class="title-page-relationship"><h5>Read first</h5></section>` : "");
-  const enrichedBy = getVisibleWorkRelationships(book, state.completed)
+  const visibleRelationships = getVisibleWorkRelationships(book, state.completed);
+  const enrichedBy = visibleRelationships
     .filter((relationship) => relationship.type === "recommended_context")
     .map((relationship) => getWorkById(relationship.targetId))
     .filter(Boolean);
-  const relatedWorks = getVisibleWorkRelationships(book, state.completed)
+  const relatedWorks = visibleRelationships
     .filter((relationship) => relationship.type === "related_work")
     .map((relationship) => getWorkById(relationship.targetId))
     .filter(Boolean);
@@ -401,7 +402,7 @@ function renderExtrasLibrary(state, books = BOOKS, collections = COLLECTIONS) {
     const status = getStatus(work, state.completed);
     const cardClass = status === "completed" ? "status-completed" : `status-${status}`;
 
-    const details = renderTitlePage(work, state, books, collections, status, {
+    const details = renderTitlePage(work, state, books, status, {
       includeCharacters: false,
     });
     return `
@@ -533,7 +534,7 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
     const isReading = status !== "completed" && state.readingIds.includes(book.id);
     const isUpNext = status !== "completed" && state.upNextIds.includes(book.id);
     const cardClass = isReading ? "status-reading" : isUpNext ? "status-upnext" : `status-${status}`;
-    const details = renderTitlePage(book, state, books, collections, status);
+    const details = renderTitlePage(book, state, books, status);
 
     return `
       <article class="book-card ${cardClass} book-card--library" id="book-${escapeHtml(book.id)}">
