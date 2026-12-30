@@ -5241,7 +5241,7 @@ input::placeholder {
     left: 7px;
   }
 }
-/* Single-element journal clasp: the button body is the mounted plate;
+/* Single-element journal clasp: the clasp body is the mounted plate;
    its ::before pseudo-element forms the wrapped strap. */
 .book-cover.has-lock-clasp {
   display: grid;
@@ -5287,8 +5287,7 @@ input::placeholder {
     inset 0 -1px 1px rgba(35,20,8,.42),
     1px 2px 4px rgba(20,12,5,.3);
   transform: translateY(-50%);
-  cursor: pointer;
-  appearance: none;
+  cursor: default;
 }
 .book-lock-clasp::before {
   position: absolute;
