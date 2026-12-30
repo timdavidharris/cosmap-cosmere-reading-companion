@@ -1,3 +1,4 @@
+/* Tokens */
 :root {
   color-scheme: light;
   /* Shared library palette: leather, brass foil, and archival page stock. */
@@ -42,6 +43,7 @@
   --book-focus-ring: #8b642e;
   --book-metadata-label: #fff1d8;
 }
+/* Reset & Base */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -93,7 +95,7 @@ body {
   border-radius: 10px;
   padding: 14px 16px;
 }
-.progress-.app-header {
+.progress-header {
   display: flex;
   justify-content: space-between;
   font-size: 0.85rem;
@@ -128,6 +130,7 @@ body {
 .reset-btn:hover {
   color: var(--text);
 }
+/* Header & Navigation */
 /* Quick-Pick Unlocked Shelf */ .quick-shelf {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -139,7 +142,7 @@ body {
 .quick-shelf-header[hidden] {
   display: none;
 }
-.quick-shelf-.app-header {
+.quick-shelf-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -188,6 +191,7 @@ body {
   border-color: var(--accent);
   background: var(--accent-soft);
 }
+/* Library Controls & Grids */
 /* Tabs & Controls */ .controls-panel {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -600,7 +604,7 @@ tr.row-completed {
 /* The auth button's display rule must not override the HTML hidden attribute. */ .auth-btn[hidden] {
   display: none;
 }
-/* Explorer's Journal — restrained, mobile-first visual system */ html {
+/* Header, navigation, and application shell */ html {
   scroll-behavior: smooth;
 }
 body {
@@ -675,7 +679,7 @@ body {
   border:1px solid var(--border);
   border-radius:12px;
 }
-.progress-.app-header {
+.progress-header {
   color:var(--text);
 }
 .progress-bar-bg {
@@ -967,12 +971,6 @@ button,select,input {
   }
 }
 @media (prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    scroll-behavior:auto!important;
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    transition-duration:.01ms!important;
-  }
 }
 .skip-link {
   position:absolute;
@@ -997,7 +995,18 @@ button,select,input {
   text-transform:uppercase;
   margin-bottom:3px;
 }
-/* Journey + library redesign */ .app-header {
+/* Journey & Stats */
+/* Journey + library redesign */
+
+.title-block h1,
+.quick-shelf-header h3,
+.journey-progress-value,
+.journey-stat strong {
+  color: var(--text);
+}
+
+
+ .app-header {
   display:block;
   padding:22px;
 }
@@ -1082,7 +1091,7 @@ button,select,input {
 .stat-locked strong {
   color:#73786f;
 }
-.quick-shelf-.app-header {
+.quick-shelf-header {
   margin-bottom:12px;
 }
 .quick-shelf-header h3 {
@@ -1446,7 +1455,7 @@ button,select,input {
     padding:13px;
   }
 }
-/* Sticky navigation and compact account menu */ .app-header {
+/* Compact sticky navigation and account menu */ .app-header {
   position: sticky;
   top: 10px;
   z-index: 30;
@@ -1851,8 +1860,7 @@ button,select,input {
   .app-header.is-scrolled {
     padding: 9px 13px;
   }
-}
-/* Dark theme: true black canvas with layered charcoal surfaces. */ :root[data-theme="dark"] {
+}/* Dark theme: true black canvas with layered charcoal surfaces. */ :root[data-theme="dark"] {
   color-scheme: dark;
   --leather: #76501f;
   --leather-deep: #3b2818;
@@ -1891,49 +1899,8 @@ button,select,input {
   --book-page-border: rgba(20, 12, 5, .58);
   --book-focus-ring: #e7cf91;
   --book-metadata-label: #f0e3cb;
-}
-:root[data-theme="dark"] body {
-  background:#000;
-  color:var(--text);
-}
-:root[data-theme="dark"] .app-header {
-  background:rgba(17,19,18,.96);
-  box-shadow:0 5px 18px rgba(0,0,0,.5);
-}
-:root[data-theme="dark"] .title-block h1, :root[data-theme="dark"] .section-heading h2, :root[data-theme="dark"] .results-heading h2, :root[data-theme="dark"] .quick-shelf-header h3, :root[data-theme="dark"] .journey-pick strong, :root[data-theme="dark"] .book-title, :root[data-theme="dark"] .account-menu-title, :root[data-theme="dark"] .empty-state strong {
-  color:#edf0eb;
-}
-:root[data-theme="dark"] .progress-box, :root[data-theme="dark"] .journey-stat, :root[data-theme="dark"] .journey-pick, :root[data-theme="dark"] .journey-empty, :root[data-theme="dark"] .search-field, :root[data-theme="dark"] select, :root[data-theme="dark"] input[type="text"], :root[data-theme="dark"] .shelf-pill, :root[data-theme="dark"] .tab-btn, :root[data-theme="dark"] .view-toggle, :root[data-theme="dark"] .prereq-pill, :root[data-theme="dark"] .mini-btn, :root[data-theme="dark"] .browse-category-tag, :root[data-theme="dark"] .lore-box, :root[data-theme="dark"] .book-card.status-locked, :root[data-theme="dark"] .journey-pick, :root[data-theme="dark"] .journey-empty {
-  background:var(--surface-2);
-  color:var(--text);
-  border-color:var(--border);
-}
-:root[data-theme="dark"] .quick-shelf, :root[data-theme="dark"] .controls-panel, :root[data-theme="dark"] .list-table-wrap, :root[data-theme="dark"] .empty-state, :root[data-theme="dark"] .book-card, :root[data-theme="dark"] .account-dropdown {
-  background:var(--surface);
-  border-color:var(--border);
-}
-:root[data-theme="dark"] .tab-btn.active, :root[data-theme="dark"] .view-btn.active {
-  background:#34443a;
-  border-color:#66836d;
-  color:#f0f4ef;
-}
-:root[data-theme="dark"] .tab-count {
-  background:rgba(0,0,0,.35);
-}
-:root[data-theme="dark"] .book-card.status-locked {
-  background:#0b0d0c;
-}
-:root[data-theme="dark"] .journey-progress, :root[data-theme="dark"] .journey-progress-value, :root[data-theme="dark"] .journey-stat strong {
-  color:#b9d1bd;
-}
-:root[data-theme="dark"] .journey-progress-track {
-  stroke:#303a33;
-}
-:root[data-theme="dark"] .journey-progress-fill {
-  stroke:#9abb9f;
-}
-:root[data-theme="dark"] .journey-pick:hover {
-  background:#272d29;
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 :root[data-theme="dark"] .pick-open, :root[data-theme="dark"] .account-reset-btn {
   color:#e0a27a;
@@ -1946,15 +1913,6 @@ button,select,input {
 }
 :root[data-theme="dark"] .account-menu-divider {
   background:var(--border);
-}
-:root[data-theme="dark"] .account-avatar {
-  background:var(--surface-2);
-  color:#b9d1bd;
-  border-color:var(--border);
-}
-:root[data-theme="dark"] .account-avatar:hover, :root[data-theme="dark"] .account-menu[open] .account-avatar {
-  background:#34443a;
-  border-color:#66836d;
 }
 :root[data-theme="dark"] .auth-btn {
   background:#f7f7f5;
@@ -1986,10 +1944,6 @@ button,select,input {
   background:rgba(154,187,159,.16);
   border:1px solid rgba(154,187,159,.28);
 }
-:root[data-theme="dark"] th {
-  background:#1b1f1d;
-  color:#b5c0b5;
-}
 :root[data-theme="dark"] th, :root[data-theme="dark"] td {
   border-color:var(--border);
 }
@@ -2000,18 +1954,6 @@ button,select,input {
   background:var(--surface-2);
   color:var(--text);
   border-color:var(--border);
-}
-:root[data-theme="dark"] .progress-bar-bg {
-  background:#292f2b;
-}
-:root[data-theme="dark"] .progress-bar-fill {
-  background:linear-gradient(90deg,#789d80,#c2a078);
-}
-:root[data-theme="dark"] .journey-stat strong {
-  color:#b9d1bd;
-}
-:root[data-theme="dark"] .ready-note {
-  color:#a9d0b1;
 }
 :root[data-theme="dark"] .account-menu-divider {
   height:1px;
@@ -2041,32 +1983,55 @@ button,select,input {
   text-align:center;
   font-size:1rem;
 }
-/* Lift foreground surfaces slightly while preserving the true-black canvas. */ :root[data-theme="dark"] {
-  --surface:#191d1a;
-  --surface-2:#252b27;
-  --surface-hover:#323a34;
-  --border:#39433c;
-}
-:root[data-theme="dark"] .book-card.status-locked {
-  background:#121613;
-}
-
-
+:root[data-theme="dark"] body { background: var(--bg); color: var(--text); }
+:root[data-theme="dark"] .app-header { background: rgba(48, 34, 22, .97); box-shadow: 0 5px 18px rgba(0, 0, 0, .28); }
+:root[data-theme="dark"] .title-block h1,
+:root[data-theme="dark"] .section-heading h2,
+:root[data-theme="dark"] .results-heading h2,
+:root[data-theme="dark"] .quick-shelf-header h2,
+:root[data-theme="dark"] .quick-shelf-header h3,
+:root[data-theme="dark"] .journey-pick strong,
+:root[data-theme="dark"] .account-menu-title,
+:root[data-theme="dark"] .empty-state strong,
+:root[data-theme="dark"] .journey-stat strong,
+:root[data-theme="dark"] .journey-progress-value { color: var(--text); }
+:root[data-theme="dark"] .journey-stat,
+:root[data-theme="dark"] .journey-progress,
+:root[data-theme="dark"] .journey-pick,
+:root[data-theme="dark"] .progress-box,
+:root[data-theme="dark"] .search-field,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] input[type="text"],
+:root[data-theme="dark"] .shelf-pill,
+:root[data-theme="dark"] .tab-btn,
+:root[data-theme="dark"] .view-toggle,
+:root[data-theme="dark"] .prereq-pill,
+:root[data-theme="dark"] .mini-btn,
+:root[data-theme="dark"] .browse-category-tag,
+:root[data-theme="dark"] .lore-box { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+:root[data-theme="dark"] .tab-btn.active,
+:root[data-theme="dark"] .view-btn.active,
+:root[data-theme="dark"] .account-avatar:hover,
+:root[data-theme="dark"] .account-menu[open] .account-avatar { background: var(--accent-soft); border-color: var(--gold); color: var(--text); }
+:root[data-theme="dark"] .tab-count { background: #493522; color: var(--text); }
+:root[data-theme="dark"] .journey-progress-track { stroke: #6b5338; }
+:root[data-theme="dark"] .journey-progress-fill { stroke: var(--gold-foil); }
+:root[data-theme="dark"] .progress-bar-bg { background: #493522; }
+:root[data-theme="dark"] .progress-bar-fill { background: linear-gradient(90deg, var(--gold), var(--gold-foil)); }
+:root[data-theme="dark"] th { background: var(--surface-2); color: var(--text-muted); }
+:root[data-theme="dark"] .journey-pick:hover { background: var(--surface-hover); }
+:root[data-theme="dark"] .book-card.status-locked { background: #291d13; }
+:root[data-theme="dark"] .journey-add-reading,
+:root[data-theme="dark"] .journey-add-upnext { color: var(--text); border-color: var(--gold); background: var(--accent-soft); }
+:root[data-theme="dark"] .ready-note { color: var(--green); }
+/* Dialogs & Toasts */
 /* In-app confirmation dialog for destructive actions. */
 .confirm-modal {
   width: min(440px, calc(100vw - 32px));
   max-width: none;
-  margin: auto;
-  padding: 0;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, .28);
 }
 .confirm-modal::backdrop {
   background: rgba(12, 16, 14, .58);
-  backdrop-filter: blur(3px);
 }
 .confirm-modal-content {
   display: flex;
@@ -2160,18 +2125,10 @@ button,select,input {
   height: min(90dvh, 900px);
   max-width: none;
   max-height: calc(100dvh - 24px);
-  margin: auto;
-  padding: 0;
   overflow: hidden;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, .3);
 }
 .feedback-modal::backdrop {
   background: rgba(12, 16, 14, .62);
-  backdrop-filter: blur(3px);
 }
 .feedback-modal-content {
   display: flex;
@@ -2180,12 +2137,6 @@ button,select,input {
   height: 100%;
   padding: 20px;
   gap: 12px;
-}
-.feedback-modal-.app-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
 }
 .feedback-modal-header h2 {
   color: var(--text);
@@ -2509,30 +2460,16 @@ button,select,input {
   width: min(560px, calc(100vw - 24px));
   max-width: none;
   max-height: min(80dvh, 720px);
-  margin: auto;
-  padding: 0;
   overflow: auto;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: 0 24px 80px rgba(0,0,0,.3);
 }
 .achievements-modal::backdrop {
   background: rgba(12,16,14,.62);
-  backdrop-filter: blur(3px);
 }
 .achievements-modal-content {
   display: flex;
   flex-direction: column;
   gap: 16px;
   padding: 24px;
-}
-.achievements-modal-.app-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
 }
 .achievements-modal-header h2 {
   margin: 0 0 7px;
@@ -2958,12 +2895,6 @@ button,select,input {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .achievement-confetti {
-    display: none;
-  }
-  .achievement-unlock-pulse {
-    animation: none;
-  }
 }
 
 
@@ -3084,11 +3015,6 @@ button,select,input {
   background: var(--surface-2);
 }
 @media (prefers-reduced-motion: reduce) {
-  .journey-recommendations.recommendations-new {
-    animation: none;
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
 }
 @media (max-width: 420px) {
   .journey-shelf-cards {
@@ -3391,7 +3317,7 @@ button,select,input {
   gap: 18px;
   padding: 24px;
 }
-.progress-breakdown-.app-header {
+.progress-breakdown-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -3472,13 +3398,15 @@ button,select,input {
 .share-progress-share:hover:not(:disabled) { filter:brightness(.94); }
 .share-progress-download:disabled,.share-progress-share:disabled { opacity:.5; cursor:not-allowed; }
 .share-progress-dialog {
-  width:min(760px,calc(100vw - 24px)); max-width:none; max-height:min(90dvh,900px);
-  margin:auto; padding:0; overflow:auto; color:var(--text); background:var(--surface);
-  border:1px solid var(--border); border-radius:16px; box-shadow:0 24px 80px rgba(0,0,0,.3);
+  width: min(760px,calc(100vw - 24px));
+  max-width: none;
+  max-height: min(90dvh,900px);
+  overflow: auto;
 }
-.share-progress-dialog::backdrop { background:rgba(12,16,14,.68); backdrop-filter:blur(3px); }
+.share-progress-dialog::backdrop {
+  background: rgba(12,16,14,.68);
+}
 .share-progress-content { display:flex; flex-direction:column; gap:16px; padding:24px; }
-.share-progress-.app-header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
 .share-progress-header h2 { margin:0 0 7px; color:var(--text); font-family:Georgia,"Times New Roman",serif; }
 .share-progress-header .section-description { margin:0; }
 .share-progress-option { display:inline-flex; align-items:center; align-self:flex-start; gap:9px; color:var(--text); font-size:.88rem; font-weight:600; cursor:pointer; }
@@ -3544,7 +3472,20 @@ button,select,input {
 }
 
 
+/* Timeline & Extras */
 /* Supplementary Extras library */
+/* Extras use the same portrait grid rhythm as the main library. Their
+   cover construction is shared above rather than approximated with overrides. */
+.extras-library-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr));
+  align-items: start;
+  gap: 26px 22px;
+}
+.extra-work-card {
+  height: auto;
+}
+
+
 .extras-library {
   margin: 18px 0 24px;
   border: 1px solid var(--border);
@@ -3764,13 +3705,28 @@ button,select,input {
 }
 
 
+/* Book Cards & Hardware
+ * Hardware invariants — keep these values paired with their matching markup:
+ * - Library back board: top 12px, right/bottom -20px; cover stack margin 0 8px 8px 0.
+ * - Fore-edge sheets: second +8px/-8px, third +10px/-11px, fourth +12px/-14px;
+ *   each is inset 8px from the spine, with descending z-indexes 3, 2, 1.
+ * - Locked clasp: plate 30×38px at right 22px; strap extends 42px. At 480px and below,
+ *   plate is 28×36px at right 16px and strap extends 36px.
+ * - Book-object bookmark: 72×88px at left 44px, with its notched ribbon clip-path.
+ * - Dog-ear controls: preserve the full 54×54px hit area (48px minimum); only the
+ *   visible folded corner is triangular. Keep the title page behind the moving cover.
+ */
+
 /* Book-inspired presentation: modern cover surfaces, not literal leather props. */
 .book-card,
 .book-card.status-locked,
 .book-card.status-completed,
 .book-card.status-reading,
 .book-card.status-upnext {
+  width: 100%;
   min-width: 0;
+  padding: 0 9px 11px 0;
+  isolation: isolate;
   padding: 0;
   gap: 0;
   overflow: visible;
@@ -3783,27 +3739,47 @@ button,select,input {
 .book-card:hover {
   border-color: transparent;
   box-shadow: none;
-}
-.book-cover {
+}.book-cover {
   position: relative;
   display: flex;
-  min-height: 228px;
-  padding: 26px 22px 22px 28px;
-  overflow: visible;
   color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px 14px 12px 8px;
-  box-shadow: inset 5px 0 0 var(--surface-2), var(--shadow-soft);
-}
-.book-cover::before {
+  z-index: 0;
+  isolation: isolate;
+  margin-right: 2px;
+  min-height: 0;
+  aspect-ratio: 3 / 4;
+  margin: 0 3px 0 0;
+  padding: 34px 20px 25px 37px;
+  overflow: visible;
+  border: 1px solid color-mix(in srgb, var(--border) 76%, var(--text) 24%);
+  border-radius: 5px 3px 3px 5px;
+  background: linear-gradient(90deg,
+      color-mix(in srgb, var(--surface-2) 86%, var(--text) 14%) 0 20px,
+      transparent 20px),
+    linear-gradient(145deg,
+      color-mix(in srgb, var(--surface) 96%, var(--accent) 4%),
+      var(--surface) 58%);
+  box-shadow: 3px 4px 0 var(--page-base),
+    5px 6px 0 var(--page-line),
+    8px 10px 0 color-mix(in srgb, var(--page-base) 78%, var(--page-line) 22%),
+    0 13px 22px var(--page-stack-shadow),
+    inset 1px 0 0 rgba(255,255,255,.48);
+}.book-cover::before {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 13px;
-  width: 1px;
-  background: var(--border);
   content: "";
+  left: 0;
+  width: 20px;
+  border-right: 0;
+  border-radius: 5px 0 0 5px;
+  background: linear-gradient(90deg,
+      color-mix(in srgb, var(--surface-2) 78%, var(--text) 22%),
+      color-mix(in srgb, var(--surface-2) 92%, var(--text) 8%) 70%,
+      var(--surface-2));
+  box-shadow: inset -1px 0 0 color-mix(in srgb, var(--text) 42%, transparent),
+    inset -2px 0 0 color-mix(in srgb, var(--surface) 42%, transparent),
+    inset -5px 0 7px rgba(0,0,0,.13);
 }
 .book-cover-content {
   display: flex;
@@ -3927,21 +3903,15 @@ button,select,input {
 .reading-status-dialog {
   position: fixed;
   inset: 0;
-  margin: auto;
   width: min(560px, calc(100% - 32px));
   max-width: 560px;
   max-height: calc(100% - 32px);
   overflow: auto;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, .28);
 }
-.reading-status-dialog::backdrop { background: rgba(12, 16, 24, .58); }
+.reading-status-dialog::backdrop {
+  background: rgba(12, 16, 24, .58);
+}
 .reading-status-content { padding: 24px; }
-.reading-status-.app-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
 .reading-status-header h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; }
 .reading-status-book-title { margin: 0 0 22px; color: var(--text-muted); }
 .reading-status-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px; padding: 8px 4px 16px; }
@@ -3955,6 +3925,57 @@ button,select,input {
 }
 .extra-work-card .book-cover .book-title {
   font-size: 1.28rem;
+}
+
+/* Shared dialog shell; widths, scrolling, and internal layouts stay per dialog. */
+.share-progress-dialog,
+.confirm-modal,
+.reading-status-dialog,
+.feedback-modal,
+.achievements-modal {
+  margin: auto;
+  padding: 0;
+  color: var(--text);
+  background: var(--surface);
+  border: 3px double var(--border-strong);
+  border-radius: 5px;
+  box-shadow: 0 2px 3px rgba(66, 47, 25, .04), 0 8px 20px rgba(66, 47, 25, .075);
+}
+:root[data-theme="dark"] .share-progress-dialog,
+:root[data-theme="dark"] .confirm-modal,
+:root[data-theme="dark"] .reading-status-dialog,
+:root[data-theme="dark"] .feedback-modal,
+:root[data-theme="dark"] .achievements-modal {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .16), 0 9px 22px rgba(0, 0, 0, .22);
+}
+.library-panel,
+.journey-panel > .journey-stats {
+  border: 3px double var(--border-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  box-shadow: 0 2px 3px rgba(66, 47, 25, .04), 0 8px 20px rgba(66, 47, 25, .075);
+}
+:root[data-theme="dark"] .library-panel,
+:root[data-theme="dark"] .journey-panel > .journey-stats {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .16), 0 9px 22px rgba(0, 0, 0, .22);
+}
+.confirm-modal::backdrop,
+.feedback-modal::backdrop,
+.achievements-modal::backdrop,
+.reading-status-dialog::backdrop,
+.share-progress-dialog::backdrop { backdrop-filter: blur(3px); }
+.feedback-modal-header,
+.achievements-modal-header,
+.reading-status-header,
+.share-progress-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 /* Compact Reading Journey picks use a horizontal, spine-forward book treatment. */
@@ -4037,18 +4058,11 @@ button,select,input {
   font-size: .72rem;
 }
 @media (max-width: 420px) {
-  .book-cover {
-    min-height: 214px;
-    padding-right: 16px;
-  }
   .book-status-bookmark {
     right: auto;
     left: 12px;
     min-width: 108px;
     width: 43%;
-  }
-  .book-cover-content {
-    padding-top: 22px;
   }
   .journey-side-book {
     grid-template-columns: minmax(96px, .78fr) minmax(0, 1.22fr);
@@ -4097,52 +4111,30 @@ button,select,input {
    longer hanging ribbon. Keep the materials graphic and restrained. */
 .book-card {
   padding: 0 7px 8px 0;
-}
-.book-cover {
-  z-index: 0;
-  isolation: isolate;
-  min-height: 268px;
-  margin-right: 2px;
-  padding: 34px 28px 26px 40px;
-  border-radius: 13px 8px 8px 13px;
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--surface-2) 78%, var(--surface) 22%) 0 17px, transparent 17px),
-    var(--surface);
-  box-shadow:
-    2px 3px 0 var(--surface-2),
-    4px 5px 0 var(--border),
-    6px 8px 0 color-mix(in srgb, var(--surface-2) 78%, var(--border) 22%),
-    0 12px 20px rgba(45, 39, 29, .10);
-}
-.book-cover::before {
-  left: 0;
-  width: 19px;
-  border-right: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
-  border-radius: 12px 0 0 12px;
-  background: linear-gradient(90deg,
-    color-mix(in srgb, var(--border) 58%, var(--surface-2)),
-    var(--surface-2) 42%,
-    color-mix(in srgb, var(--surface) 72%, var(--surface-2)));
-  box-shadow: inset -3px 0 4px rgba(0, 0, 0, .07);
-}
-.book-cover::after {
+}.book-cover::after {
   position: absolute;
-  z-index: -1;
-  top: 7px;
-  right: -5px;
-  bottom: -5px;
-  width: 9px;
-  border: 1px solid var(--border);
-  border-left: 0;
-  border-radius: 0 5px 5px 0;
-  background: repeating-linear-gradient(
-    to bottom,
-    var(--surface) 0,
-    var(--surface) 3px,
-    color-mix(in srgb, var(--border) 54%, var(--surface)) 3px,
-    color-mix(in srgb, var(--border) 54%, var(--surface)) 4px
-  );
   content: "";
+  border-left: 0;
+  top: 4px;
+  right: -11px;
+  bottom: -4px;
+  width: 15px;
+  border: 0;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(90deg,
+      var(--page-shadow) 0,
+      transparent 5px,
+      transparent calc(100% - 3px),
+      var(--page-line) calc(100% - 3px),
+      var(--page-edge-highlight) 100%),
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--page-base) 78%, var(--page-line) 22%),
+      var(--page-base) 24%,
+      var(--page-base) 76%,
+      color-mix(in srgb, var(--page-base) 76%, var(--page-line) 24%));
+  box-shadow: inset 3px 0 5px -3px var(--page-stack-shadow),
+    1px 2px 2px var(--page-stack-shadow);
+  z-index: 0;
 }
 .book-cover-content {
   padding-top: 28px;
@@ -4233,23 +4225,12 @@ button,select,input {
     padding-right: 6px;
     padding-bottom: 7px;
   }
-  .book-cover {
-    min-height: 246px;
-    padding-right: 16px;
-    padding-left: 34px;
-  }
-  .book-cover::before {
-    width: 16px;
-  }
   .book-status-bookmark {
     right: auto;
     left: 16px;
     width: 96px;
     min-width: 96px;
     height: 70px;
-  }
-  .book-cover-content {
-    padding-top: 25px;
   }
   .journey-side-book-spine {
     padding-right: 12px;
@@ -4261,66 +4242,11 @@ button,select,input {
 }
 
 
-/* Third pass: give library covers a genuinely portrait, shelf-like silhouette.
-   The cover face, rounded spine, and page block should read as one object. */
+/* Library cover proportions and the shared portrait-card grid. */
 .cards-grid {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr));
   align-items: start;
   gap: 26px 22px;
-}
-.book-card {
-  width: 100%;
-  min-width: 0;
-  padding: 0 9px 11px 0;
-  isolation: isolate;
-}
-.book-cover {
-  min-height: 0;
-  aspect-ratio: 3 / 4;
-  margin: 0 3px 0 0;
-  padding: 34px 20px 25px 37px;
-  overflow: visible;
-  border: 1px solid color-mix(in srgb, var(--border) 76%, var(--text) 24%);
-  border-radius: 10px 7px 7px 10px;
-  background:
-    linear-gradient(90deg,
-      color-mix(in srgb, var(--surface-2) 72%, var(--border) 28%) 0 18px,
-      transparent 18px),
-    linear-gradient(145deg,
-      color-mix(in srgb, var(--surface) 96%, var(--accent) 4%),
-      var(--surface) 58%);
-  box-shadow:
-    inset 1px 0 0 rgba(255,255,255,.58),
-    2px 3px 0 color-mix(in srgb, var(--surface-2) 70%, var(--border) 30%),
-    4px 6px 0 var(--border),
-    7px 10px 0 color-mix(in srgb, var(--surface-2) 76%, var(--border) 24%),
-    0 13px 22px rgba(30, 26, 20, .12);
-}
-.book-cover::before {
-  left: 0;
-  width: 20px;
-  border-right: 1px solid color-mix(in srgb, var(--border) 80%, var(--text) 20%);
-  border-radius: 10px 0 0 10px;
-  background:
-    linear-gradient(90deg,
-      color-mix(in srgb, var(--border) 65%, var(--surface-2)),
-      var(--surface-2) 42%,
-      color-mix(in srgb, var(--surface) 74%, var(--surface-2)));
-  box-shadow: inset -3px 0 5px rgba(0,0,0,.09);
-}
-.book-cover::after {
-  top: 9px;
-  right: -6px;
-  bottom: -5px;
-  width: 10px;
-  border: 1px solid var(--border);
-  border-left: 0;
-  border-radius: 0 5px 5px 0;
-  background:
-    repeating-linear-gradient(to right,
-      var(--surface) 0 3px,
-      color-mix(in srgb, var(--border) 52%, var(--surface)) 3px 4px);
-  box-shadow: 2px 2px 3px rgba(0,0,0,.08);
 }
 .book-cover-content {
   position: relative;
@@ -4435,52 +4361,6 @@ button,select,input {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .book-status-option {
-    transition: none;
-  }
-}
-
-
-
-
-/* Book-cover refinement: stronger hardcover construction and a distinct details shelf. */
-.book-cover {
-  border-radius: 5px 3px 3px 5px;
-  background:
-    linear-gradient(90deg,
-      color-mix(in srgb, var(--surface-2) 86%, var(--text) 14%) 0 20px,
-      transparent 20px),
-    linear-gradient(145deg,
-      color-mix(in srgb, var(--surface) 96%, var(--accent) 4%),
-      var(--surface) 58%);
-}
-.book-cover::before {
-  width: 20px;
-  border-right: 0;
-  border-radius: 5px 0 0 5px;
-  background:
-    linear-gradient(90deg,
-      color-mix(in srgb, var(--surface-2) 78%, var(--text) 22%),
-      color-mix(in srgb, var(--surface-2) 92%, var(--text) 8%) 70%,
-      var(--surface-2));
-  box-shadow:
-    inset -1px 0 0 color-mix(in srgb, var(--text) 42%, transparent),
-    inset -2px 0 0 color-mix(in srgb, var(--surface) 42%, transparent),
-    inset -5px 0 7px rgba(0,0,0,.13);
-}
-.book-cover::after {
-  top: 5px;
-  right: -7px;
-  bottom: -6px;
-  width: 11px;
-  border: 1px solid color-mix(in srgb, var(--border) 70%, var(--accent) 30%);
-  border-left: 0;
-  border-radius: 0 3px 3px 0;
-  background:
-    repeating-linear-gradient(to right,
-      color-mix(in srgb, var(--surface) 88%, var(--accent) 12%) 0 2px,
-      color-mix(in srgb, var(--border) 48%, var(--surface)) 2px 3px);
-  box-shadow: 2px 2px 3px rgba(0,0,0,.10);
 }
 .book-cover-content {
   align-items: center;
@@ -4544,97 +4424,14 @@ button,select,input {
 @media (max-width: 600px) {
   .book-cover .book-title { margin-top: 28px; }
 }
-
-
-/* Recessed page block: paper sits behind the hardcover boards, not in a frame. */
-.book-cover {
-  /* The board overhang is visible at the fore-edge and along the bottom lip. */
-  box-shadow:
-    inset 1px 0 0 rgba(255,255,255,.58),
-    2px 3px 0 color-mix(in srgb, var(--surface-2) 70%, var(--border) 30%),
-    4px 6px 0 var(--border),
-    7px 10px 0 color-mix(in srgb, var(--surface-2) 76%, var(--border) 24%),
-    0 13px 22px rgba(30, 26, 20, .12);
-}
-.book-cover::after {
-  /* Narrow, square-cornered page edges, inset from the cover's top and bottom. */
-  top: 4px;
-  right: -11px;
-  bottom: -4px;
-  width: 15px;
-  border: 0;
-  border-radius: 0 2px 2px 0;
-  background:
-    linear-gradient(90deg,
-      rgba(12, 16, 24, .38) 0,
-      rgba(12, 16, 24, .14) 4px,
-      transparent 9px),
-    linear-gradient(180deg,
-      rgba(18, 22, 30, .18) 0,
-      rgba(245, 238, 220, .10) 22%,
-      rgba(245, 238, 220, .18) 52%,
-      rgba(18, 22, 30, .16) 100%),
-    repeating-linear-gradient(to bottom,
-      color-mix(in srgb, var(--surface) 84%, #e8ddc5 16%) 0 2px,
-      color-mix(in srgb, var(--border) 54%, var(--surface) 46%) 2px 3px);
-  box-shadow:
-    inset 4px 0 6px -3px rgba(0,0,0,.42),
-    1px 2px 2px rgba(0,0,0,.12),
-    0 3px 0 -1px color-mix(in srgb, var(--border) 78%, var(--surface) 22%);
-  z-index: 0;
+@media (max-width: 420px) {
 }
 @media (max-width: 420px) {
   .book-cover::after {
     right: -10px;
     width: 14px;
   }
-}
-
-
-/* Page-stack material tokens are defined with the shared light/dark palettes. */
-.book-cover {
-  /* Offset slabs create one continuous, chunky L along the fore-edge and foot. */
-  box-shadow:
-    3px 4px 0 var(--page-base),
-    5px 6px 0 var(--page-line),
-    8px 10px 0 color-mix(in srgb, var(--page-base) 78%, var(--page-line) 22%),
-    0 13px 22px var(--page-stack-shadow),
-    inset 1px 0 0 rgba(255,255,255,.48);
-}
-.book-cover::after {
-  /* A calm paper face with one outer crease—no high-frequency striping. */
-  top: 4px;
-  right: -11px;
-  bottom: -4px;
-  width: 15px;
-  border: 0;
-  border-radius: 0 2px 2px 0;
-  background:
-    linear-gradient(90deg,
-      var(--page-shadow) 0,
-      transparent 5px,
-      transparent calc(100% - 3px),
-      var(--page-line) calc(100% - 3px),
-      var(--page-edge-highlight) 100%),
-    linear-gradient(180deg,
-      color-mix(in srgb, var(--page-base) 78%, var(--page-line) 22%),
-      var(--page-base) 24%,
-      var(--page-base) 76%,
-      color-mix(in srgb, var(--page-base) 76%, var(--page-line) 24%));
-  box-shadow:
-    inset 3px 0 5px -3px var(--page-stack-shadow),
-    1px 2px 2px var(--page-stack-shadow);
-  z-index: 0;
-}
-@media (max-width: 420px) {
-  .book-cover::after {
-    right: -10px;
-    width: 14px;
-  }
-}
-
-
-/* PR #193 prototype: first library card only (390px mobile review). */
+}/* Library cover construction */
 .book-card--library {
   --prototype-cover: #76501f;
   --prototype-cover-deep: #4c3218;
@@ -4645,26 +4442,20 @@ button,select,input {
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-}
-.book-card--library .book-cover {
-  position: relative;
-  z-index: 0;
-  aspect-ratio: 2 / 3;
-  min-height: 0;
-  margin: 0 8px 8px 0;
-  padding: 34px 22px 24px 48px;
   overflow: visible;
+  min-width: 0;
+}.book-card--library .book-cover {
+  position: relative;
+  padding: 34px 22px 24px 48px;
   border: 1px solid color-mix(in srgb, var(--prototype-cover-deep) 80%, black);
   border-radius: 2px 6px 6px 2px;
   color: var(--prototype-foil);
-  background:
-    /* pressed hinge groove, just inside the spine */
-    linear-gradient(90deg,
+  background: linear-gradient(90deg,
       transparent 0 27px,
       rgba(20, 12, 5, .76) 27px 29px,
       rgba(236, 204, 133, .28) 29px 30px,
       transparent 30px),
-    /* quiet woven cloth grain */
+    
     repeating-linear-gradient(0deg,
       rgba(255,255,255,.018) 0 1px,
       rgba(0,0,0,.025) 1px 2px),
@@ -4672,61 +4463,63 @@ button,select,input {
       rgba(255,255,255,.018) 0 1px,
       rgba(0,0,0,.02) 1px 3px),
     linear-gradient(135deg, var(--prototype-cover-light), var(--prototype-cover) 42%, var(--prototype-cover-deep));
-  box-shadow:
-    0 14px 24px rgba(35, 24, 12, .22),
-    3px 4px 0 var(--prototype-cover-deep);
+  overflow: visible;
+  z-index: 5;
+  width: 100%;
+  margin: 0;
+  box-shadow: 0 14px 24px rgba(35, 24, 12, .20),
+    1px 2px 3px rgba(20, 12, 5, .20);
+  box-sizing: border-box;
+  aspect-ratio: auto;
+  min-width: 0;
+  min-height: 480px;
+  height: auto;
+  align-items: stretch;
+}
+.book-card--library .book-cover::after {
+  content: none;
+  display: none;
 }
 .book-card--library .book-cover::before {
   left: 0;
   top: 0;
-  bottom: 0;
-  width: 27px;
   border: 0;
   border-right: 1px solid rgba(20, 12, 5, .62);
   border-radius: 2px 0 0 2px;
-  background:
-    linear-gradient(90deg,
+  background: linear-gradient(90deg,
       rgba(255, 225, 165, .34),
       rgba(22, 13, 5, .18) 28%,
       rgba(20, 12, 5, .56) 78%,
       rgba(244, 207, 137, .22)),
     linear-gradient(180deg, transparent 0 9%, rgba(231,207,145,.8) 9% 9.8%, transparent 9.8% 90%, rgba(231,207,145,.8) 90% 90.8%, transparent 90.8%),
     linear-gradient(90deg, var(--prototype-cover-light), var(--prototype-cover-deep));
-  box-shadow:
-    inset 1px 0 0 rgba(255,255,255,.18),
+  box-shadow: inset 1px 0 0 rgba(255,255,255,.18),
     inset -2px 0 3px rgba(0,0,0,.24);
-}
-.book-card--library .book-cover::after {
-  z-index: -1;
-  top: 8px;
-  left: 8px;
-  right: -8px;
-  bottom: -8px;
-  width: auto;
-  border: 0;
-  border-radius: 0 2px 2px 0;
-  /* A connected L-shaped page edge: fore-edge and foot, with fine page rules. */
-  clip-path: polygon(calc(100% - 14px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 14px), calc(100% - 14px) calc(100% - 14px));
-  background:
-    /* Page edges run vertically, from the top of the fore-edge down to the foot. */
-    repeating-linear-gradient(to right,
-      #f7f0df 0 5px,
-      #d9cfbb 5px 6px);
-  box-shadow: 0 3px 0 var(--prototype-cover-deep), inset 2px 0 3px rgba(70, 55, 33, .22);
+  z-index: 1;
+  width: 25%;
+  bottom: -20px;
+  clip-path: polygon(0 0, 27px 0, 27px 100%, 0 100%);
+  border-bottom: 1px solid rgba(20, 12, 5, .62);
+  border-bottom-left-radius: 2px;
 }
 .book-card--library .book-cover-world[aria-label^="System / Planet: Taldain"] {
   color: var(--prototype-foil);
   font-weight: 700;
-}
-.book-card--library .book-cover-content {
+}.book-card--library .book-cover-content {
   position: relative;
   z-index: 1;
   min-height: 0;
   justify-content: flex-start;
-  gap: 9px;
   padding: 58px 0 0;
   color: var(--prototype-foil);
   text-align: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  padding-top: 78px;
+  padding-bottom: 18px;
+  gap: 9px;
 }
 .book-card--library .book-cover-world,
 .book-card--library .book-cover-series,
@@ -4735,16 +4528,20 @@ button,select,input {
 .book-card--library .book-teaser {
   color: rgba(255, 239, 202, .88);
   text-align: center;
-}
-.book-card--library .book-cover .book-title {
-  max-width: 17ch;
+}.book-card--library .book-cover .book-title {
   margin: 14px 0 2px;
   color: #fff0c9;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.65rem, 6.5vw, 2.05rem);
   line-height: 1.15;
   letter-spacing: .015em;
   text-shadow: 0 1px 1px rgba(20, 12, 5, .45);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: auto;
+  font-size: clamp(1.5rem, 2.4vw, 1.95rem);
 }
 .book-card--library .book-cover .book-title::after {
   margin-top: 11px;
@@ -4793,22 +4590,9 @@ button,select,input {
   border-color: #9a8059;
 }
 @media (max-width: 420px) {
-  .book-card--library {
-    padding-right: 10px;
-  }
   .book-card--library .book-cover {
-    aspect-ratio: 2 / 3;
-    min-height: 0;
     padding: 30px 18px 22px 43px;
-    margin-right: 8px;
     border-radius: 2px 6px 6px 2px;
-  }
-  .book-card--library .book-cover::before {
-    width: 27px;
-  }
-  .book-card--library .book-cover-content {
-    padding-top: 54px;
-    gap: 8px;
   }
   .book-card--library .book-cover .book-title {
     margin-top: 12px;
@@ -4824,46 +4608,10 @@ button,select,input {
 #content-area .cards-grid {
   overflow: visible;
 }
-.book-card--library {
-  overflow: visible;
-}
-.book-card--library .book-cover {
-  overflow: visible;
-  /* Keep the cover board clearly above the paper with one soft contact shadow. */
-  box-shadow:
-    5px 0 7px -5px rgba(22, 15, 8, .58),
-    0 7px 9px -6px rgba(22, 15, 8, .52),
-    0 14px 24px rgba(35, 24, 12, .20),
-    3px 4px 0 var(--prototype-cover-deep);
-}
-.book-card--library .book-cover::after {
-  z-index: -1;
-  top: 8px;
-  left: 8px;
-  right: -14px;
-  bottom: -8px;
-  width: auto;
-  border: 1px solid rgba(112, 96, 70, .42);
-  border-left: 0;
-  border-radius: 0 1px 1px 0;
-  /* A substantial cream page block; only quiet horizontal page-layer hints. */
-  clip-path: polygon(calc(100% - 14px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 14px), calc(100% - 14px) calc(100% - 14px));
-  background: linear-gradient(90deg,
-    #e9dfca 0,
-    #f4eddf 3px,
-    #f8f2e6 calc(100% - 2px),
-    #d8cbb4 100%);
-  box-shadow:
-    inset 2px 0 3px rgba(70, 55, 33, .12),
-    1px 2px 3px rgba(35, 24, 12, .14);
-}
 @media (max-width: 420px) {
-  .book-card--library .book-cover::after {
-    right: -14px;
-  }
 }
 
-/* Prototype book construction: front cover, paper block, then the back cover. */
+/* Layered hardcover construction: back board, paper block, then front cover. */
 .book-cover-stack {
   display: contents;
 }
@@ -4939,37 +4687,6 @@ button,select,input {
   border: 1px solid rgba(139, 119, 88, .72);
   background: #d3c4aa;
 }
-.book-card--library .book-cover {
-  z-index: 5;
-  width: 100%;
-  margin: 0;
-  box-shadow:
-    0 14px 24px rgba(35, 24, 12, .20),
-    1px 2px 3px rgba(20, 12, 5, .20);
-}
-.book-card--library .book-cover::after {
-  content: none;
-  display: none;
-}
-
-
-/* Close the prototype spine cleanly into the bottom cover edge. */
-.book-card--library .book-cover::before {
-  border-bottom: 1px solid rgba(20, 12, 5, .62);
-  border-bottom-left-radius: 2px;
-}
-
-
-/* Extend the lower spine corner to meet the back board. */
-.book-card--library .book-cover::before {
-  z-index: 1;
-  width: 25%;
-  bottom: -20px;
-  clip-path: polygon(0 0, 27px 0, 27px 100%, 0 100%);
-  border-bottom: 1px solid rgba(20, 12, 5, .62);
-  border-bottom-left-radius: 2px;
-}
-
 
 
 /* Reading Journey shelves show only the book spine; actions sit beneath it. */
@@ -5232,10 +4949,6 @@ button,select,input {
 
 /* PR #193 Phase 2 — extend the approved library system across the interface. */
 :root {
-  --font-heading: Georgia, "Times New Roman", serif;
-  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-}
-:root[data-theme="dark"] {
   --font-heading: Georgia, "Times New Roman", serif;
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
@@ -5532,110 +5245,6 @@ input::placeholder {
 }
 
 
-/* Final theme overrides: supersede legacy charcoal/green theme declarations. */
-:root[data-theme="dark"] {
-  --bg: #21180f;
-  --surface: #302216;
-  --surface-2: #3c2b1c;
-  --surface-hover: #4a3522;
-  --border: #665039;
-  --border-strong: #987344;
-  --text: #f0e3cb;
-  --text-muted: #c2ad8d;
-  --accent: #d0a45d;
-  --accent-soft: rgba(208,164,93,.18);
-  --gold: #c49a56;
-  --gold-foil: #e7cf91;
-}
-:root[data-theme="dark"] body {
-  background: var(--bg);
-  color: var(--text);
-}
-:root[data-theme="dark"] .app-header {
-  background: rgba(48, 34, 22, .97);
-  box-shadow: 0 5px 18px rgba(0, 0, 0, .28);
-}
-:root[data-theme="dark"] .title-block h1,
-:root[data-theme="dark"] .section-heading h2,
-:root[data-theme="dark"] .results-heading h2,
-:root[data-theme="dark"] .quick-shelf-header h2,
-:root[data-theme="dark"] .quick-shelf-header h3,
-:root[data-theme="dark"] .journey-pick strong,
-:root[data-theme="dark"] .account-menu-title,
-:root[data-theme="dark"] .empty-state strong,
-:root[data-theme="dark"] .journey-stat strong,
-:root[data-theme="dark"] .journey-progress-value {
-  color: var(--text);
-}
-:root[data-theme="dark"] .journey-stat,
-:root[data-theme="dark"] .journey-progress,
-:root[data-theme="dark"] .journey-pick,
-:root[data-theme="dark"] .progress-box,
-:root[data-theme="dark"] .search-field,
-:root[data-theme="dark"] select,
-:root[data-theme="dark"] input[type="text"],
-:root[data-theme="dark"] .shelf-pill,
-:root[data-theme="dark"] .tab-btn,
-:root[data-theme="dark"] .view-toggle,
-:root[data-theme="dark"] .prereq-pill,
-:root[data-theme="dark"] .mini-btn,
-:root[data-theme="dark"] .browse-category-tag,
-:root[data-theme="dark"] .lore-box {
-  background: var(--surface-2);
-  color: var(--text);
-  border-color: var(--border);
-}
-:root[data-theme="dark"] .tab-btn.active,
-:root[data-theme="dark"] .view-btn.active,
-:root[data-theme="dark"] .account-avatar:hover,
-:root[data-theme="dark"] .account-menu[open] .account-avatar {
-  background: var(--accent-soft);
-  border-color: var(--gold);
-  color: var(--text);
-}
-:root[data-theme="dark"] .tab-count {
-  background: #493522;
-  color: var(--text);
-}
-:root[data-theme="dark"] .journey-progress-track {
-  stroke: #6b5338;
-}
-:root[data-theme="dark"] .journey-progress-fill {
-  stroke: var(--gold-foil);
-}
-:root[data-theme="dark"] .progress-bar-bg {
-  background: #493522;
-}
-:root[data-theme="dark"] .progress-bar-fill {
-  background: linear-gradient(90deg, var(--gold), var(--gold-foil));
-}
-:root[data-theme="dark"] th {
-  background: var(--surface-2);
-  color: var(--text-muted);
-}
-:root[data-theme="dark"] .journey-pick:hover {
-  background: var(--surface-hover);
-}
-:root[data-theme="dark"] .book-card.status-locked {
-  background: #291d13;
-}
-:root[data-theme="dark"] .journey-add-reading,
-:root[data-theme="dark"] .journey-add-upnext {
-  color: var(--text);
-  border-color: var(--gold);
-  background: var(--accent-soft);
-}
-
-/* Replace remaining green display-heading treatments in the light theme. */
-.title-block h1,
-.quick-shelf-header h3,
-.journey-progress-value,
-.journey-stat strong {
-  color: var(--text);
-}
-
-
-/* Complete the paper-sheet treatment for the remaining application panels/dialogs. */
 .library-panel,
 .share-progress-dialog,
 .confirm-modal,
@@ -5657,18 +5266,6 @@ input::placeholder {
   background: var(--surface);
   box-shadow: 0 2px 3px rgba(0, 0, 0, .16), 0 9px 22px rgba(0, 0, 0, .22);
 }
-
-/* Extras use the same portrait grid rhythm as the main library. Their
-   cover construction is shared above rather than approximated with overrides. */
-.extras-library-list {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr));
-  align-items: start;
-  gap: 26px 22px;
-}
-.extra-work-card {
-  height: auto;
-}
-
 
 /* Compact book spines for prerequisite and reading-connection links. */
 .journey-mini-book {
@@ -5764,7 +5361,6 @@ input::placeholder {
     left: 7px;
   }
 }
-
 
 
 /* Single-element journal clasp: the button body is the mounted plate;
@@ -5898,38 +5494,6 @@ input::placeholder {
 .book-cover.has-lock-clasp .book-teaser {
   max-width: 100%;
 }
-
-/* PR #193 desktop cover containment: let the content define cover height instead
-   of forcing synopsis and metadata into a fixed 2:3 box. */
-.book-card--library {
-  min-width: 0;
-}
-.book-card--library .book-cover {
-  box-sizing: border-box;
-  aspect-ratio: auto;
-  min-width: 0;
-  min-height: 480px;
-  height: auto;
-  align-items: stretch;
-}
-.book-card--library .book-cover-content {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  height: auto;
-  padding-top: 78px;
-  padding-bottom: 18px;
-  gap: 9px;
-}
-.book-card--library .book-cover .book-title {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  overflow-wrap: normal;
-  word-break: normal;
-  hyphens: auto;
-  font-size: clamp(1.5rem, 2.4vw, 1.95rem);
-}
 .book-card--library .book-cover-world,
 .book-card--library .book-cover-series,
 .book-card--library .book-cover-collections,
@@ -5977,8 +5541,7 @@ input::placeholder {
   right: -6px;
 }
 
-/* PR #193 follow-up: restore a compact desktop cover proportion and give the
-   starter stamp its own lane beside the status bookmark. */
+/* Desktop cover proportions and a dedicated starter-stamp lane. */
 @media (min-width: 821px) {
   .book-card--library .book-cover {
     aspect-ratio: 4 / 5;
@@ -6064,9 +5627,6 @@ input::placeholder {
   color: var(--book-metadata-label);
   font-weight: 700;
 }
-
-
-
 
 
 /* Opening-cover title page: the folded corner is a real, keyboard-operable control. */
@@ -6304,10 +5864,6 @@ input::placeholder {
   .book-title-page-close { width: 52px; height: 52px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .book-opening .book-cover,
-  .book-opening .book-cover-paper,
-  .book-opening .book-cover-back { transition: none; }
-  .book-cover-dogear.has-intro-lift { animation: none; }
 }
 
 /* Keep the closed cover above the page; opening rotates the cover away to reveal it. */
@@ -6430,4 +5986,20 @@ input::placeholder {
   bottom: -14px;
   left: 8px;
   background: var(--book-page-edge-3);
+}
+
+/* Media Queries — reduced-motion safeguards */
+@media (prefers-reduced-motion: reduce) {
+scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+display: none;
+animation: none;
+animation: none;
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+transition: none;
+transition: none;
+animation: none;
 }
