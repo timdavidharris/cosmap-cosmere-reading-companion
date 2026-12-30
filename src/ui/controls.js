@@ -101,6 +101,7 @@ export function bindControls() {
     saveProgress(state);
     refreshAll({ highlightRecommendations: !previousCompleted.includes(toggleId) });
     lockedCompletionModal.close("confirm");
+    focusBookStatus(toggleId);
   });
 
   // The cover bookmark opens a shared modal with bookmark-shaped status choices.
@@ -109,6 +110,12 @@ export function bindControls() {
   const readingStatusOptions = readingStatusModal.querySelectorAll("[data-status-choice]");
   let pendingReadingStatus = null;
   let activeBookOpening = null;
+
+  function focusBookStatus(bookId) {
+    const statusTrigger = Array.from(document.querySelectorAll("[data-book-status]"))
+      .find((button) => button.dataset.bookStatus === bookId);
+    statusTrigger?.focus();
+  }
 
   function closeBookOpening(opening = activeBookOpening?.opening, restoreFocus = true) {
     if (!opening) return;
@@ -216,6 +223,7 @@ export function bindControls() {
 
       saveProgress(state);
       refreshAll({ highlightRecommendations: selectedStatus === "read" && !previousCompleted.includes(id) });
+      focusBookStatus(id);
       return;
     }
 
