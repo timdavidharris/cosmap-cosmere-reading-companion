@@ -1496,8 +1496,8 @@ button,select,input {
   cursor: pointer;
   border: 1px solid var(--border);
   border-radius: 50%;
-  background: #f3eee4;
-  color: #345346;
+  background: var(--surface-2);
+  color: var(--text);
   font-size: 1.35rem;
   transition: background .15s ease,border-color .15s ease;
 }
@@ -1505,8 +1505,8 @@ button,select,input {
   display: none;
 }
 .account-avatar:hover,.account-menu[open] .account-avatar {
-  background: #e8eee8;
-  border-color: #9aaf9e;
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
 }
 .account-dropdown {
   position: absolute;
