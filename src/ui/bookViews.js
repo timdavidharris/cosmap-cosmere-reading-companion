@@ -407,7 +407,7 @@ function renderExtrasLibrary(state, books = BOOKS, collections = COLLECTIONS) {
     });
     return `
       <li class="extra-work-row">
-        <article class="book-card book-card--library extra-work-card ${cardClass}" id="book-${escapeHtml(work.id)}">
+        <article class="book-card extra-work-card ${cardClass} book-card--library" id="book-${escapeHtml(work.id)}">
           ${renderBookCover(work, state, {
             status,
             title: work.title,
@@ -537,7 +537,7 @@ export function renderContent(state, books = BOOKS, collections = COLLECTIONS) {
     const details = renderTitlePage(book, state, books, collections, status);
 
     return `
-      <article class="book-card book-card--library ${cardClass}" id="book-${escapeHtml(book.id)}">
+      <article class="book-card ${cardClass} book-card--library" id="book-${escapeHtml(book.id)}">
         ${renderBookCover(book, state, {
           status,
           title: book.title,
