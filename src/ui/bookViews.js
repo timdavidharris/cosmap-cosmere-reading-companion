@@ -286,7 +286,7 @@ function renderTitlePage(book, state, works, _collections, status, {
   const requiredFor = getWorksRequiringPrerequisite(book, works);
   const relationships = [
     readFirst ? readFirst.replace("</section>", `${whyWait}</section>`) : "",
-    renderTitlePageSpineGroup("Enriched by", enrichedBy, "is-recommended"),
+    renderTitlePageSpineGroup("Enriched by", enrichedBy),
     renderTitlePageSpineGroup("Related works", relatedWorks, "is-related"),
     renderTitlePageSpineGroup("Opens the way to", requiredFor),
   ].filter(Boolean).join("");
