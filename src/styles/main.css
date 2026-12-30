@@ -5736,10 +5736,13 @@ input::placeholder {
   pointer-events: auto;
 }
 .book-title-page {
+  display: flex;
+  flex-direction: column;
   overflow-y: auto;
   padding-bottom: 70px;
 }
 .book-title-page-inner {
+  flex: 1 0 auto;
   height: auto;
   min-height: 100%;
   padding-bottom: 8px;
@@ -5784,9 +5787,9 @@ input::placeholder {
 .book-title-page-close {
   position: sticky;
   right: 0;
-  bottom: -70px;
+  bottom: 0;
   z-index: 4;
-  margin: -54px 0 0 auto;
+  margin: -54px -2px 0 auto;
 }
 .book-fold-visible {
   position: absolute;
