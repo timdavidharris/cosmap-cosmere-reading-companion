@@ -970,8 +970,6 @@ button,select,input {
     grid-template-columns:repeat(auto-fill,minmax(330px,1fr));
   }
 }
-@media (prefers-reduced-motion:reduce) {
-}
 .skip-link {
   position:absolute;
   z-index:20;
@@ -2894,10 +2892,6 @@ button,select,input {
     transform: translate3d(var(--drift), 110vh, 0) rotate(var(--spin));
   }
 }
-@media (prefers-reduced-motion: reduce) {
-}
-
-
 /* Reading journey: separate reader-curated shelves from generated suggestions. */
 .shelf-pills {
   display: grid;
@@ -3013,8 +3007,6 @@ button,select,input {
 }
 :root[data-theme="dark"] .journey-pick {
   background: var(--surface-2);
-}
-@media (prefers-reduced-motion: reduce) {
 }
 @media (max-width: 420px) {
   .journey-shelf-cards {
@@ -4359,8 +4351,6 @@ button,select,input {
   .cards-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-@media (prefers-reduced-motion: reduce) {
 }
 .book-cover-content {
   align-items: center;
@@ -5863,9 +5853,6 @@ input::placeholder {
   .book-cover-dogear,
   .book-title-page-close { width: 52px; height: 52px; }
 }
-@media (prefers-reduced-motion: reduce) {
-}
-
 /* Keep the closed cover above the page; opening rotates the cover away to reveal it. */
 .book-opening .book-cover-stack {
   position: relative;
@@ -5988,18 +5975,35 @@ input::placeholder {
   background: var(--book-page-edge-3);
 }
 
+
 /* Media Queries — reduced-motion safeguards */
 @media (prefers-reduced-motion: reduce) {
-scroll-behavior:auto!important;
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    transition-duration:.01ms!important;
-display: none;
-animation: none;
-animation: none;
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .achievement-confetti {
+    display: none;
+  }
+  .achievement-unlock-pulse {
+    animation: none;
+  }
+  .journey-recommendations.recommendations-new {
+    animation: none;
     outline: 2px solid var(--accent);
     outline-offset: 3px;
-transition: none;
-transition: none;
-animation: none;
+  }
+  .book-status-option {
+    transition: none;
+  }
+  .book-opening .book-cover,
+  .book-opening .book-cover-paper,
+  .book-opening .book-cover-back {
+    transition: none;
+  }
+  .book-cover-dogear.has-intro-lift {
+    animation: none;
+  }
 }
