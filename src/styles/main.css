@@ -289,6 +289,8 @@ select:focus, input[type="text"]:focus {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 16px;
+  /* Reserve the same horizontal room as the Extras shelf for book-stack overhang. */
+  padding-inline: 12px;
 }
 .book-card {
   background: var(--surface);
@@ -3589,7 +3591,8 @@ button,select,input {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 16px;
   border-top: 1px solid var(--border);
-  padding: 16px;
+  /* Match the main library inset; the book's back cover/page edges extend outward. */
+  padding: 16px 12px;
   list-style: none;
 }
 .extra-work-row {
