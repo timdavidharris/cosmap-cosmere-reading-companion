@@ -23,6 +23,7 @@ The app remains usable with local browser storage when Supabase environment vari
 - Keep business logic independently testable in `src/lib`.
 - Keep DOM access and event wiring in `src/ui`.
 - Use descriptive names and small functions; preserve existing formatting and module conventions.
+- When changing existing functionality or styling, update it in its existing location rather than appending overrides or duplicating logic/selectors elsewhere. Remove superseded code and styles when appropriate.
 - Escape untrusted text before inserting it into HTML templates.
 - Keep local-first progress behavior, account isolation, and existing migration compatibility intact.
 - Avoid unrelated refactors and user-facing feature additions in maintenance tasks.
