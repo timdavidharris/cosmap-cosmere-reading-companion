@@ -6647,3 +6647,10 @@ input::placeholder {
   line-height: 1;
   pointer-events: none;
 }
+
+/* Keep the original three-sheet page block visible beneath the opening title page. */
+.book-opening .book-cover-paper-second,
+.book-opening .book-cover-paper-third,
+.book-opening .book-cover-paper-fourth {
+  display: block;
+}
