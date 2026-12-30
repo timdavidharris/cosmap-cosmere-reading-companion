@@ -1,7 +1,6 @@
 /* Tokens */
 :root {
   color-scheme: light;
-  /* Shared library palette: leather, brass foil, and archival page stock. */
   --leather: #76501f;
   --leather-deep: #4c3218;
   --leather-light: #986b2c;
@@ -10,8 +9,6 @@
   --page: #f4ecdf;
   --page-shadow: #e9deca;
   --ink: #30271e;
-  --font-heading: Georgia, "Times New Roman", serif;
-  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --bg: #eee5d5;
   --surface: #fbf7ed;
   --surface-2: #f1e8d8;
@@ -42,6 +39,8 @@
   --book-page-border: rgba(139, 119, 88, .72);
   --book-focus-ring: #8b642e;
   --book-metadata-label: #fff1d8;
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 /* Reset & Base */
 * {
@@ -1858,7 +1857,9 @@ button,select,input {
   .app-header.is-scrolled {
     padding: 9px 13px;
   }
-}/* Dark theme: true black canvas with layered charcoal surfaces. */ :root[data-theme="dark"] {
+}
+
+/* Dark theme: warm walnut surfaces with brass accents. */ :root[data-theme="dark"] {
   color-scheme: dark;
   --leather: #76501f;
   --leather-deep: #3b2818;
@@ -1904,7 +1905,7 @@ button,select,input {
   color:#e0a27a;
 }
 :root[data-theme="dark"] .more-filters summary {
-  color:#c5cec6;
+  color: var(--text-muted);
 }
 :root[data-theme="dark"] .tabs-row, :root[data-theme="dark"] .more-filters, :root[data-theme="dark"] .account-menu-divider {
   border-color:var(--border);
@@ -3467,7 +3468,7 @@ button,select,input {
 /* Timeline & Extras */
 /* Supplementary Extras library */
 /* Extras use the same portrait grid rhythm as the main library. Their
-   cover construction is shared above rather than approximated with overrides. */
+   cover construction is shared above rather than approximated with extra layers. */
 .extras-library-list {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr));
   align-items: start;
@@ -3719,7 +3720,6 @@ button,select,input {
   min-width: 0;
   padding: 0 9px 11px 0;
   isolation: isolate;
-  padding: 0;
   gap: 0;
   overflow: visible;
   background: transparent;
@@ -3737,7 +3737,6 @@ button,select,input {
   color: var(--text);
   z-index: 0;
   isolation: isolate;
-  margin-right: 2px;
   min-height: 0;
   aspect-ratio: 3 / 4;
   margin: 0 3px 0 0;
@@ -4415,18 +4414,16 @@ button,select,input {
   .book-cover .book-title { margin-top: 28px; }
 }
 @media (max-width: 420px) {
-}
-@media (max-width: 420px) {
   .book-cover::after {
     right: -10px;
     width: 14px;
   }
 }/* Library cover construction */
 .book-card--library {
-  --prototype-cover: #76501f;
-  --prototype-cover-deep: #4c3218;
-  --prototype-cover-light: #986b2c;
-  --prototype-foil: #e7cf91;
+  --library-cover: #76501f;
+  --library-cover-deep: #4c3218;
+  --library-cover-light: #986b2c;
+  --library-foil: #e7cf91;
   padding: 0 10px 10px 0;
   border: 0;
   border-radius: 0;
@@ -4437,9 +4434,9 @@ button,select,input {
 }.book-card--library .book-cover {
   position: relative;
   padding: 34px 22px 24px 48px;
-  border: 1px solid color-mix(in srgb, var(--prototype-cover-deep) 80%, black);
+  border: 1px solid color-mix(in srgb, var(--library-cover-deep) 80%, black);
   border-radius: 2px 6px 6px 2px;
-  color: var(--prototype-foil);
+  color: var(--library-foil);
   background: linear-gradient(90deg,
       transparent 0 27px,
       rgba(20, 12, 5, .76) 27px 29px,
@@ -4452,7 +4449,7 @@ button,select,input {
     repeating-linear-gradient(90deg,
       rgba(255,255,255,.018) 0 1px,
       rgba(0,0,0,.02) 1px 3px),
-    linear-gradient(135deg, var(--prototype-cover-light), var(--prototype-cover) 42%, var(--prototype-cover-deep));
+    linear-gradient(135deg, var(--library-cover-light), var(--library-cover) 42%, var(--library-cover-deep));
   overflow: visible;
   z-index: 5;
   width: 100%;
@@ -4482,7 +4479,7 @@ button,select,input {
       rgba(20, 12, 5, .56) 78%,
       rgba(244, 207, 137, .22)),
     linear-gradient(180deg, transparent 0 9%, rgba(231,207,145,.8) 9% 9.8%, transparent 9.8% 90%, rgba(231,207,145,.8) 90% 90.8%, transparent 90.8%),
-    linear-gradient(90deg, var(--prototype-cover-light), var(--prototype-cover-deep));
+    linear-gradient(90deg, var(--library-cover-light), var(--library-cover-deep));
   box-shadow: inset 1px 0 0 rgba(255,255,255,.18),
     inset -2px 0 3px rgba(0,0,0,.24);
   z-index: 1;
@@ -4493,23 +4490,21 @@ button,select,input {
   border-bottom-left-radius: 2px;
 }
 .book-card--library .book-cover-world[aria-label^="System / Planet: Taldain"] {
-  color: var(--prototype-foil);
+  color: var(--library-foil);
   font-weight: 700;
 }.book-card--library .book-cover-content {
   position: relative;
   z-index: 1;
   min-height: 0;
   justify-content: flex-start;
-  padding: 58px 0 0;
-  color: var(--prototype-foil);
+  color: var(--library-foil);
   text-align: center;
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
   height: auto;
-  padding-top: 78px;
-  padding-bottom: 18px;
   gap: 9px;
+  padding: 78px 0 18px;
 }
 .book-card--library .book-cover-world,
 .book-card--library .book-cover-series,
@@ -4594,13 +4589,10 @@ button,select,input {
 }
 
 
-/* Refine the prototype fore-edge: a broad, quiet paper face, not pinched stripes. */
+/* Refine the library fore-edge: a broad, quiet paper face, not pinched stripes. */
 #content-area .cards-grid {
   overflow: visible;
 }
-@media (max-width: 420px) {
-}
-
 /* Layered hardcover construction: back board, paper block, then front cover. */
 .book-cover-stack {
   display: contents;
@@ -4761,10 +4753,10 @@ button,select,input {
 
 /* Reading Journey and Timeline share the same long, narrow book-spine surface. */
 :is(#shelf-pills, .reading-timeline-entry) .journey-side-book {
-  --prototype-cover: #76501f;
-  --prototype-cover-deep: #4c3218;
-  --prototype-cover-light: #986b2c;
-  --prototype-foil: #e7cf91;
+  --library-cover: #76501f;
+  --library-cover-deep: #4c3218;
+  --library-cover-light: #986b2c;
+  --library-foil: #e7cf91;
   position: relative;
   display: block;
   width: 100%;
@@ -4783,7 +4775,7 @@ button,select,input {
   box-shadow: none;
 }
 :is(#shelf-pills, .reading-timeline-entry) .journey-side-book:focus-visible {
-  outline: 2px solid var(--prototype-foil, #e7cf91);
+  outline: 2px solid var(--library-foil, #e7cf91);
   outline-offset: 4px;
 }
 :is(#shelf-pills, .reading-timeline-entry) .journey-side-book::before,
@@ -4800,9 +4792,9 @@ button,select,input {
   min-height: 48px;
   padding: 11px 16px;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--prototype-cover-deep) 80%, black);
+  border: 1px solid color-mix(in srgb, var(--library-cover-deep) 80%, black);
   border-radius: 3px;
-  color: var(--prototype-foil);
+  color: var(--library-foil);
   background:
     repeating-linear-gradient(0deg,
       rgba(255,255,255,.018) 0 1px,
@@ -4810,7 +4802,7 @@ button,select,input {
     repeating-linear-gradient(90deg,
       rgba(255,255,255,.018) 0 1px,
       rgba(0,0,0,.02) 1px 3px),
-    linear-gradient(135deg, var(--prototype-cover-light), var(--prototype-cover) 42%, var(--prototype-cover-deep));
+    linear-gradient(135deg, var(--library-cover-light), var(--library-cover) 42%, var(--library-cover-deep));
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.16),
     inset 0 -1px 0 rgba(0,0,0,.22),
@@ -4832,7 +4824,7 @@ button,select,input {
   z-index: 1;
   display: block;
   max-width: 100%;
-  color: var(--prototype-foil);
+  color: var(--library-foil);
   font-family: Georgia, "Times New Roman", serif;
   font-size: .96rem;
   font-weight: 700;
@@ -4894,23 +4886,14 @@ button,select,input {
   transform: none;
 }
 :root[data-theme="dark"] #shelf-pills .journey-add-reading {
-  color: #d4e7d5;
-  background: #31513d;
+  color: var(--text);
+  background: var(--accent-soft);
+  border-color: var(--gold);
 }
 :root[data-theme="dark"] #shelf-pills .journey-add-upnext {
-  color: #f0d4ad;
-  background: #60452f;
-}
-
-
-/* PR #193 Phase 1 — shared library tokens and one paper-panel prototype. */
-:root[data-theme="dark"] body {
-  background: var(--bg);
   color: var(--text);
-}
-:root[data-theme="dark"] .app-header {
-  background: rgba(48, 34, 22, .97);
-  border-color: var(--border);
+  background: var(--accent-soft);
+  border-color: var(--gold);
 }
 .section-heading h2,
 .results-heading h2,
@@ -4918,7 +4901,7 @@ button,select,input {
   color: var(--text);
 }
 
-/* Only the controls panel is the Phase 1 paper-sheet prototype. */
+/* The controls panel uses the shared paper-sheet treatment. */
 .controls-panel {
   position: relative;
   background: var(--surface);
@@ -4934,13 +4917,6 @@ button,select,input {
   box-shadow:
     0 2px 3px rgba(0, 0, 0, .18),
     0 10px 24px rgba(0, 0, 0, .24);
-}
-
-
-/* PR #193 Phase 2 — extend the approved library system across the interface. */
-:root {
-  --font-heading: Georgia, "Times New Roman", serif;
-  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 /* Consistent editorial typography: serif display, sans-serif utility. */
