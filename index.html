@@ -185,7 +185,7 @@
       </div>
     </div>
 
-    <div class="tabs-row" id="tabs-row" aria-label="Filter books by reading status">
+    <div class="tabs-row" id="tabs-row" role="group" aria-label="Filter books by reading status">
       <button type="button" class="tab-btn active" data-tab="unlocked" aria-pressed="true">
         Ready to Read <span class="tab-count" id="count-unlocked">0</span>
       </button>
@@ -220,7 +220,7 @@
         </div>
         <div class="view-control">
           <span class="filter-label">Layout</span>
-          <div class="view-toggle">
+          <div class="view-toggle" role="group" aria-label="Library view">
             <button type="button" class="view-btn active" data-view="cards" aria-pressed="true">Cards</button>
             <button type="button" class="view-btn" data-view="list" aria-pressed="false">Table</button>
             <button type="button" class="view-btn" data-view="timeline" aria-pressed="false">Timeline</button>
