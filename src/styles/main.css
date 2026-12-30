@@ -6648,9 +6648,9 @@ input::placeholder {
   pointer-events: none;
 }
 
-/* Show the three offset paper edges above the opaque title-page face.
-   The L-shaped clip keeps these sheets on the fore-edge and bottom edge only,
-   so the details remain on the first page without being covered. */
+/* Keep three distinct paper sheets visible around the closed front cover.
+   The sheets sit behind the title page and front cover; each successive sheet
+   steps farther out at the fore-edge and bottom so all three edges are visible. */
 .book-opening .book-cover-paper-second,
 .book-opening .book-cover-paper-third,
 .book-opening .book-cover-paper-fourth {
@@ -6658,36 +6658,29 @@ input::placeholder {
   display: block;
   pointer-events: none;
   border: 1px solid rgba(139, 119, 88, .72);
-  clip-path: polygon(
-    calc(100% - 14px) 0,
-    100% 0,
-    100% 100%,
-    0 100%,
-    0 calc(100% - 14px),
-    calc(100% - 14px) calc(100% - 14px)
-  );
+  border-radius: 0 1px 1px 0;
 }
 .book-opening .book-cover-paper-second {
-  z-index: 7;
-  top: 8px;
-  right: -8px;
-  bottom: -8px;
+  z-index: 3;
+  top: 7px;
+  right: -9px;
+  bottom: -9px;
   left: 8px;
   background: #e9deca;
 }
 .book-opening .book-cover-paper-third {
-  z-index: 6;
-  top: 10px;
-  right: -11px;
-  bottom: -11px;
+  z-index: 2;
+  top: 11px;
+  right: -15px;
+  bottom: -15px;
   left: 8px;
   background: #ded1ba;
 }
 .book-opening .book-cover-paper-fourth {
-  z-index: 5;
-  top: 12px;
-  right: -14px;
-  bottom: -14px;
+  z-index: 1;
+  top: 15px;
+  right: -21px;
+  bottom: -21px;
   left: 8px;
   background: #d3c4aa;
 }
