@@ -1638,7 +1638,15 @@ button,select,input {
   min-width:42px;
   min-height:42px;
   padding:0;
+  border:1px solid var(--border);
   border-radius:50%;
+  color:var(--text);
+  background:var(--surface-2);
+  transition:background .15s ease,border-color .15s ease;
+}
+.header-actions .achievements-trigger:hover {
+  background:var(--surface-hover);
+  border-color:var(--border-strong);
 }
 .header-actions .achievements-trigger-medal {
   display:block;
@@ -2058,7 +2066,8 @@ button,select,input {
 :root[data-theme="dark"] .tab-btn.active,
 :root[data-theme="dark"] .view-btn.active,
 :root[data-theme="dark"] .account-avatar:hover,
-:root[data-theme="dark"] .account-menu[open] .account-avatar { background: var(--accent-soft); border-color: var(--gold); color: var(--text); }
+:root[data-theme="dark"] .account-menu[open] .account-avatar,
+:root[data-theme="dark"] .header-actions .achievements-trigger:hover { background: var(--accent-soft); border-color: var(--gold); color: var(--text); }
 :root[data-theme="dark"] .tab-count { background: #493522; color: var(--text); }
 :root[data-theme="dark"] .journey-progress-track { stroke: #6b5338; }
 :root[data-theme="dark"] .journey-progress-fill { stroke: var(--gold-foil); }
