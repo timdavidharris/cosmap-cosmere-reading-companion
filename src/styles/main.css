@@ -1873,6 +1873,8 @@ button,select,input {
 }
 /* Inset brand navigation: a distinct, softly elevated panel within the page. */
 .app-header {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
   padding: 15px 22px;
   border: 1px solid var(--border);
   border-radius: 22px;
