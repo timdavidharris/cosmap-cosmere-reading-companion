@@ -27,8 +27,18 @@
     <div class="header-main">
       <div class="title-block">
         <h1>The CosMap</h1>
-        <p>A Spoiler-Free Guide Through Brandon Sanderson’s Cosmere</p>
       </div>
+      <div class="header-actions">
+        <button type="button" class="achievements-trigger header-achievements-trigger" id="achievements-trigger" aria-label="View achievements" aria-haspopup="dialog" aria-controls="achievements-modal" title="View achievements">
+          <svg class="achievements-trigger-medal" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="m8.2 13.1-1.1 8.1 4.9-2.8 4.9 2.8-1.1-8.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span class="achievements-trigger-copy">
+            <span class="achievements-trigger-label">Achievements</span>
+            <span class="achievements-counts"><span id="achievements-unlocked-count">0 unlocked</span><span id="achievements-locked-count">17 locked</span></span>
+          </span>
+        </button>
       <details class="account-menu" id="account-menu">
         <summary class="account-avatar" aria-label="Open account menu" title="Account">
           <svg class="account-profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -66,8 +76,13 @@
           <a class="theme-toggle feedback-menu-btn" href="https://github.com/timdavidharris/cosmap-cosmere-reading-companion" target="_blank" rel="noopener noreferrer">View Project on GitHub</a>
         </div>
       </details>
+      </div>
     </div>
   </header>
+  <aside class="tagline-banner" id="tagline-banner" aria-label="About CosMap">
+    <p>A Spoiler-Free Guide Through Brandon Sanderson’s Cosmere</p>
+    <button type="button" class="tagline-dismiss" id="tagline-dismiss" aria-label="Dismiss tagline">Dismiss</button>
+  </aside>
 
   <section class="quick-shelf journey-panel" id="quick-shelf" aria-labelledby="journey-title">
     <div class="section-heading journey-heading">
@@ -88,16 +103,6 @@
         </svg>
         <span class="journey-progress-value" id="progress-percent">0%</span>
         <span class="journey-progress-count" id="progress-text">0 of 25 main works read</span>
-      </button>
-      <button type="button" class="achievements-trigger" id="achievements-trigger" aria-label="View achievements" aria-haspopup="dialog" aria-controls="achievements-modal" title="View achievements">
-        <svg class="achievements-trigger-medal" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/>
-          <path d="m8.2 13.1-1.1 8.1 4.9-2.8 4.9 2.8-1.1-8.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-        </svg>
-        <span class="achievements-trigger-copy">
-          <span class="achievements-trigger-label">Achievements</span>
-          <span class="achievements-counts"><span id="achievements-unlocked-count">0 unlocked</span><span id="achievements-locked-count">17 locked</span></span>
-        </span>
       </button>
       <div class="journey-stats" id="journey-stats" aria-label="Reading status summary"></div>
     </div>
