@@ -1493,8 +1493,8 @@ button,select,input {
   cursor: pointer;
   border: 1px solid var(--border);
   border-radius: 50%;
-  background: var(--surface-2);
-  color: var(--text);
+  background: var(--accent-soft);
+  color: var(--gold);
   font-size: 1.35rem;
   transition: background .15s ease,border-color .15s ease;
 }
@@ -1502,8 +1502,9 @@ button,select,input {
   display: none;
 }
 .account-avatar:hover,.account-menu[open] .account-avatar {
-  background: var(--surface-hover);
-  border-color: var(--border-strong);
+  background: var(--accent-soft);
+  border-color: var(--gold);
+  color: var(--text);
 }
 .account-dropdown {
   position: absolute;
@@ -2065,6 +2066,7 @@ button,select,input {
 :root[data-theme="dark"] .lore-box { background: var(--surface-2); color: var(--text); border-color: var(--border); }
 :root[data-theme="dark"] .tab-btn.active,
 :root[data-theme="dark"] .view-btn.active,
+:root[data-theme="dark"] .account-avatar,
 :root[data-theme="dark"] .account-avatar:hover,
 :root[data-theme="dark"] .account-menu[open] .account-avatar,
 :root[data-theme="dark"] .header-actions .achievements-trigger:hover { background: var(--accent-soft); border-color: var(--gold); color: var(--text); }
