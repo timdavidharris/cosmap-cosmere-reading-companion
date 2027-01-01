@@ -1451,7 +1451,7 @@ button,select,input {
     padding:13px;
   }
 }
-/* Compact sticky navigation and account menu */ .app-header {
+/* Header and account menu */ .app-header {
   position: relative;
   top: 10px;
   z-index: 30;
