@@ -1629,29 +1629,20 @@ button,select,input {
   gap:10px;
 }
 .header-actions .achievements-trigger {
-  flex-direction:row;
+  display:flex;
   align-items:center;
   justify-content:center;
-  gap:9px;
-  min-width:0;
+  width:42px;
+  height:42px;
+  min-width:42px;
   min-height:42px;
-  padding:7px 11px;
-  text-align:left;
+  padding:0;
+  border-radius:50%;
 }
 .header-actions .achievements-trigger-medal {
-  flex:0 0 22px;
-  width:22px;
-  height:22px;
-}
-.header-actions .achievements-trigger-copy {
-  gap:2px;
-}
-.header-actions .achievements-trigger-label {
-  font-size:.82rem;
-}
-.header-actions .achievements-counts {
-  gap:6px;
-  font-size:.61rem;
+  display:block;
+  width:21px;
+  height:21px;
 }
 .tagline-banner {
   display:flex;
