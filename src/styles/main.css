@@ -1883,7 +1883,7 @@ button,select,input {
 .app-header {
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  padding: 15px 22px;
+  padding: 11px 20px;
   border: 1px solid var(--border);
   border-top: 0;
   border-radius: 0;
@@ -1897,21 +1897,22 @@ button,select,input {
   align-items: center;
 }
 .app-header .title-block h1 {
-  font-size: clamp(1.65rem, 4vw, 2rem);
+  font-size: clamp(1.5rem, 3.5vw, 1.85rem);
   transition: none;
 }
 .app-header .title-block p {
   display: block;
   max-height: 4em;
-  margin-top: 4px;
+  margin-top: 2px;
   overflow: hidden;
   opacity: 1;
-  line-height: 1.25;
+  font-size: .86rem;
+  line-height: 1.2;
   transition: none;
 }
 @media (max-width: 760px) {
   .app-header {
-    padding: 15px 17px;
+    padding: 10px 15px;
   }
 }
 /* Dark theme: warm walnut surfaces with brass accents. */ :root[data-theme="dark"] {
