@@ -1452,7 +1452,7 @@ button,select,input {
   }
 }
 /* Compact sticky navigation and account menu */ .app-header {
-  position: sticky;
+  position: relative;
   top: 10px;
   z-index: 30;
   display: block;
@@ -1478,9 +1478,6 @@ button,select,input {
 }
 .app-header .title-block h1 {
   font-size: clamp(1.25rem,3vw,1.65rem);
-}
-.app-header .title-block p {
-  display: none;
 }
 .account-menu {
   position: relative;
@@ -1606,8 +1603,10 @@ button,select,input {
     flex-direction: row;
   }
 }
-/* Compact sticky navigation; reading progress lives in the journey panel */ .app-header {
-  padding: 12px 18px;
+/* Header controls and dismissible tagline. */
+.app-header {
+  position: relative;
+  margin: 0 0 10px;
 }
 .app-header .header-main {
   display:flex;
@@ -1623,6 +1622,63 @@ button,select,input {
 .app-header .title-block h1 {
   white-space:nowrap;
 }
+.header-actions {
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  gap:10px;
+}
+.header-actions .achievements-trigger {
+  flex-direction:row;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-width:0;
+  min-height:42px;
+  padding:7px 11px;
+  text-align:left;
+}
+.header-actions .achievements-trigger-medal {
+  flex:0 0 22px;
+  width:22px;
+  height:22px;
+}
+.header-actions .achievements-trigger-copy {
+  gap:2px;
+}
+.header-actions .achievements-trigger-label {
+  font-size:.82rem;
+}
+.header-actions .achievements-counts {
+  gap:6px;
+  font-size:.61rem;
+}
+.tagline-banner {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:0 0 20px;
+  padding:10px 14px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--text-muted);
+  background:var(--surface-2);
+}
+.tagline-banner p { margin:0; font-size:.86rem; }
+.tagline-dismiss {
+  flex:0 0 auto;
+  min-height:36px;
+  padding:6px 11px;
+  border:1px solid var(--border-strong);
+  border-radius:6px;
+  color:var(--text);
+  background:var(--surface);
+  font:inherit;
+  font-size:.76rem;
+  cursor:pointer;
+}
+.tagline-dismiss:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
 .account-avatar {
   width:42px;
   height:42px;
@@ -1843,18 +1899,9 @@ button,select,input {
   line-height: 1.25;
   transition: none;
 }
-.app-header.is-scrolled {
-  padding: 10px 18px;
-}
-.app-header.is-scrolled .title-block p {
-  display: none;
-}
 @media (max-width: 760px) {
   .app-header {
     padding: 15px 17px;
-  }
-.app-header.is-scrolled {
-    padding: 9px 13px;
   }
 }
 /* Dark theme: warm walnut surfaces with brass accents. */ :root[data-theme="dark"] {
