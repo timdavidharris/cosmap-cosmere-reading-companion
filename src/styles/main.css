@@ -2071,6 +2071,7 @@ button,select,input {
 :root[data-theme="dark"] .account-avatar:hover,
 :root[data-theme="dark"] .account-menu[open] .account-avatar,
 :root[data-theme="dark"] .header-actions .achievements-trigger:hover { background: var(--accent-soft); border-color: var(--gold); color: var(--text); }
+:root[data-theme="dark"] .account-profile-icon { color:#fff; }
 :root[data-theme="dark"] .tab-count { background: #493522; color: var(--text); }
 :root[data-theme="dark"] .journey-progress-track { stroke: #6b5338; }
 :root[data-theme="dark"] .journey-progress-fill { stroke: var(--gold-foil); }
