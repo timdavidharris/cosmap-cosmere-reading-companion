@@ -35,16 +35,6 @@ bindAchievements();
 bindProgressBreakdown();
 bindShareProgress();
 
-const taglineBanner = document.getElementById("tagline-banner");
-const taglineDismiss = document.getElementById("tagline-dismiss");
-try {
-  if (localStorage.getItem("cosmap-tagline-dismissed") === "1") taglineBanner?.remove();
-} catch { /* Keep the tagline visible when browser storage is unavailable. */ }
-taglineDismiss?.addEventListener("click", () => {
-  try { localStorage.setItem("cosmap-tagline-dismissed", "1"); } catch { /* Dismiss for this page view even when storage is unavailable. */ }
-  taglineBanner?.remove();
-});
-
 await initializeAuth(async (user) => {
   await syncProgressForUser(user, state, normalize, refreshAll);
 });
