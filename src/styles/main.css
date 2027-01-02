@@ -1690,6 +1690,7 @@ button,select,input {
   flex:0 0 42px;
 }
 .account-profile-icon {
+  color:#000;
   display:block;
   width:22px;
   height:22px;
