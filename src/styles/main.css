@@ -1606,7 +1606,7 @@ button,select,input {
     flex-direction: row;
   }
 }
-/* Header controls and dismissible tagline. */
+/* Header controls and tagline. */
 .app-header {
   position: relative;
   top: 0;
@@ -1671,19 +1671,6 @@ button,select,input {
   background:var(--surface-2);
 }
 .tagline-banner p { margin:0; font-size:.86rem; }
-.tagline-dismiss {
-  flex:0 0 auto;
-  min-height:36px;
-  padding:6px 11px;
-  border:1px solid var(--border-strong);
-  border-radius:6px;
-  color:var(--text);
-  background:var(--surface);
-  font:inherit;
-  font-size:.76rem;
-  cursor:pointer;
-}
-.tagline-dismiss:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
 .account-avatar {
   width:42px;
   height:42px;
